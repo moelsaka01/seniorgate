@@ -1,0 +1,1 @@
+{"path": "dlt/common/configuration/providers/vault.py", "line": 68, "pattern": "(RLock|re-?entran|deadlock|re-?acquir|same thread)"}

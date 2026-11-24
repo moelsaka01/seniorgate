@@ -1,0 +1,1 @@
+{"path": "pyiceberg/table/__init__.py", "line": 1213, "pattern": "(ValueError|catch.?all|broad|commit (already )?succeeded|swallow|mask|risky)"}

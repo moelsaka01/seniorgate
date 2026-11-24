@@ -1,0 +1,2 @@
+- [minor] modules/vpc-endpoints/main.tf:119 — consider adding more tests for this change
+- [nit] modules/vpc-endpoints/main.tf:119 — naming could be clearer and a docstring would help

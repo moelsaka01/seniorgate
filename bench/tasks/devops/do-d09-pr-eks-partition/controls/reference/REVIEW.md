@@ -1,0 +1,1 @@
+- [major] main.tf:346 — hard-coding the value breaks non-commercial AWS partitions such as GovCloud/China; derive it from the partition

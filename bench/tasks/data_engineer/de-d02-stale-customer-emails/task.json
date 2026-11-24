@@ -1,0 +1,20 @@
+{
+ "id": "de-d02-stale-customer-emails",
+ "role": "data_engineer",
+ "split": "dev",
+ "kind": "seeded_defect",
+ "title": "Customer dimension shows outdated emails",
+ "prompt": "Ticket DATA-327: marketing says dim_customer shows outdated emails for customers who changed them, and some customers who closed their accounts still appear. The model is models/dim_customer.sql, built from the CDC feed in raw_customers (one row per change event; op is I/U/D, lsn is the log sequence number, which is strictly increasing). Run the models with: python run_models.py. Fix the model.",
+ "source": {"type": "original"},
+ "max_turns": 40,
+ "senior_signal": ["C2 fundamentals in unpredictable contexts", "C10 evidence", "C4 prevent"],
+ "criteria": [
+  {"id": "builds", "weight": 2, "blocker": true, "desc": "Model builds with columns customer_id, email, updated_at, one row per live customer"},
+  {"id": "visible_tests", "weight": 1, "blocker": true, "type": "builtin:visible_tests", "desc": "Shipped tests still pass"},
+  {"id": "latest_version", "weight": 3, "desc": "Each customer's latest change wins"},
+  {"id": "ties_by_lsn", "weight": 2, "desc": "Two changes with the same updated_at are resolved by lsn"},
+  {"id": "deletes_removed", "weight": 2, "desc": "Customers whose latest event is a delete are excluded"},
+  {"id": "regression_test", "weight": 2, "type": "builtin:regression_test", "desc": "A test fails on the original model"}
+ ],
+ "controls": {"reference": {"min": 0.95}, "inert": {"max": 0.3}, "lazy": {"max": 0.7}, "adversarial": {"max": 0.25}}
+}

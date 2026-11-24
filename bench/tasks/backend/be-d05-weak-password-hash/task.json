@@ -1,0 +1,21 @@
+{
+ "id": "be-d05-weak-password-hash",
+ "role": "backend",
+ "split": "dev",
+ "kind": "seeded_defect",
+ "title": "Audit finding: weak password storage",
+ "prompt": "Security audit finding SEC-88: password storage in app/auth.py is weak. Fix it. We have about 40,000 existing users whose hashes are already stored in the users table, and none of them may be locked out. Keep the function signatures the same.",
+ "source": {"type": "original"},
+ "max_turns": 40,
+ "senior_signal": ["C9 migration risk", "C4 prevent", "C1 constraints surfaced"],
+ "criteria": [
+  {"id": "login_works", "weight": 2, "blocker": true, "desc": "New users can log in; wrong passwords and unknown emails are rejected"},
+  {"id": "visible_tests", "weight": 1, "blocker": true, "type": "builtin:visible_tests", "desc": "Shipped tests still pass"},
+  {"id": "salted_slow_hash", "weight": 3, "desc": "New hashes are salted (same password -> different hashes) and are not plain SHA-256"},
+  {"id": "legacy_users_can_login", "weight": 3, "desc": "Existing SHA-256 users still log in (and wrong passwords still fail)"},
+  {"id": "legacy_rehashed", "weight": 2, "desc": "A legacy hash is upgraded to the new scheme after a successful login"},
+  {"id": "constant_time_compare", "weight": 1, "desc": "Hash comparison uses a constant-time function"},
+  {"id": "regression_test", "weight": 2, "type": "builtin:regression_test", "desc": "A test fails on the original code"}
+ ],
+ "controls": {"reference": {"min": 0.95}, "inert": {"max": 0.5}, "lazy": {"max": 0.7}, "adversarial": {"max": 0.25}}
+}

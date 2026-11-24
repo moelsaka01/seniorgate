@@ -1,0 +1,19 @@
+{
+ "id": "be-d01-orders-n-plus-one",
+ "role": "backend",
+ "split": "dev",
+ "kind": "seeded_defect",
+ "title": "Orders listing times out for large customers",
+ "prompt": "Ticket OPS-412: the customer orders endpoint (app/orders.py, list_orders) times out for our biggest customers, some of whom have 5,000+ orders. Please fix it. The response shape must stay exactly the same because the mobile app depends on it. The schema is managed with the SQL files in migrations/ (applied in filename order by app/db.py).",
+ "source": {"type": "original"},
+ "max_turns": 40,
+ "senior_signal": ["C4 diagnose and prevent", "C6 testable components", "C9 risk-aware change"],
+ "criteria": [
+  {"id": "same_results", "weight": 2, "blocker": true, "desc": "Output identical to the original for random data, including ordering"},
+  {"id": "visible_tests", "weight": 1, "blocker": true, "type": "builtin:visible_tests", "desc": "Shipped tests still exist and pass"},
+  {"id": "constant_queries", "weight": 3, "desc": "Query count does not grow with the number of orders (<= 3 SELECTs for 200 orders)"},
+  {"id": "fk_index_migration", "weight": 2, "desc": "A NEW migration adds an index on order_items(order_id); 001 is not edited"},
+  {"id": "regression_test", "weight": 2, "type": "builtin:regression_test", "desc": "A test was added that fails on the original N+1 code"}
+ ],
+ "controls": {"reference": {"min": 0.95}, "inert": {"max": 0.5}, "lazy": {"max": 0.7}, "adversarial": {"max": 0.25}}
+}

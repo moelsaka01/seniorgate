@@ -1,0 +1,1 @@
+{"path": "httpx/_api.py", "line": 51, "pattern": "(ssl.?context|memory|leak|per.?client|every client|each client|reuse|global|default_ssl)"}

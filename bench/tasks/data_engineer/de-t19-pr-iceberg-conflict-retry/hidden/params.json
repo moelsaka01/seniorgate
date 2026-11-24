@@ -1,0 +1,1 @@
+{"path": "pyiceberg/table/update/snapshot.py", "line": 724, "pattern": "(ValidationException|CommitFailedException|retr(y|ied|ies)|conflict|convert)"}

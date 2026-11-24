@@ -1,0 +1,1 @@
+{"path": "pyiceberg/io/pyarrow.py", "line": 1893, "pattern": "(null|none|every row|all rows|non-null|spec|stored|file values)"}

@@ -1,0 +1,1 @@
+- [major] modules/vpc-endpoints/main.tf:16 — this change breaks endpoint service lookup (couldn't find resource); use service_regions only when a region is set

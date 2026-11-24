@@ -1,0 +1,1 @@
+{"path": "chart/values.yaml", "line": 2196, "pattern": "(squote|apostrophe|quot|escap|single.?quote|injection|bash -c)"}

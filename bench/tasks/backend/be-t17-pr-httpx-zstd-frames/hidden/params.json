@@ -1,0 +1,1 @@
+{"path": "httpx/_decoders.py", "line": 204, "pattern": "(frame|seen_eof|multi|second|concatenat|eof)"}

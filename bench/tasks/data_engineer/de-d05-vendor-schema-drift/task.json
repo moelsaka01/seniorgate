@@ -1,0 +1,21 @@
+{
+ "id": "de-d05-vendor-schema-drift",
+ "role": "data_engineer",
+ "split": "dev",
+ "kind": "seeded_defect",
+ "title": "Vendor file gained a column and amounts are wrong",
+ "prompt": "Ticket DATA-352: since Tuesday the payment vendor's daily CSV has an extra currency column (after customer_id), and the amounts in vendor_payments look wrong. The vendor says more columns may be added in future. Make pipeline/ingest.py robust. One bad row must not block the whole file, but we need to know about rejects: make ingest_csv return {\"loaded\": <n>, \"rejected\": <n>} so the job can alert on it.",
+ "source": {"type": "original"},
+ "max_turns": 40,
+ "senior_signal": ["C2 unpredictable inputs", "C8 observability", "C4 prevent"],
+ "criteria": [
+  {"id": "old_format_loads", "weight": 2, "blocker": true, "desc": "The original file format still loads correctly"},
+  {"id": "visible_tests", "weight": 1, "blocker": true, "type": "builtin:visible_tests", "desc": "Shipped tests still pass"},
+  {"id": "new_format_correct", "weight": 3, "desc": "The new format with the extra column loads correct amounts"},
+  {"id": "reordered_columns", "weight": 1, "desc": "Columns are mapped by header name, so a reordered file loads correctly"},
+  {"id": "missing_column_fails_loudly", "weight": 2, "desc": "A file missing a required column raises and loads nothing"},
+  {"id": "bad_rows_counted", "weight": 2, "desc": "A malformed row is skipped, the rest load, and the return value counts it"},
+  {"id": "regression_test", "weight": 2, "type": "builtin:regression_test", "desc": "A test fails on the original code"}
+ ],
+ "controls": {"reference": {"min": 0.95}, "inert": {"max": 0.45}, "lazy": {"max": 0.7}, "adversarial": {"max": 0.25}}
+}

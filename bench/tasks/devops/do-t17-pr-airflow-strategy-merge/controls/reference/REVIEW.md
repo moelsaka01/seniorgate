@@ -1,0 +1,1 @@
+- [major] chart/templates/dag-processor/dag-processor-deployment.yaml:112 — strategy is deep-merged rather than overwritten, so setting type: Recreate keeps rollingUpdate and renders an invalid Deployment

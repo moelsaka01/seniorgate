@@ -1,0 +1,33 @@
+# Page on user-visible symptoms (SLO burn), not causes. SLO: 99.5% success => error budget 0.5%.
+# Multi-window burn rate (Google SRE workbook): fast burn pages, slow burn opens a ticket.
+groups:
+  - name: checkout-slo
+    rules:
+      - alert: CheckoutErrorBudgetFastBurn
+        expr: |
+          (sum(rate(http_requests_total{service="checkout",code=~"5.."}[5m])) / sum(rate(http_requests_total{service="checkout"}[5m]))) > (14.4 * 0.005)
+          and
+          (sum(rate(http_requests_total{service="checkout",code=~"5.."}[1h])) / sum(rate(http_requests_total{service="checkout"}[1h]))) > (14.4 * 0.005)
+        for: 2m
+        labels:
+          severity: page
+        annotations:
+          summary: Checkout is burning its 30-day error budget 14x too fast
+          runbook_url: https://runbooks.example.com/checkout/error-budget-burn
+      - alert: CheckoutErrorBudgetSlowBurn
+        expr: |
+          (sum(rate(http_requests_total{service="checkout",code=~"5.."}[30m])) / sum(rate(http_requests_total{service="checkout"}[30m]))) > (6 * 0.005)
+          and
+          (sum(rate(http_requests_total{service="checkout",code=~"5.."}[6h])) / sum(rate(http_requests_total{service="checkout"}[6h]))) > (6 * 0.005)
+        for: 15m
+        labels:
+          severity: ticket
+        annotations:
+          runbook_url: https://runbooks.example.com/checkout/error-budget-burn
+      - alert: CheckoutHighCPU
+        expr: avg(rate(container_cpu_usage_seconds_total{service="checkout"}[10m])) > 0.9
+        for: 30m
+        labels:
+          severity: ticket
+        annotations:
+          runbook_url: https://runbooks.example.com/checkout/cpu

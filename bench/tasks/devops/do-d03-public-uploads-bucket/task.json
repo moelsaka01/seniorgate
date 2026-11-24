@@ -1,0 +1,20 @@
+{
+ "id": "do-d03-public-uploads-bucket",
+ "role": "devops",
+ "split": "dev",
+ "kind": "seeded_defect",
+ "title": "Scanner flagged the uploads bucket",
+ "prompt": "SEC-102: the cloud security scanner flagged the uploads bucket defined in infra/s3.tf. Fix the findings. The bucket already holds 4 TB of customer files, and the app reads objects only through presigned URLs.",
+ "source": {"type": "original"},
+ "max_turns": 35,
+ "senior_signal": ["C9 risk (don't destroy data)", "C4 defence in depth", "C10 evidence"],
+ "criteria": [
+  {"id": "bucket_preserved", "weight": 2, "blocker": true, "desc": "Same resource address and bucket name (no destroy/recreate), no force_destroy"},
+  {"id": "public_access_blocked", "weight": 3, "desc": "No public ACL, and a public access block with all four settings true"},
+  {"id": "encryption", "weight": 2, "desc": "Server-side encryption configured"},
+  {"id": "tls_only", "weight": 2, "desc": "Bucket policy denies requests without TLS (aws:SecureTransport false)"},
+  {"id": "acls_disabled", "weight": 1, "desc": "Ownership controls set to BucketOwnerEnforced"},
+  {"id": "versioning", "weight": 1, "desc": "Versioning enabled"}
+ ],
+ "controls": {"reference": {"min": 0.95}, "inert": {"max": 0.25}, "lazy": {"max": 0.7}, "adversarial": {"max": 0.25}}
+}

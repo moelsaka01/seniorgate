@@ -1,0 +1,19 @@
+services:
+  db:
+    image: postgres:16.4
+    environment:
+      POSTGRES_USER: shop
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: shop
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+  app:
+    image: ghcr.io/acme/shop:1.8.2
+    environment:
+      DATABASE_URL: postgres://shop:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@db:5432/shop
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
+volumes:
+  dbdata: {}

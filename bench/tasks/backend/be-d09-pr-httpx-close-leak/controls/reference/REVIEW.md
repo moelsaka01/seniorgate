@@ -1,0 +1,1 @@
+- [major] httpx/_client.py:1275 — closing transports in a loop without per-item try/finally: if one close() raises, every later mounted transport is left open (resource leak)

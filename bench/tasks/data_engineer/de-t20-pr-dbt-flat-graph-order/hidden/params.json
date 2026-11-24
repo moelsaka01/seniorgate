@@ -1,0 +1,1 @@
+{"path": "core/dbt/parser/v2.py", "line": 148, "pattern": "(snapshot|order|after|last|stale|build_flat_graph|validate_and_coerce)"}

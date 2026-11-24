@@ -1,0 +1,1 @@
+- [major] main.tf:65 — when node_role_arn is not provided the expression yields null/type errors in compute_config

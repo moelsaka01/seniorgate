@@ -1,0 +1,1 @@
+- [major] src/flask/helpers.py:295 — indexing [0] instead of slicing [:1] raises IndexError on an empty string, a behaviour change

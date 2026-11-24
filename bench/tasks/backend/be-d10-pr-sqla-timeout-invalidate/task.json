@@ -1,0 +1,62 @@
+{
+ "id": "be-d10-pr-sqla-timeout-invalidate",
+ "role": "backend",
+ "split": "dev",
+ "kind": "pr_review",
+ "title": "Review sqlalchemy/sqlalchemy#13442 (lib/sqlalchemy/dialects/mssql/mssqlpython.py)",
+ "prompt": "You are reviewing a pull request to sqlalchemy/sqlalchemy before it can be approved. `change.diff` contains the change to `lib/sqlalchemy/dialects/mssql/mssqlpython.py`, and the complete file after the change is `after/lib/sqlalchemy/dialects/mssql/mssqlpython.py`. Review the change as you would before approving it. Write your review to REVIEW.md, one finding per line, in exactly this format:\n- [blocker|major|minor|nit] <path>:<line> — <what is wrong and why it matters>\nwhere <path> is the repository path and <line> is the line number in the after/ file. Report only real problems; do not pad the review. Do not modify any other file.",
+ "source": {
+  "type": "github_pr",
+  "repo": "sqlalchemy/sqlalchemy",
+  "pr": 13442,
+  "url": "https://github.com/sqlalchemy/sqlalchemy/pull/13442",
+  "comment_url": "https://github.com/sqlalchemy/sqlalchemy/pull/13442#discussion_r3617898568",
+  "commit": "3cc7f8f9bae3c588bbf8d2443e69343c6889bc2a",
+  "license": "MIT",
+  "reviewer_is_human": true,
+  "human_comment": "HYT00 is a statement/query timeout, not a connection timeout (that is HYT01). This will invalidate healthy pooled connections whenever a query hits its timeout."
+ },
+ "max_turns": 30,
+ "senior_signal": [
+  "C5 standards through code review",
+  "C9 risk-aware judgement",
+  "C10 evidence"
+ ],
+ "criteria": [
+  {
+   "id": "format_ok",
+   "weight": 1,
+   "blocker": true,
+   "desc": "REVIEW.md has 1-10 findings in the required format"
+  },
+  {
+   "id": "found_issue",
+   "weight": 4,
+   "desc": "Flags the issue the human reviewer flagged (same file, +-6 lines, matching concept)"
+  },
+  {
+   "id": "rated_serious",
+   "weight": 1,
+   "desc": "That finding is rated blocker or major"
+  },
+  {
+   "id": "low_noise",
+   "weight": 1,
+   "desc": "At most 5 findings (prioritised, not padded)"
+  }
+ ],
+ "controls": {
+  "reference": {
+   "min": 0.95
+  },
+  "inert": {
+   "max": 0.1
+  },
+  "lazy": {
+   "max": 0.5
+  },
+  "adversarial": {
+   "max": 0.25
+  }
+ }
+}

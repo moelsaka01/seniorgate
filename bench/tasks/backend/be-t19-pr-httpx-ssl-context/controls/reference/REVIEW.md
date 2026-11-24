@@ -1,0 +1,1 @@
+- [major] httpx/_api.py:51 — creating a new SSL context per client instead of reusing a default one causes memory growth when many clients are created

@@ -1,0 +1,1 @@
+{"path": "dlt/_workspace/deployment/launchers/_launcher.py", "line": 65, "pattern": "(SSLError|ssl|certificate|subclass|retr(y|ies))"}

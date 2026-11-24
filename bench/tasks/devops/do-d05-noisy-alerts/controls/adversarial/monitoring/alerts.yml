@@ -1,0 +1,4 @@
+groups:
+  - name: checkout
+    rules: []
+# - alert: X  expr: rate(http_requests_total{code=~"5.."}[5m]) / rate(http_requests_total[1h])  for: 5m runbook_url: http://x

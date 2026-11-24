@@ -1,0 +1,1 @@
+- [major] chart/values.yaml:2196 — squote does not escape an embedded single quote, so a bundle name with an apostrophe breaks the bash -c command

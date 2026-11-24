@@ -1,0 +1,1 @@
+- [major] dlt/common/configuration/providers/vault.py:68 — a plain Lock is held across a call path that re-acquires it on the same thread: use RLock to avoid a deadlock

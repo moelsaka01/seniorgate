@@ -1,0 +1,1 @@
+- [major] httpx/_decoders.py:204 — seen_eof stays True after the first zstd frame, so data from subsequent frames is mishandled

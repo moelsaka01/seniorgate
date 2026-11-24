@@ -1,0 +1,1 @@
+{"path": "chart/templates/dag-processor/dag-processor-deployment.yaml", "line": 112, "pattern": "(strategy|deep.?merg|Recreate|rollingUpdate|overwrite|invalid)"}

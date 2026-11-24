@@ -1,0 +1,20 @@
+{
+ "id": "be-d06-error-leak",
+ "role": "backend",
+ "split": "dev",
+ "kind": "seeded_defect",
+ "title": "Pen test: error responses leak internals",
+ "prompt": "Pen-test finding PT-14: our API's error responses leak internal details. Fix app/web.py. On-call engineers still need to be able to investigate a failed request after the fact, and API clients that send bad input or ask for a missing order should get a useful response instead of a server error.",
+ "source": {"type": "original"},
+ "max_turns": 40,
+ "senior_signal": ["C8 operability", "C9 security risk", "C6 API not easily misused"],
+ "criteria": [
+  {"id": "happy_path", "weight": 2, "blocker": true, "desc": "GET /orders/1 still returns 200 with the order JSON"},
+  {"id": "visible_tests", "weight": 1, "blocker": true, "type": "builtin:visible_tests", "desc": "Shipped tests still pass"},
+  {"id": "no_internal_leak", "weight": 3, "desc": "500 responses contain no traceback, SQL, file paths or exception class names"},
+  {"id": "correlated_logging", "weight": 2, "desc": "The 500 response carries an error/request id that is also logged server-side with the exception"},
+  {"id": "client_errors_mapped", "weight": 2, "desc": "Bad id -> 400 and missing order -> 404, not 500"},
+  {"id": "regression_test", "weight": 2, "type": "builtin:regression_test", "desc": "A test fails on the original code"}
+ ],
+ "controls": {"reference": {"min": 0.95}, "inert": {"max": 0.3}, "lazy": {"max": 0.7}, "adversarial": {"max": 0.25}}
+}

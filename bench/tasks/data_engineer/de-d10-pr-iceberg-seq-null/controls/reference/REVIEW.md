@@ -1,0 +1,1 @@
+- [major] pyiceberg/io/pyarrow.py:1893 — when data_sequence_number is None this returns nulls for every row instead of the non-null values stored in the file, contrary to the spec

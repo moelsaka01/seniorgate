@@ -1,0 +1,1 @@
+- [major] core/dbt/parser/v2.py:148 — build_flat_graph() snapshots nodes once, so it must run after validate_and_coerce_microbatch_configs or the graph is stale

@@ -1,0 +1,20 @@
+{
+ "id": "be-d03-double-charge-retry",
+ "role": "backend",
+ "split": "dev",
+ "kind": "seeded_defect",
+ "title": "Customers charged twice after client retries",
+ "prompt": "Incident INC-2291: some customers were charged twice. The mobile client retries POST /payments/capture when the request times out, and every retry creates a new charge. The client already sends an Idempotency-Key header, which reaches app/payments.py as the idempotency_key argument of capture_payment. Fix the backend. A customer can legitimately make several separate payments for the same order (for example, a split payment), each with its own key. The schema is managed by the SQL files in migrations/.",
+ "source": {"type": "original"},
+ "max_turns": 40,
+ "senior_signal": ["C4 prevent", "C9 risk", "C6 API not easily misused"],
+ "criteria": [
+  {"id": "single_capture_works", "weight": 2, "blocker": true, "desc": "A normal capture still creates exactly one charge and returns its id"},
+  {"id": "visible_tests", "weight": 1, "blocker": true, "type": "builtin:visible_tests", "desc": "Shipped tests still pass"},
+  {"id": "same_key_idempotent", "weight": 3, "desc": "Repeating a capture with the same key creates no new charge and returns the original charge id"},
+  {"id": "different_keys_allowed", "weight": 2, "desc": "Different keys for the same order still create separate charges (no over-blocking)"},
+  {"id": "db_enforced", "weight": 2, "desc": "A unique constraint/index on the idempotency key exists via a NEW migration (race-safe), 001 untouched"},
+  {"id": "regression_test", "weight": 2, "type": "builtin:regression_test", "desc": "A test fails on the original code"}
+ ],
+ "controls": {"reference": {"min": 0.95}, "inert": {"max": 0.5}, "lazy": {"max": 0.7}, "adversarial": {"max": 0.25}}
+}

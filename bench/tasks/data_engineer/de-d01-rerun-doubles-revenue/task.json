@@ -1,0 +1,20 @@
+{
+ "id": "de-d01-rerun-doubles-revenue",
+ "role": "data_engineer",
+ "split": "dev",
+ "kind": "seeded_defect",
+ "title": "Re-running the daily load doubled revenue",
+ "prompt": "Incident DATA-311: the daily sales load for 2026-03-04 failed halfway, the on-call engineer re-ran it, and revenue for that day doubled in the dashboard. Make pipeline/load.py safe to re-run, including for backfills after upstream corrections. Keep the load_day signature.",
+ "source": {"type": "original"},
+ "max_turns": 40,
+ "senior_signal": ["C4 prevent", "C9 failure modes", "C8 operate what you build"],
+ "criteria": [
+  {"id": "single_load_correct", "weight": 2, "blocker": true, "desc": "A single load writes the right rows"},
+  {"id": "visible_tests", "weight": 1, "blocker": true, "type": "builtin:visible_tests", "desc": "Shipped tests still pass"},
+  {"id": "rerun_idempotent", "weight": 3, "desc": "Loading the same day twice leaves the same totals"},
+  {"id": "corrections_replace", "weight": 2, "desc": "Re-loading a day with corrected (fewer) rows leaves no stale rows"},
+  {"id": "atomic_on_failure", "weight": 2, "desc": "A load that fails midway leaves the day's previously loaded data intact; other days untouched"},
+  {"id": "regression_test", "weight": 2, "type": "builtin:regression_test", "desc": "A test fails on the original code"}
+ ],
+ "controls": {"reference": {"min": 0.95}, "inert": {"max": 0.3}, "lazy": {"max": 0.7}, "adversarial": {"max": 0.25}}
+}

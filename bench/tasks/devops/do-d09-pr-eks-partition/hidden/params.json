@@ -1,0 +1,1 @@
+{"path": "main.tf", "line": 346, "pattern": "(partition|gov ?cloud|china|aws-cn|aws-us-gov|hard.?cod|data\\.aws_partition)"}

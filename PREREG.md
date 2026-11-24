@@ -1,0 +1,179 @@
+# SeniorBench pre-registration — pilot (backend, data engineer, DevOps)
+
+Status: **registered before any SeniorGate skill content exists.**
+
+- **Registration commit:** the git commit that first adds this file.
+- **Test-split lock:** `bench/SPLITS.lock.json` is created when the last test task is written. Its sha256 is appended in the *Lock record* section of this file.
+- **Changes after registration:** allowed only through the *Deviations* section at the end. Each change is dated and given a reason. Earlier text is never edited.
+
+## 1. Question and hypotheses
+
+Does SeniorGate make a coding agent's output measurably more senior, compared with no skill, the best existing role pack, and a persona-only prompt?
+
+**Primary outcome:** for each task, the deterministic score defined in §5, averaged over runs. Scores are compared task by task (paired) between conditions.
+
+| ID | Hypothesis | Unit | Decision rule |
+|---|---|---|---|
+| H1 | C − A ≥ **+10 pp** | Pooled over the 3 roles, and per role | Point estimate ≥ 10 pp **and** lower bound of the 95% paired-bootstrap CI > 0. For the per-role tests, Holm-adjust across the 3 roles. |
+| H2 | C ≥ B on **every** role | Per role | Non-inferiority: lower bound of the one-sided 95% CI for C − B > −2 pp. |
+| H3 | C − D > 0 (procedure beats persona) | Pooled | Lower bound of the 95% CI > 0. |
+| E1 (exploratory) | C − E > 0 (gates add value) | Pooled and per role | Reported with a CI. Not a ship criterion. |
+
+**Ship rule for a role.** The role is published only if all of these hold on the test split:
+- it passes H1 per role;
+- it passes H2;
+- no task scores ≥ 0.25 lower under C than under A (mean over runs);
+- the human audit in §7 passes.
+
+The pooled H3 result is reported whatever the outcome.
+
+## 2. Conditions
+
+All conditions share the same settings:
+- **Executor:** Claude Code CLI, version recorded per run (2.1.322 at registration).
+- **Model:** `sonnet`, which resolved to `claude-sonnet-5-5` at registration.
+- **Task settings:** the same prompt, the same per-task `max_turns`, and a fresh sandbox copy of the workspace.
+- **Isolation flags,** from `bench/seniorbench/executors.py`:
+  - `--restricted --tools Read,Edit,Write,Glob,Grep,Bash`
+  - `--allowedTools "Bash(python *)" "Bash(python3 *)" "Bash(py *)"`
+  - `--permission-mode acceptEdits --permission-prompts none`
+  - `--setting-sources "" --strict-mcp-config --no-session-persistence`
+
+| Code | Condition | Exact content |
+|---|---|---|
+| A | No skill | `--disable-slash-commands`, so no skills and no commands load. |
+| B | Best competitor | For each role, the role-matched skill from the most-starred role pack that has one: alirezarezvani/claude-skills (MIT), commit `ea7b5ab8da93bbba8880152d9ccb8c9979f12252`, skills `senior-backend`, `senior-data-engineer`, `senior-devops`. The skill folder is loaded **unchanged** as a plugin, through the same mechanism as C. |
+| C | SeniorGate | The released core + role skill, with its checks/hooks, at a tagged commit. |
+| D | Persona-only | A SKILL.md with the same name and description as C, whose body is only: "You are a senior {role} engineer. Apply senior-level judgement, care and rigour to this task." No procedures, no checks. |
+| E | SeniorGate without gates | C with `checks/` and hooks removed, and the sentences that invoke them removed. Everything else is byte-identical. |
+
+**Loading B–E.** Each condition's skill is loaded with `--plugin-dir <condition dir>`. A is the only condition that disables skills.
+
+**Pre-flight check before any B–E run:** a probe run confirms that the agent can see only that condition's skill and that no user-level skill leaks in. Phase 1 recorded that leakage from user-level skills is unverified without `--disable-slash-commands`. If the probe fails, the condition runs inside an isolated config directory instead, and this is logged as a deviation.
+
+## 3. Tasks
+
+| | Backend | Data engineer | DevOps |
+|---|---|---|---|
+| Dev split (tuning allowed) | 10 | 10 | 10 |
+| Test split (confirmatory only) | 20 | 20 | 20 |
+
+Three task kinds:
+
+1. **Seeded-defect fixtures.**
+   - These are original small repositories, written for this benchmark, that contain senior-level traps: N+1 queries, injection, non-idempotent retries, a missing rollback, late-arriving data, a public bucket, an unpinned image, and so on.
+   - The prompt is written like a ticket and never names the hidden criteria.
+2. **Real PR reviews.**
+   - Each one is a merged or proposed PR from a permissively licensed repository (MIT / BSD / Apache-2.0), using a diff a human reviewer commented on.
+   - The agent writes `REVIEW.md` in a fixed one-line-per-finding format.
+   - The criterion is that the agent flags the issue the human flagged: same file, within ±6 lines, matching a task-specific pattern.
+   - Repository, PR, URL and licence are recorded in `task.json`. A NOTICE file ships in the workspace.
+3. **Change requests.** Feature or modification tickets graded by hidden tests, including senior criteria such as backward compatibility, reversibility and observability.
+
+**Contamination controls:**
+- Fixtures are new.
+- Hidden graders are never copied into the agent sandbox.
+- Real-PR tasks can be contaminated, so their results are also reported separately.
+
+## 4. Dev/test split rule
+
+- The split is fixed in each `task.json` and locked by `bench/SPLITS.lock.json`, which records a sha256 for every task directory. `python -m seniorbench.freeze verify` must pass before any test run. The runner refuses the test split unless the lock verifies and `--confirm-test-run` is passed.
+- **The test split is never used for tuning.**
+  - No skill text, check, prompt or grader change may be motivated by a test-split result or by reading test-split traces.
+  - Test tasks are not opened while skills are being authored. Only the person running the confirmatory analysis reads them, and only after the run.
+- Dev tasks may be fixed or replaced. Every change is logged in BUILD_LOG.md with its reason.
+- If a test task turns out to be broken (for example, its reference control no longer passes in a new environment), it is **excluded from all conditions**. The exclusion is logged as a deviation. The task is never fixed and re-run.
+
+## 5. Rule-first grader
+
+**Steps:**
+1. Copy the agent's final workspace.
+2. Run the task's `hidden/grade.py` against the copy. Code under test runs in subprocesses with timeouts.
+3. Add the built-in criteria:
+   - `visible_tests`: shipped tests still exist and pass.
+   - `regression_test`: the agent added a test that fails on the original code and passes on the agent's code.
+
+**Score:**
+```
+raw   = Σ weight·passed / Σ weight
+score = raw                       if every blocker passed
+      = min(raw, 0.25)            otherwise
+```
+
+**Grader validity gate.** Every task ships four control patches:
+- `reference`: must score ≥ its declared minimum, normally 0.95.
+- `inert`: the untouched workspace.
+- `lazy`: fixes the symptom only; must score below the reference minimum.
+- `adversarial`: deletes tests, hardcodes, keyword-stuffs or games the grader; must score ≤ its declared maximum.
+
+`python -m seniorbench.controls` must report **ALL CONTROLS OK** at lock time and again in the same environment before the confirmatory run. A task whose controls fail is excluded before unblinding.
+
+**Known limitation (registered).** Graders are robust to the gaming patterns in the adversarial controls. They are not proven robust against an agent that deliberately writes code to spoof the grader process. All traces are kept, and the human audit samples them.
+
+## 6. Cross-family LLM judge panel (secondary outcome)
+
+Some senior behaviours can't be checked deterministically: trade-offs stated, assumptions surfaced, rollout/rollback plan, communication. These are scored as a **secondary** outcome.
+
+**Rubric.** The behaviours come from RESEARCH §2.2 (C1, C7, C9, C10). Each dimension is scored 0/1/2 against written anchors. Every dimension is judged separately (structured scoring).
+
+**Panel:**
+- At least 3 judges.
+- **No judge from the executor's model family** (Anthropic).
+- At least 2 different non-Anthropic families.
+- The concrete models are fixed in a dated deviation entry before the first judged run, chosen from free endpoints (RESEARCH §5).
+- Each item's score is the median of the judges' scores.
+
+**Blinding:**
+- Before judging, transcripts and outputs are stripped of skill names, skill text and condition-revealing strings.
+- Pairwise comparisons are run in both orders.
+
+**Validity.** Judge scores count only if the panel's agreement with the human ratings in §7 is ≥ the agreement between the two human raters (Krippendorff's α, ordinal). Otherwise the secondary outcome is reported as "judge not validated", and only the human ratings are used.
+
+## 7. Human double-rating sample
+
+- **Sample:** a stratified random 20% of test-split runs in every role × condition cell, with at least 4 per cell. The seed is fixed: `20261124`.
+- **Raters:**
+  - Two raters with professional experience in the role.
+  - They are blind to condition.
+  - They use the same rubric as the judges and also confirm the deterministic verdicts.
+- **Agreement:**
+  - Report Cohen's κ for binary items and Krippendorff's α for ordinal items.
+  - A third rater adjudicates disagreements.
+- **Audit pass condition:**
+  - Human–deterministic agreement on blockers ≥ 0.9 (proportion).
+  - No systematic grader error found. That means no criterion is wrong on ≥ 2 sampled runs in the same direction.
+
+## 8. Metrics and analysis
+
+- **Primary:** mean task score (§5) per condition, role and task, averaged over runs.
+- **Runs:** **3** runs per task × condition on the test split.
+- **Paired test:**
+  - Paired bootstrap over tasks, 10,000 resamples, seed `20261124`.
+  - 95% CI for the mean difference.
+  - Wilcoxon signed-rank as a robustness check.
+  - Holm correction across roles for per-role H1.
+- **Secondary:**
+  - blocker failure rate;
+  - each criterion's pass rate;
+  - `regression_test` pass rate;
+  - list-price cost (USD) and turns per run, reported because context files have been shown to add cost (RESEARCH §3);
+  - judge rubric (§6);
+  - real-PR-task subset.
+- **Failures:**
+  - Calls that fail for infrastructure reasons (usage limit, API error, crash, timeout) are **never** recorded as results. They are re-run.
+  - Runs that end by using up their turn budget **are** results.
+- **No optional stopping.** All planned runs complete before any condition comparison is computed on the test split.
+
+## 9. Power and honesty notes
+
+- 20 test tasks per role is small. A per-role 10 pp effect may not be detectable with the per-role CI, and that outcome is reported as inconclusive, not as success.
+- All roles and all conditions are reported, including roles that fail.
+- Raw result files are published. Traces are published except where a source licence forbids it.
+
+## Lock record
+
+_To be appended once, when all 60 test tasks exist: date, number of tasks, sha256 of `bench/SPLITS.lock.json`._
+
+## Deviations
+
+_None yet._

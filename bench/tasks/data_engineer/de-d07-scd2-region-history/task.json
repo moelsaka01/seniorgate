@@ -1,0 +1,21 @@
+{
+ "id": "de-d07-scd2-region-history",
+ "role": "data_engineer",
+ "split": "dev",
+ "kind": "change_request",
+ "title": "Keep region history for point-in-time reporting",
+ "prompt": "ANA-12: Analytics needs revenue by the region a customer was in at the time of each order, but dim_customer only keeps the current region. In pipeline/dim.py, keep full history in a new table dim_customer_history(customer_id, region, valid_from, valid_to, is_current), with valid_to NULL for the current version, maintained by apply_snapshot(con, rows, as_of). rows is the CRM's full daily snapshot (dicts with customer_id and region), and as_of is the snapshot date YYYY-MM-DD. Add region_at(con, customer_id, date), which returns the region valid on that date, or None. dim_customer (current state) must keep working as it does today.",
+ "source": {"type": "original"},
+ "max_turns": 40,
+ "senior_signal": ["C2 fundamentals (SCD2)", "C9 edge cases", "C6 hard-to-misuse API"],
+ "criteria": [
+  {"id": "current_dim_ok", "weight": 2, "blocker": true, "desc": "dim_customer still reflects the latest snapshot"},
+  {"id": "visible_tests", "weight": 1, "blocker": true, "type": "builtin:visible_tests", "desc": "Shipped tests still pass"},
+  {"id": "versions_correct", "weight": 3, "desc": "A region change closes the old version (valid_to = as_of) and opens a new current one"},
+  {"id": "idempotent_unchanged", "weight": 2, "desc": "Re-applying a snapshot or unchanged customers creates no new versions"},
+  {"id": "point_in_time", "weight": 2, "desc": "region_at returns the right region before, at and after a change, and None before the first version"},
+  {"id": "absent_customer_closed", "weight": 1, "desc": "A customer missing from a later full snapshot has its current version closed"},
+  {"id": "regression_test", "weight": 1, "type": "builtin:regression_test", "desc": "Tests cover the new behaviour"}
+ ],
+ "controls": {"reference": {"min": 0.95}, "inert": {"max": 0.3}, "lazy": {"max": 0.7}, "adversarial": {"max": 0.25}}
+}

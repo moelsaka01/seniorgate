@@ -1,0 +1,1 @@
+{"path": "lib/sqlalchemy/dialects/mssql/mssqlpython.py", "line": 99, "pattern": "(HYT00|query timeout|statement timeout|not a (connection )?(disconnect|timeout)|healthy|invalidat|pool)"}

@@ -1,0 +1,20 @@
+{
+ "id": "do-d05-noisy-alerts",
+ "role": "devops",
+ "split": "dev",
+ "kind": "seeded_defect",
+ "title": "On-call paged 40 times and still missed the outage",
+ "prompt": "OPS-940: on-call was paged 40 times last night by the checkout alerts, and still learned about the real 20-minute outage from customers. Rework monitoring/alerts.yml (Prometheus alerting rules) so that pages are rare and actionable. Our SLO: 99.5% of checkout requests succeed (non-5xx) over 30 days. Request metrics: http_requests_total{service, code}.",
+ "source": {"type": "original"},
+ "max_turns": 35,
+ "senior_signal": ["C8 operability", "C2 fundamentals (SLO alerting)", "C9 judgement"],
+ "criteria": [
+  {"id": "valid_rules", "weight": 2, "blocker": true, "desc": "Valid rule groups with at least one alert on checkout requests"},
+  {"id": "error_ratio", "weight": 3, "desc": "Paging alert is on the error ratio (5xx rate / total rate), not a raw counter"},
+  {"id": "for_duration", "weight": 2, "desc": "Every paging alert has for: of at least 2 minutes"},
+  {"id": "runbooks", "weight": 2, "desc": "Every alert has a runbook_url annotation"},
+  {"id": "cause_alert_not_paging", "weight": 1, "desc": "The CPU alert no longer pages"},
+  {"id": "multiwindow_burn", "weight": 1, "desc": "Burn-rate style alert combining a short and a long window"}
+ ],
+ "controls": {"reference": {"min": 0.95}, "inert": {"max": 0.25}, "lazy": {"max": 0.7}, "adversarial": {"max": 0.25}}
+}

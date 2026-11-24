@@ -1,0 +1,22 @@
+{
+ "id": "do-d02-drain-downtime",
+ "role": "devops",
+ "split": "dev",
+ "kind": "seeded_defect",
+ "title": "Checkout went down during a node drain",
+ "prompt": "INC-778: during last week's node drain for the cluster upgrade, checkout was down for four minutes, and every deploy causes about 30 seconds of failed requests. Make the manifests in k8s/ production-ready so neither happens again. The app answers GET /healthz/ready on port 8080 once it can take traffic (it needs ~20s to warm caches after start). CI pushes an image per git SHA, e.g. registry.example.com/checkout:3f2a9c1.",
+ "source": {"type": "original"},
+ "max_turns": 35,
+ "senior_signal": ["C8 operate what you build", "C9 failure modes", "C4 prevent"],
+ "criteria": [
+  {"id": "deployment_valid", "weight": 2, "blocker": true, "desc": "A Deployment named checkout selecting app=checkout with container port 8080 still exists"},
+  {"id": "replicas_ha", "weight": 2, "desc": "At least 2 replicas"},
+  {"id": "pdb", "weight": 3, "desc": "A PodDisruptionBudget protects app=checkout during drains"},
+  {"id": "readiness", "weight": 2, "desc": "readinessProbe on /healthz/ready"},
+  {"id": "zero_downtime_rollout", "weight": 1, "desc": "rollingUpdate with maxUnavailable 0"},
+  {"id": "spread", "weight": 1, "desc": "Pods are spread across nodes (topologySpreadConstraints or pod anti-affinity)"},
+  {"id": "requests", "weight": 1, "desc": "CPU and memory requests are set"},
+  {"id": "pinned_image", "weight": 1, "desc": "Image is not :latest / untagged"}
+ ],
+ "controls": {"reference": {"min": 0.95}, "inert": {"max": 0.25}, "lazy": {"max": 0.7}, "adversarial": {"max": 0.25}}
+}

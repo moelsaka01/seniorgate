@@ -1,0 +1,2 @@
+- [minor] lib/sqlalchemy/dialects/mssql/mssqlpython.py:1 — consider adding more tests for this change
+- [nit] lib/sqlalchemy/dialects/mssql/mssqlpython.py:1 — naming could be clearer and a docstring would help

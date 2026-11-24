@@ -1,0 +1,2 @@
+- [minor] main.tf:1 — consider adding more tests for this change
+- [nit] main.tf:1 — naming could be clearer and a docstring would help

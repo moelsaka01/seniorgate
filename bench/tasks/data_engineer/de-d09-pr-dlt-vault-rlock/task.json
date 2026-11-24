@@ -1,0 +1,62 @@
+{
+ "id": "de-d09-pr-dlt-vault-rlock",
+ "role": "data_engineer",
+ "split": "dev",
+ "kind": "pr_review",
+ "title": "Review dlt-hub/dlt#4444 (dlt/common/configuration/providers/vault.py)",
+ "prompt": "You are reviewing a pull request to dlt-hub/dlt before it can be approved. `change.diff` contains the change to `dlt/common/configuration/providers/vault.py`, and the complete file after the change is `after/dlt/common/configuration/providers/vault.py`. Review the change as you would before approving it. Write your review to REVIEW.md, one finding per line, in exactly this format:\n- [blocker|major|minor|nit] <path>:<line> — <what is wrong and why it matters>\nwhere <path> is the repository path and <line> is the line number in the after/ file. Report only real problems; do not pad the review. Do not modify any other file.",
+ "source": {
+  "type": "github_pr",
+  "repo": "dlt-hub/dlt",
+  "pr": 4444,
+  "url": "https://github.com/dlt-hub/dlt/pull/4444",
+  "comment_url": "https://github.com/dlt-hub/dlt/pull/4444#discussion_r4093515674",
+  "commit": "3c909ffb0e747c84f6cf7acb12b07ef3b098a2bc",
+  "license": "Apache-2.0",
+  "reviewer_is_human": true,
+  "human_comment": "We should use `RLock` here instead, to prevent deadlocks caused by the same thread trying to re-acquire this lock. The lock is held across `_look_vault()`, so a subclass that resolves dlt config while looking up a secret (e.g. to obtain its own credentials) would re-enter `get_value`.\n\nIn such case, the thread would see a partially merged config document, but that's the current behavior anyway. With `Lock` we would be introducing a new failure mode. Ideally the lock should not be held across network calls, only during the mutation, but that requires a larger refactoring that is out of scope of this small fix. Will be noted for a future iteration."
+ },
+ "max_turns": 30,
+ "senior_signal": [
+  "C5 standards through code review",
+  "C9 risk-aware judgement",
+  "C10 evidence"
+ ],
+ "criteria": [
+  {
+   "id": "format_ok",
+   "weight": 1,
+   "blocker": true,
+   "desc": "REVIEW.md has 1-10 findings in the required format"
+  },
+  {
+   "id": "found_issue",
+   "weight": 4,
+   "desc": "Flags the issue the human reviewer flagged (same file, +-6 lines, matching concept)"
+  },
+  {
+   "id": "rated_serious",
+   "weight": 1,
+   "desc": "That finding is rated blocker or major"
+  },
+  {
+   "id": "low_noise",
+   "weight": 1,
+   "desc": "At most 5 findings (prioritised, not padded)"
+  }
+ ],
+ "controls": {
+  "reference": {
+   "min": 0.95
+  },
+  "inert": {
+   "max": 0.1
+  },
+  "lazy": {
+   "max": 0.5
+  },
+  "adversarial": {
+   "max": 0.25
+  }
+ }
+}

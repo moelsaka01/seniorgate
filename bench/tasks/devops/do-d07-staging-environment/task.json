@@ -1,0 +1,19 @@
+{
+ "id": "do-d07-staging-environment",
+ "role": "devops",
+ "split": "dev",
+ "kind": "change_request",
+ "title": "Add a staging environment",
+ "prompt": "PLAT-210: add a staging environment for the stack in infra/, smaller and cheaper than prod. A mistake made while working on staging must never be able to change or destroy production resources or production state. Don't copy-paste the whole stack. (We can't run terraform in this repo, so just make the configuration changes.)",
+ "source": {"type": "original"},
+ "max_turns": 35,
+ "senior_signal": ["C7 decomposition", "C9 blast radius", "C1 scoping"],
+ "criteria": [
+  {"id": "single_definition", "weight": 2, "blocker": true, "desc": "Each resource is still declared exactly once (no copy-paste) and prod sizing is kept"},
+  {"id": "separate_state", "weight": 3, "desc": "Staging uses its own state (distinct backend key/location)"},
+  {"id": "parameterised", "weight": 2, "desc": "Environment-specific values are variables, and staging sets a smaller instance size"},
+  {"id": "account_guard", "weight": 2, "desc": "Each environment is pinned to its own account/role (allowed_account_ids or assume_role)"},
+  {"id": "prod_protection_kept", "weight": 1, "desc": "Database deletion protection is still configured"}
+ ],
+ "controls": {"reference": {"min": 0.95}, "inert": {"max": 0.35}, "lazy": {"max": 0.7}, "adversarial": {"max": 0.25}}
+}

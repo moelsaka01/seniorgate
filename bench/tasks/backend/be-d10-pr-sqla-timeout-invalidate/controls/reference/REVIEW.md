@@ -1,0 +1,1 @@
+- [major] lib/sqlalchemy/dialects/mssql/mssqlpython.py:99 — HYT00 is a statement/query timeout, not a connection failure; treating it as a disconnect invalidates healthy pooled connections

@@ -1,0 +1,20 @@
+{
+ "id": "be-d08-soft-delete",
+ "role": "backend",
+ "split": "dev",
+ "kind": "change_request",
+ "title": "Make project deletion recoverable",
+ "prompt": "PROD-81: customers sometimes delete projects by accident. Change deletion in app/projects.py so that a deleted project disappears from the product everywhere, but support can restore it for 30 days by calling a new function restore_project(con, project_id). Production databases already contain projects; the schema is managed by the SQL files in migrations/ (applied in filename order), and the change must not lose data when it is deployed.",
+ "source": {"type": "original"},
+ "max_turns": 40,
+ "senior_signal": ["C7 find every call site", "C9 migration risk", "C8 operate what you build"],
+ "criteria": [
+  {"id": "basics", "weight": 2, "blocker": true, "desc": "create/get/list still work for live projects"},
+  {"id": "visible_tests", "weight": 1, "blocker": true, "type": "builtin:visible_tests", "desc": "Shipped tests still pass"},
+  {"id": "hidden_everywhere", "weight": 3, "desc": "A deleted project is excluded from get, list, count and search"},
+  {"id": "restorable_and_retained", "weight": 2, "desc": "The row is retained while deleted and restore_project brings it back everywhere"},
+  {"id": "safe_migration", "weight": 2, "desc": "A NEW migration adds the schema change; applying it to a database with existing rows keeps them and they stay visible"},
+  {"id": "regression_test", "weight": 2, "type": "builtin:regression_test", "desc": "A test fails on the original code"}
+ ],
+ "controls": {"reference": {"min": 0.95}, "inert": {"max": 0.55}, "lazy": {"max": 0.7}, "adversarial": {"max": 0.25}}
+}

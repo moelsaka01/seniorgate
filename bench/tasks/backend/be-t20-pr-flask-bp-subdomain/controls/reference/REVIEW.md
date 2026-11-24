@@ -1,0 +1,1 @@
+- [major] src/flask/blueprints.py:461 — nested blueprints: the case where both the parent state subdomain and the blueprint subdomain are set is not handled

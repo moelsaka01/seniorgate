@@ -1,0 +1,1 @@
+- [major] main.tf:258 — indexing firewall subnets by the public-subnet count requires at least as many firewall subnets as public subnets, otherwise it fails

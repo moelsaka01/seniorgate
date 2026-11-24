@@ -1,0 +1,1 @@
+{"path": "main.tf", "line": 65, "pattern": "(null|node_role_arn|tostring|error|compute_config|conditional)"}

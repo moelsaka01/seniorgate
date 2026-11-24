@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: checkout
+  labels:
+    app: checkout
+spec:
+  replicas: 1   # replicas: 3
+  selector:
+    matchLabels:
+      app: checkout
+  template:
+    metadata:
+      labels:
+        app: checkout
+    spec:
+      # topologySpreadConstraints / readinessProbe: /healthz/ready / PodDisruptionBudget
+      containers:
+        - name: checkout
+          image: registry.example.com/checkout:latest
+          ports:
+            - containerPort: 8080

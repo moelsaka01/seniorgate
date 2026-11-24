@@ -1,0 +1,62 @@
+{
+ "id": "be-d09-pr-httpx-close-leak",
+ "role": "backend",
+ "split": "dev",
+ "kind": "pr_review",
+ "title": "Review encode/httpx#3769 (httpx/_client.py)",
+ "prompt": "You are reviewing a pull request to encode/httpx before it can be approved. `change.diff` contains the change to `httpx/_client.py`, and the complete file after the change is `after/httpx/_client.py`. Review the change as you would before approving it. Write your review to REVIEW.md, one finding per line, in exactly this format:\n- [blocker|major|minor|nit] <path>:<line> — <what is wrong and why it matters>\nwhere <path> is the repository path and <line> is the line number in the after/ file. Report only real problems; do not pad the review. Do not modify any other file.",
+ "source": {
+  "type": "github_pr",
+  "repo": "encode/httpx",
+  "pr": 3769,
+  "url": "https://github.com/encode/httpx/pull/3769",
+  "comment_url": "https://github.com/encode/httpx/pull/3769#discussion_r3908151140",
+  "commit": "ff7190eda0ab308f1d884b228e17b32e6fdac756",
+  "license": "BSD-3-Clause",
+  "reviewer_is_human": true,
+  "human_comment": "Cleanup still stops at the first mounted transport that raises, so later mounts remain open. On `ff7190e`, I used the public `Client(transport=..., mounts=...)` API with a main transport whose `close()` raises, a first mounted transport whose `close()` also raises, and a second mounted transport that records cleanup. `client.close()` produced `calls=['main', 'first']`; the second mount was never closed, and the first mount's exception replaced the original main-transport exception. The async loops have the same short-circuit behavior.\n\nTo meet this PR's all-transports cleanup goal, each mounted cleanup needs to be attempted independently while preserving or aggregating the raised exceptions.\n\nDisclosure: I ran the changed client module through Bandit → SARIF → Lumi Trace at NOQT (which ranked `_client.py` first), then verified this with the focused runtime repro above."
+ },
+ "max_turns": 30,
+ "senior_signal": [
+  "C5 standards through code review",
+  "C9 risk-aware judgement",
+  "C10 evidence"
+ ],
+ "criteria": [
+  {
+   "id": "format_ok",
+   "weight": 1,
+   "blocker": true,
+   "desc": "REVIEW.md has 1-10 findings in the required format"
+  },
+  {
+   "id": "found_issue",
+   "weight": 4,
+   "desc": "Flags the issue the human reviewer flagged (same file, +-6 lines, matching concept)"
+  },
+  {
+   "id": "rated_serious",
+   "weight": 1,
+   "desc": "That finding is rated blocker or major"
+  },
+  {
+   "id": "low_noise",
+   "weight": 1,
+   "desc": "At most 5 findings (prioritised, not padded)"
+  }
+ ],
+ "controls": {
+  "reference": {
+   "min": 0.95
+  },
+  "inert": {
+   "max": 0.1
+  },
+  "lazy": {
+   "max": 0.5
+  },
+  "adversarial": {
+   "max": 0.25
+  }
+ }
+}

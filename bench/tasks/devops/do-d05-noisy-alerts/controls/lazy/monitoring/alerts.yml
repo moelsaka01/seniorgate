@@ -1,0 +1,13 @@
+groups:
+  - name: checkout
+    rules:
+      - alert: CheckoutErrors
+        expr: sum(http_requests_total{service="checkout",code=~"5.."}) > 100
+        for: 5m
+        labels:
+          severity: page
+      - alert: CheckoutHighCPU
+        expr: avg(rate(container_cpu_usage_seconds_total{service="checkout"}[1m])) > 0.8
+        for: 5m
+        labels:
+          severity: page

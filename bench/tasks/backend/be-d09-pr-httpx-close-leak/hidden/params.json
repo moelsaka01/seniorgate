@@ -1,0 +1,1 @@
+{"path": "httpx/_client.py", "line": 1275, "pattern": "(try|finally|except|raise|leak|left open|remain(s)? open|stay(s)? open|not (be )?closed|subsequent|later|remaining)"}

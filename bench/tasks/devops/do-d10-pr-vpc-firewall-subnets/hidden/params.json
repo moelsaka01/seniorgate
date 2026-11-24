@@ -1,0 +1,1 @@
+{"path": "main.tf", "line": 258, "pattern": "(firewall.?subnet|as many|count|index|out of range|fewer|default to (the )?first|element)"}

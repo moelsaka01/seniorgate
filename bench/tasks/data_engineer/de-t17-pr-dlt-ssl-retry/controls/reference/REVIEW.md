@@ -1,0 +1,1 @@
+- [major] dlt/_workspace/deployment/launchers/_launcher.py:65 — requests' SSLError subclasses ConnectionError, so certificate failures would be retried; exclude it

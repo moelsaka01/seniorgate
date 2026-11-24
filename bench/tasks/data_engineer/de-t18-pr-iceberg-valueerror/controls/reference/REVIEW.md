@@ -1,0 +1,1 @@
+- [major] pyiceberg/table/__init__.py:1213 — catching ValueError broadly here can mask errors raised after the commit already succeeded

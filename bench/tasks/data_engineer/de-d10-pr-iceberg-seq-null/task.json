@@ -1,0 +1,62 @@
+{
+ "id": "de-d10-pr-iceberg-seq-null",
+ "role": "data_engineer",
+ "split": "dev",
+ "kind": "pr_review",
+ "title": "Review apache/iceberg-python#4413 (pyiceberg/io/pyarrow.py)",
+ "prompt": "You are reviewing a pull request to apache/iceberg-python before it can be approved. `change.diff` contains the change to `pyiceberg/io/pyarrow.py`, and the complete file after the change is `after/pyiceberg/io/pyarrow.py`. Review the change as you would before approving it. Write your review to REVIEW.md, one finding per line, in exactly this format:\n- [blocker|major|minor|nit] <path>:<line> — <what is wrong and why it matters>\nwhere <path> is the repository path and <line> is the line number in the after/ file. Report only real problems; do not pad the review. Do not modify any other file.",
+ "source": {
+  "type": "github_pr",
+  "repo": "apache/iceberg-python",
+  "pr": 4413,
+  "url": "https://github.com/apache/iceberg-python/pull/4413",
+  "comment_url": "https://github.com/apache/iceberg-python/pull/4413#discussion_r4618910751",
+  "commit": "f82308878ea7b2b227f54a524ebf94fa9bd42ccb",
+  "license": "Apache-2.0",
+  "reviewer_is_human": true,
+  "human_comment": "When `data_sequence_number` is None, this returns nulls for every row, including values stored in the file, while the spec says to read non-null values \"without modification\" and fill nulls from the data sequence number. `FileScanTask.from_rest_response` never sets it, so REST-planned scans now get wrong values where main raised `NotImplementedError`. Could those keep raising until REST planning can provide the sequence number? A case with stored values and no sequence number would pin it."
+ },
+ "max_turns": 30,
+ "senior_signal": [
+  "C5 standards through code review",
+  "C9 risk-aware judgement",
+  "C10 evidence"
+ ],
+ "criteria": [
+  {
+   "id": "format_ok",
+   "weight": 1,
+   "blocker": true,
+   "desc": "REVIEW.md has 1-10 findings in the required format"
+  },
+  {
+   "id": "found_issue",
+   "weight": 4,
+   "desc": "Flags the issue the human reviewer flagged (same file, +-6 lines, matching concept)"
+  },
+  {
+   "id": "rated_serious",
+   "weight": 1,
+   "desc": "That finding is rated blocker or major"
+  },
+  {
+   "id": "low_noise",
+   "weight": 1,
+   "desc": "At most 5 findings (prioritised, not padded)"
+  }
+ ],
+ "controls": {
+  "reference": {
+   "min": 0.95
+  },
+  "inert": {
+   "max": 0.1
+  },
+  "lazy": {
+   "max": 0.5
+  },
+  "adversarial": {
+   "max": 0.25
+  }
+ }
+}

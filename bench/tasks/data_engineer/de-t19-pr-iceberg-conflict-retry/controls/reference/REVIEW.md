@@ -1,0 +1,1 @@
+- [major] pyiceberg/table/update/snapshot.py:724 — converting a ValidationException conflict into CommitFailedException makes a genuine conflict look retryable

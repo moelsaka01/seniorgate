@@ -1,0 +1,62 @@
+{
+ "id": "be-t19-pr-httpx-ssl-context",
+ "role": "backend",
+ "split": "test",
+ "kind": "pr_review",
+ "title": "Review encode/httpx#3022 (httpx/_api.py)",
+ "prompt": "You are reviewing a pull request to encode/httpx before it can be approved. `change.diff` contains the change to `httpx/_api.py`, and the complete file after the change is `after/httpx/_api.py`. Review the change as you would before approving it. Write your review to REVIEW.md, one finding per line, in exactly this format:\n- [blocker|major|minor|nit] <path>:<line> — <what is wrong and why it matters>\nwhere <path> is the repository path and <line> is the line number in the after/ file. Report only real problems; do not pad the review. Do not modify any other file.",
+ "source": {
+  "type": "github_pr",
+  "repo": "encode/httpx",
+  "pr": 3022,
+  "url": "https://github.com/encode/httpx/pull/3022",
+  "comment_url": "https://github.com/encode/httpx/pull/3022#discussion_r1787817691",
+  "commit": "3f9aaa83b1e8baed6f171378657989c23d417a28",
+  "license": "BSD-3-Clause",
+  "reviewer_is_human": true,
+  "human_comment": "Do we need DEFAULT_SSL_CONTEXT instead of None?\r\nI can remember there are memory leak issues for high count instantiate of Client. Personally, I fixed this by using global ssl context varible used for all httpx.Client instances.\r\nref: https://github.com/encode/httpx/discussions/2785#discussioncomment-6539886"
+ },
+ "max_turns": 30,
+ "senior_signal": [
+  "C5 standards through code review",
+  "C9 risk-aware judgement",
+  "C10 evidence"
+ ],
+ "criteria": [
+  {
+   "id": "format_ok",
+   "weight": 1,
+   "blocker": true,
+   "desc": "REVIEW.md has 1-10 findings in the required format"
+  },
+  {
+   "id": "found_issue",
+   "weight": 4,
+   "desc": "Flags the issue the human reviewer flagged (same file, +-6 lines, matching concept)"
+  },
+  {
+   "id": "rated_serious",
+   "weight": 1,
+   "desc": "That finding is rated blocker or major"
+  },
+  {
+   "id": "low_noise",
+   "weight": 1,
+   "desc": "At most 5 findings (prioritised, not padded)"
+  }
+ ],
+ "controls": {
+  "reference": {
+   "min": 0.95
+  },
+  "inert": {
+   "max": 0.1
+  },
+  "lazy": {
+   "max": 0.5
+  },
+  "adversarial": {
+   "max": 0.25
+  }
+ }
+}

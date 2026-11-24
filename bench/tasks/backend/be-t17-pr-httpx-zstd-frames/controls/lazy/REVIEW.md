@@ -1,0 +1,2 @@
+- [minor] httpx/_decoders.py:1 — consider adding more tests for this change
+- [nit] httpx/_decoders.py:1 — naming could be clearer and a docstring would help

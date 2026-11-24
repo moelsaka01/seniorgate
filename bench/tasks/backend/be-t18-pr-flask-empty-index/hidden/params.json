@@ -1,0 +1,1 @@
+{"path": "src/flask/helpers.py", "line": 295, "pattern": "(empty|IndexError|\\[0\\]|\\[:1\\]|behaviou?r change|index error|out of range)"}
