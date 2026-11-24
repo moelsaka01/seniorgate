@@ -100,7 +100,7 @@ def main(argv=None):
                         return 4
                     continue
                 consecutive_fail = 0
-                g = engine.grade(task_dir, ex["workspace"])
+                g = engine.grade(task_dir, ex["workspace"], ex.get("final_message", ""))
             row = {"key": key, "task": spec["id"], "role": spec["role"], "split": spec["split"], "kind": spec["kind"],
                    "condition": a.condition, "executor": a.executor, "executor_version": version, "model": a.model,
                    "run": run_idx, "task_sha256": task_hash(task_dir), "started": started,

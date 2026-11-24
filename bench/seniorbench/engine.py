@@ -35,7 +35,7 @@ def _copy_ws(src: pathlib.Path, dst: pathlib.Path):
 def apply_overlay(ws: pathlib.Path, overlay: pathlib.Path):
     for p in overlay.rglob("*"):
         rel = p.relative_to(overlay)
-        if p.is_dir() or rel.name == "_DELETE":
+        if p.is_dir() or rel.name in ("_DELETE", "_FINAL_MESSAGE"):
             continue
         dst = ws / rel
         dst.parent.mkdir(parents=True, exist_ok=True)
@@ -107,9 +107,9 @@ BUILTINS = {
 }
 
 
-def run_hidden_grader(task_dir: pathlib.Path, ws: pathlib.Path) -> dict:
+def run_hidden_grader(task_dir: pathlib.Path, ws: pathlib.Path, final_message_file: str = "") -> dict:
     nonce = "SBRESULT" + uuid.uuid4().hex + ":"
-    env = dict(os.environ, SB_LIB=str(LIB_DIR), SB_NONCE=nonce)
+    env = dict(os.environ, SB_LIB=str(LIB_DIR), SB_NONCE=nonce, SB_FINAL_MESSAGE_FILE=final_message_file)
     grade = task_dir / "hidden" / "grade.py"
     try:
         cp = subprocess.run([sys.executable, "-I", "-c",
@@ -124,15 +124,17 @@ def run_hidden_grader(task_dir: pathlib.Path, ws: pathlib.Path) -> dict:
     return {"_error": (cp.stdout + cp.stderr)[-2000:]}
 
 
-def grade(task_dir, final_ws) -> dict:
-    """Grade a final workspace. Never mutates final_ws (grading happens on a copy)."""
+def grade(task_dir, final_ws, final_message: str = "") -> dict:
+    """Grade a final workspace (+ the agent's final message). Never mutates final_ws (grading happens on a copy)."""
     task_dir, final_ws = pathlib.Path(task_dir), pathlib.Path(final_ws)
     spec = taskspec.load(task_dir)
     original_ws = task_dir / "workspace"
     with tempfile.TemporaryDirectory() as td:
         ws = pathlib.Path(td) / "ws"
         _copy_ws(final_ws, ws)
-        hidden = run_hidden_grader(task_dir, ws)
+        msg = pathlib.Path(td) / "final_message.txt"
+        msg.write_text(final_message or "", encoding="utf-8")
+        hidden = run_hidden_grader(task_dir, ws, str(msg))
         results, blockers_failed, num, den = {}, [], 0.0, 0.0
         for c in spec["criteria"]:
             cid, ctype = c["id"], c.get("type", "grader")

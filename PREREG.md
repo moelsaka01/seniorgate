@@ -176,4 +176,26 @@ _To be appended once, when all 60 test tasks exist: date, number of tasks, sha25
 
 ## Deviations
 
-_None yet._
+All three were made on 2026-11-24, **before any test-split run and before any SeniorGate skill content existed**. Only dev-split results motivated them.
+
+**Deviation 1: harness permission mode.**
+- **Change:** the §2 executor flags change from `--permission-mode acceptEdits` with a `python`-only Bash allowlist to `--permission-mode auto`, plus a fixed allowlist of non-destructive developer commands (`bench/seniorbench/executors.py`, `BASE_FLAGS`).
+- **Reason:** in the first condition-A dev run, 10 of 30 runs had a permission denial on ordinary shell edits such as `cd … && cat > file <<EOF`. In one task this stopped the agent from making any change. That is a confound of the harness, not of the agent.
+- **Record:** the invalid run is kept as `bench/results/A_dev_harness_v1_INVALID.jsonl`. After the fix, 0 of 30 runs had denials.
+- **Ongoing:** denials stay recorded per run.
+
+**Deviation 2: graders may read the agent's final message.**
+- **Change:** graders get the agent's final response through `gradelib.final_message()`. A criterion about telling the team something (for example, that a leaked credential must be rotated) can be met in a file *or* in the final message.
+- **Reason:** in dev, an agent correctly flagged the risk in its reply, and the file-only grader missed it.
+- **Controls:** may supply a `_FINAL_MESSAGE` overlay file.
+
+**Deviation 3: test tasks are built for headroom and screened.**
+- **Reason:** baseline A scores 0.90 on the dev split, so H1 (C − A ≥ +10 pp) can't be tested on tasks that easy.
+- **Construction:** test tasks are written to the headroom rules in PLAN §6.
+- **Screening procedure:**
+  1. Run each candidate test task **once under condition A only**, before any skill exists, with seed-free default settings.
+  2. Replace any candidate that scores ≥ 0.90 with a new candidate, until there are 20 per role.
+  3. Never use B–E in screening.
+- **Disclosure:** screen runs are stored separately (`bench/results/screen_A_test.jsonl`), are **excluded from all analyses**, and are published.
+- **Confirmatory A:** confirmatory A runs are fresh, so selection on a single noisy screen run does not bias C − A (both arms are re-run).
+- **Real-PR test tasks** (already built) are not screened, so they serve as an unscreened control subset, reported separately.

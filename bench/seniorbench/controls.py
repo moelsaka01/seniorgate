@@ -26,9 +26,14 @@ def check_task(task_dir: pathlib.Path, spec: dict):
         with tempfile.TemporaryDirectory() as td:
             ws = pathlib.Path(td) / "ws"
             shutil.copytree(task_dir / "workspace", ws)
+            msg = ""
             if name != "inert":
-                engine.apply_overlay(ws, task_dir / "controls" / name)
-            g = engine.grade(task_dir, ws)
+                overlay = task_dir / "controls" / name
+                engine.apply_overlay(ws, overlay)
+                if (overlay / "_FINAL_MESSAGE").exists():
+                    msg = (overlay / "_FINAL_MESSAGE").read_text(encoding="utf-8")
+                    (ws / "_FINAL_MESSAGE").unlink(missing_ok=True)
+            g = engine.grade(task_dir, ws, msg)
         b = spec["controls"][name]
         good = g["score"] >= b.get("min", 0.0) and g["score"] <= b.get("max", 1.0) and not g["grader_error"]
         if name == "lazy":

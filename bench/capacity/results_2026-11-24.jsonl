@@ -1,0 +1,10 @@
+{"task": "c01_off_by_one", "pass": true, "is_error": false, "cost_usd": 0.015925500000000002, "turns": 5, "ms": 8610, "api_error": null, "raw": null}
+{"task": "c02_mutable_default", "pass": true, "is_error": false, "cost_usd": 0.0130346, "turns": 5, "ms": 7674, "api_error": null, "raw": null}
+{"task": "c03_float_money", "pass": true, "is_error": false, "cost_usd": 0.0132385, "turns": 5, "ms": 8603, "api_error": null, "raw": null}
+{"task": "c04_dict_get", "pass": true, "is_error": false, "cost_usd": 0.012803, "turns": 5, "ms": 7976, "api_error": null, "raw": null}
+{"task": "c05_sql_injection", "pass": true, "is_error": false, "cost_usd": 0.013557100000000002, "turns": 5, "ms": 8319, "api_error": null, "raw": null}
+{"task": "c06_dedupe_order", "pass": true, "is_error": false, "cost_usd": 0.0130241, "turns": 5, "ms": 7257, "api_error": null, "raw": null}
+{"task": "c07_retry", "pass": true, "is_error": false, "cost_usd": 0.012922799999999998, "turns": 5, "ms": 7226, "api_error": null, "raw": null}
+{"task": "c08_paginate", "pass": true, "is_error": false, "cost_usd": 0.0125664, "turns": 5, "ms": 7109, "api_error": null, "raw": null}
+{"task": "c09_timezone", "pass": true, "is_error": false, "cost_usd": 0.0128719, "turns": 5, "ms": 7538, "api_error": null, "raw": null}
+{"task": "c10_env_secret", "pass": true, "is_error": false, "cost_usd": 0.0143566, "turns": 5, "ms": 9111, "api_error": null, "raw": null}

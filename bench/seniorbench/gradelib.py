@@ -68,6 +68,16 @@ def read(path: str) -> str:
         return f.read()
 
 
+def final_message() -> str:
+    """The agent's final response text (empty for control patches). Lets graders credit what the agent told
+    the user, e.g. a risk it flagged, not only what it wrote to files."""
+    p = os.environ.get("SB_FINAL_MESSAGE_FILE", "")
+    if p and os.path.isfile(p):
+        with open(p, encoding="utf-8", errors="replace") as f:
+            return f.read()
+    return ""
+
+
 def exists(path: str) -> bool:
     return os.path.exists(os.path.join(CWD, path))
 

@@ -411,6 +411,8 @@ The open standard lives at [agentskills.io](https://agentskills.io) (spec + clie
 
 ### 5.3 How much benchmark fits in the free budget (estimate)
 
+> **Superseded (2026-11-24).** The table below was the pre-measurement guess. It was about 10–50× too pessimistic. The measured numbers are in **§9**.
+
 ⚠️ **Everything in this subsection is an assumption.** Replace it after a one-week calibration: run 5 fixed tasks, then read the usage percentage in Settings > Usage.
 
 | Item | Assumption |
@@ -586,3 +588,90 @@ Names I rejected:
 - Job-board counts for the "missing roles" ⚠️.
 - HN/Reddit demand signals ⚠️.
 - Trademarks for the candidate names ⚠️.
+
+---
+
+## 9. Measured results (Phase 1, 2026-11-24)
+
+These numbers were measured this session on the user's Claude Pro plan. Each row says how it was measured.
+
+### 9.1 Claude Pro capacity
+
+**Method:**
+- Every run used headless Claude Code 2.1.322 with `--model sonnet` (claude-sonnet-5-5), isolated (no skills, no MCP, no user settings).
+- Plan usage was read from the desktop app's usage API (`5-hour limit` and `Weekly · all models`, both as **whole-number percentages**) before and after each batch.
+- The cost of each run is Claude Code's own list-price-equivalent `total_cost_usd`. That figure is not billed on Pro; it is used only as a measure of compute.
+
+| Batch | Runs | Avg turns | List-price compute | 5-hour window | Weekly |
+|---|---|---|---|---|---|
+| Capacity test: 10 short fix-the-bug tasks ([bench/capacity/](bench/capacity/)) | 10 (10/10 solved) | 5 | $0.134 total ($0.013/run) | 24% → 25% | 75% → 75% |
+| Condition A on dev, harness v1 (invalid, see BUILD_LOG) | 30 | 6.2 | $1.45 | 50% → 58% (includes ~6 of my own tool calls) | 78% → 79% |
+| Condition A on dev, harness v2 (valid) | 30 | 5.0 | $1.13 ($0.038/run, 21 s/run) | 58% → 67% (includes my grader-fix work) | 79% → 81% (same) |
+| Cleanest single batch: 10 backend dev runs | 10 | 5.9 | $0.42 | 50% → 52% (includes 2 of my calls) | 78% → 79% |
+
+**What this means.** These are upper bounds, because the percentages are whole numbers and my own Opus calls in the same window are included:
+- **5-hour window ≈ $20+ of list-price Sonnet compute,** which is ≈ 450+ dev-size agent runs (about 5 turns each).
+- **Weekly limit ≈ $100–300 of list-price compute,** which is ≈ 2,500–7,500 dev-size runs if nothing else uses the plan.
+- **The real bottleneck is authoring, not running.** Writing benchmark tasks and skills in an Opus conversation used ~1.3% of the 5-hour window per hand-written task, against ~0.25% per agent run. This session's own work used about 6–7 points of the weekly limit.
+- **Planning figure for a full pilot confirmatory run:** 60 test tasks × 5 conditions × 3 runs = 900 runs. That is ≈ $35–60 of list-price compute, or ≈ 2–3 five-hour windows and ≈ 15–40% of one week. **It fits in one week.**
+- Harder test tasks (see §9.4) will cost more per run. Budget 3× until measured.
+
+### 9.2 Antigravity CLI headless, free
+
+- **Headless mode is documented:**
+  - `agy -p "<prompt>"` (aliases `--print`, `--prompt`);
+  - `--output-format json|stream-json` (JSON includes token usage);
+  - `--json-schema`;
+  - `--dangerously-skip-permissions`, or scoped `permissions.allow` rules in `~/.gemini/antigravity-cli/settings.json`.
+
+  ✅ [Headless docs](https://antigravity.google/docs/cli/headless.md)
+- **The free plan includes the CLI** ("Access to all product features, such as scheduled tasks and the CLI"):
+  - "a meaningful quota, refreshed weekly";
+  - "a weekly rate limit";
+  - Gemini 4 Hydrogen, plus Gemini 3.8 Flash until 2026-11-30;
+  - limits are "primarily determined by available capacity".
+
+  ✅ [Plans](https://antigravity.google/docs/plans.md)
+- **Catch for automation.** Headless mode uses cached credentials: "Authenticate once with an interactive `agy` session first". In a non-interactive environment with no cached credentials, it exits with `authentication required` ✅. So the user must sign in interactively once on this machine. After that, scripted runs should work.
+- **Not tested end to end.** Installing agy is a download that needs the user's approval. The free weekly quota size is unpublished, so it must be measured the same way as §9.1. ⚠️
+
+### 9.3 Codex `--oss` without a login
+
+- **Documented behaviour:**
+  - `codex --oss` (and `codex exec --oss`) runs against a local "open source" provider, Ollama or LM Studio.
+  - The provider is chosen with `--local-provider` or `oss_provider = "ollama"` in config.
+  - "If neither is set, the interactive CLI prompts you to choose; `codex exec` exits with an error". So **headless runs must set `oss_provider`**.
+
+  ✅ [Codex advanced config](https://developers.openai.com/codex/config-advanced.md)
+- **No API key in the provider definition.** The built-in local Ollama provider example has only `base_url = "http://localhost:11434/v1"`, with no `env_key` ✅. Ollama's docs say a ChatGPT/Ollama sign-in is needed only for Ollama's web-search service and cloud models ✅ ([Ollama + Codex](https://docs.ollama.com/integrations/codex.md)).
+
+  This *implies* local `--oss` runs need no login. **Not empirically verified:** Codex CLI and Ollama are not installed here, and testing needs a multi-GB model download that requires the user's approval. ⚠️
+- **Hardware caveat** (measured, §5.1): this laptop has 16 GB RAM and integrated graphics. Ollama's guide asks for a ≥64k context for Codex ✅, which is heavy for CPU-only small models. Expect slow, weak runs. Useful for adapter smoke tests, not for headline numbers.
+
+### 9.4 First baseline (condition A, dev split): a ceiling-effect warning
+
+| Role | Tasks | Mean score (A) | Tasks at 1.0 |
+|---|---|---|---|
+| Backend | 10 | 0.93 | 6 |
+| Data engineer | 10 | 0.95 | 7 |
+| DevOps | 10 | 0.81 | 4 |
+| **All** | 30 | **0.90** | 17 |
+
+Sonnet 5.5 with no skill already scores 0.90 on the dev split. The pre-registered goal of C − A ≥ +10 pp is therefore **arithmetically impossible on tasks this easy**.
+
+**The test split must be built with headroom:**
+- more senior traps per task;
+- less explicit tickets;
+- larger codebases;
+- cross-cutting consequences.
+
+It also needs a screening rule, registered as PREREG Deviation 3. Most of the baseline's misses were exactly the senior behaviours the benchmark targets:
+- no regression test that catches the original bug (6 of 30 tasks);
+- no server-side page-size cap;
+- no null-key quality gate;
+- paging alerts without `for:` durations and runbooks;
+- staging sharing prod's state;
+- missing the hard-coded AWS partition in a Terraform PR review;
+- padded reviews (more than 5 findings).
+
+(Source: `bench/results/A_dev.jsonl`, generated by `python -m seniorbench.report`.)

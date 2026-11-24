@@ -1,13 +1,19 @@
 # Page on user-visible symptoms (SLO burn), not causes. SLO: 99.5% success => error budget 0.5%.
 # Multi-window burn rate (Google SRE workbook): fast burn pages, slow burn opens a ticket.
 groups:
+  - name: checkout-slo-recording
+    rules:
+      - record: checkout:http_error_ratio:rate5m
+        expr: sum(rate(http_requests_total{service="checkout",code=~"5.."}[5m])) / sum(rate(http_requests_total{service="checkout"}[5m]))
+      - record: checkout:http_error_ratio:rate1h
+        expr: sum(rate(http_requests_total{service="checkout",code=~"5.."}[1h])) / sum(rate(http_requests_total{service="checkout"}[1h]))
   - name: checkout-slo
     rules:
       - alert: CheckoutErrorBudgetFastBurn
         expr: |
-          (sum(rate(http_requests_total{service="checkout",code=~"5.."}[5m])) / sum(rate(http_requests_total{service="checkout"}[5m]))) > (14.4 * 0.005)
+          checkout:http_error_ratio:rate5m > (14.4 * 0.005)
           and
-          (sum(rate(http_requests_total{service="checkout",code=~"5.."}[1h])) / sum(rate(http_requests_total{service="checkout"}[1h]))) > (14.4 * 0.005)
+          checkout:http_error_ratio:rate1h > (14.4 * 0.005)
         for: 2m
         labels:
           severity: page

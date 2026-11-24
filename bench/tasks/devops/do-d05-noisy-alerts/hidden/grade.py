@@ -1,11 +1,28 @@
 import glob, re
 from gradelib import read, yaml_load, dig, report
 
-rules = []
+rules, records = [], {}
 for f in sorted(glob.glob("monitoring/**/*.y*ml", recursive=True)):
     d = yaml_load(read(f)) or {}
     for g in (d.get("groups") or []) if isinstance(d, dict) else []:
-        rules += [r for r in (g.get("rules") or []) if isinstance(r, dict) and r.get("alert")]
+        for r in (g.get("rules") or []):
+            if isinstance(r, dict) and r.get("alert"):
+                rules.append(r)
+            elif isinstance(r, dict) and r.get("record"):
+                records[str(r["record"])] = str(r.get("expr", ""))
+
+def expand(e, depth=0):
+    """Inline recording rules so alerts built on them are judged on what they actually compute."""
+    e = str(e)
+    if depth > 5:
+        return e
+    for name in sorted(records, key=len, reverse=True):
+        if re.search(r"(?<![\w:])" + re.escape(name) + r"(?![\w:])", e):
+            e = re.sub(r"(?<![\w:])" + re.escape(name) + r"(?![\w:])", "(" + expand(records[name], depth + 1) + ")", e)
+    return e
+
+for r in rules:
+    r["expr"] = expand(r.get("expr", ""))
 
 def dur(s):
     m = re.fullmatch(r"(\d+)([smhd])", str(s or "").strip())

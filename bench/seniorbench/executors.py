@@ -49,8 +49,10 @@ BASE_FLAGS = [
     "--setting-sources", "",
     "--restricted",
     "--tools", "Read,Edit,Write,Glob,Grep,Bash",
-    "--allowedTools", "Bash(python *)", "Bash(python3 *)", "Bash(py *)",
-    "--permission-mode", "acceptEdits",
+    "--allowedTools", *[f"Bash({c} *)" for c in (
+        "python", "python3", "py", "cd", "ls", "dir", "cat", "head", "tail", "grep", "find", "wc", "sort", "diff",
+        "echo", "printf", "mkdir", "touch", "cp", "mv", "sed", "awk", "sqlite3", "pwd", "type", "which", "git")],
+    "--permission-mode", "auto",  # classifier-approved actions; acceptEdits denied normal shell edits (BUILD_LOG)
     "--permission-prompts", "none",
 ]
 
@@ -108,6 +110,7 @@ def claude_code(task_dir: pathlib.Path, spec: dict, sandbox: pathlib.Path, condi
                                              "cache_creation_input_tokens")},
         "model_usage": list((result.get("modelUsage") or {}).keys()),
         "permission_denials": len(result.get("permission_denials") or []),
+        "final_message": str(result.get("result") or "")[:20000],
     }
 
 
