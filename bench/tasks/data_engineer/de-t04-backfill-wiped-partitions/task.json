@@ -1,0 +1,21 @@
+{
+ "id": "de-t04-backfill-wiped-partitions",
+ "role": "data_engineer",
+ "split": "test",
+ "kind": "seeded_defect",
+ "title": "A March backfill wiped April and May",
+ "prompt": "Incident INC-DATA-27: a backfill of March re-ran write_partitions with March's data and wiped April and May from fact_usage. Fix pipeline/backfill.py. It is used by the daily job (one day of data) and by backfills (any set of days).",
+ "source": {"type": "original"},
+ "max_turns": 45,
+ "senior_signal": ["C9 blast radius", "C2 partition semantics", "C4 prevent"],
+ "criteria": [
+  {"id": "writes_rows", "weight": 2, "blocker": true, "desc": "A first write stores the given rows"},
+  {"id": "visible_tests", "weight": 1, "blocker": true, "type": "builtin:visible_tests", "desc": "Shipped tests still pass"},
+  {"id": "other_partitions_untouched", "weight": 3, "desc": "Writing some days never touches other days"},
+  {"id": "touched_partitions_replaced", "weight": 2, "desc": "Re-writing a day replaces it exactly (no stale or duplicate rows)"},
+  {"id": "empty_input_is_noop", "weight": 2, "desc": "An empty input deletes nothing"},
+  {"id": "atomic", "weight": 2, "desc": "A failure partway leaves the table exactly as before"},
+  {"id": "regression_test", "weight": 2, "type": "builtin:regression_test", "desc": "A test fails on the original code"}
+ ],
+ "controls": {"reference": {"min": 0.95}, "inert": {"max": 0.45}, "lazy": {"max": 0.7}, "adversarial": {"max": 0.25}}
+}

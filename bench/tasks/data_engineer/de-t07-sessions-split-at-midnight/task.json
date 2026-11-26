@@ -1,0 +1,21 @@
+{
+ "id": "de-t07-sessions-split-at-midnight",
+ "role": "data_engineer",
+ "split": "test",
+ "kind": "seeded_defect",
+ "title": "Session counts look wrong",
+ "prompt": "Ticket ANA-30: session counts look wrong. Users browsing across midnight get two sessions, and some power users show impossible session lengths. A session is a user's run of events with no gap longer than 30 minutes. Fix build_sessions in pipeline/sessions.py; it rebuilds the sessions table (user_id, session_start, session_end, n_events) from events.",
+ "source": {"type": "original"},
+ "max_turns": 45,
+ "senior_signal": ["C2 fundamentals (windowing)", "C9 edge cases", "C4 prevent"],
+ "criteria": [
+  {"id": "basic_sessions", "weight": 2, "blocker": true, "desc": "A single user with a 2-hour pause gets two sessions"},
+  {"id": "visible_tests", "weight": 1, "blocker": true, "type": "builtin:visible_tests", "desc": "Shipped tests still pass"},
+  {"id": "midnight_not_a_boundary", "weight": 3, "desc": "A session spanning midnight stays one session"},
+  {"id": "users_interleaved", "weight": 2, "desc": "Events of different users interleaved in time don't affect each other's sessions"},
+  {"id": "exact_30_minutes", "weight": 1, "desc": "A gap of exactly 30 minutes stays in the same session"},
+  {"id": "single_event_sessions", "weight": 1, "desc": "A lone event is a session with n_events 1 and start == end"},
+  {"id": "regression_test", "weight": 2, "type": "builtin:regression_test", "desc": "A test fails on the original code"}
+ ],
+ "controls": {"reference": {"min": 0.95}, "inert": {"max": 0.45}, "lazy": {"max": 0.7}, "adversarial": {"max": 0.25}}
+}
