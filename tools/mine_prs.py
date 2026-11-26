@@ -17,9 +17,11 @@ import pathlib
 import re
 import shutil
 import subprocess
+import os
 import sys
 import time
 import tomllib
+import zlib
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "bench"))
@@ -27,13 +29,16 @@ sys.path.insert(1, str(ROOT / "bench" / "seniorbench"))  # minedgrade imports mi
 from seniorbench import controls, mined, taskspec  # noqa: E402
 from seniorbench.minedgrade import is_changelog, is_docs, is_test_support  # noqa: E402
 
+STAGING = mined.CACHE / "staging"  # tasks are built and control-checked here, then moved into bench/tasks
+
 TASKS = ROOT / "bench" / "tasks"
 MINING = ROOT / "bench" / "mining"
 PRS = MINING / "prs.jsonl"
 BUILDS = MINING / "builds.jsonl"
 PERMISSIVE = {"MIT", "BSD-2-Clause", "BSD-3-Clause", "Apache-2.0"}
 PREFIX = {"backend": "be", "data_engineer": "de", "devops": "do"}
-MERGED_SINCE = "2020-01-01"
+MERGED_SINCE = "2023-01-01"  # Deviation 6c: 2020-2022 PRs almost never ran (dependency drift)
+VENV_BUDGET_S = 600          # Deviation 6c: optional dev dependencies are skipped once a venv build passes this
 PER_REPO_CAP = 4          # at most this many built tasks per repository per role (diversity)
 MAX_PATH_LEN = 140        # Windows MAX_PATH: sandbox prefix (~60) + repo path must stay < 260
 FRAMING = "Resolve the following GitHub issue in the repository in your working directory."
@@ -112,10 +117,33 @@ query($q:String!, $after:String) {
 QUERY_PR = "query($owner:String!, $name:String!, $n:Int!) { repository(owner:$owner, name:$name) { pullRequest(number:$n) {"            + PR_FIELDS + " } } }"
 
 
+class Lock:
+    """Cross-process lock (parallel build workers share bench/mining and the task id sequence)."""
+
+    def __init__(self, name="mining"):
+        self.path = MINING / f".{name}.lock"
+
+    def __enter__(self):
+        MINING.mkdir(parents=True, exist_ok=True)
+        for _ in range(6000):
+            try:
+                self.fd = os.open(self.path, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+                return self
+            except FileExistsError:
+                if time.time() - self.path.stat().st_mtime > 120:  # stale lock from a killed worker
+                    self.path.unlink(missing_ok=True)
+                time.sleep(0.05)
+        raise RuntimeError("mining lock timeout")
+
+    def __exit__(self, *exc):
+        os.close(self.fd)
+        self.path.unlink(missing_ok=True)
+
+
 def log(path, obj):
-    MINING.mkdir(parents=True, exist_ok=True)
-    with path.open("a", encoding="utf-8") as f:
-        f.write(json.dumps(obj, ensure_ascii=False) + "\n")
+    with Lock():
+        with path.open("a", encoding="utf-8") as f:
+            f.write(json.dumps(obj, ensure_ascii=False) + "\n")
 
 
 def read_jsonl(path):
@@ -285,7 +313,7 @@ def ensure_venv(repo, src: pathlib.Path):
     if vd.exists():
         shutil.rmtree(vd, ignore_errors=True)
     subprocess.run([sys.executable, "-m", "venv", str(vd)], check=True)
-    py, notes = mined.venv_python(repo), []
+    py, notes, t0 = mined.venv_python(repo), [], time.time()
     _pip(py, "-U", "pip")
     groups = {"test", "tests", "testing", "dev", "develop", "development"}
     extras, extra_reqs = [], []
@@ -311,9 +339,9 @@ def ensure_venv(repo, src: pathlib.Path):
             extra_reqs += _names(cfg.get("tool", {}).get("hatch", {}).get("envs", {}).get(env_name, {})
                                  .get("dependencies"))
     target = f"{src}[{','.join(extras)}]" if extras else str(src)
-    ok, out = _pip(py, target, cwd=src)
+    ok, out = _pip(py, target, cwd=src, timeout=900)
     if not ok and extras:
-        ok, out = _pip(py, str(src), cwd=src)
+        ok, out = _pip(py, str(src), cwd=src, timeout=900)
     notes.append(f"install {target}: {ok}")
     name = cfg.get("project", {}).get("name") if pp.exists() else None
     if not ok and name:  # e.g. C extensions that need a compiler: take the released wheel for its dependencies;
@@ -328,20 +356,27 @@ def ensure_venv(repo, src: pathlib.Path):
                           "dev-requirements*.txt", "requirements/test*.txt", "requirements/dev*.txt",
                           "requirements/tests*.txt", "tests/requirements*.txt", "requirements/testing*.txt")
             for p in sorted(src.glob(pat))]
+    left = lambda: VENV_BUDGET_S - (time.time() - t0)  # noqa: E731
     for r in reqs:
-        ok, _ = _pip(py, "-r", str(r), cwd=src, timeout=900)
+        if left() < 60:
+            notes.append(f"-r {r.relative_to(src)}: skipped (time budget)")
+            continue
+        ok, _ = _pip(py, "-r", str(r), cwd=src, timeout=max(60, int(left())))
         notes.append(f"-r {r.relative_to(src)}: {ok}")
     extra_reqs = [r for r in dict.fromkeys(extra_reqs) if not r.startswith(("-e", "."))]
-    if extra_reqs:
-        ok, _ = _pip(py, *extra_reqs, cwd=src, timeout=900)
+    if extra_reqs and left() >= 60:
+        ok, _ = _pip(py, *extra_reqs, cwd=src, timeout=max(60, int(left())))
         if not ok:
             for r in extra_reqs:
-                _pip(py, r, cwd=src, timeout=300)
+                if left() < 30:
+                    break
+                _pip(py, r, cwd=src, timeout=max(30, min(180, int(left()))))
         notes.append(f"dev deps {len(extra_reqs)}: {ok}")
     ok, out = _pip(py, "pytest")
     notes.append(f"pytest: {ok}")
     vd.with_suffix(".log").write_text("\n".join(notes), encoding="utf-8")
     ok_mark.write_text("\n".join(notes))
+    mined.save_fingerprint(repo)
     return True
 
 
@@ -452,10 +487,30 @@ def write_overlay(dst, src_root, rels, deletes):
 
 
 def next_id(role, repo, pr):
+    """Reserve the next task id (creates its directory) under the cross-process lock."""
     prefix = PREFIX[role]
-    n = 1 + sum(1 for b in read_jsonl(BUILDS) if b["role"] == role and b.get("task_id"))
     short = re.sub(r"[^a-z0-9]", "", repo.split("/")[1].lower())[:12]
-    return f"{prefix}-m{n:02d}-{short}-{pr}"
+    with Lock():
+        used = [int(m.group(1)) for root in (TASKS, STAGING) for d in (root / role).glob(f"{prefix}-m*")
+                if (m := re.match(rf"{prefix}-m(\d+)-", d.name))]
+        tid = f"{prefix}-m{max(used, default=0) + 1:02d}-{short}-{pr}"
+        (STAGING / role / tid).mkdir(parents=True)
+    return tid
+
+
+def api_prefilter(repo, L, F):
+    """Deviation 6c: cheap check from GitHub's compare API before any download. The change after the review must
+    touch a non-test source file (the Deviation 6 'substantive' rule) and a test file (no rv_ test otherwise)."""
+    cp = subprocess.run(["gh", "api", f"repos/{repo}/compare/{L}...{F}", "--jq", "[.files[].filename]"],
+                        capture_output=True, text=True, encoding="utf-8", timeout=120)
+    if cp.returncode:
+        return None  # unknown: let the full build decide
+    files = json.loads(cp.stdout or "[]")
+    if not any(f.endswith(".py") and not mined.is_test_path(f) and not is_test_support(f) for f in files):
+        return "post-review change touches no non-test source (not substantive) [api]"
+    if not any(mined.is_test_path(f) or is_test_support(f) for f in files):
+        return "post-review change touches no test file [api prefilter]"
+    return None
 
 
 class Reject(Exception):
@@ -469,6 +524,9 @@ def build(c):
     bd = mined.CACHE / "build" / f"{mined.slug(repo)}_{c['pr']}"
     shutil.rmtree(bd, ignore_errors=True)
     mined.check_disk()
+    pre = api_prefilter(repo, L, F)
+    if pre:
+        raise Reject(pre)
     try:
         mined.fetch(repo, P, L, F)
     except subprocess.CalledProcessError as e:
@@ -533,9 +591,8 @@ def build(c):
     docs = any(is_docs(r) for r in changed_PF)
 
     tid = next_id(role, repo, c["pr"])
-    td = TASKS / role / tid
-    if td.exists():
-        shutil.rmtree(td)
+    td = STAGING / role / tid
+    c["_task_dir"] = td  # removed by the worker if anything below fails
     w = round(4 / len(rv), 4)
     criteria = [
         {"id": "core_tests", "weight": 2, "blocker": True,
@@ -568,7 +625,7 @@ def build(c):
                      "adversarial": {"max": 0.25}},
         "mining": stats,
     }
-    (td / "hidden" / "tests").mkdir(parents=True)
+    (td / "hidden" / "tests").mkdir(parents=True, exist_ok=True)
     overlay_files(dF, td / "hidden" / "tests", hidden_files)
     (td / "hidden" / "grade.py").write_text("import minedgrade\n\nminedgrade.main(__file__)\n", encoding="utf-8")
     (td / "hidden" / "grade.json").write_text(json.dumps(
@@ -608,11 +665,20 @@ def build(c):
     if not ok:
         shutil.rmtree(td)
         raise Reject(f"controls failed: {json.dumps(ctrl)[:600]}")
+    (TASKS / role).mkdir(parents=True, exist_ok=True)
+    shutil.move(str(td), str(TASKS / role / tid))  # only control-passing tasks ever appear in bench/tasks
     return tid, stats, ctrl
 
 
-def candidates(role):
-    rows = [r for r in read_jsonl(PRS) if r["role"] == role and r["decision"] == "ok"]
+def shard_of(repo, nshards):
+    return zlib.crc32(repo.encode()) % nshards
+
+
+def candidates(role, shard=0, nshards=1):
+    """Round-robin across repos, most recent first. A repo belongs to exactly one shard, so each worker builds
+    its own repos' virtualenvs and the per-repo cap stays exact."""
+    rows = [r for r in read_jsonl(PRS) if r["role"] == role and r["decision"] == "ok"
+            and r["merged_at"] >= MERGED_SINCE and shard_of(r["repo"], nshards) == shard]
     by_repo = collections.defaultdict(list)
     for r in sorted(rows, key=lambda r: r["merged_at"], reverse=True):
         by_repo[r["repo"]].append(r)
@@ -625,14 +691,18 @@ def candidates(role):
     return order
 
 
-def cmd_build(role, target):
+def n_built(role):
+    return sum(1 for b in read_jsonl(BUILDS) if b["role"] == role and b.get("task_id"))
+
+
+def cmd_build(role, target, shard=0, nshards=1):
     done = read_jsonl(BUILDS)
     tried = {(b["repo"], b["pr"]) for b in done}
     built = [b for b in done if b["role"] == role and b.get("task_id")]
     per_repo = collections.Counter(b["repo"] for b in built)
     bad_repos = {r for r in REPOS[role] if mined.venv_dir(r).with_suffix(".failed").exists()}
-    for c in candidates(role):
-        if len(built) >= target:
+    for c in candidates(role, shard, nshards):
+        if n_built(role) >= target:  # shared across the role's workers
             break
         if (c["repo"], c["pr"]) in tried or c["repo"] in bad_repos or per_repo[c["repo"]] >= PER_REPO_CAP:
             continue
@@ -658,8 +728,10 @@ def cmd_build(role, target):
             row.update(decision="error", reason=f"{type(e).__name__}: {str(e)[:600]}")
         finally:
             shutil.rmtree(mined.CACHE / "build" / f"{mined.slug(c['repo'])}_{c['pr']}", ignore_errors=True)
+            if row.get("decision") != "built" and c.get("_task_dir"):
+                shutil.rmtree(c["_task_dir"], ignore_errors=True)
         log(BUILDS, row)
-        print(f"[{len(built)}/{target}] {c['repo']}#{c['pr']}: {row.get('task_id') or row['decision']} "
+        print(f"[{n_built(role)}/{target}] s{shard} {c['repo']}#{c['pr']}: {row.get('task_id') or row['decision']} "
               f"{row.get('reason', '')[:160]}", flush=True)
     print(f"{role}: {len(built)} built")
     return 0
@@ -685,14 +757,20 @@ def main(argv=None):
     b = sub.add_parser("build")
     b.add_argument("--role", required=True, choices=list(REPOS))
     b.add_argument("--target", type=int, default=30)
+    b.add_argument("--shard", default="0/1", help="i/N: this worker builds the repos with crc32(repo) %% N == i")
+    s.add_argument("--skip-searched", action="store_true", help="skip repos that already have rows")
     sub.add_parser("summary")
     a = ap.parse_args(argv)
     if a.cmd == "search":
         repos = a.repos.split(",") if a.repos else [r for role, rs in REPOS.items() if not a.role or role == a.role
                                                     for r in rs]
+        if a.skip_searched:
+            have = {r["repo"] for r in read_jsonl(PRS)}
+            repos = [r for r in repos if r not in have]
         search(repos)
     elif a.cmd == "build":
-        return cmd_build(a.role, a.target)
+        i, n = map(int, a.shard.split("/"))
+        return cmd_build(a.role, a.target, i, n)
     else:
         cmd_summary()
     return 0
