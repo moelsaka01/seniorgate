@@ -139,3 +139,25 @@ Each entry is in time order (UTC). Times are approximate, except agent-run start
   2. **Single-run noise.** Several kept candidates missed exactly one minor criterion. A fresh A run may well clear them, so headroom after the freeze could shrink back towards the ceiling.
   3. **Replacement cost.** At the observed ~1-in-3 keep rate, filling 32 slots needs about 100 more candidates: roughly 2–3 more 5-hour windows of authoring.
 - **Plan usage at the stop:** 5-hour window ≈ 55%, weekly ≈ 8%. Context in this session ≈ 85%.
+
+## 2026-11-26 — Haiku screening under Deviation 5 (Claude Opus 5.5, high)
+
+- **Deviation 5 and `screen.py` committed** (`c0d29f6`) before any Haiku screening run. The Sonnet screening file was deleted.
+- **Haiku 5.5 screening:** all 60 test tasks × 2 runs = 120 runs, 0 failed calls. Two runs had permission denials (be-t16 r1, do-t14 r1); no run hit the turn limit.
+- **Selection** (`python -m seniorbench.screen`; ids only, no scores):
+
+  | Outcome | Count | Ids |
+  |---|---|---|
+  | Keep | 3 | be-t14-slow-login-lookup, do-t03-disk-full-alerting, do-t20-pr-eks-null-role |
+  | Floor | 2 | be-t04-forged-webhooks, de-t16-gdpr-erasure |
+  | Drop (balance cap) | 2 | do-t17-pr-airflow-strategy-merge, do-t18-pr-airflow-squote |
+  | Drop | 53 | 48 had mean ≥ 0.85 with < 2 senior criteria missed; 5 had mean < 0.85 but < 2 senior criteria missed |
+
+- **Behaviour mix of kept tasks** (deciding miss):
+  - backend: risk communication 1;
+  - data engineer: none;
+  - DevOps: observability & alerting 1, review finding 1.
+- **Stopped, not frozen.**
+  - Rule 4 (replace until 20 per role) can't converge: with a ~5% keep rate it would need on the order of 1,000 candidates.
+  - **Finding:** on small, single-concern fixtures with a clear ticket, Haiku 5.5 already does what the senior criteria check, so neither model leaves headroom. The difficulty has to come from realistic scale and ambiguity (larger multi-file codebases, under-specified tickets, competing concerns), not from more criteria on small fixtures. That is a redesign decision for the user.
+- **Plan usage at the stop:** 5-hour window 69%, weekly 10%.
