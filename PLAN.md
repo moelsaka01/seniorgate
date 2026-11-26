@@ -157,6 +157,17 @@ At that pace the 30 roles take ~25–30 weeks. If a wave's roles fail the gate, 
 - Mined tasks swing to the other extreme. The `core_tests` blocker demands the merged PR's exact behaviour, so most of them are beyond the model, which leaves no room for a skill to help.
 - The gap is somewhere between the two, and the rule that decides where is how strict the basic-ask blocker is. Changing it needs a new dated deviation, committed before any further screening.
 
+**Phase 1 closed (2026-11-27, PREREG Deviation 7).**
+- Screening-based selection is dropped.
+- The test split is the 60 hand-written and real-PR tasks plus the 3 mined tasks that weren't floor: 63 tasks, 21 per role. It is frozen (lock sha256 `925e4aff…`).
+- The primary metric is the senior-criteria pass rate. Every criterion is tagged senior or functional, and functional means it's a blocker.
+- Goals on Haiku 5.5, measured on the task-mean senior rate:
+  - C > A, with the paired 95% CI excluding 0;
+  - C ≥ B;
+  - C > D.
+- The effect size and the Sonnet 5.5 result are reported whatever they show.
+- Because the tasks are not selected for headroom, the senior rate may sit near its ceiling on condition A. That risk is accepted and reported.
+
 ## 7. Top risks (updated)
 
 | Risk | Mitigation |

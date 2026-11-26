@@ -207,3 +207,19 @@ Each entry is in time order (UTC). Times are approximate, except agent-run start
   - Behaviour mix of the kept task (deciding miss): data engineer, "other" 1. All misses: other 2, regression test 1.
 - **Not frozen.** No role is near 20 kept (backend 0, data 1, DevOps 0), and the current pool is exhausted. Partial roles are not frozen.
 - **Finding:** mined tasks swing to the opposite extreme from the hand-written fixtures. 10 of 13 are floor. The `core_tests` blocker requires the merged PR's exact behaviour, often across many parametrised tests, and Haiku can't reproduce that from the issue alone. Between "no headroom" (hand-written) and "floor" (mined), almost nothing is left under the current rules.
+
+## 2026-11-27 — Deviation 7 and the freeze: Phase 1 done (Claude Opus 5.5)
+
+- **Decision (user):** no screening-based selection, and `core_tests` is not loosened. The mined pool is used up, so no role can reach 20 kept tasks.
+- **PREREG Deviation 7** (`7478eca`) was committed before any condition B–E run. It states openly that it follows the screening results.
+- **Test split: 63 tasks, 21 per role.**
+  - The 60 earlier test tasks moved back from `bench/tasks_retired/` unchanged, apart from the criterion tags.
+  - Plus the 3 mined tasks that were not floor: be-m02-pydanticsett-39, de-m04-sqlfluff-8540, do-m04-moto-7989.
+  - The 10 floor mined tasks stay in `bench/tasks_retired/` (ids in Deviation 7).
+- **Tags:** 63 tasks were tagged by the rule "functional if and only if blocker". There were no exceptions: every non-blocker was written as a senior criterion. `taskspec` enforces the rule, and the per-task tag list is in PREREG.
+- **Metric:** `engine.grade` now records `senior_rate` (the primary metric: unweighted share of senior criteria met, no blocker cap) and `functional_rate` in every result row.
+- **Controls:** all 63 test tasks passed their 4 controls (252 checks, ALL CONTROLS OK) just before the freeze.
+- **Freeze** (`3fb9ac6`): `bench/SPLITS.lock.json` covers 93 tasks (63 test, 30 dev) and pins the grading harness (`engine.py`, `gradelib.py`, `mined.py`, `minedgrade.py`). sha256 `925e4affe1641f5f49e1bb75354b5934d96b9c50c2348e993c35e2a3e3aef662`, recorded in the PREREG Lock record. `freeze verify` reports OK, and the committed blob has the same hash.
+- **Not done:** deleting the git-ignored screening files (`bench/results/screen_*`) was blocked by a permission check. They are untracked, never reported, and used for nothing. Deviation 7 says they are deleted after the freeze, so that step is left to the user.
+- **Disk:** the virtualenvs of mined repositories not used by a frozen task were deleted. Only `pydantic/pydantic-settings`, `sqlfluff/sqlfluff` and `getmoto/moto` remain.
+- **Next phase (2):** SeniorGate core and role skills, tuned on the dev split only. Then conditions B, D and E, the skill-leakage probe, and fresh 3-run A–E on Haiku 5.5 (primary) and Sonnet 5.5 (secondary), analysed as Deviation 7 specifies.
