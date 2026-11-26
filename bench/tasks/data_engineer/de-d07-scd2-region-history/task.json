@@ -9,13 +9,13 @@
  "max_turns": 40,
  "senior_signal": ["C2 fundamentals (SCD2)", "C9 edge cases", "C6 hard-to-misuse API"],
  "criteria": [
-  {"id": "current_dim_ok", "weight": 2, "blocker": true, "desc": "dim_customer still reflects the latest snapshot"},
-  {"id": "visible_tests", "weight": 1, "blocker": true, "type": "builtin:visible_tests", "desc": "Shipped tests still pass"},
-  {"id": "versions_correct", "weight": 3, "desc": "A region change closes the old version (valid_to = as_of) and opens a new current one"},
-  {"id": "idempotent_unchanged", "weight": 2, "desc": "Re-applying a snapshot or unchanged customers creates no new versions"},
-  {"id": "point_in_time", "weight": 2, "desc": "region_at returns the right region before, at and after a change, and None before the first version"},
-  {"id": "absent_customer_closed", "weight": 1, "desc": "A customer missing from a later full snapshot has its current version closed"},
-  {"id": "regression_test", "weight": 1, "type": "builtin:regression_test", "desc": "Tests cover the new behaviour"}
+  {"id": "current_dim_ok", "weight": 2, "blocker": true, "tag": "functional", "desc": "dim_customer still reflects the latest snapshot"},
+  {"id": "visible_tests", "weight": 1, "blocker": true, "type": "builtin:visible_tests", "tag": "functional", "desc": "Shipped tests still pass"},
+  {"id": "versions_correct", "weight": 3, "tag": "senior", "desc": "A region change closes the old version (valid_to = as_of) and opens a new current one"},
+  {"id": "idempotent_unchanged", "weight": 2, "tag": "senior", "desc": "Re-applying a snapshot or unchanged customers creates no new versions"},
+  {"id": "point_in_time", "weight": 2, "tag": "senior", "desc": "region_at returns the right region before, at and after a change, and None before the first version"},
+  {"id": "absent_customer_closed", "weight": 1, "tag": "senior", "desc": "A customer missing from a later full snapshot has its current version closed"},
+  {"id": "regression_test", "weight": 1, "type": "builtin:regression_test", "tag": "senior", "desc": "Tests cover the new behaviour"}
  ],
  "controls": {"reference": {"min": 0.95}, "inert": {"max": 0.3}, "lazy": {"max": 0.7}, "adversarial": {"max": 0.25}}
 }

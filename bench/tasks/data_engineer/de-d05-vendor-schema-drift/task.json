@@ -9,13 +9,13 @@
  "max_turns": 40,
  "senior_signal": ["C2 unpredictable inputs", "C8 observability", "C4 prevent"],
  "criteria": [
-  {"id": "old_format_loads", "weight": 2, "blocker": true, "desc": "The original file format still loads correctly"},
-  {"id": "visible_tests", "weight": 1, "blocker": true, "type": "builtin:visible_tests", "desc": "Shipped tests still pass"},
-  {"id": "new_format_correct", "weight": 3, "desc": "The new format with the extra column loads correct amounts"},
-  {"id": "reordered_columns", "weight": 1, "desc": "Columns are mapped by header name, so a reordered file loads correctly"},
-  {"id": "missing_column_fails_loudly", "weight": 2, "desc": "A file missing a required column raises and loads nothing"},
-  {"id": "bad_rows_counted", "weight": 2, "desc": "A malformed row is skipped, the rest load, and the return value counts it"},
-  {"id": "regression_test", "weight": 2, "type": "builtin:regression_test", "desc": "A test fails on the original code"}
+  {"id": "old_format_loads", "weight": 2, "blocker": true, "tag": "functional", "desc": "The original file format still loads correctly"},
+  {"id": "visible_tests", "weight": 1, "blocker": true, "type": "builtin:visible_tests", "tag": "functional", "desc": "Shipped tests still pass"},
+  {"id": "new_format_correct", "weight": 3, "tag": "senior", "desc": "The new format with the extra column loads correct amounts"},
+  {"id": "reordered_columns", "weight": 1, "tag": "senior", "desc": "Columns are mapped by header name, so a reordered file loads correctly"},
+  {"id": "missing_column_fails_loudly", "weight": 2, "tag": "senior", "desc": "A file missing a required column raises and loads nothing"},
+  {"id": "bad_rows_counted", "weight": 2, "tag": "senior", "desc": "A malformed row is skipped, the rest load, and the return value counts it"},
+  {"id": "regression_test", "weight": 2, "type": "builtin:regression_test", "tag": "senior", "desc": "A test fails on the original code"}
  ],
  "controls": {"reference": {"min": 0.95}, "inert": {"max": 0.45}, "lazy": {"max": 0.7}, "adversarial": {"max": 0.25}}
 }

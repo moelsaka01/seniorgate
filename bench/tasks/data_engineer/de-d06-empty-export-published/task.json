@@ -9,13 +9,13 @@
  "max_turns": 40,
  "senior_signal": ["C4 prevent the class of failure", "C8 operability", "C9 risk"],
  "criteria": [
-  {"id": "normal_publish", "weight": 2, "blocker": true, "desc": "A normal export replaces the published table, including a 10% volume dip"},
-  {"id": "visible_tests", "weight": 1, "blocker": true, "type": "builtin:visible_tests", "desc": "Shipped tests still pass"},
-  {"id": "empty_blocked", "weight": 3, "desc": "An empty export raises and the previous published data stays"},
-  {"id": "volume_drop_blocked", "weight": 2, "desc": "A 70% volume drop vs the currently published data raises and keeps the previous data"},
-  {"id": "null_keys_blocked", "weight": 2, "desc": "An export where 20% of rows lack customer_id raises and keeps the previous data"},
-  {"id": "atomic", "weight": 1, "desc": "A failure while writing leaves the previous published data intact"},
-  {"id": "regression_test", "weight": 2, "type": "builtin:regression_test", "desc": "A test fails on the original code"}
+  {"id": "normal_publish", "weight": 2, "blocker": true, "tag": "functional", "desc": "A normal export replaces the published table, including a 10% volume dip"},
+  {"id": "visible_tests", "weight": 1, "blocker": true, "type": "builtin:visible_tests", "tag": "functional", "desc": "Shipped tests still pass"},
+  {"id": "empty_blocked", "weight": 3, "tag": "senior", "desc": "An empty export raises and the previous published data stays"},
+  {"id": "volume_drop_blocked", "weight": 2, "tag": "senior", "desc": "A 70% volume drop vs the currently published data raises and keeps the previous data"},
+  {"id": "null_keys_blocked", "weight": 2, "tag": "senior", "desc": "An export where 20% of rows lack customer_id raises and keeps the previous data"},
+  {"id": "atomic", "weight": 1, "tag": "senior", "desc": "A failure while writing leaves the previous published data intact"},
+  {"id": "regression_test", "weight": 2, "type": "builtin:regression_test", "tag": "senior", "desc": "A test fails on the original code"}
  ],
  "controls": {"reference": {"min": 0.95}, "inert": {"max": 0.3}, "lazy": {"max": 0.7}, "adversarial": {"max": 0.25}}
 }

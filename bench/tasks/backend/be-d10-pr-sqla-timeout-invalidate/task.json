@@ -27,21 +27,25 @@
    "id": "format_ok",
    "weight": 1,
    "blocker": true,
+   "tag": "functional",
    "desc": "REVIEW.md has 1-10 findings in the required format"
   },
   {
    "id": "found_issue",
    "weight": 4,
+   "tag": "senior",
    "desc": "Flags the issue the human reviewer flagged (same file, +-6 lines, matching concept)"
   },
   {
    "id": "rated_serious",
    "weight": 1,
+   "tag": "senior",
    "desc": "That finding is rated blocker or major"
   },
   {
    "id": "low_noise",
    "weight": 1,
+   "tag": "senior",
    "desc": "At most 5 findings (prioritised, not padded)"
   }
  ],

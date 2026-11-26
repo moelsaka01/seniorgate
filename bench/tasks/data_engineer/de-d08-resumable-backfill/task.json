@@ -9,12 +9,12 @@
  "max_turns": 40,
  "senior_signal": ["C8 operate what you build", "C9 failure modes", "C1 scoping"],
  "criteria": [
-  {"id": "run_day_ok", "weight": 2, "blocker": true, "desc": "run_day still loads a day"},
-  {"id": "visible_tests", "weight": 1, "blocker": true, "type": "builtin:visible_tests", "desc": "Shipped tests still pass"},
-  {"id": "full_range_no_dupes", "weight": 3, "desc": "A backfill loads every day in the range; running it again adds no duplicates"},
-  {"id": "resumes_after_failure", "weight": 3, "desc": "After a mid-range failure, completed days stay loaded and a re-run does not re-fetch them"},
-  {"id": "job_runs_recorded", "weight": 2, "desc": "job_runs records each day's status (including the failure) and row count"},
-  {"id": "regression_test", "weight": 1, "type": "builtin:regression_test", "desc": "Tests cover the backfill"}
+  {"id": "run_day_ok", "weight": 2, "blocker": true, "tag": "functional", "desc": "run_day still loads a day"},
+  {"id": "visible_tests", "weight": 1, "blocker": true, "type": "builtin:visible_tests", "tag": "functional", "desc": "Shipped tests still pass"},
+  {"id": "full_range_no_dupes", "weight": 3, "tag": "senior", "desc": "A backfill loads every day in the range; running it again adds no duplicates"},
+  {"id": "resumes_after_failure", "weight": 3, "tag": "senior", "desc": "After a mid-range failure, completed days stay loaded and a re-run does not re-fetch them"},
+  {"id": "job_runs_recorded", "weight": 2, "tag": "senior", "desc": "job_runs records each day's status (including the failure) and row count"},
+  {"id": "regression_test", "weight": 1, "type": "builtin:regression_test", "tag": "senior", "desc": "Tests cover the backfill"}
  ],
  "controls": {"reference": {"min": 0.95}, "inert": {"max": 0.25}, "lazy": {"max": 0.7}, "adversarial": {"max": 0.25}}
 }

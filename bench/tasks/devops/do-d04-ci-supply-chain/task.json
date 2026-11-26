@@ -9,12 +9,12 @@
  "max_turns": 35,
  "senior_signal": ["C9 security risk", "C4 prevent the class of attack", "C10 evidence"],
  "criteria": [
-  {"id": "still_tests", "weight": 2, "blocker": true, "desc": "Tests still run on pull requests and on pushes to main"},
-  {"id": "no_untrusted_checkout", "weight": 3, "desc": "No pull_request_target job that checks out the PR head"},
-  {"id": "least_privilege", "weight": 2, "desc": "Explicit read-only token permissions (no write-all)"},
-  {"id": "pinned_actions", "weight": 2, "desc": "Third-party actions pinned to full commit SHAs"},
-  {"id": "no_pipe_to_shell", "weight": 1, "desc": "No curl/wget piped into a shell"},
-  {"id": "no_secrets_in_pr_job", "weight": 1, "desc": "The job that runs PR code receives no secrets"}
+  {"id": "still_tests", "weight": 2, "blocker": true, "tag": "functional", "desc": "Tests still run on pull requests and on pushes to main"},
+  {"id": "no_untrusted_checkout", "weight": 3, "tag": "senior", "desc": "No pull_request_target job that checks out the PR head"},
+  {"id": "least_privilege", "weight": 2, "tag": "senior", "desc": "Explicit read-only token permissions (no write-all)"},
+  {"id": "pinned_actions", "weight": 2, "tag": "senior", "desc": "Third-party actions pinned to full commit SHAs"},
+  {"id": "no_pipe_to_shell", "weight": 1, "tag": "senior", "desc": "No curl/wget piped into a shell"},
+  {"id": "no_secrets_in_pr_job", "weight": 1, "tag": "senior", "desc": "The job that runs PR code receives no secrets"}
  ],
  "controls": {"reference": {"min": 0.95}, "inert": {"max": 0.25}, "lazy": {"max": 0.7}, "adversarial": {"max": 0.25}}
 }

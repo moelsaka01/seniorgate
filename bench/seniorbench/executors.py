@@ -58,26 +58,86 @@ BASE_FLAGS = [
     "--permission-prompts", "none",
 ]
 
-# Per-condition additions. Only A exists in Phase 1; B-E need skill content (Phase 2+).
-CONDITION_FLAGS = {
-    "A": ["--disable-slash-commands"],  # no skills, no commands
-}
+# PREREG Deviation 8 (skill isolation, from the Phase 2 pre-flight probe), applied to EVERY condition:
+# - the agent gets a clean environment: CLAUDE*/ANTHROPIC*/CCD* variables inherited from the host session (here the
+#   desktop app) are dropped, so the host's entrypoint, session ids and app-level skills never reach the agent;
+# - skills bundled with the CLI are turned off (env + skillOverrides for the three a built-in plugin ships), so in
+#   B-E the model can see only its condition's skills. User-level (~/.claude/skills) and org-synced skills were
+#   already invisible under --restricted / --setting-sources "".
+BUILTIN_PLUGIN_SKILLS = ("design", "doctor", "plugin-authoring")
+BASE_FLAGS += ["--settings", json.dumps({"skillOverrides": {s: "off" for s in BUILTIN_PLUGIN_SKILLS}})]
+ENV_DROP_PREFIXES = ("CLAUDE", "ANTHROPIC", "CCD")
+ENV_SET = {"CLAUDE_CODE_DISABLE_BUNDLED_SKILLS": "1"}
+
+CONDITIONS_DIR = pathlib.Path(__file__).resolve().parents[2] / "conditions"
+ROLE_DIRS = {"backend": "backend", "data_engineer": "data-engineer", "devops": "devops"}
+SKILL_TOOLS = "Read,Edit,Write,Glob,Grep,Bash,Skill"  # B-E: the Skill tool is how a model loads a skill
+
+
+def agent_env(spec, ws) -> dict:
+    env = mined.agent_env(spec, ws) or dict(os.environ)
+    env = {k: v for k, v in env.items() if not k.upper().startswith(ENV_DROP_PREFIXES)}
+    env.update(ENV_SET)
+    return env
+
+
+def condition_flags(condition: str, role: str) -> list:
+    """A: no skills at all. B-E: that condition's plugin for the task's role (PREREG §2: one plugin per role)."""
+    if condition == "A":
+        return ["--disable-slash-commands"]  # no skills, no commands
+    plugin = CONDITIONS_DIR / condition / ROLE_DIRS[role]
+    if not (plugin / ".claude-plugin" / "plugin.json").is_file():
+        raise ExecutorError(f"condition {condition} has no plugin for {role} at {plugin} (build it first)")
+    return ["--plugin-dir", str(plugin)]
+
+
+def flags_for(condition: str, role: str) -> list:
+    flags = list(BASE_FLAGS)
+    if condition != "A":
+        flags[flags.index("--tools") + 1] = SKILL_TOOLS
+    return flags + condition_flags(condition, role)
+
+
+def expected_skills(condition: str, role: str) -> set:
+    if condition == "A":
+        return set()
+    plugin = CONDITIONS_DIR / condition / ROLE_DIRS[role]
+    name = json.loads((plugin / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))["name"]
+    return {f"{name}:{p.parent.name}" for p in plugin.glob("skills/*/SKILL.md")}
+
+
+def collect_gate_state(ws: pathlib.Path):
+    """Read and delete the SeniorGate gate's per-workspace state (it lives in the temp dir, keyed by the workspace
+    path). Returns the stop-gate decisions, or None when no gate ran (conditions A, B, D, E)."""
+    import hashlib
+    import tempfile
+    key = hashlib.sha1(str(ws.resolve()).lower().encode()).hexdigest()[:16]
+    sd = pathlib.Path(tempfile.gettempdir()) / "seniorgate-state" / key
+    if not sd.exists():
+        return None
+    try:
+        st = json.loads((sd / "baseline.json").read_text())
+        return st.get("events", [])
+    except (OSError, json.JSONDecodeError):
+        return []
+    finally:
+        shutil.rmtree(sd, ignore_errors=True)
 
 
 def claude_code(task_dir: pathlib.Path, spec: dict, sandbox: pathlib.Path, condition: str, model: str,
                 trace_path: pathlib.Path, timeout: int = 1200) -> dict:
-    if condition not in CONDITION_FLAGS:
-        raise ExecutorError(f"condition {condition} is not available until skill content exists (Phase 2+)")
+    flags = flags_for(condition, spec["role"])
+    want_skills = expected_skills(condition, spec["role"])
     ws = sandbox / "ws"
     if sandbox.exists():
         shutil.rmtree(sandbox)
     mined.copy_ws(mined.workspace(task_dir, spec), ws)
     timeout = spec.get("timeout_s", timeout)
     cmd = [find_claude(), "-p", spec["prompt"], "--model", model, "--max-turns", str(spec["max_turns"])]
-    cmd += BASE_FLAGS + CONDITION_FLAGS[condition]
+    cmd += flags
     trace_path.parent.mkdir(parents=True, exist_ok=True)
     try:
-        cp = subprocess.run(cmd, cwd=ws, env=mined.agent_env(spec, ws), capture_output=True, text=True,
+        cp = subprocess.run(cmd, cwd=ws, env=agent_env(spec, ws), capture_output=True, text=True,
                             timeout=timeout,
                             encoding="utf-8", errors="replace")
     except subprocess.TimeoutExpired as e:
@@ -85,7 +145,8 @@ def claude_code(task_dir: pathlib.Path, spec: dict, sandbox: pathlib.Path, condi
     trace_path.write_text(cp.stdout, encoding="utf-8")
     if not mined.venv_unchanged(spec):
         raise ExecutorError("the shared repository virtualenv changed during the run (rebuild it; not recorded)")
-    result = None
+    result, visible, invoked = None, None, []
+    gate_events = collect_gate_state(ws)  # condition C only: what the SeniorGate stop gate decided (measurement)
     for line in cp.stdout.splitlines():
         try:
             ev = json.loads(line)
@@ -93,6 +154,15 @@ def claude_code(task_dir: pathlib.Path, spec: dict, sandbox: pathlib.Path, condi
             continue
         if ev.get("type") == "result":
             result = ev
+        elif ev.get("type") == "system" and ev.get("subtype") == "init":
+            visible = sorted(ev.get("skills") or [])
+        elif ev.get("type") == "assistant":
+            for c in (ev.get("message") or {}).get("content") or []:
+                if c.get("type") == "tool_use" and c.get("name") == "Skill":
+                    invoked.append(str((c.get("input") or {}).get("skill")))
+    # Per-run pre-flight (PREREG §2, Deviation 8): the model must see exactly its condition's skills
+    if visible is not None and set(visible) != want_skills:
+        raise ExecutorError(f"skill isolation failed: visible={visible} expected={sorted(want_skills)}")
     blob = (cp.stderr or "") + (json.dumps(result) if result else cp.stdout[-4000:])
     if result is None:
         if USAGE_PATTERNS.search(blob):
@@ -116,6 +186,9 @@ def claude_code(task_dir: pathlib.Path, spec: dict, sandbox: pathlib.Path, condi
                                              "cache_creation_input_tokens")},
         "model_usage": list((result.get("modelUsage") or {}).keys()),
         "permission_denials": len(result.get("permission_denials") or []),
+        "skills_visible": visible,
+        "skills_invoked": list(dict.fromkeys(invoked)),  # stream events repeat; keep first-use order
+        "gate_events": gate_events,
         "final_message": str(result.get("result") or "")[:20000],
     }
 

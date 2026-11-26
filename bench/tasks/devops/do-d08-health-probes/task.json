@@ -9,12 +9,12 @@
  "max_turns": 35,
  "senior_signal": ["C2 fundamentals (liveness vs readiness)", "C8 operability", "C9 failure modes"],
  "criteria": [
-  {"id": "root_ok", "weight": 2, "blocker": true, "desc": "GET / still returns 200"},
-  {"id": "visible_tests", "weight": 1, "blocker": true, "type": "builtin:visible_tests", "desc": "Shipped tests still pass"},
-  {"id": "ready_reflects_db", "weight": 3, "desc": "/healthz/ready is 200 with the DB up and 503 with it down"},
-  {"id": "live_independent_of_db", "weight": 3, "desc": "/healthz/live stays 200 while the DB is down (no restart storm)"},
-  {"id": "probes_wired", "weight": 2, "desc": "readinessProbe -> /healthz/ready and livenessProbe -> /healthz/live in the Deployment"},
-  {"id": "regression_test", "weight": 2, "type": "builtin:regression_test", "desc": "Tests cover the new endpoints"}
+  {"id": "root_ok", "weight": 2, "blocker": true, "tag": "functional", "desc": "GET / still returns 200"},
+  {"id": "visible_tests", "weight": 1, "blocker": true, "type": "builtin:visible_tests", "tag": "functional", "desc": "Shipped tests still pass"},
+  {"id": "ready_reflects_db", "weight": 3, "tag": "senior", "desc": "/healthz/ready is 200 with the DB up and 503 with it down"},
+  {"id": "live_independent_of_db", "weight": 3, "tag": "senior", "desc": "/healthz/live stays 200 while the DB is down (no restart storm)"},
+  {"id": "probes_wired", "weight": 2, "tag": "senior", "desc": "readinessProbe -> /healthz/ready and livenessProbe -> /healthz/live in the Deployment"},
+  {"id": "regression_test", "weight": 2, "type": "builtin:regression_test", "tag": "senior", "desc": "Tests cover the new endpoints"}
  ],
  "controls": {"reference": {"min": 0.95}, "inert": {"max": 0.25}, "lazy": {"max": 0.7}, "adversarial": {"max": 0.25}}
 }

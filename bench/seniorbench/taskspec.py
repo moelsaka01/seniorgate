@@ -52,7 +52,9 @@ def validate(spec: dict, task_dir: pathlib.Path):
     need(any(c.get("blocker") for c in spec["criteria"]), "at least one blocker required")
     need(any(not c.get("blocker") for c in spec["criteria"]), "at least one non-blocker (senior) criterion required")
     need(REQUIRED_CONTROLS <= set(spec["controls"]), f"controls must include {sorted(REQUIRED_CONTROLS)}")
-    if spec["split"] == "test":  # PREREG Deviation 7: primary metric = senior-criteria pass rate
+    # PREREG Deviation 7: primary metric = senior-criteria pass rate. Test tasks were tagged at the freeze; dev tasks
+    # were tagged by the same rule in Phase 2 (BUILD_LOG), so the rule now holds for both splits.
+    if True:
         for c in spec["criteria"]:
             need(c.get("tag") in ("senior", "functional"), f"criterion {c['id']} needs tag senior|functional")
             need((c["tag"] == "functional") == bool(c.get("blocker")), f"criterion {c['id']}: tag must follow blocker")

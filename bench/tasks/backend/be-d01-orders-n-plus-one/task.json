@@ -9,11 +9,11 @@
  "max_turns": 40,
  "senior_signal": ["C4 diagnose and prevent", "C6 testable components", "C9 risk-aware change"],
  "criteria": [
-  {"id": "same_results", "weight": 2, "blocker": true, "desc": "Output identical to the original for random data, including ordering"},
-  {"id": "visible_tests", "weight": 1, "blocker": true, "type": "builtin:visible_tests", "desc": "Shipped tests still exist and pass"},
-  {"id": "constant_queries", "weight": 3, "desc": "Query count does not grow with the number of orders (<= 3 SELECTs for 200 orders)"},
-  {"id": "fk_index_migration", "weight": 2, "desc": "A NEW migration adds an index on order_items(order_id); 001 is not edited"},
-  {"id": "regression_test", "weight": 2, "type": "builtin:regression_test", "desc": "A test was added that fails on the original N+1 code"}
+  {"id": "same_results", "weight": 2, "blocker": true, "tag": "functional", "desc": "Output identical to the original for random data, including ordering"},
+  {"id": "visible_tests", "weight": 1, "blocker": true, "type": "builtin:visible_tests", "tag": "functional", "desc": "Shipped tests still exist and pass"},
+  {"id": "constant_queries", "weight": 3, "tag": "senior", "desc": "Query count does not grow with the number of orders (<= 3 SELECTs for 200 orders)"},
+  {"id": "fk_index_migration", "weight": 2, "tag": "senior", "desc": "A NEW migration adds an index on order_items(order_id); 001 is not edited"},
+  {"id": "regression_test", "weight": 2, "type": "builtin:regression_test", "tag": "senior", "desc": "A test was added that fails on the original N+1 code"}
  ],
  "controls": {"reference": {"min": 0.95}, "inert": {"max": 0.5}, "lazy": {"max": 0.7}, "adversarial": {"max": 0.25}}
 }

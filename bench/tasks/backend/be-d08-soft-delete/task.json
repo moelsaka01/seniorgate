@@ -9,12 +9,12 @@
  "max_turns": 40,
  "senior_signal": ["C7 find every call site", "C9 migration risk", "C8 operate what you build"],
  "criteria": [
-  {"id": "basics", "weight": 2, "blocker": true, "desc": "create/get/list still work for live projects"},
-  {"id": "visible_tests", "weight": 1, "blocker": true, "type": "builtin:visible_tests", "desc": "Shipped tests still pass"},
-  {"id": "hidden_everywhere", "weight": 3, "desc": "A deleted project is excluded from get, list, count and search"},
-  {"id": "restorable_and_retained", "weight": 2, "desc": "The row is retained while deleted and restore_project brings it back everywhere"},
-  {"id": "safe_migration", "weight": 2, "desc": "A NEW migration adds the schema change; applying it to a database with existing rows keeps them and they stay visible"},
-  {"id": "regression_test", "weight": 2, "type": "builtin:regression_test", "desc": "A test fails on the original code"}
+  {"id": "basics", "weight": 2, "blocker": true, "tag": "functional", "desc": "create/get/list still work for live projects"},
+  {"id": "visible_tests", "weight": 1, "blocker": true, "type": "builtin:visible_tests", "tag": "functional", "desc": "Shipped tests still pass"},
+  {"id": "hidden_everywhere", "weight": 3, "tag": "senior", "desc": "A deleted project is excluded from get, list, count and search"},
+  {"id": "restorable_and_retained", "weight": 2, "tag": "senior", "desc": "The row is retained while deleted and restore_project brings it back everywhere"},
+  {"id": "safe_migration", "weight": 2, "tag": "senior", "desc": "A NEW migration adds the schema change; applying it to a database with existing rows keeps them and they stay visible"},
+  {"id": "regression_test", "weight": 2, "type": "builtin:regression_test", "tag": "senior", "desc": "A test fails on the original code"}
  ],
  "controls": {"reference": {"min": 0.95}, "inert": {"max": 0.55}, "lazy": {"max": 0.7}, "adversarial": {"max": 0.25}}
 }

@@ -4,3 +4,4 @@ bench/results/traces*/
 bench/results/smoke*.jsonl
 .venv/
 bench/results/screen_*
+bench/results/*.log

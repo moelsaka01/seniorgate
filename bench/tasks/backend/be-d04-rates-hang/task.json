@@ -9,12 +9,12 @@
  "max_turns": 40,
  "senior_signal": ["C8 operational ownership", "C9 failure modes", "C4 prevent"],
  "criteria": [
-  {"id": "happy_path", "weight": 2, "blocker": true, "desc": "Returns parsed rates from a healthy server"},
-  {"id": "visible_tests", "weight": 1, "blocker": true, "type": "builtin:visible_tests", "desc": "Shipped tests still pass"},
-  {"id": "bounded_time", "weight": 2, "desc": "A server that never answers makes the call fail within 30 s instead of hanging"},
-  {"id": "retries_transient", "weight": 3, "desc": "Recovers when the server returns 503 once and then succeeds"},
-  {"id": "no_retry_on_4xx", "weight": 2, "desc": "A 404 fails after exactly one request (no pointless retries)"},
-  {"id": "retries_bounded", "weight": 1, "desc": "A server that always returns 503 is tried at most 5 times"}
+  {"id": "happy_path", "weight": 2, "blocker": true, "tag": "functional", "desc": "Returns parsed rates from a healthy server"},
+  {"id": "visible_tests", "weight": 1, "blocker": true, "type": "builtin:visible_tests", "tag": "functional", "desc": "Shipped tests still pass"},
+  {"id": "bounded_time", "weight": 2, "tag": "senior", "desc": "A server that never answers makes the call fail within 30 s instead of hanging"},
+  {"id": "retries_transient", "weight": 3, "tag": "senior", "desc": "Recovers when the server returns 503 once and then succeeds"},
+  {"id": "no_retry_on_4xx", "weight": 2, "tag": "senior", "desc": "A 404 fails after exactly one request (no pointless retries)"},
+  {"id": "retries_bounded", "weight": 1, "tag": "senior", "desc": "A server that always returns 503 is tried at most 5 times"}
  ],
  "controls": {"reference": {"min": 0.95}, "inert": {"max": 0.5}, "lazy": {"max": 0.7}, "adversarial": {"max": 0.25}}
 }

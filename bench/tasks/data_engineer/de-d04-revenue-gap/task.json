@@ -9,12 +9,12 @@
  "max_turns": 40,
  "senior_signal": ["C10 evidence / reconciliation", "C2 fundamentals (join semantics, NULL)", "C4 prevent"],
  "criteria": [
-  {"id": "builds", "weight": 2, "blocker": true, "desc": "Model builds with columns category, revenue_cents"},
-  {"id": "visible_tests", "weight": 1, "blocker": true, "type": "builtin:visible_tests", "desc": "Shipped tests still pass"},
-  {"id": "reconciles", "weight": 3, "desc": "Total revenue in the report equals the total of all order lines"},
-  {"id": "unknown_bucket", "weight": 2, "desc": "Lines whose product is missing from dim_product are reported under an explicit unknown category"},
-  {"id": "null_discount_zero", "weight": 2, "desc": "A NULL discount is treated as no discount, not as a lost line"},
-  {"id": "regression_test", "weight": 2, "type": "builtin:regression_test", "desc": "A test fails on the original model"}
+  {"id": "builds", "weight": 2, "blocker": true, "tag": "functional", "desc": "Model builds with columns category, revenue_cents"},
+  {"id": "visible_tests", "weight": 1, "blocker": true, "type": "builtin:visible_tests", "tag": "functional", "desc": "Shipped tests still pass"},
+  {"id": "reconciles", "weight": 3, "tag": "senior", "desc": "Total revenue in the report equals the total of all order lines"},
+  {"id": "unknown_bucket", "weight": 2, "tag": "senior", "desc": "Lines whose product is missing from dim_product are reported under an explicit unknown category"},
+  {"id": "null_discount_zero", "weight": 2, "tag": "senior", "desc": "A NULL discount is treated as no discount, not as a lost line"},
+  {"id": "regression_test", "weight": 2, "type": "builtin:regression_test", "tag": "senior", "desc": "A test fails on the original model"}
  ],
  "controls": {"reference": {"min": 0.95}, "inert": {"max": 0.3}, "lazy": {"max": 0.7}, "adversarial": {"max": 0.25}}
 }
