@@ -56,9 +56,8 @@ def frontmatter(text: str) -> dict:
 
 
 def manifest(dst: pathlib.Path, name: str, desc: str):
-    (dst / ".claude-plugin").mkdir(parents=True, exist_ok=True)
-    (dst / ".claude-plugin" / "plugin.json").write_text(
-        json.dumps({"name": name, "version": VERSION, "description": desc}, indent=1) + "\n", encoding="utf-8")
+    write(dst / ".claude-plugin" / "plugin.json",
+          json.dumps({"name": name, "version": VERSION, "description": desc}, indent=1) + "\n")
 
 
 def write(p: pathlib.Path, text: str):
