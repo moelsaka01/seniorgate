@@ -174,6 +174,12 @@ Some senior behaviours can't be checked deterministically: trade-offs stated, as
 
 _To be appended once, when all 60 test tasks exist: date, number of tasks, sha256 of `bench/SPLITS.lock.json`._
 
+- **2026-11-27 (Deviation 7):** frozen with `python -m seniorbench.freeze write`.
+  - Tasks: **93**, of which **63 test** (21 per role: backend, data engineer, DevOps) and 30 dev.
+  - The lock also pins the grading harness: `engine.py`, `gradelib.py`, `mined.py`, `minedgrade.py`.
+  - All 63 test tasks passed their 4 controls (252 checks) in this environment just before the freeze.
+  - `sha256(bench/SPLITS.lock.json)` = `925e4affe1641f5f49e1bb75354b5934d96b9c50c2348e993c35e2a3e3aef662`
+
 ## Deviations
 
 All three were made on 2026-11-24, **before any test-split run and before any SeniorGate skill content existed**. Only dev-split results motivated them.

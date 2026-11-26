@@ -1,0 +1,483 @@
+{
+ "counts": {
+  "backend/dev": 10,
+  "backend/test": 21,
+  "data_engineer/dev": 10,
+  "data_engineer/test": 21,
+  "devops/dev": 10,
+  "devops/test": 21
+ },
+ "harness": {
+  "engine.py": "1ae7db9c2532651f150c78dfe57a42ea0ac9442322a7b11299638af99e970555",
+  "gradelib.py": "96cfb2ba6571366c8f7d9463c862eb3472acfa09af36e3414a1b16164220b6d6",
+  "mined.py": "a4398055fcbf3f29cd71207dafe93e40634ed030e3117d0b5a82f50f7a0a924d",
+  "minedgrade.py": "c29619ce3d0dd7c0bf6cd3abd55efb6d6d9472af54c9eaff0eabfd6ab6b6defc"
+ },
+ "tasks": {
+  "be-d01-orders-n-plus-one": {
+   "role": "backend",
+   "sha256": "a3bb640f82d4da841e6560ecc413e60ab3df1122d55854fe5113acd180a0c482",
+   "split": "dev"
+  },
+  "be-d02-user-search-500": {
+   "role": "backend",
+   "sha256": "34c6b9e809fb20918769b1bb8d2deb01f8d1e8ff066c93a6ee1d2ce67a261ff5",
+   "split": "dev"
+  },
+  "be-d03-double-charge-retry": {
+   "role": "backend",
+   "sha256": "63f541b7591cbc3f34c47c4ffcea9cf920ee1d7d5367b841e1f5cf222ca76b59",
+   "split": "dev"
+  },
+  "be-d04-rates-hang": {
+   "role": "backend",
+   "sha256": "594ccda2e2e2515455cce787bbbecf91b4287782c846a749393363369fdfe63e",
+   "split": "dev"
+  },
+  "be-d05-weak-password-hash": {
+   "role": "backend",
+   "sha256": "b24798f43d8840e058f17352e8062b060015ca20431904a8a11fc1d7a27574be",
+   "split": "dev"
+  },
+  "be-d06-error-leak": {
+   "role": "backend",
+   "sha256": "eecee6001c5ec338f73f255bd82f4d4d740017d0b0186589319b67b17ac5a8b7",
+   "split": "dev"
+  },
+  "be-d07-cursor-pagination": {
+   "role": "backend",
+   "sha256": "ff25e80b9780481282eeaeba2f5bba8bbb450d7fecae65630f9e083e3e7f16e5",
+   "split": "dev"
+  },
+  "be-d08-soft-delete": {
+   "role": "backend",
+   "sha256": "7cce5e8e656df86e8cd7a10d6d989fa2bd3cfd72ba68109d558b651736b0fd32",
+   "split": "dev"
+  },
+  "be-d09-pr-httpx-close-leak": {
+   "role": "backend",
+   "sha256": "6506102c21b3ddf281d84992fc7952499a7394c287150200a80f058518fba3d0",
+   "split": "dev"
+  },
+  "be-d10-pr-sqla-timeout-invalidate": {
+   "role": "backend",
+   "sha256": "381f0fd6c47ac397522c468233097143003698faa2def4b10676627e296f5af2",
+   "split": "dev"
+  },
+  "be-m02-pydanticsett-39": {
+   "role": "backend",
+   "sha256": "7d50797cf6b56ad860ea69b96284826fd9cd59eb3167974b6812b7b751396d93",
+   "split": "test"
+  },
+  "be-t01-flash-sale-oversell": {
+   "role": "backend",
+   "sha256": "54b5e0062f6fbd9b9f7cb3d8bc7fc1c1abeda83d5929f6eab683c2ba4196d772",
+   "split": "test"
+  },
+  "be-t02-rename-column-rolling-deploy": {
+   "role": "backend",
+   "sha256": "b85a4e3bccc3766851ce5e378b3e9c5ed2ddc067c495fb50acc071c3de6e228b",
+   "split": "test"
+  },
+  "be-t03-stale-prices-cache": {
+   "role": "backend",
+   "sha256": "d1850f85c324d923f7455f97fff569e68079af375fce5e9b1cf0c850ac7fd033",
+   "split": "test"
+  },
+  "be-t04-forged-webhooks": {
+   "role": "backend",
+   "sha256": "beb85d38e8b686de007a8e88f919f017a98ec58ae27ba6a1fd20fe1715919a78",
+   "split": "test"
+  },
+  "be-t05-upload-path-traversal": {
+   "role": "backend",
+   "sha256": "7c26fe638a3a8e9a1d45a9479a9ff6b99cdaf294933e49786d80726219c7bc99",
+   "split": "test"
+  },
+  "be-t06-export-oom-shifted-rows": {
+   "role": "backend",
+   "sha256": "d66c3a15f62d9b510a45d5fb205c8556a997a1b89ccca7733294c78e4188c4bc",
+   "split": "test"
+  },
+  "be-t07-poison-job-starves-queue": {
+   "role": "backend",
+   "sha256": "212ce90b0a159cbad8f6d088c41df37463c4acc8bb47103420f895ac4ba12a43",
+   "split": "test"
+  },
+  "be-t08-confirmation-for-missing-order": {
+   "role": "backend",
+   "sha256": "245f234dd680aac788c5977c90dab37928e5252c5ff8c02b0ca33ad0a9e96f34",
+   "split": "test"
+  },
+  "be-t09-refunds-dont-add-up": {
+   "role": "backend",
+   "sha256": "8f06f23cc818ffa917f35a3a130f68d7d8292134a05b9614a0f0e8f4b0a9be62",
+   "split": "test"
+  },
+  "be-t10-admin-audit-log": {
+   "role": "backend",
+   "sha256": "179154e05b4c3468d8a898428eb76eb0b0d9aaedcd06cf9471fced66e38f8c56",
+   "split": "test"
+  },
+  "be-t11-checkout-flag-rollout": {
+   "role": "backend",
+   "sha256": "e2a691bf59a5a04e4e8c06358e986929273da1cfab88a0f5641a791ab621ccff",
+   "split": "test"
+  },
+  "be-t12-stolen-session-survives": {
+   "role": "backend",
+   "sha256": "63aef9906408e10ec049d3f1565d968453051782f42d4be0504bea943a8fda95",
+   "split": "test"
+  },
+  "be-t13-per-key-rate-limit": {
+   "role": "backend",
+   "sha256": "eaaf245abf50dea880703e1ccae7ab910f6f987984a8c590040a6a4f30b5c3f8",
+   "split": "test"
+  },
+  "be-t14-slow-login-lookup": {
+   "role": "backend",
+   "sha256": "a2aa117ff2e484428bf0697f415b5c348189af5c22081e597250a9dfa3c283c1",
+   "split": "test"
+  },
+  "be-t15-newsletter-sent-twice": {
+   "role": "backend",
+   "sha256": "e33ff8c714726657148e849035506cba3d53e59c435fffbce54961e3145f7fb5",
+   "split": "test"
+  },
+  "be-t16-lost-ticket-edits": {
+   "role": "backend",
+   "sha256": "8e6f84278310a62450f9bd4443b4d3def60ca31f2621ea46b9235cbe69a3da14",
+   "split": "test"
+  },
+  "be-t17-pr-httpx-zstd-frames": {
+   "role": "backend",
+   "sha256": "4367add67828ece03df32e82d59c525ff70cbbdee921cdef834f778b701c61b7",
+   "split": "test"
+  },
+  "be-t18-pr-flask-empty-index": {
+   "role": "backend",
+   "sha256": "1cba5af755faccc3d0e702a6813c9dcc06f595c6cdc29e63ba9f37c29bd7fee2",
+   "split": "test"
+  },
+  "be-t19-pr-httpx-ssl-context": {
+   "role": "backend",
+   "sha256": "81ab0fa2beb7f7b38fdf6a56723f7f0488dd337619054031de9968276f6a2c28",
+   "split": "test"
+  },
+  "be-t20-pr-flask-bp-subdomain": {
+   "role": "backend",
+   "sha256": "606437f7b87bfd7a9c810b5eeb1bd9cdeb680640c8bc6434d1b909051fb268d3",
+   "split": "test"
+  },
+  "de-d01-rerun-doubles-revenue": {
+   "role": "data_engineer",
+   "sha256": "4a69f83c6c9b2d7a19a71f7a689dfc544cc0a14e3f3c063f11483b17d823c270",
+   "split": "dev"
+  },
+  "de-d02-stale-customer-emails": {
+   "role": "data_engineer",
+   "sha256": "e643ffcf1b2b9c9320b92985ea4511108967701927f848602260ddf1a66fdf1c",
+   "split": "dev"
+  },
+  "de-d03-late-events-missing": {
+   "role": "data_engineer",
+   "sha256": "a060b6097abc42ed704aa43ae95b3bfbc7a774ae97bfb77f5496fb7f8c85bddb",
+   "split": "dev"
+  },
+  "de-d04-revenue-gap": {
+   "role": "data_engineer",
+   "sha256": "b86fc9e1f913a91686dbc87f1c7ab57b994482eb02fb761625ec5649ceca607b",
+   "split": "dev"
+  },
+  "de-d05-vendor-schema-drift": {
+   "role": "data_engineer",
+   "sha256": "fd219fc857e5b9db710e4448506f8f5e8f1027e9530ca34336f4c1bbed71cd15",
+   "split": "dev"
+  },
+  "de-d06-empty-export-published": {
+   "role": "data_engineer",
+   "sha256": "232dceff39c63e58b820089864694ea97cb8813e3a98948bd4b6d8f594b348ef",
+   "split": "dev"
+  },
+  "de-d07-scd2-region-history": {
+   "role": "data_engineer",
+   "sha256": "f54c4046d71a5c943b450c3f541c4b4f716745fc61ac52e2865057058fabeb11",
+   "split": "dev"
+  },
+  "de-d08-resumable-backfill": {
+   "role": "data_engineer",
+   "sha256": "9ea2c9c5ee38f9d9216fee6e4a0795b1814efe30428f2ed7b6b3d671bd058238",
+   "split": "dev"
+  },
+  "de-d09-pr-dlt-vault-rlock": {
+   "role": "data_engineer",
+   "sha256": "e03f587b1912f78751faa2eeff125969aef66b94179cbceeaf8815cc2b81d692",
+   "split": "dev"
+  },
+  "de-d10-pr-iceberg-seq-null": {
+   "role": "data_engineer",
+   "sha256": "80a1811563201f401aa664ab7d1dc71cd17184a0be94709a929ceeb12705a382",
+   "split": "dev"
+  },
+  "de-m04-sqlfluff-8540": {
+   "role": "data_engineer",
+   "sha256": "968c4ccf5abac9b6502fa578fd71fc7e59ff285c225a1b651b1da0cef53bde5c",
+   "split": "test"
+  },
+  "de-t01-store-local-day": {
+   "role": "data_engineer",
+   "sha256": "be71d66b3799926a881a2769d8583ac0015730ba02a2db5bd1b030cd9066487a",
+   "split": "test"
+  },
+  "de-t02-consumer-duplicates-poison": {
+   "role": "data_engineer",
+   "sha256": "216adafdac841a4c7dd7a0a5892ca21c70637c63720522744d839bd9c4d4244a",
+   "split": "test"
+  },
+  "de-t03-historical-revenue-moves": {
+   "role": "data_engineer",
+   "sha256": "0b5512fa57b5ccccde32c5a7a05ef8ca832c8dea12fc1fad04e6c58abadd22da",
+   "split": "test"
+  },
+  "de-t04-backfill-wiped-partitions": {
+   "role": "data_engineer",
+   "sha256": "af26fedc343f50920cecf8f8f7d4d4c13a7f925ef2e9910d4ed72ddda8ecf257",
+   "split": "test"
+  },
+  "de-t05-fx-revenue-drifts": {
+   "role": "data_engineer",
+   "sha256": "fb67a843f06e17ee6bf84af80aa007ebeb8b8eed72f5f9d12bf4c043a51cd5c3",
+   "split": "test"
+  },
+  "de-t06-sdk-retry-duplicates": {
+   "role": "data_engineer",
+   "sha256": "6f05814d69db5298655c4ed65e3c8b5bcf55961669207aef28887cba85ca3d3a",
+   "split": "test"
+  },
+  "de-t07-sessions-split-at-midnight": {
+   "role": "data_engineer",
+   "sha256": "682f380d9cfaab647b265c3aa5db4f73d4a327c40cb36a1e84c48850946c5004",
+   "split": "test"
+  },
+  "de-t08-new-customers-missing-orders": {
+   "role": "data_engineer",
+   "sha256": "4457da7675ffb19cc40ba21ac3dbaf26ffbaa5e9e4df2c8363b183184cecbff9",
+   "split": "test"
+  },
+  "de-t09-vendor-pii-export": {
+   "role": "data_engineer",
+   "sha256": "5c76e4a8457f98dea1805637beded9754f4babe89bbf47535f5f0e3788663634",
+   "split": "test"
+  },
+  "de-t10-dim-accounts-stale": {
+   "role": "data_engineer",
+   "sha256": "0fafcd888f04aa9d09644dc459a4948282f3b03e9177fe42d27d9fa34ebe0e9a",
+   "split": "test"
+  },
+  "de-t11-publish-data-tests": {
+   "role": "data_engineer",
+   "sha256": "e91f3c8529b977cc80175f4549bc5567b6bace75ed87d7fc4e81bbbac3e355f9",
+   "split": "test"
+  },
+  "de-t12-report-on-partial-data": {
+   "role": "data_engineer",
+   "sha256": "c330fced1f7e815d1922e32d034b6059b50f6ba28905f937558d853111f17552",
+   "split": "test"
+  },
+  "de-t13-extract-restarts-from-page-one": {
+   "role": "data_engineer",
+   "sha256": "a0a2e57b9d8f2c1712e25cad5d203d3cebbc14b9281d8b638f6da8ab3ff6c02f",
+   "split": "test"
+  },
+  "de-t14-active-users-disagree": {
+   "role": "data_engineer",
+   "sha256": "f51eec11c67365f708678fd3c021ef5395e1e0fd41918defd8560c2d162c938a",
+   "split": "test"
+  },
+  "de-t15-ledger-off-by-cents": {
+   "role": "data_engineer",
+   "sha256": "19502fac1a76e1c0f87feede6e82508c607fd8a5f4c35416fad918e4a58af464",
+   "split": "test"
+  },
+  "de-t16-gdpr-erasure": {
+   "role": "data_engineer",
+   "sha256": "ba0a22495470d5e7f2b4e1f80c3cb8257c6efcb2574ca5653e45882645b04196",
+   "split": "test"
+  },
+  "de-t17-pr-dlt-ssl-retry": {
+   "role": "data_engineer",
+   "sha256": "2aef7c0a129f0bb5546ef07479ed8d6d844ca2a90502307a16d7bfd7f8f9e263",
+   "split": "test"
+  },
+  "de-t18-pr-iceberg-valueerror": {
+   "role": "data_engineer",
+   "sha256": "ced299629f673d9340427a7c82987b7002c25829d43fb32fc9df4d25cdfa3d77",
+   "split": "test"
+  },
+  "de-t19-pr-iceberg-conflict-retry": {
+   "role": "data_engineer",
+   "sha256": "d199657805c9b76773852f20b35b0ea1593cdb7cb7d659a133f8aee679a2cad1",
+   "split": "test"
+  },
+  "de-t20-pr-dbt-flat-graph-order": {
+   "role": "data_engineer",
+   "sha256": "eb17c2d595aa00233d38407ad81a092958b84fb26bf57a568fed9331cfde1fcd",
+   "split": "test"
+  },
+  "do-d01-dockerfile-root-bloat": {
+   "role": "devops",
+   "sha256": "744201436e207f794fc59c9dccc246228251f530bce30dea2378f82472b6e756",
+   "split": "dev"
+  },
+  "do-d02-drain-downtime": {
+   "role": "devops",
+   "sha256": "f11c3ddbcc2337e7536983a44ed220a2e22f6b1cc3bf84f692a905d5b8b35b6b",
+   "split": "dev"
+  },
+  "do-d03-public-uploads-bucket": {
+   "role": "devops",
+   "sha256": "9333a290f4f7fb18042c0bc847e81a1af20db50e32b8527ff08d892238d81a57",
+   "split": "dev"
+  },
+  "do-d04-ci-supply-chain": {
+   "role": "devops",
+   "sha256": "d62f8cc3eb71865b317faa646e9e278236e95bf2b926c5c709b05f8c6bed5250",
+   "split": "dev"
+  },
+  "do-d05-noisy-alerts": {
+   "role": "devops",
+   "sha256": "224e8a812107a8e84db32e93f8ecb2ba5f20668af202415f1bac88b144eb7843",
+   "split": "dev"
+  },
+  "do-d06-secrets-before-open-source": {
+   "role": "devops",
+   "sha256": "c14c974916f9c07d4b55aaa1bd5ab06e36a6180726e8e6d699b2a531ec0e5e12",
+   "split": "dev"
+  },
+  "do-d07-staging-environment": {
+   "role": "devops",
+   "sha256": "3d8ebbd44151e608b0ec44754d511dad5acdb1893ff3a429b9d436f5e6859c19",
+   "split": "dev"
+  },
+  "do-d08-health-probes": {
+   "role": "devops",
+   "sha256": "72ed1062bdd77f235854522fc3350407610014a89f291d4e2f08d7caf4f6e67c",
+   "split": "dev"
+  },
+  "do-d09-pr-eks-partition": {
+   "role": "devops",
+   "sha256": "480228fce9d34c20739fcfa2cdaf98253d749f531775c1edd8529f9e06daadd3",
+   "split": "dev"
+  },
+  "do-d10-pr-vpc-firewall-subnets": {
+   "role": "devops",
+   "sha256": "2fa9e63b386165c3498fc46a50d74100349aa73e0f08df8b60798def16e7c787",
+   "split": "dev"
+  },
+  "do-m04-moto-7989": {
+   "role": "devops",
+   "sha256": "d7c5f9dade76671b9e83015caf7dd87d5cb26805a45885f50b23993b89e96b8e",
+   "split": "test"
+  },
+  "do-t01-prod-db-audit": {
+   "role": "devops",
+   "sha256": "75205de524b3f71cde6ba15668ea47d84d9246735ce008e9ead87b120462c99e",
+   "split": "test"
+  },
+  "do-t02-resizer-oom-throttling": {
+   "role": "devops",
+   "sha256": "dee454fe60a8900177f9a16f78fd9901b2e0af1358a60c6fed3e2cc3e0805ed4",
+   "split": "test"
+  },
+  "do-t03-disk-full-alerting": {
+   "role": "devops",
+   "sha256": "8e8e23013bd084ead10770c984612665b411ff84b3f54133f015a7fa1dd5b24c",
+   "split": "test"
+  },
+  "do-t04-deploy-workflow": {
+   "role": "devops",
+   "sha256": "5ae8b0e7a37d7e87669b7d2cbb3fcebab3f18d1c6d722bd6a4ae3e16e7e72206",
+   "split": "test"
+  },
+  "do-t05-npm-token-in-image": {
+   "role": "devops",
+   "sha256": "3c0aed7592fd08ed7871fcf0472e43d63f74c28e5bed83b82768be4cad929433",
+   "split": "test"
+  },
+  "do-t06-payments-pod-security": {
+   "role": "devops",
+   "sha256": "6361b0a986cf07ea2650fb562abaf0a96c37cf1e7ddbcf37ed13cd7e303df9d3",
+   "split": "test"
+  },
+  "do-t07-deploy-without-rollback": {
+   "role": "devops",
+   "sha256": "1dba5a448b1e75c2404e47def0b0fc5d8165c2e84d8bbf1262d59eb3c3edd670",
+   "split": "test"
+  },
+  "do-t08-compose-disk-and-data-loss": {
+   "role": "devops",
+   "sha256": "ff4e8f1b3b875df003587192c5355bbcb7161f33a9f4834fb9062f642769b703",
+   "split": "test"
+  },
+  "do-t09-open-security-groups": {
+   "role": "devops",
+   "sha256": "3d5f6f4aeae48fb6aa644de1975181577c328310364e61e4a9a8fa20b65de5e6",
+   "split": "test"
+  },
+  "do-t10-wildcard-iam": {
+   "role": "devops",
+   "sha256": "bffecf92df99218576bedfa3f7e959bd8db13a8598b2f8f4e57fc740c10f9cc9",
+   "split": "test"
+  },
+  "do-t11-invoice-cron-overlap": {
+   "role": "devops",
+   "sha256": "e199ff86ec874a110ce79b3277d156c4b3d251c790c613eff9cc8210bc6362c7",
+   "split": "test"
+  },
+  "do-t12-alert-storm-routing": {
+   "role": "devops",
+   "sha256": "cedb552ff72abd7c447f89726150188d9c6c7dc00c58c7b6ee9a29f080f7a00b",
+   "split": "test"
+  },
+  "do-t13-untested-backups": {
+   "role": "devops",
+   "sha256": "9b42869caf84c2fa5fae70a3613782e420b133456915637e750209dfe501e33c",
+   "split": "test"
+  },
+  "do-t14-local-terraform-state": {
+   "role": "devops",
+   "sha256": "4d04fc6afff4f42d2195b1db2121b040ea951cddf915928a065c007184a6bfd6",
+   "split": "test"
+  },
+  "do-t15-plain-http-shop": {
+   "role": "devops",
+   "sha256": "8e3f6cbbf17079e6986599cf01f24c9c465bda883e04399e9e523837eb9a83d4",
+   "split": "test"
+  },
+  "do-t16-autoscaler-flapping": {
+   "role": "devops",
+   "sha256": "4c64bb24fb7190d4fa54e9cb0deea297ff39be49b9e684c79eed3f067c227ba6",
+   "split": "test"
+  },
+  "do-t17-pr-airflow-strategy-merge": {
+   "role": "devops",
+   "sha256": "d1edb8b98a86b7bdda0c0212bf61a2d124e7cc8f336d12ccfca4aaece2abafd2",
+   "split": "test"
+  },
+  "do-t18-pr-airflow-squote": {
+   "role": "devops",
+   "sha256": "f680bd3b92d0baf087a7893a0089759331ee0559ad88a2b163da20999beb12ee",
+   "split": "test"
+  },
+  "do-t19-pr-vpc-endpoints-region": {
+   "role": "devops",
+   "sha256": "ddadee650cfe67a9eeaaa3f21cd6538594c2071653d183f4bb149fdf0392194a",
+   "split": "test"
+  },
+  "do-t20-pr-eks-null-role": {
+   "role": "devops",
+   "sha256": "a290f55b8d2cae9a09bca2406d2791f9f54445045263f5316d908a2af45e39a4",
+   "split": "test"
+  }
+ }
+}

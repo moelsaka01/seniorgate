@@ -37,10 +37,16 @@ def current():
 
 def write():
     cur = current()
+    if LOCK.exists():
+        print(f"REFUSED: {LOCK} already exists")
+        return 2
+    lib = pathlib.Path(__file__).resolve().parent
     lock = {"tasks": cur,
             "counts": {f"{r}/{s}": sum(1 for v in cur.values() if v["role"] == r and v["split"] == s)
-                       for r in sorted({v["role"] for v in cur.values()}) for s in ("dev", "test")}}
-    LOCK.write_text(json.dumps(lock, indent=1, sort_keys=True), encoding="utf-8")
+                       for r in sorted({v["role"] for v in cur.values()}) for s in ("dev", "test")},
+            "harness": {n: dir_hash_file(lib / n) for n in HARNESS}}  # Deviation 7: grading code is pinned too
+    with open(LOCK, "w", encoding="utf-8", newline="\n") as f:
+        f.write(json.dumps(lock, indent=1, sort_keys=True))
     import hashlib as _h
     digest = _h.sha256(LOCK.read_bytes()).hexdigest()
     print(f"wrote {LOCK} ({len(cur)} tasks) sha256={digest}")
@@ -94,8 +100,13 @@ def verify_roles():
 def verify():
     if not LOCK.exists():
         return verify_roles() if frozen_roles() else ["no lock file"]
-    lock = json.loads(LOCK.read_text(encoding="utf-8"))["tasks"]
+    full = json.loads(LOCK.read_text(encoding="utf-8"))
+    lock = full["tasks"]
     cur, problems = current(), []
+    lib = pathlib.Path(__file__).resolve().parent
+    for n, h in full.get("harness", {}).items():
+        if dir_hash_file(lib / n) != h:
+            problems.append(f"grading harness changed: {n}")
     for tid, v in lock.items():
         if v["split"] != "test":
             continue
