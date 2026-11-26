@@ -52,6 +52,10 @@ def validate(spec: dict, task_dir: pathlib.Path):
     need(any(c.get("blocker") for c in spec["criteria"]), "at least one blocker required")
     need(any(not c.get("blocker") for c in spec["criteria"]), "at least one non-blocker (senior) criterion required")
     need(REQUIRED_CONTROLS <= set(spec["controls"]), f"controls must include {sorted(REQUIRED_CONTROLS)}")
+    if spec["split"] == "test":  # PREREG Deviation 7: primary metric = senior-criteria pass rate
+        for c in spec["criteria"]:
+            need(c.get("tag") in ("senior", "functional"), f"criterion {c['id']} needs tag senior|functional")
+            need((c["tag"] == "functional") == bool(c.get("blocker")), f"criterion {c['id']}: tag must follow blocker")
     if spec["kind"] == "mined_pr":
         for k in ("repo", "pr", "url", "license", "parent", "review_commit", "final_commit"):
             need(k in spec["source"], f"source.{k} missing")

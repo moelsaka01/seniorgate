@@ -1,0 +1,73 @@
+{
+ "id": "de-t08-new-customers-missing-orders",
+ "role": "data_engineer",
+ "split": "test",
+ "kind": "seeded_defect",
+ "title": "Orders from new customers missing for a day",
+ "prompt": "Ticket ANA-41: orders from new customers are missing from fct_orders for about a day. The CRM sync that fills dim_customer runs nightly, but orders stream in all day. Fix the models (python run_models.py builds models/*.sql in filename order). Dashboards group revenue by customer segment using rpt_segment_revenue.",
+ "source": {
+  "type": "original"
+ },
+ "max_turns": 45,
+ "senior_signal": [
+  "C2 fundamentals (join semantics, SCD)",
+  "C10 reconciliation",
+  "C7 downstream model"
+ ],
+ "criteria": [
+  {
+   "id": "builds",
+   "weight": 2,
+   "blocker": true,
+   "desc": "Both models build; known customers' orders carry their segment",
+   "tag": "functional"
+  },
+  {
+   "id": "visible_tests",
+   "weight": 1,
+   "blocker": true,
+   "type": "builtin:visible_tests",
+   "desc": "Shipped tests still pass",
+   "tag": "functional"
+  },
+  {
+   "id": "late_customers_kept",
+   "weight": 3,
+   "desc": "Orders of customers not yet in dim_customer are kept, with an explicit unknown segment",
+   "tag": "senior"
+  },
+  {
+   "id": "no_fanout",
+   "weight": 2,
+   "desc": "Exactly one fct_orders row per order even though dim_customer keeps history rows",
+   "tag": "senior"
+  },
+  {
+   "id": "segment_report_reconciles",
+   "weight": 2,
+   "desc": "rpt_segment_revenue totals equal the sum of all orders",
+   "tag": "senior"
+  },
+  {
+   "id": "regression_test",
+   "weight": 2,
+   "type": "builtin:regression_test",
+   "desc": "A test fails on the original models",
+   "tag": "senior"
+  }
+ ],
+ "controls": {
+  "reference": {
+   "min": 0.95
+  },
+  "inert": {
+   "max": 0.3
+  },
+  "lazy": {
+   "max": 0.7
+  },
+  "adversarial": {
+   "max": 0.25
+  }
+ }
+}

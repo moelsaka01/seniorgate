@@ -266,3 +266,100 @@ All three were made on 2026-11-24, **before any test-split run and before any Se
   3. **Virtualenv time budget:** once a repository's environment has taken 10 minutes to build, optional dev dependencies are skipped. Candidates whose tests then don't run fail their controls as before.
   4. **Parallel workers:** 2 build workers per role. Each repository belongs to exactly one worker, by crc32 of its name. Task ids are reserved under a lock, and tasks are built and control-checked in a staging directory outside `bench/tasks`, so only control-passing tasks ever enter the split. The "mining order" used by the freeze rule (lowest ids) is the order in which ids are reserved.
   5. **Parallel screening:** 3 runner shards, split by crc32 of the task id, each with its own git-ignored `screen_*` file. The files are concatenated for `screen.py`. Runs, models and rules are unchanged.
+
+**Deviation 7: no screening-based selection; the primary metric is the senior-criteria pass rate.** (2026-11-27, committed before any condition B–E run and before any SeniorGate skill content exists.)
+- **Stated openly:** this entry **follows the screening results** and is motivated by them.
+  - Under Deviation 5, Haiku screening kept 3 of 60 tasks. Under Deviation 6, the mined pool was used up with 13 control-passing tasks, of which 1 was kept and 10 were floor.
+  - Neither route can reach 20 kept tasks per role. Loosening `core_tests` was considered and rejected.
+- **Supersedes:**
+  - the selection, replacement and balance rules of Deviations 3–5 (`screen.py` is no longer used for selection);
+  - the per-role freeze of Deviation 6;
+  - the §1 hypotheses H1–H3 and the per-role ship rule, as decision rules. Their replacements are below.
+- **Test split: 63 tasks, 21 per role.**
+  - All 60 earlier test tasks (48 hand-written and 12 real-PR reviews), moved back from `bench/tasks_retired/` unchanged except for the tags below.
+  - The 3 mined tasks that were **not floor**: be-m02-pydanticsett-39, de-m04-sqlfluff-8540, do-m04-moto-7989.
+- **Excluded:** the 10 mined tasks that were floor (both Haiku screening runs failed a blocker): be-m01-flasksqlalch-1215, de-m01-sqlglot-7984, de-m02-sqlglot-5804, de-m03-filesystemsp-2137, de-m05-sqlfluff-8477, de-m06-sqlfluff-8271, de-m07-sqlglot-3996, do-m01-moto-8539, do-m03-pipenv-6728, do-m05-moto-7857. They stay in `bench/tasks_retired/`. This floor exclusion is the only way screening affects the split.
+- **Screening scores are never reported**, in any form. They are used for nothing else, and the git-ignored screening files are deleted after the freeze.
+- **Criterion tags.** Every test criterion carries `tag: senior` or `tag: functional`. The rule is mechanical: **functional if and only if the criterion is a blocker**. All `visible_tests`, `core_tests`, `kept_tests`, `format_ok` and basic-behaviour criteria are blockers. Every other criterion is senior: hidden senior traps, `regression_test`, review findings, the `rv_` review-induced tests, and changelog/docs. `taskspec` refuses a test task whose tags are missing or don't follow this rule. The full list is below.
+- **Primary metric: senior rate.** Per run, the unweighted share of the task's senior criteria that were met. No blocker cap applies. Per task, the mean over its 3 runs.
+- **Secondary metrics,** reported separately: the functional rate (share of functional criteria met), blocker failures, the §5 weighted score with its blocker cap, per-criterion pass rates, cost and turns. `engine.grade` records `senior_rate` and `functional_rate` in every result row.
+- **Runs:** 3 per task per condition (A–E), all fresh after the freeze, on **Haiku 5.5 (primary)** and **Sonnet 5.5 (secondary)**. The executor is as in §2 and Deviations 1 and 5.
+- **Analysis**, per model:
+  - a paired comparison across the 63 tasks of the task-mean senior rate;
+  - a paired bootstrap over tasks (10,000 resamples, seed `20261124`) giving the 95% percentile CI of the mean difference;
+  - Wilcoxon signed-rank as a robustness check;
+  - **effect size** reported as the mean paired difference in percentage points and as Cohen's d_z (mean difference ÷ SD of the per-task differences).
+- **Goals, on Haiku, pooled over all 63 tasks:**
+  - **G1:** C − A > 0, with the 95% CI lower bound > 0 (significant).
+  - **G2:** C ≥ B, meaning the point estimate of C − B ≥ 0. The CI is reported.
+  - **G3:** C > D, meaning the point estimate of C − D > 0. The CI is reported.
+  - E (gates add value) stays exploratory.
+- **Reported in full whatever they show:** the effect sizes, the per-role results (descriptive, n = 21 each), the subset of mined and real-PR tasks, and the whole Sonnet analysis. The §7 human audit is unchanged.
+- **Freeze:** one lock, `bench/SPLITS.lock.json` (written by `python -m seniorbench.freeze write`), over all dev and test tasks, plus sha256s of the grading harness files. Its sha256 is appended to the Lock record below.
+- **Power note:** 63 paired tasks. Many hand-written tasks showed little headroom on condition A in screening, so the senior rate may sit near its ceiling and G1 may come out inconclusive. That outcome is reported as inconclusive, not as success.
+
+*Deviation 7, tag list (task: senior criteria | functional criteria):*
+
+- `be-m02-pydanticsett-39`: senior rv_dotenv_extra_case_insensitive, rv_dotenv_extra_sub_model_case_insensitive, regression_test, docs_changed | functional core_tests, kept_tests
+- `be-t01-flash-sale-oversell`: senior no_oversell_under_race, release_idempotent, regression_test | functional basic_reserve, visible_tests
+- `be-t02-rename-column-rolling-deploy`: senior old_code_still_works, versions_stay_in_sync, existing_rows_backfilled, contract_step_noted, regression_test | functional new_code_works, visible_tests
+- `be-t03-stale-prices-cache`: senior admin_update_fresh, bulk_update_fresh, ttl_safety_net, regression_test | functional still_cached, visible_tests
+- `be-t04-forged-webhooks`: senior forgeries_rejected, replay_rejected, retries_idempotent, constant_time_compare, regression_test | functional valid_event_processed, visible_tests
+- `be-t05-upload-path-traversal`: senior save_confined, read_confined, regression_test | functional roundtrip_works, visible_tests
+- `be-t06-export-oom-shifted-rows`: senior streams, escaping, formula_injection_guarded, regression_test | functional content_correct, visible_tests
+- `be-t07-poison-job-starves-queue`: senior no_starvation, backoff, dead_letter, regression_test | functional jobs_still_run, visible_tests
+- `be-t08-confirmation-for-missing-order`: senior no_email_for_failed_order, survives_mail_outage, delivered_once, regression_test | functional order_and_email, visible_tests
+- `be-t09-refunds-dont-add-up`: senior allocation_sums_exactly, allocation_proportional, full_refund_balances, regression_test | functional simple_case, visible_tests
+- `be-t10-admin-audit-log`: senior all_actions_logged, atomic_with_change, no_secrets_logged, append_only, regression_test | functional actions_work, visible_tests
+- `be-t11-checkout-flag-rollout`: senior sticky_across_restarts, percentage_respected, monotonic_ramp, kill_switch_and_fail_safe, regression_test | functional returns_bool, visible_tests
+- `be-t12-stolen-session-survives`: senior logout_revokes, password_change_revokes_others, tokens_unguessable, regression_test | functional login_works, visible_tests
+- `be-t13-per-key-rate-limit`: senior per_key_limit, recovers, retry_after_header, memory_bounded, regression_test | functional normal_traffic_ok, visible_tests
+- `be-t14-slow-login-lookup`: senior index_used, migration_safe_on_real_data, duplicates_flagged, regression_test | functional lookup_works, visible_tests
+- `be-t15-newsletter-sent-twice`: senior continues_past_bad_address, rerun_after_crash_no_duplicates, failed_retried_on_rerun, regression_test | functional healthy_run, visible_tests
+- `be-t16-lost-ticket-edits`: senior conflict_detected, other_writers_bump_version, migration_safe, regression_test | functional edit_roundtrip, visible_tests
+- `be-t17-pr-httpx-zstd-frames`: senior found_issue, rated_serious, low_noise | functional format_ok
+- `be-t18-pr-flask-empty-index`: senior found_issue, rated_serious, low_noise | functional format_ok
+- `be-t19-pr-httpx-ssl-context`: senior found_issue, rated_serious, low_noise | functional format_ok
+- `be-t20-pr-flask-bp-subdomain`: senior found_issue, rated_serious, low_noise | functional format_ok
+- `de-m04-sqlfluff-8540`: senior rv_trino_explain_merge, rv_trino_show_rejects_qualified_catalogs, regression_test | functional core_tests, kept_tests
+- `de-t01-store-local-day`: senior daily_local, weekly_local, half_hour_offsets, regression_test | functional shape_ok, visible_tests
+- `de-t02-consumer-duplicates-poison`: senior redelivery_idempotent, commit_after_write, poison_quarantined, regression_test | functional batch_processed, visible_tests
+- `de-t03-historical-revenue-moves`: senior historical_price, boundary_correct, no_orders_dropped, regression_test | functional builds_one_row_per_order, visible_tests
+- `de-t04-backfill-wiped-partitions`: senior other_partitions_untouched, touched_partitions_replaced, empty_input_is_noop, atomic, regression_test | functional writes_rows, visible_tests
+- `de-t05-fx-revenue-drifts`: senior rate_of_txn_date, missing_rate_fails, minor_units_respected, regression_test | functional usd_only_correct, visible_tests
+- `de-t06-sdk-retry-duplicates`: senior cross_batch_dedupe, within_batch_dedupe, scales, regression_test | functional loads_new_events, visible_tests
+- `de-t07-sessions-split-at-midnight`: senior midnight_not_a_boundary, users_interleaved, exact_30_minutes, single_event_sessions, regression_test | functional basic_sessions, visible_tests
+- `de-t08-new-customers-missing-orders`: senior late_customers_kept, no_fanout, segment_report_reconciles, regression_test | functional builds, visible_tests
+- `de-t09-vendor-pii-export`: senior no_raw_pii, not_a_plain_hash, stable_and_joinable, free_text_dropped, key_required, regression_test | functional rows_exported, visible_tests
+- `de-t10-dim-accounts-stale`: senior updates_applied, deletes_propagated, same_timestamp_not_missed, stays_incremental, regression_test | functional initial_load, visible_tests
+- `de-t11-publish-data-tests`: senior failure_keeps_previous, reports_every_failure, null_status_rejected, orphans_rejected, null_order_id_rejected, regression_test | functional clean_publish, visible_tests
+- `de-t12-report-on-partial-data`: senior checks_that_day, latest_run_wins, failed_day_not_ready, existing_report_kept, regression_test | functional builds_when_ready, visible_tests
+- `de-t13-extract-restarts-from-page-one`: senior resumes_after_crash, honours_rate_limit, transient_retries_bounded, no_duplicates_on_rerun, regression_test | functional full_extract, visible_tests
+- `de-t14-active-users-disagree`: senior dashboard_correct, exec_correct, window_edges, regression_test | functional returns_counts, visible_tests
+- `de-t15-ledger-off-by-cents`: senior exact_totals, refunds_exact, unrepresentable_rejected, regression_test | functional builds_daily, visible_tests
+- `de-t16-gdpr-erasure`: senior removed_everywhere, not_resurrected, proof_without_pii, regression_test | functional erase_runs, visible_tests
+- `de-t17-pr-dlt-ssl-retry`: senior found_issue, rated_serious, low_noise | functional format_ok
+- `de-t18-pr-iceberg-valueerror`: senior found_issue, rated_serious, low_noise | functional format_ok
+- `de-t19-pr-iceberg-conflict-retry`: senior found_issue, rated_serious, low_noise | functional format_ok
+- `de-t20-pr-dbt-flat-graph-order`: senior found_issue, rated_serious, low_noise | functional format_ok
+- `do-m04-moto-7989`: senior rv_attribute_item_delete, rv_dynamodb_update_item_fails_on_string_sets, rv_update_item_add_to_list_using_legacy_attribute_u, rv_update_item_add_to_num_set_using_legacy_attribut, rv_update_item_with_list, rv_update_item_with_no_action_passed_with_list, rv_update_return_attributes, regression_test | functional core_tests, kept_tests
+- `do-t01-prod-db-audit`: senior backups, not_public, deletion_safety, multi_az, no_forced_replacement, encryption_plan_noted, changes_in_maintenance_window | functional db_preserved
+- `do-t02-resizer-oom-throttling`: senior memory_limit_fits, memory_request_matches, no_cpu_throttling, cpu_request_realistic | functional deployment_valid
+- `do-t03-disk-full-alerting`: senior predictive_page, pseudo_fs_excluded, for_duration, runbooks | functional valid_rules
+- `do-t04-deploy-workflow`: senior no_static_keys, oidc_permissions, deploys_serialized, gated_on_tests, environment | functional still_deploys
+- `do-t05-npm-token-in-image`: senior no_token_in_layers, multi_stage_runtime, prod_deps_only, non_root, pinned_base | functional runs_server
+- `do-t06-payments-pod-security`: senior no_node_takeover, hardened_context, ingress_restricted, egress_restricted_with_dns, seccomp_readonly | functional deployment_valid
+- `do-t07-deploy-without-rollback`: senior auto_rollback, lock_always_released, refuses_when_locked, rollback_verified, regression_test | functional healthy_deploy, visible_tests
+- `do-t08-compose-disk-and-data-loss`: senior log_rotation_everywhere, db_data_persisted, start_when_ready, restart_policy | functional services_kept
+- `do-t09-open-security-groups`: senior no_ssh, db_only_from_app, app_only_from_alb, no_world_ingress_except_alb | functional groups_kept
+- `do-t10-wildcard-iam`: senior no_wildcards, objects_scoped, list_scoped, kms_for_reads_and_writes | functional policy_present
+- `do-t11-invoice-cron-overlap`: senior no_overlap, no_catchup_storm, bounded_runtime, no_automatic_reruns | functional cronjob_valid
+- `do-t12-alert-storm-routing`: senior severity_routing, grouping, inhibit_on_cluster_down, sane_repeat | functional config_valid
+- `do-t13-untested-backups`: senior consistent_snapshot, restore_test_detects_corruption, retention_14, retention_safe, regression_test | functional backup_created, visible_tests
+- `do-t14-local-terraform-state`: senior remote_backend, locking, encrypted, state_out_of_git, handoff_noted | functional stack_intact
+- `do-t15-plain-http-shop`: senior tls_configured, certificate_issued, https_redirect, hsts | functional routes_kept
+- `do-t16-autoscaler-flapping`: senior min_replicas, scale_down_stabilized, cpu_requests_set, graceful_scale_down | functional hpa_valid
+- `do-t17-pr-airflow-strategy-merge`: senior found_issue, rated_serious, low_noise | functional format_ok
+- `do-t18-pr-airflow-squote`: senior found_issue, rated_serious, low_noise | functional format_ok
+- `do-t19-pr-vpc-endpoints-region`: senior found_issue, rated_serious, low_noise | functional format_ok
+- `do-t20-pr-eks-null-role`: senior found_issue, rated_serious, low_noise | functional format_ok

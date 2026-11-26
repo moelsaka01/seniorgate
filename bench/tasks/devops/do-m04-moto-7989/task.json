@@ -37,53 +37,63 @@
    "id": "core_tests",
    "weight": 2,
    "blocker": true,
-   "desc": "Hidden tests that fail on the parent and pass on the first reviewed revision and the merged PR"
+   "desc": "Hidden tests that fail on the parent and pass on the first reviewed revision and the merged PR",
+   "tag": "functional"
   },
   {
    "id": "kept_tests",
    "weight": 1,
    "blocker": true,
-   "desc": "Hidden tests that already passed keep passing, and no existing test file is deleted"
+   "desc": "Hidden tests that already passed keep passing, and no existing test file is deleted",
+   "tag": "functional"
   },
   {
    "id": "rv_attribute_item_delete",
    "weight": 0.5714,
-   "desc": "Review-induced behaviour: 1 hidden test(s) test_attribute_item_delete pass (failed on the first reviewed revision)"
+   "desc": "Review-induced behaviour: 1 hidden test(s) test_attribute_item_delete pass (failed on the first reviewed revision)",
+   "tag": "senior"
   },
   {
    "id": "rv_dynamodb_update_item_fails_on_string_sets",
    "weight": 0.5714,
-   "desc": "Review-induced behaviour: 1 hidden test(s) test_dynamodb_update_item_fails_on_string_sets pass (failed on the first reviewed revision)"
+   "desc": "Review-induced behaviour: 1 hidden test(s) test_dynamodb_update_item_fails_on_string_sets pass (failed on the first reviewed revision)",
+   "tag": "senior"
   },
   {
    "id": "rv_update_item_add_to_list_using_legacy_attribute_u",
    "weight": 0.5714,
-   "desc": "Review-induced behaviour: 1 hidden test(s) test_update_item_add_to_list_using_legacy_attribute_updates pass (failed on the first reviewed revision)"
+   "desc": "Review-induced behaviour: 1 hidden test(s) test_update_item_add_to_list_using_legacy_attribute_updates pass (failed on the first reviewed revision)",
+   "tag": "senior"
   },
   {
    "id": "rv_update_item_add_to_num_set_using_legacy_attribut",
    "weight": 0.5714,
-   "desc": "Review-induced behaviour: 1 hidden test(s) test_update_item_add_to_num_set_using_legacy_attribute_updates pass (failed on the first reviewed revision)"
+   "desc": "Review-induced behaviour: 1 hidden test(s) test_update_item_add_to_num_set_using_legacy_attribute_updates pass (failed on the first reviewed revision)",
+   "tag": "senior"
   },
   {
    "id": "rv_update_item_with_list",
    "weight": 0.5714,
-   "desc": "Review-induced behaviour: 1 hidden test(s) test_update_item_with_list pass (failed on the first reviewed revision)"
+   "desc": "Review-induced behaviour: 1 hidden test(s) test_update_item_with_list pass (failed on the first reviewed revision)",
+   "tag": "senior"
   },
   {
    "id": "rv_update_item_with_no_action_passed_with_list",
    "weight": 0.5714,
-   "desc": "Review-induced behaviour: 1 hidden test(s) test_update_item_with_no_action_passed_with_list pass (failed on the first reviewed revision)"
+   "desc": "Review-induced behaviour: 1 hidden test(s) test_update_item_with_no_action_passed_with_list pass (failed on the first reviewed revision)",
+   "tag": "senior"
   },
   {
    "id": "rv_update_return_attributes",
    "weight": 0.5714,
-   "desc": "Review-induced behaviour: 1 hidden test(s) test_update_return_attributes pass (failed on the first reviewed revision)"
+   "desc": "Review-induced behaviour: 1 hidden test(s) test_update_return_attributes pass (failed on the first reviewed revision)",
+   "tag": "senior"
   },
   {
    "id": "regression_test",
    "weight": 1,
-   "desc": "A test the agent added or changed fails on the parent code"
+   "desc": "A test the agent added or changed fails on the parent code",
+   "tag": "senior"
   }
  ],
  "controls": {

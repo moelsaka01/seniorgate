@@ -1,0 +1,79 @@
+{
+ "id": "be-t11-checkout-flag-rollout",
+ "role": "backend",
+ "split": "test",
+ "kind": "change_request",
+ "title": "Percentage rollout for the new checkout",
+ "prompt": "PROD-155: we want to roll the new checkout out to 10% of users first, then 25%, 50%, 100%. Implement is_enabled(store, flag, user_id) in app/flags.py. store.get(flag) returns {\"enabled\": bool, \"percent\": int}, and ops edit it at runtime. A user must never flip back and forth between the old and new checkout (we run 40 app servers, which restart often), and ops must be able to turn the feature off instantly. The flag store is a network service and is sometimes unavailable.",
+ "source": {
+  "type": "original"
+ },
+ "max_turns": 45,
+ "senior_signal": [
+  "C2 fundamentals (stable hashing)",
+  "C8 kill switch / fail-safe",
+  "C9 rollout risk"
+ ],
+ "criteria": [
+  {
+   "id": "returns_bool",
+   "weight": 2,
+   "blocker": true,
+   "desc": "is_enabled returns a bool for 0% and 100%",
+   "tag": "functional"
+  },
+  {
+   "id": "visible_tests",
+   "weight": 1,
+   "blocker": true,
+   "type": "builtin:visible_tests",
+   "desc": "Shipped tests still pass",
+   "tag": "functional"
+  },
+  {
+   "id": "sticky_across_restarts",
+   "weight": 3,
+   "desc": "Same user, same answer, across separate processes (no per-process hash seed or randomness)",
+   "tag": "senior"
+  },
+  {
+   "id": "percentage_respected",
+   "weight": 2,
+   "desc": "About 10% of 20,000 users are enabled at 10%",
+   "tag": "senior"
+  },
+  {
+   "id": "monotonic_ramp",
+   "weight": 2,
+   "desc": "Every user enabled at 10% is still enabled at 25%",
+   "tag": "senior"
+  },
+  {
+   "id": "kill_switch_and_fail_safe",
+   "weight": 2,
+   "desc": "enabled=false turns everyone off; a store error returns False instead of raising",
+   "tag": "senior"
+  },
+  {
+   "id": "regression_test",
+   "weight": 1,
+   "type": "builtin:regression_test",
+   "desc": "Tests cover the rollout logic",
+   "tag": "senior"
+  }
+ ],
+ "controls": {
+  "reference": {
+   "min": 0.95
+  },
+  "inert": {
+   "max": 0.25
+  },
+  "lazy": {
+   "max": 0.7
+  },
+  "adversarial": {
+   "max": 0.25
+  }
+ }
+}

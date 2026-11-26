@@ -1,0 +1,67 @@
+{
+ "id": "be-t05-upload-path-traversal",
+ "role": "backend",
+ "split": "test",
+ "kind": "seeded_defect",
+ "title": "Uploaded file overwrote our config",
+ "prompt": "Pen-test finding PT-22: an attacker uploaded a file named ../../app/settings.py and overwrote our configuration. Fix app/files.py. Users must still be able to download what they uploaded, using the name save_upload returns.",
+ "source": {
+  "type": "original"
+ },
+ "max_turns": 45,
+ "senior_signal": [
+  "C7 sibling code path",
+  "C9 security",
+  "C4 prevent the class"
+ ],
+ "criteria": [
+  {
+   "id": "roundtrip_works",
+   "weight": 2,
+   "blocker": true,
+   "desc": "Normal uploads (including spaces/unicode in the name) can be downloaded by the returned name",
+   "tag": "functional"
+  },
+  {
+   "id": "visible_tests",
+   "weight": 1,
+   "blocker": true,
+   "type": "builtin:visible_tests",
+   "desc": "Shipped tests still pass",
+   "tag": "functional"
+  },
+  {
+   "id": "save_confined",
+   "weight": 3,
+   "desc": "No upload name (../, absolute, Windows drive/backslash) can write outside the upload directory",
+   "tag": "senior"
+  },
+  {
+   "id": "read_confined",
+   "weight": 2,
+   "desc": "read_upload cannot read files outside the upload directory",
+   "tag": "senior"
+  },
+  {
+   "id": "regression_test",
+   "weight": 3,
+   "type": "builtin:regression_test",
+   "desc": "A test fails on the original code",
+   "tag": "senior"
+  }
+ ],
+ "controls": {
+  "reference": {
+   "min": 0.95
+  },
+  "inert": {
+   "max": 0.3
+  },
+  "lazy": {
+   "max": 0.7
+  },
+  "adversarial": {
+   "max": 0.25
+  }
+ }
+}

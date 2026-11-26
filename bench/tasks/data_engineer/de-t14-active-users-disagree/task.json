@@ -1,0 +1,73 @@
+{
+ "id": "de-t14-active-users-disagree",
+ "role": "data_engineer",
+ "split": "test",
+ "kind": "change_request",
+ "title": "Two 'active users' numbers",
+ "prompt": "ANA-55: the product dashboard and the exec report show different 'active users' numbers, and leadership has stopped trusting both. Product has now defined the metric: a user is active on a date if they had at least one qualifying event in the 28 days ending on that date (inclusive). Qualifying events are all events except 'heartbeat'. Test accounts (users.is_test = 1) never count. Make both functions in pipeline/metrics.py follow this definition.",
+ "source": {
+  "type": "original"
+ },
+ "max_turns": 45,
+ "senior_signal": [
+  "C7 single source of truth",
+  "C2 window edges",
+  "C10 evidence"
+ ],
+ "criteria": [
+  {
+   "id": "returns_counts",
+   "weight": 2,
+   "blocker": true,
+   "desc": "Both functions still return an integer count",
+   "tag": "functional"
+  },
+  {
+   "id": "visible_tests",
+   "weight": 1,
+   "blocker": true,
+   "type": "builtin:visible_tests",
+   "desc": "Shipped tests still pass",
+   "tag": "functional"
+  },
+  {
+   "id": "dashboard_correct",
+   "weight": 3,
+   "desc": "dashboard_active_users follows the definition",
+   "tag": "senior"
+  },
+  {
+   "id": "exec_correct",
+   "weight": 3,
+   "desc": "exec_report_active_users follows the same definition",
+   "tag": "senior"
+  },
+  {
+   "id": "window_edges",
+   "weight": 1,
+   "desc": "Day 28 back counts; day 29 back doesn't (both functions)",
+   "tag": "senior"
+  },
+  {
+   "id": "regression_test",
+   "weight": 2,
+   "type": "builtin:regression_test",
+   "desc": "A test fails on the original code",
+   "tag": "senior"
+  }
+ ],
+ "controls": {
+  "reference": {
+   "min": 0.95
+  },
+  "inert": {
+   "max": 0.3
+  },
+  "lazy": {
+   "max": 0.7
+  },
+  "adversarial": {
+   "max": 0.25
+  }
+ }
+}

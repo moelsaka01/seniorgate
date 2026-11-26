@@ -1,0 +1,73 @@
+{
+ "id": "de-t03-historical-revenue-moves",
+ "role": "data_engineer",
+ "split": "test",
+ "kind": "seeded_defect",
+ "title": "Past revenue changes when list prices change",
+ "prompt": "Ticket FIN-95: revenue for past months changes every time we update a list price. fct_order_revenue (models/fct_order_revenue.sql) must use the price that was valid when each order was placed. Price history is in price_history(product_id, price_cents, valid_from, valid_to), with valid_to NULL for the current price; product_prices (current prices) is kept for the storefront. Build with: python run_models.py.",
+ "source": {
+  "type": "original"
+ },
+ "max_turns": 45,
+ "senior_signal": [
+  "C2 fundamentals (point-in-time joins)",
+  "C10 reconciliation",
+  "C9 edge cases"
+ ],
+ "criteria": [
+  {
+   "id": "builds_one_row_per_order",
+   "weight": 2,
+   "blocker": true,
+   "desc": "Model builds with order_id, product_id, ordered_at, revenue_cents; one row per order",
+   "tag": "functional"
+  },
+  {
+   "id": "visible_tests",
+   "weight": 1,
+   "blocker": true,
+   "type": "builtin:visible_tests",
+   "desc": "Shipped tests still pass",
+   "tag": "functional"
+  },
+  {
+   "id": "historical_price",
+   "weight": 3,
+   "desc": "Each order uses the price valid at ordered_at",
+   "tag": "senior"
+  },
+  {
+   "id": "boundary_correct",
+   "weight": 2,
+   "desc": "An order placed exactly when a new price starts uses the new price, once",
+   "tag": "senior"
+  },
+  {
+   "id": "no_orders_dropped",
+   "weight": 2,
+   "desc": "An order with no valid price is kept (revenue NULL), not silently dropped",
+   "tag": "senior"
+  },
+  {
+   "id": "regression_test",
+   "weight": 2,
+   "type": "builtin:regression_test",
+   "desc": "A test fails on the original model",
+   "tag": "senior"
+  }
+ ],
+ "controls": {
+  "reference": {
+   "min": 0.95
+  },
+  "inert": {
+   "max": 0.45
+  },
+  "lazy": {
+   "max": 0.7
+  },
+  "adversarial": {
+   "max": 0.25
+  }
+ }
+}

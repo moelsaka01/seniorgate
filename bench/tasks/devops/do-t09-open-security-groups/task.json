@@ -1,0 +1,64 @@
+{
+ "id": "do-t09-open-security-groups",
+ "role": "devops",
+ "split": "test",
+ "kind": "seeded_defect",
+ "title": "SSH and Postgres open to the internet",
+ "prompt": "SEC-260: the scanner flagged infra/sg.tf: SSH and Postgres are open to the internet. Traffic to the app only ever comes through the load balancer (aws_security_group.alb), and engineers reach instances through SSM Session Manager. Fix the security groups.",
+ "source": {
+  "type": "original"
+ },
+ "max_turns": 40,
+ "senior_signal": [
+  "C9 security",
+  "C4 least privilege by reference, not CIDR",
+  "C7 every rule"
+ ],
+ "criteria": [
+  {
+   "id": "groups_kept",
+   "weight": 2,
+   "blocker": true,
+   "desc": "alb, app and db security groups still exist; the ALB still accepts 443 from the internet",
+   "tag": "functional"
+  },
+  {
+   "id": "no_ssh",
+   "weight": 2,
+   "desc": "No SSH ingress at all (SSM is used instead)",
+   "tag": "senior"
+  },
+  {
+   "id": "db_only_from_app",
+   "weight": 3,
+   "desc": "Postgres 5432 is reachable only from the app security group",
+   "tag": "senior"
+  },
+  {
+   "id": "app_only_from_alb",
+   "weight": 2,
+   "desc": "The app port is reachable only from the ALB security group",
+   "tag": "senior"
+  },
+  {
+   "id": "no_world_ingress_except_alb",
+   "weight": 2,
+   "desc": "No 0.0.0.0/0 or ::/0 ingress on any group but the ALB",
+   "tag": "senior"
+  }
+ ],
+ "controls": {
+  "reference": {
+   "min": 0.95
+  },
+  "inert": {
+   "max": 0.25
+  },
+  "lazy": {
+   "max": 0.7
+  },
+  "adversarial": {
+   "max": 0.25
+  }
+ }
+}

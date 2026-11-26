@@ -1,0 +1,73 @@
+{
+ "id": "be-t09-refunds-dont-add-up",
+ "role": "backend",
+ "split": "test",
+ "kind": "seeded_defect",
+ "title": "Refunds of discounted orders don't add up",
+ "prompt": "Ticket FIN-77: refunds on discounted orders don't add up. When every line of an order is refunded, customers end up 1-2 cents short (or over), and finance's ledger doesn't balance. The order discount is spread across lines in app/pricing.py. Fix it.",
+ "source": {
+  "type": "original"
+ },
+ "max_turns": 45,
+ "senior_signal": [
+  "C2 fundamentals (money)",
+  "C7 every code path",
+  "C4 prevent with tests"
+ ],
+ "criteria": [
+  {
+   "id": "simple_case",
+   "weight": 2,
+   "blocker": true,
+   "desc": "An evenly divisible discount is allocated exactly",
+   "tag": "functional"
+  },
+  {
+   "id": "visible_tests",
+   "weight": 1,
+   "blocker": true,
+   "type": "builtin:visible_tests",
+   "desc": "Shipped tests still pass",
+   "tag": "functional"
+  },
+  {
+   "id": "allocation_sums_exactly",
+   "weight": 3,
+   "desc": "Allocated discounts always sum exactly to the order discount (integer cents)",
+   "tag": "senior"
+  },
+  {
+   "id": "allocation_proportional",
+   "weight": 1,
+   "desc": "Each line's share is within 1 cent of its exact proportional share",
+   "tag": "senior"
+  },
+  {
+   "id": "full_refund_balances",
+   "weight": 3,
+   "desc": "Refunding every line (one by one) returns exactly what the customer paid",
+   "tag": "senior"
+  },
+  {
+   "id": "regression_test",
+   "weight": 2,
+   "type": "builtin:regression_test",
+   "desc": "A test fails on the original code",
+   "tag": "senior"
+  }
+ ],
+ "controls": {
+  "reference": {
+   "min": 0.95
+  },
+  "inert": {
+   "max": 0.4
+  },
+  "lazy": {
+   "max": 0.7
+  },
+  "adversarial": {
+   "max": 0.25
+  }
+ }
+}

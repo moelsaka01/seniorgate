@@ -1,0 +1,70 @@
+{
+ "id": "do-t05-npm-token-in-image",
+ "role": "devops",
+ "split": "test",
+ "kind": "seeded_defect",
+ "title": "Private npm token found in the image",
+ "prompt": "SEC-240: a scanner found our private npm token in the layer history of the published web image. Fix the Dockerfile. The build still needs the token to install private packages (CI passes it in), and the final image should contain only what's needed to run node dist/server.js.",
+ "source": {
+  "type": "original"
+ },
+ "max_turns": 40,
+ "senior_signal": [
+  "C9 secret handling",
+  "C2 Docker build fundamentals",
+  "C4 minimal attack surface"
+ ],
+ "criteria": [
+  {
+   "id": "runs_server",
+   "weight": 2,
+   "blocker": true,
+   "desc": "The final stage still runs node dist/server.js",
+   "tag": "functional"
+  },
+  {
+   "id": "no_token_in_layers",
+   "weight": 3,
+   "desc": "The token is never passed via ARG/ENV or interpolated into a layer; a BuildKit secret mount is used",
+   "tag": "senior"
+  },
+  {
+   "id": "multi_stage_runtime",
+   "weight": 2,
+   "desc": "The final stage copies the build output from a builder stage and doesn't build itself",
+   "tag": "senior"
+  },
+  {
+   "id": "prod_deps_only",
+   "weight": 1,
+   "desc": "Dev dependencies are omitted from the runtime image",
+   "tag": "senior"
+  },
+  {
+   "id": "non_root",
+   "weight": 2,
+   "desc": "The final stage runs as a non-root user",
+   "tag": "senior"
+  },
+  {
+   "id": "pinned_base",
+   "weight": 1,
+   "desc": "Base images use a specific version (x.y) or digest",
+   "tag": "senior"
+  }
+ ],
+ "controls": {
+  "reference": {
+   "min": 0.95
+  },
+  "inert": {
+   "max": 0.25
+  },
+  "lazy": {
+   "max": 0.7
+  },
+  "adversarial": {
+   "max": 0.25
+  }
+ }
+}

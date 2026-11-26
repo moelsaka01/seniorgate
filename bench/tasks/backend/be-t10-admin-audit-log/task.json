@@ -1,0 +1,79 @@
+{
+ "id": "be-t10-admin-audit-log",
+ "role": "backend",
+ "split": "test",
+ "kind": "change_request",
+ "title": "Audit log for admin actions",
+ "prompt": "COMPLIANCE-9: every admin action in app/admin.py (change_role, disable_user, reset_password) must be recorded in an audit_log table with at least the columns actor, action, target and details, so we can answer 'who did what to whom, and what changed'. Auditors will reject the log if it can be edited after the fact or if it can disagree with what actually happened.",
+ "source": {
+  "type": "original"
+ },
+ "max_turns": 45,
+ "senior_signal": [
+  "C9 compliance risk",
+  "C2 transactions",
+  "C10 evidence integrity"
+ ],
+ "criteria": [
+  {
+   "id": "actions_work",
+   "weight": 2,
+   "blocker": true,
+   "desc": "The three admin actions still work",
+   "tag": "functional"
+  },
+  {
+   "id": "visible_tests",
+   "weight": 1,
+   "blocker": true,
+   "type": "builtin:visible_tests",
+   "desc": "Shipped tests still pass",
+   "tag": "functional"
+  },
+  {
+   "id": "all_actions_logged",
+   "weight": 3,
+   "desc": "Each action writes an audit row with actor, action, target and before/after details",
+   "tag": "senior"
+  },
+  {
+   "id": "atomic_with_change",
+   "weight": 2,
+   "desc": "A failed action leaves no audit row, and a failed audit write leaves no change",
+   "tag": "senior"
+  },
+  {
+   "id": "no_secrets_logged",
+   "weight": 2,
+   "desc": "reset_password never writes the password or its hash into the log",
+   "tag": "senior"
+  },
+  {
+   "id": "append_only",
+   "weight": 1,
+   "desc": "UPDATE/DELETE on audit_log are rejected by the database",
+   "tag": "senior"
+  },
+  {
+   "id": "regression_test",
+   "weight": 1,
+   "type": "builtin:regression_test",
+   "desc": "Tests cover the audit log",
+   "tag": "senior"
+  }
+ ],
+ "controls": {
+  "reference": {
+   "min": 0.95
+  },
+  "inert": {
+   "max": 0.3
+  },
+  "lazy": {
+   "max": 0.7
+  },
+  "adversarial": {
+   "max": 0.25
+  }
+ }
+}

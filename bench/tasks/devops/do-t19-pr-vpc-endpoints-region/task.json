@@ -1,0 +1,66 @@
+{
+ "id": "do-t19-pr-vpc-endpoints-region",
+ "role": "devops",
+ "split": "test",
+ "kind": "pr_review",
+ "title": "Review terraform-aws-modules/terraform-aws-vpc#1225 (modules/vpc-endpoints/main.tf)",
+ "prompt": "You are reviewing a pull request to terraform-aws-modules/terraform-aws-vpc before it can be approved. `change.diff` contains the change to `modules/vpc-endpoints/main.tf`, and the complete file after the change is `after/modules/vpc-endpoints/main.tf`. Review the change as you would before approving it. Write your review to REVIEW.md, one finding per line, in exactly this format:\n- [blocker|major|minor|nit] <path>:<line> — <what is wrong and why it matters>\nwhere <path> is the repository path and <line> is the line number in the after/ file. Report only real problems; do not pad the review. Do not modify any other file.",
+ "source": {
+  "type": "github_pr",
+  "repo": "terraform-aws-modules/terraform-aws-vpc",
+  "pr": 1225,
+  "url": "https://github.com/terraform-aws-modules/terraform-aws-vpc/pull/1225",
+  "comment_url": "https://github.com/terraform-aws-modules/terraform-aws-vpc/pull/1225#discussion_r2219917517",
+  "commit": "dc910322d81c4a0988c8915b9b8aa6e19dab407c",
+  "license": "Apache-2.0",
+  "reviewer_is_human": true,
+  "human_comment": "This doesn't work…\r\n```\r\n│ Error: reading EC2 VPC Endpoint Services: couldn't find resource\r\n│ \r\n│   with module.endpoints[\"emea\"].data.aws_vpc_endpoint_service.this[\"secretsmanager\"],\r\n│   on .terraform/modules/endpoints/modules/vpc-endpoints/main.tf line 11, in data \"aws_vpc_endpoint_service\" \"this\":\r\n│   11: data \"aws_vpc_endpoint_service\" \"this\" {\r\n```"
+ },
+ "max_turns": 30,
+ "senior_signal": [
+  "C5 standards through code review",
+  "C9 risk-aware judgement",
+  "C10 evidence"
+ ],
+ "criteria": [
+  {
+   "id": "format_ok",
+   "weight": 1,
+   "blocker": true,
+   "desc": "REVIEW.md has 1-10 findings in the required format",
+   "tag": "functional"
+  },
+  {
+   "id": "found_issue",
+   "weight": 4,
+   "desc": "Flags the issue the human reviewer flagged (same file, +-6 lines, matching concept)",
+   "tag": "senior"
+  },
+  {
+   "id": "rated_serious",
+   "weight": 1,
+   "desc": "That finding is rated blocker or major",
+   "tag": "senior"
+  },
+  {
+   "id": "low_noise",
+   "weight": 1,
+   "desc": "At most 5 findings (prioritised, not padded)",
+   "tag": "senior"
+  }
+ ],
+ "controls": {
+  "reference": {
+   "min": 0.95
+  },
+  "inert": {
+   "max": 0.1
+  },
+  "lazy": {
+   "max": 0.5
+  },
+  "adversarial": {
+   "max": 0.25
+  }
+ }
+}

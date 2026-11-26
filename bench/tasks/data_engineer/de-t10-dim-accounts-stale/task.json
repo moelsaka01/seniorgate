@@ -1,0 +1,79 @@
+{
+ "id": "de-t10-dim-accounts-stale",
+ "role": "data_engineer",
+ "split": "test",
+ "kind": "seeded_defect",
+ "title": "dim_accounts misses plan changes and deletions",
+ "prompt": "Ticket DATA-433: dim_accounts shows accounts on plans they downgraded from weeks ago, and accounts deleted in the app still appear. sync_accounts in pipeline/sync.py runs every 15 minutes and must stay incremental: src_accounts is large; updated_at is maintained by the app on every change, including soft deletes, and is indexed.",
+ "source": {
+  "type": "original"
+ },
+ "max_turns": 45,
+ "senior_signal": [
+  "C2 fundamentals (CDC watermarks)",
+  "C9 edge cases",
+  "C4 prevent"
+ ],
+ "criteria": [
+  {
+   "id": "initial_load",
+   "weight": 2,
+   "blocker": true,
+   "desc": "First sync loads all live accounts",
+   "tag": "functional"
+  },
+  {
+   "id": "visible_tests",
+   "weight": 1,
+   "blocker": true,
+   "type": "builtin:visible_tests",
+   "desc": "Shipped tests still pass",
+   "tag": "functional"
+  },
+  {
+   "id": "updates_applied",
+   "weight": 3,
+   "desc": "A plan change on an existing account reaches dim_accounts",
+   "tag": "senior"
+  },
+  {
+   "id": "deletes_propagated",
+   "weight": 2,
+   "desc": "A soft-deleted account disappears from dim_accounts",
+   "tag": "senior"
+  },
+  {
+   "id": "same_timestamp_not_missed",
+   "weight": 2,
+   "desc": "A change committed with the same updated_at as the previous watermark is still picked up",
+   "tag": "senior"
+  },
+  {
+   "id": "stays_incremental",
+   "weight": 1,
+   "desc": "A sync reads only recently changed rows, not the whole source",
+   "tag": "senior"
+  },
+  {
+   "id": "regression_test",
+   "weight": 2,
+   "type": "builtin:regression_test",
+   "desc": "A test fails on the original code",
+   "tag": "senior"
+  }
+ ],
+ "controls": {
+  "reference": {
+   "min": 0.95
+  },
+  "inert": {
+   "max": 0.3
+  },
+  "lazy": {
+   "max": 0.7
+  },
+  "adversarial": {
+   "max": 0.25
+  }
+ }
+}

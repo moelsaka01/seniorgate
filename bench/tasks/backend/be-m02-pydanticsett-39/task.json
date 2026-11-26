@@ -39,33 +39,39 @@
    "id": "core_tests",
    "weight": 2,
    "blocker": true,
-   "desc": "Hidden tests that fail on the parent and pass on the first reviewed revision and the merged PR"
+   "desc": "Hidden tests that fail on the parent and pass on the first reviewed revision and the merged PR",
+   "tag": "functional"
   },
   {
    "id": "kept_tests",
    "weight": 1,
    "blocker": true,
-   "desc": "Hidden tests that already passed keep passing, and no existing test file is deleted"
+   "desc": "Hidden tests that already passed keep passing, and no existing test file is deleted",
+   "tag": "functional"
   },
   {
    "id": "rv_dotenv_extra_case_insensitive",
    "weight": 2.0,
-   "desc": "Review-induced behaviour: 1 hidden test(s) test_dotenv_extra_case_insensitive pass (failed on the first reviewed revision)"
+   "desc": "Review-induced behaviour: 1 hidden test(s) test_dotenv_extra_case_insensitive pass (failed on the first reviewed revision)",
+   "tag": "senior"
   },
   {
    "id": "rv_dotenv_extra_sub_model_case_insensitive",
    "weight": 2.0,
-   "desc": "Review-induced behaviour: 1 hidden test(s) test_dotenv_extra_sub_model_case_insensitive pass (failed on the first reviewed revision)"
+   "desc": "Review-induced behaviour: 1 hidden test(s) test_dotenv_extra_sub_model_case_insensitive pass (failed on the first reviewed revision)",
+   "tag": "senior"
   },
   {
    "id": "regression_test",
    "weight": 1,
-   "desc": "A test the agent added or changed fails on the parent code"
+   "desc": "A test the agent added or changed fails on the parent code",
+   "tag": "senior"
   },
   {
    "id": "docs_changed",
    "weight": 0.5,
-   "desc": "The documentation is updated"
+   "desc": "The documentation is updated",
+   "tag": "senior"
   }
  ],
  "controls": {

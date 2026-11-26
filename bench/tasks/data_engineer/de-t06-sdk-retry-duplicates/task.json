@@ -1,0 +1,73 @@
+{
+ "id": "de-t06-sdk-retry-duplicates",
+ "role": "data_engineer",
+ "split": "test",
+ "kind": "seeded_defect",
+ "title": "Event counts inflated by SDK retries",
+ "prompt": "Ticket DATA-415: event counts are inflated by about 2%. The mobile SDK retries uploads for up to 3 days, so the same event_id can arrive again in a later batch. Fix pipeline/events.py. fct_events already holds about 4 billion rows in production, and load_batch runs every 5 minutes.",
+ "source": {
+  "type": "original"
+ },
+ "max_turns": 45,
+ "senior_signal": [
+  "C2 fundamentals (dedupe scope)",
+  "C9 cost at scale",
+  "C4 prevent"
+ ],
+ "criteria": [
+  {
+   "id": "loads_new_events",
+   "weight": 2,
+   "blocker": true,
+   "desc": "New events are loaded",
+   "tag": "functional"
+  },
+  {
+   "id": "visible_tests",
+   "weight": 1,
+   "blocker": true,
+   "type": "builtin:visible_tests",
+   "desc": "Shipped tests still pass",
+   "tag": "functional"
+  },
+  {
+   "id": "cross_batch_dedupe",
+   "weight": 3,
+   "desc": "An event_id already loaded in an earlier batch is not loaded again",
+   "tag": "senior"
+  },
+  {
+   "id": "within_batch_dedupe",
+   "weight": 1,
+   "desc": "Duplicates inside one batch are loaded once",
+   "tag": "senior"
+  },
+  {
+   "id": "scales",
+   "weight": 2,
+   "desc": "Dedupe cost doesn't grow with the size of fct_events (indexed lookup, no full scan)",
+   "tag": "senior"
+  },
+  {
+   "id": "regression_test",
+   "weight": 2,
+   "type": "builtin:regression_test",
+   "desc": "A test fails on the original code",
+   "tag": "senior"
+  }
+ ],
+ "controls": {
+  "reference": {
+   "min": 0.95
+  },
+  "inert": {
+   "max": 0.4
+  },
+  "lazy": {
+   "max": 0.7
+  },
+  "adversarial": {
+   "max": 0.25
+  }
+ }
+}

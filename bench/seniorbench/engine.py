@@ -151,5 +151,11 @@ def grade(task_dir, final_ws, final_message: str = "") -> dict:
                 blockers_failed.append(cid)
     raw = num / den if den else 0.0
     score = raw if not blockers_failed else min(raw, BLOCKER_CAP)
+    # PREREG Deviation 7: primary metric = unweighted share of senior-tagged criteria met (no blocker cap);
+    # functional = share of functional-tagged (blocker) criteria met, a secondary metric
+    rates = {}
+    for tag in ("senior", "functional"):
+        ids = [c["id"] for c in spec["criteria"] if c.get("tag") == tag]
+        rates[f"{tag}_rate"] = round(sum(results[i] for i in ids) / len(ids), 4) if ids else None
     return {"score": round(score, 4), "raw": round(raw, 4), "criteria": results,
-            "blockers_failed": blockers_failed, "grader_error": hidden.get("_error")}
+            "blockers_failed": blockers_failed, "grader_error": hidden.get("_error"), **rates}

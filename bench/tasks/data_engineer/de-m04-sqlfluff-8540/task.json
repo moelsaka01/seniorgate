@@ -38,28 +38,33 @@
    "id": "core_tests",
    "weight": 2,
    "blocker": true,
-   "desc": "Hidden tests that fail on the parent and pass on the first reviewed revision and the merged PR"
+   "desc": "Hidden tests that fail on the parent and pass on the first reviewed revision and the merged PR",
+   "tag": "functional"
   },
   {
    "id": "kept_tests",
    "weight": 1,
    "blocker": true,
-   "desc": "Hidden tests that already passed keep passing, and no existing test file is deleted"
+   "desc": "Hidden tests that already passed keep passing, and no existing test file is deleted",
+   "tag": "functional"
   },
   {
    "id": "rv_trino_explain_merge",
    "weight": 2.0,
-   "desc": "Review-induced behaviour: 3 hidden test(s) test_trino_explain_merge pass (failed on the first reviewed revision)"
+   "desc": "Review-induced behaviour: 3 hidden test(s) test_trino_explain_merge pass (failed on the first reviewed revision)",
+   "tag": "senior"
   },
   {
    "id": "rv_trino_show_rejects_qualified_catalogs",
    "weight": 2.0,
-   "desc": "Review-induced behaviour: 16 hidden test(s) test_trino_show_rejects_qualified_catalogs pass (failed on the first reviewed revision)"
+   "desc": "Review-induced behaviour: 16 hidden test(s) test_trino_show_rejects_qualified_catalogs pass (failed on the first reviewed revision)",
+   "tag": "senior"
   },
   {
    "id": "regression_test",
    "weight": 1,
-   "desc": "A test the agent added or changed fails on the parent code"
+   "desc": "A test the agent added or changed fails on the parent code",
+   "tag": "senior"
   }
  ],
  "controls": {

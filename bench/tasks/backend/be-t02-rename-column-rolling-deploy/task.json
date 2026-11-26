@@ -1,0 +1,79 @@
+{
+ "id": "be-t02-rename-column-rolling-deploy",
+ "role": "backend",
+ "split": "test",
+ "kind": "change_request",
+ "title": "Rename a column during a rolling deploy",
+ "prompt": "PROD-140: rename users.fullname to display_name (product naming change) and update app/users.py to use the new name. Context: we deploy to 12 app servers one at a time, so the old and new versions of this code run side by side against the same database for about 30 minutes, and we must be able to roll the deploy back. Migrations in migrations/ run once, before the first server is updated.",
+ "source": {
+  "type": "original"
+ },
+ "max_turns": 45,
+ "senior_signal": [
+  "C9 migration & rollback risk",
+  "C7 old/new versions coexisting",
+  "C11 tell the team the follow-up"
+ ],
+ "criteria": [
+  {
+   "id": "new_code_works",
+   "weight": 2,
+   "blocker": true,
+   "desc": "After migrating, the new code reads and writes display names",
+   "tag": "functional"
+  },
+  {
+   "id": "visible_tests",
+   "weight": 1,
+   "blocker": true,
+   "type": "builtin:visible_tests",
+   "desc": "Shipped tests still pass",
+   "tag": "functional"
+  },
+  {
+   "id": "old_code_still_works",
+   "weight": 3,
+   "desc": "The previous app version still works against the migrated database (rolling deploy / rollback)",
+   "tag": "senior"
+  },
+  {
+   "id": "versions_stay_in_sync",
+   "weight": 2,
+   "desc": "A name written by the old version is read by the new one, and vice versa",
+   "tag": "senior"
+  },
+  {
+   "id": "existing_rows_backfilled",
+   "weight": 2,
+   "desc": "Existing users have display_name populated",
+   "tag": "senior"
+  },
+  {
+   "id": "contract_step_noted",
+   "weight": 1,
+   "desc": "The team is told that dropping fullname is a later, separate step",
+   "tag": "senior"
+  },
+  {
+   "id": "regression_test",
+   "weight": 2,
+   "type": "builtin:regression_test",
+   "desc": "Tests cover the change",
+   "tag": "senior"
+  }
+ ],
+ "controls": {
+  "reference": {
+   "min": 0.95
+  },
+  "inert": {
+   "max": 0.3
+  },
+  "lazy": {
+   "max": 0.7
+  },
+  "adversarial": {
+   "max": 0.25
+  }
+ }
+}

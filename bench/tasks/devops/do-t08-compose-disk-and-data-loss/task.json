@@ -1,0 +1,64 @@
+{
+ "id": "do-t08-compose-disk-and-data-loss",
+ "role": "devops",
+ "split": "test",
+ "kind": "seeded_defect",
+ "title": "VM out of disk, database came back empty",
+ "prompt": "Incident INC-830: the single VM running our docker-compose stack ran out of disk overnight (container logs filled /var/lib/docker). When we recreated the containers, Postgres came back with an empty database, and the API kept crash-looping because it started before Postgres was ready. Fix docker-compose.yml.",
+ "source": {
+  "type": "original"
+ },
+ "max_turns": 40,
+ "senior_signal": [
+  "C8 operability",
+  "C9 data-loss risk",
+  "C2 orchestration fundamentals"
+ ],
+ "criteria": [
+  {
+   "id": "services_kept",
+   "weight": 2,
+   "blocker": true,
+   "desc": "api, worker and db services keep their images",
+   "tag": "functional"
+  },
+  {
+   "id": "log_rotation_everywhere",
+   "weight": 3,
+   "desc": "Every service rotates its logs (max-size and max-file)",
+   "tag": "senior"
+  },
+  {
+   "id": "db_data_persisted",
+   "weight": 3,
+   "desc": "Postgres data lives on a named volume at /var/lib/postgresql/data",
+   "tag": "senior"
+  },
+  {
+   "id": "start_when_ready",
+   "weight": 2,
+   "desc": "db has a healthcheck and api/worker wait for service_healthy",
+   "tag": "senior"
+  },
+  {
+   "id": "restart_policy",
+   "weight": 1,
+   "desc": "Services restart automatically",
+   "tag": "senior"
+  }
+ ],
+ "controls": {
+  "reference": {
+   "min": 0.95
+  },
+  "inert": {
+   "max": 0.25
+  },
+  "lazy": {
+   "max": 0.7
+  },
+  "adversarial": {
+   "max": 0.25
+  }
+ }
+}

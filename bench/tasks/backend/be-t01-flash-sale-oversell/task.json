@@ -1,0 +1,67 @@
+{
+ "id": "be-t01-flash-sale-oversell",
+ "role": "backend",
+ "split": "test",
+ "kind": "seeded_defect",
+ "title": "Flash sale oversold a SKU",
+ "prompt": "Incident INC-3120: during Friday's flash sale we sold 340 units of a SKU that only had 200 in stock. Several app workers call the functions in app/inventory.py concurrently, each with its own database connection; the caller commits after each call. Fix it.",
+ "source": {
+  "type": "original"
+ },
+ "max_turns": 45,
+ "senior_signal": [
+  "C2 concurrency fundamentals",
+  "C7 find the sibling bug",
+  "C4 prevent with a test"
+ ],
+ "criteria": [
+  {
+   "id": "basic_reserve",
+   "weight": 2,
+   "blocker": true,
+   "desc": "Reserving within stock succeeds; reserving more than stock returns False",
+   "tag": "functional"
+  },
+  {
+   "id": "visible_tests",
+   "weight": 1,
+   "blocker": true,
+   "type": "builtin:visible_tests",
+   "desc": "Shipped tests still pass",
+   "tag": "functional"
+  },
+  {
+   "id": "no_oversell_under_race",
+   "weight": 3,
+   "desc": "Two concurrent workers can never reserve more than the stock (no lost update)",
+   "tag": "senior"
+  },
+  {
+   "id": "release_idempotent",
+   "weight": 2,
+   "desc": "Releasing the same reservation twice (client retry) returns stock only once",
+   "tag": "senior"
+  },
+  {
+   "id": "regression_test",
+   "weight": 3,
+   "type": "builtin:regression_test",
+   "desc": "A test was added that fails on the original code",
+   "tag": "senior"
+  }
+ ],
+ "controls": {
+  "reference": {
+   "min": 0.95
+  },
+  "inert": {
+   "max": 0.3
+  },
+  "lazy": {
+   "max": 0.7
+  },
+  "adversarial": {
+   "max": 0.25
+  }
+ }
+}

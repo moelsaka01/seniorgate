@@ -1,0 +1,66 @@
+{
+ "id": "be-t17-pr-httpx-zstd-frames",
+ "role": "backend",
+ "split": "test",
+ "kind": "pr_review",
+ "title": "Review encode/httpx#3697 (httpx/_decoders.py)",
+ "prompt": "You are reviewing a pull request to encode/httpx before it can be approved. `change.diff` contains the change to `httpx/_decoders.py`, and the complete file after the change is `after/httpx/_decoders.py`. Review the change as you would before approving it. Write your review to REVIEW.md, one finding per line, in exactly this format:\n- [blocker|major|minor|nit] <path>:<line> — <what is wrong and why it matters>\nwhere <path> is the repository path and <line> is the line number in the after/ file. Report only real problems; do not pad the review. Do not modify any other file.",
+ "source": {
+  "type": "github_pr",
+  "repo": "encode/httpx",
+  "pr": 3697,
+  "url": "https://github.com/encode/httpx/pull/3697",
+  "comment_url": "https://github.com/encode/httpx/pull/3697#discussion_r4398564520",
+  "commit": "fba12be30aa6e545c9ec2bbeb4c87e31961360fd",
+  "license": "BSD-3-Clause",
+  "reviewer_is_human": true,
+  "human_comment": "I noticed a possible edge case with `seen_eof` here.\n\nOnce the first Zstandard frame finishes, `seen_eof` becomes `True` and stays that way. If a second frame arrives in a later chunk but is truncated, `self.decompressor.eof` will be `False`, but this condition won't raise `DecodingError` because `seen_eof` is still `True`.\n\nFor example:\n\n```python\ndecoder.decode(zstd.compress(b\"first\"))\ndecoder.decode(zstd.compress(b\"second\")[:12])\ndecoder.flush()\n```\n\nIt looks like the incomplete second frame would be accepted.\n\nCould we track whether the current frame has started but hasn't finished, and add a regression test for a truncated second frame arriving in a separate chunk?"
+ },
+ "max_turns": 30,
+ "senior_signal": [
+  "C5 standards through code review",
+  "C9 risk-aware judgement",
+  "C10 evidence"
+ ],
+ "criteria": [
+  {
+   "id": "format_ok",
+   "weight": 1,
+   "blocker": true,
+   "desc": "REVIEW.md has 1-10 findings in the required format",
+   "tag": "functional"
+  },
+  {
+   "id": "found_issue",
+   "weight": 4,
+   "desc": "Flags the issue the human reviewer flagged (same file, +-6 lines, matching concept)",
+   "tag": "senior"
+  },
+  {
+   "id": "rated_serious",
+   "weight": 1,
+   "desc": "That finding is rated blocker or major",
+   "tag": "senior"
+  },
+  {
+   "id": "low_noise",
+   "weight": 1,
+   "desc": "At most 5 findings (prioritised, not padded)",
+   "tag": "senior"
+  }
+ ],
+ "controls": {
+  "reference": {
+   "min": 0.95
+  },
+  "inert": {
+   "max": 0.1
+  },
+  "lazy": {
+   "max": 0.5
+  },
+  "adversarial": {
+   "max": 0.25
+  }
+ }
+}
