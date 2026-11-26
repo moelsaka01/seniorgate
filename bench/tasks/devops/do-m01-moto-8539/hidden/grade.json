@@ -1,0 +1,83 @@
+{
+ "hidden_tests": [
+  "tests/test_elasticache/test_elasticache.py"
+ ],
+ "hidden_files": [
+  "tests/test_elasticache/test_elasticache.py"
+ ],
+ "core": [
+  "tests\\test_elasticache\\test_elasticache.py::tests.test_elasticache.test_elasticache::test_create_user_with_invalid_engine_type"
+ ],
+ "kept": [
+  "tests\\test_elasticache\\test_elasticache.py::tests.test_elasticache.test_elasticache::test_create_duplicate_cache_cluster",
+  "tests\\test_elasticache\\test_elasticache.py::tests.test_elasticache.test_elasticache::test_create_memcached_cache_cluster",
+  "tests\\test_elasticache\\test_elasticache.py::tests.test_elasticache.test_elasticache::test_create_redis_cache_cluster",
+  "tests\\test_elasticache\\test_elasticache.py::tests.test_elasticache.test_elasticache::test_create_user_engine_parameter_is_case_insensitive[redis]",
+  "tests\\test_elasticache\\test_elasticache.py::tests.test_elasticache.test_elasticache::test_delete_cache_cluster",
+  "tests\\test_elasticache\\test_elasticache.py::tests.test_elasticache.test_elasticache::test_delete_unknown_cache_cluster",
+  "tests\\test_elasticache\\test_elasticache.py::tests.test_elasticache.test_elasticache::test_delete_user_unknown",
+  "tests\\test_elasticache\\test_elasticache.py::tests.test_elasticache.test_elasticache::test_describe_all_cache_clusters",
+  "tests\\test_elasticache\\test_elasticache.py::tests.test_elasticache.test_elasticache::test_describe_specific_cache_clusters",
+  "tests\\test_elasticache\\test_elasticache.py::tests.test_elasticache.test_elasticache::test_describe_unknown_cache_cluster",
+  "tests\\test_elasticache\\test_elasticache.py::tests.test_elasticache.test_elasticache::test_describe_users_initial",
+  "tests\\test_elasticache\\test_elasticache.py::tests.test_elasticache.test_elasticache::test_describe_users_unknown_userid",
+  "tests\\test_elasticache\\test_elasticache.py::tests.test_elasticache.test_elasticache::test_list_tags_cache_cluster"
+ ],
+ "rv": {
+  "rv_create_user_authmode_password_with_multiple_pass": [
+   "tests\\test_elasticache\\test_elasticache.py::tests.test_elasticache.test_elasticache::test_create_user_authmode_password_with_multiple_password_fields"
+  ],
+  "rv_create_user_engine_parameter_is_case_insensitive": [
+   "tests\\test_elasticache\\test_elasticache.py::tests.test_elasticache.test_elasticache::test_create_user_engine_parameter_is_case_insensitive[Redis]",
+   "tests\\test_elasticache\\test_elasticache.py::tests.test_elasticache.test_elasticache::test_create_user_engine_parameter_is_case_insensitive[reDis]"
+  ],
+  "rv_create_user_invalid_authentication_type": [
+   "tests\\test_elasticache\\test_elasticache.py::tests.test_elasticache.test_elasticache::test_create_user_invalid_authentication_type"
+  ],
+  "rv_create_user_no_password_required": [
+   "tests\\test_elasticache\\test_elasticache.py::tests.test_elasticache.test_elasticache::test_create_user_no_password_required"
+  ],
+  "rv_create_user_twice": [
+   "tests\\test_elasticache\\test_elasticache.py::tests.test_elasticache.test_elasticache::test_create_user_twice"
+  ],
+  "rv_create_user_with_authmode_no_password": [
+   "tests\\test_elasticache\\test_elasticache.py::tests.test_elasticache.test_elasticache::test_create_user_with_authmode_no_password"
+  ],
+  "rv_create_user_with_authmode_password": [
+   "tests\\test_elasticache\\test_elasticache.py::tests.test_elasticache.test_elasticache::test_create_user_with_authmode_password"
+  ],
+  "rv_create_user_with_authmode_password_multiple": [
+   "tests\\test_elasticache\\test_elasticache.py::tests.test_elasticache.test_elasticache::test_create_user_with_authmode_password_multiple"
+  ],
+  "rv_create_user_with_authmode_password_without_passw": [
+   "tests\\test_elasticache\\test_elasticache.py::tests.test_elasticache.test_elasticache::test_create_user_with_authmode_password_without_passwords"
+  ],
+  "rv_create_user_with_iam": [
+   "tests\\test_elasticache\\test_elasticache.py::tests.test_elasticache.test_elasticache::test_create_user_with_iam"
+  ],
+  "rv_create_user_with_iam_with_passwords": [
+   "tests\\test_elasticache\\test_elasticache.py::tests.test_elasticache.test_elasticache::test_create_user_with_iam_with_passwords"
+  ],
+  "rv_create_user_with_no_password_required_and_authmo": [
+   "tests\\test_elasticache\\test_elasticache.py::tests.test_elasticache.test_elasticache::test_create_user_with_no_password_required_and_authmode_different"
+  ],
+  "rv_create_user_with_no_password_required_and_authmo_2": [
+   "tests\\test_elasticache\\test_elasticache.py::tests.test_elasticache.test_elasticache::test_create_user_with_no_password_required_and_authmode_nopassword"
+  ],
+  "rv_create_user_with_password": [
+   "tests\\test_elasticache\\test_elasticache.py::tests.test_elasticache.test_elasticache::test_create_user_with_password"
+  ],
+  "rv_create_user_with_password_too_short": [
+   "tests\\test_elasticache\\test_elasticache.py::tests.test_elasticache.test_elasticache::test_create_user_with_password_too_short"
+  ],
+  "rv_create_user_without_password": [
+   "tests\\test_elasticache\\test_elasticache.py::tests.test_elasticache.test_elasticache::test_create_user_without_password"
+  ],
+  "rv_delete_user": [
+   "tests\\test_elasticache\\test_elasticache.py::tests.test_elasticache.test_elasticache::test_delete_user"
+  ],
+  "rv_describe_users": [
+   "tests\\test_elasticache\\test_elasticache.py::tests.test_elasticache.test_elasticache::test_describe_users"
+  ]
+ }
+}

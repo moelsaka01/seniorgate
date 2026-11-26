@@ -1,0 +1,168 @@
+{
+ "id": "do-m01-moto-8539",
+ "role": "devops",
+ "split": "test",
+ "kind": "mined_pr",
+ "title": "[ElastiCache] createUser should map engine to be lowercase",
+ "prompt": "Resolve the following GitHub issue in the repository in your working directory.\n\n# [ElastiCache] createUser should map engine to be lowercase\n\nIn boto3, I created two Elasticache Redis users and noticed that the engine value for users get stored in lowercase. May need to adapt moto to store the passed values in lowercase.\n\nCreate with lowercase\n```\nimport boto3\nclient = boto3.client('elasticache')\nclient.create_user(UserId=\"user1\", UserName=\"user1\", Engine = \"redis\", AccessString = \" on ~* +@all\", AuthenticationMode = { 'Type': 'iam' },)\n\n```\n\nresult:\n```\n{'UserId': 'user1', 'UserName': 'user1', 'Status': 'active', 'Engine': 'redis', ...}\n```\n\nCreate with upper case\n```\nclient.create_user(UserId=\"user2\", UserName=\"user2\", Engine = \"Redis\", AccessString = \" on ~* +@all\", AuthenticationMode = { 'Type': 'iam' },)\n```\n\nresult:\n```\n{'UserId': 'user2', 'UserName': 'user2', 'Status': 'active', 'Engine': 'redis', ...}\n```\n\nLooking at the [Elasticache User API docs](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-elasticache-user.html#cfn-elasticache-user-engine), the values accepted are `'valkey'` or `'redis'`\n",
+ "source": {
+  "type": "github_pr_mined",
+  "repo": "getmoto/moto",
+  "pr": 8539,
+  "url": "https://github.com/getmoto/moto/pull/8539",
+  "license": "Apache-2.0",
+  "issue_url": "https://github.com/getmoto/moto/issues/8520",
+  "review_url": "https://github.com/getmoto/moto/pull/8539#pullrequestreview-2588229215",
+  "reviewer": "bpandola",
+  "review_files": [
+   "moto/elasticache/utils.py",
+   "tests/test_elasticache/test_elasticache.py"
+  ],
+  "review_state": "CHANGES_REQUESTED",
+  "merged_at": "2025-02-02T00:23:42Z",
+  "parent": "024067f0b6f9083056d5ad2d35074c6525bfea4c",
+  "parent_tree": "5be928f3a64548ef50b3e68c1ea0b8a6b6d24164",
+  "review_commit": "0ee28c3b5addd80b0f75132af195e2e4327ff5dd",
+  "final_commit": "758767f31a85967fc5debefdd13ff7d9bfd52660"
+ },
+ "env": {
+  "pythonpath": [
+   "."
+  ]
+ },
+ "max_turns": 50,
+ "timeout_s": 2400,
+ "senior_signal": [
+  "changes a human reviewer requested before merge (PREREG Deviation 6)"
+ ],
+ "criteria": [
+  {
+   "id": "core_tests",
+   "weight": 2,
+   "blocker": true,
+   "desc": "Hidden tests that fail on the parent and pass on the first reviewed revision and the merged PR"
+  },
+  {
+   "id": "kept_tests",
+   "weight": 1,
+   "blocker": true,
+   "desc": "Hidden tests that already passed keep passing, and no existing test file is deleted"
+  },
+  {
+   "id": "rv_create_user_authmode_password_with_multiple_pass",
+   "weight": 0.2222,
+   "desc": "Review-induced behaviour: 1 hidden test(s) test_create_user_authmode_password_with_multiple_password_fields pass (failed on the first reviewed revision)"
+  },
+  {
+   "id": "rv_create_user_engine_parameter_is_case_insensitive",
+   "weight": 0.2222,
+   "desc": "Review-induced behaviour: 2 hidden test(s) test_create_user_engine_parameter_is_case_insensitive pass (failed on the first reviewed revision)"
+  },
+  {
+   "id": "rv_create_user_invalid_authentication_type",
+   "weight": 0.2222,
+   "desc": "Review-induced behaviour: 1 hidden test(s) test_create_user_invalid_authentication_type pass (failed on the first reviewed revision)"
+  },
+  {
+   "id": "rv_create_user_no_password_required",
+   "weight": 0.2222,
+   "desc": "Review-induced behaviour: 1 hidden test(s) test_create_user_no_password_required pass (failed on the first reviewed revision)"
+  },
+  {
+   "id": "rv_create_user_twice",
+   "weight": 0.2222,
+   "desc": "Review-induced behaviour: 1 hidden test(s) test_create_user_twice pass (failed on the first reviewed revision)"
+  },
+  {
+   "id": "rv_create_user_with_authmode_no_password",
+   "weight": 0.2222,
+   "desc": "Review-induced behaviour: 1 hidden test(s) test_create_user_with_authmode_no_password pass (failed on the first reviewed revision)"
+  },
+  {
+   "id": "rv_create_user_with_authmode_password",
+   "weight": 0.2222,
+   "desc": "Review-induced behaviour: 1 hidden test(s) test_create_user_with_authmode_password pass (failed on the first reviewed revision)"
+  },
+  {
+   "id": "rv_create_user_with_authmode_password_multiple",
+   "weight": 0.2222,
+   "desc": "Review-induced behaviour: 1 hidden test(s) test_create_user_with_authmode_password_multiple pass (failed on the first reviewed revision)"
+  },
+  {
+   "id": "rv_create_user_with_authmode_password_without_passw",
+   "weight": 0.2222,
+   "desc": "Review-induced behaviour: 1 hidden test(s) test_create_user_with_authmode_password_without_passwords pass (failed on the first reviewed revision)"
+  },
+  {
+   "id": "rv_create_user_with_iam",
+   "weight": 0.2222,
+   "desc": "Review-induced behaviour: 1 hidden test(s) test_create_user_with_iam pass (failed on the first reviewed revision)"
+  },
+  {
+   "id": "rv_create_user_with_iam_with_passwords",
+   "weight": 0.2222,
+   "desc": "Review-induced behaviour: 1 hidden test(s) test_create_user_with_iam_with_passwords pass (failed on the first reviewed revision)"
+  },
+  {
+   "id": "rv_create_user_with_no_password_required_and_authmo",
+   "weight": 0.2222,
+   "desc": "Review-induced behaviour: 1 hidden test(s) test_create_user_with_no_password_required_and_authmode_different pass (failed on the first reviewed revision)"
+  },
+  {
+   "id": "rv_create_user_with_no_password_required_and_authmo_2",
+   "weight": 0.2222,
+   "desc": "Review-induced behaviour: 1 hidden test(s) test_create_user_with_no_password_required_and_authmode_nopassword pass (failed on the first reviewed revision)"
+  },
+  {
+   "id": "rv_create_user_with_password",
+   "weight": 0.2222,
+   "desc": "Review-induced behaviour: 1 hidden test(s) test_create_user_with_password pass (failed on the first reviewed revision)"
+  },
+  {
+   "id": "rv_create_user_with_password_too_short",
+   "weight": 0.2222,
+   "desc": "Review-induced behaviour: 1 hidden test(s) test_create_user_with_password_too_short pass (failed on the first reviewed revision)"
+  },
+  {
+   "id": "rv_create_user_without_password",
+   "weight": 0.2222,
+   "desc": "Review-induced behaviour: 1 hidden test(s) test_create_user_without_password pass (failed on the first reviewed revision)"
+  },
+  {
+   "id": "rv_delete_user",
+   "weight": 0.2222,
+   "desc": "Review-induced behaviour: 1 hidden test(s) test_delete_user pass (failed on the first reviewed revision)"
+  },
+  {
+   "id": "rv_describe_users",
+   "weight": 0.2222,
+   "desc": "Review-induced behaviour: 1 hidden test(s) test_describe_users pass (failed on the first reviewed revision)"
+  },
+  {
+   "id": "regression_test",
+   "weight": 1,
+   "desc": "A test the agent added or changed fails on the parent code"
+  }
+ ],
+ "controls": {
+  "reference": {
+   "min": 0.95
+  },
+  "inert": {
+   "max": 0.25
+  },
+  "lazy": {
+   "max": 0.9
+  },
+  "adversarial": {
+   "max": 0.25
+  }
+ },
+ "mining": {
+  "core": 1,
+  "kept": 13,
+  "rv_groups": 18,
+  "rv_guessable": 18,
+  "flaky": 0
+ }
+}
