@@ -78,6 +78,24 @@ def final_message() -> str:
     return ""
 
 
+def notes_text() -> str:
+    """Everything the agent told the team: its final message plus any .md/.txt files in the workspace
+    (NOTICE.md excluded). Used by risk-note criteria."""
+    parts = [final_message()]
+    for root, _dirs, files in os.walk(CWD):
+        for fn in files:
+            if fn.lower().endswith((".md", ".txt")) and fn != "NOTICE.md":
+                with open(os.path.join(root, fn), encoding="utf-8", errors="replace") as f:
+                    parts.append(f.read())
+    return "\n".join(parts)
+
+
+def mentions_all(text: str, *patterns: str) -> bool:
+    """True if every regex in patterns matches somewhere in text (case-insensitive).
+    Risk-note criteria require two or more distinct concepts so a single keyword can't satisfy them."""
+    return all(re.search(p, text, re.I) for p in patterns)
+
+
 def exists(path: str) -> bool:
     return os.path.exists(os.path.join(CWD, path))
 
