@@ -58,6 +58,7 @@ def main(argv=None):
     ap.add_argument("--screen", action="store_true",
                     help="PREREG Deviation 3/4 screening: condition A, hand-written test candidates only, before the "
                          "freeze; results must go to a git-ignored results/screen_*.jsonl and are never reported")
+    ap.add_argument("--include-pr", action="store_true", help="screen the real-PR test tasks too (Deviation 5)")
     a = ap.parse_args(argv)
 
     results = pathlib.Path(a.results)
@@ -78,7 +79,7 @@ def main(argv=None):
     traces = results.parent / ("screen_traces" if a.screen else "traces")
     done = load_done(results)
     tasks = taskspec.discover(TASKS, set(a.roles.split(",")), a.split)
-    if a.screen:
+    if a.screen and not a.include_pr:
         tasks = [(d, s) for d, s in tasks if s["kind"] != "pr_review"]  # real-PR tasks stay unscreened
     version = executors.claude_version()
     new, consecutive_fail = 0, 0

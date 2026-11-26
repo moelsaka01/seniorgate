@@ -214,3 +214,14 @@ All three were made on 2026-11-24, **before any test-split run and before any Se
   - rollback and migration safety (reversible, expand/contract, no destructive change);
   - risk notes to the team (file or final message);
   - plus second call sites and caps the ticket doesn't mention.
+
+**Deviation 5: Haiku 5.5 is the primary model; two-run screening with behaviour balance.** (2026-11-26, committed before any Haiku screening run and before any SeniorGate skill content exists.)
+1. **Primary model.** The primary benchmark model is **Haiku 5.5** (`--model haiku`); everything else about the executor (§2) is unchanged. **Sonnet 5.5** (`--model sonnet`) is a pre-registered **secondary** analysis, run with the same conditions, tasks and analysis plan and **reported in full whatever it shows**. H1–H3 and the ship rule in §1 apply to Haiku. The Sonnet results are reported alongside but do not gate.
+2. **Sonnet screening discarded.** The earlier Sonnet screening scores (Deviation 4) are discarded: the file was deleted before this entry was committed. They are never reported and **not used to select tasks**.
+3. **Screening.** All 60 test tasks (the 48 hand-written ones plus the 12 real-PR tasks, which are no longer an unscreened subset) are screened with Haiku 5.5 under condition A, **2 runs each**. Selection is computed by `bench/seniorbench/screen.py`, committed together with this entry:
+   - **floor:** both runs fail at least one blocker (the basic functional criteria). The task is dropped, because a skill can't fix inability;
+   - **keep:** not floor, mean score < **0.85**, and **≥ 2 senior (non-blocker) criteria missed** (a criterion counts as missed if it failed in at least one run);
+   - otherwise **drop**.
+4. **Balance.** Each kept task's *deciding miss* is its missed senior criterion with the largest weight × fail-rate. That criterion is mapped to a behaviour category by the fixed table in `screen.py`. Within a role, no category may be the deciding miss of **more than 40%** of kept tasks. Excess tasks are dropped by the rule in `screen.py` and replaced. The behaviour mix per role (deciding and all misses) is reported. Scores are not reported.
+5. **Replacements.** If a role has fewer than 20 kept tasks, new candidates are written aimed at that role's under-represented behaviour categories, screened the same way (Haiku, 2 runs, same rules), and the process repeats until every role has 20.
+6. **After the freeze.** Conditions A–E all get **fresh** runs on the test split on **both Haiku 5.5 (primary) and Sonnet 5.5 (secondary)**, 3 runs per task per §8. **Screening runs are never results**: they live only in git-ignored `bench/results/screen_*` files and are used for nothing after selection.
