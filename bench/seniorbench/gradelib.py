@@ -131,8 +131,18 @@ def strip_comments(text: str, style: str = "#") -> str:
 
 
 # ---------- minimal YAML subset: block maps/lists, scalars, flow lists/maps, multi-document ----------
+_ANCHORS = {}
+
+
 def _scalar(v: str):
     v = v.strip()
+    if v.startswith("*") and re.fullmatch(r"\*[\w.-]+", v):
+        return _ANCHORS.get(v[1:])
+    m = re.match(r"^&([\w.-]+)\s+(.+)$", v)
+    if m:
+        val = _scalar(m.group(2))
+        _ANCHORS[m.group(1)] = val
+        return val
     if v in ("", "~", "null", "Null", "NULL"):
         return None
     if len(v) >= 2 and v[0] in "'\"" and v[-1] == v[0]:
@@ -227,6 +237,10 @@ def _parse_block(lines, i, ind):
             continue
         m = re.match(r"^(\"[^\"]*\"|'[^']*'|[^:]+?)\s*:(.*)$", line)
         k, v = _scalar(m.group(1)), m.group(2).strip()
+        anchor = None
+        am = re.fullmatch(r"&([\w.-]+)", v)
+        if am:  # "key: &name" followed by a nested block
+            anchor, v = am.group(1), ""
         if v in ("|", ">", "|-", ">-", "|+", ">+"):
             i += 1
             block = []
@@ -242,13 +256,22 @@ def _parse_block(lines, i, ind):
                 res[k] = v2
             else:
                 res[k] = None
+            if anchor:
+                _ANCHORS[anchor] = res[k]
         else:
             res[k] = _scalar(v)
             i += 1
+    if "<<" in res:  # merge key: "<<: *anchor" (or a list of anchors); explicit keys win
+        merged = res.pop("<<")
+        for src in (merged if isinstance(merged, list) else [merged]):
+            if isinstance(src, dict):
+                for mk, mv in src.items():
+                    res.setdefault(mk, mv)
     return res, i
 
 
 def yaml_load_all(text: str):
+    _ANCHORS.clear()
     docs, cur = [], []
     for line in text.splitlines():
         if line.strip() == "---":

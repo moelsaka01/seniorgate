@@ -55,19 +55,31 @@ def main(argv=None):
     ap.add_argument("--limit", type=int, default=0, help="stop after N new runs (batching for usage checks)")
     ap.add_argument("--task", help="only this task id")
     ap.add_argument("--confirm-test-run", action="store_true")
+    ap.add_argument("--screen", action="store_true",
+                    help="PREREG Deviation 3/4 screening: condition A, hand-written test candidates only, before the "
+                         "freeze; results must go to a git-ignored results/screen_*.jsonl and are never reported")
     a = ap.parse_args(argv)
 
-    if a.split == "test":
+    results = pathlib.Path(a.results)
+    if a.screen:
+        if a.split != "test" or a.condition != "A" or not results.name.startswith("screen_"):
+            print("REFUSED: --screen requires --split test, --condition A and a results/screen_*.jsonl path.")
+            return 2
+        if freeze.LOCK.exists():
+            print("REFUSED: the split is already frozen; screening happens only before the freeze.")
+            return 2
+    elif a.split == "test":
         problems = freeze.verify()
         if problems or not a.confirm_test_run:
             print("REFUSED: test split needs a verified lock and --confirm-test-run.", problems)
             return 2
 
-    results = pathlib.Path(a.results)
     failures = results.with_suffix(".failures.jsonl")
-    traces = results.parent / "traces"
+    traces = results.parent / ("screen_traces" if a.screen else "traces")
     done = load_done(results)
     tasks = taskspec.discover(TASKS, set(a.roles.split(",")), a.split)
+    if a.screen:
+        tasks = [(d, s) for d, s in tasks if s["kind"] != "pr_review"]  # real-PR tasks stay unscreened
     version = executors.claude_version()
     new, consecutive_fail = 0, 0
     print(f"{len(tasks)} tasks x {a.runs} runs, condition {a.condition}, {version}, {len(done)} already done")

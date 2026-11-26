@@ -114,3 +114,28 @@ Each entry is in time order (UTC). Times are approximate, except agent-run start
 - `auto` permission mode adds classifier variance. Denials are recorded per run; check the rate before each confirmatory run.
 - Leakage of user-level skills into conditions B–E is unverified (PREREG §2 pre-flight).
 - The capacity figures are upper bounds: the usage percentages are whole numbers, and my own calls in the same window are included.
+
+## 2026-11-26 — test split candidates and screening (Claude Opus 5.5, high)
+
+- **Branch:** work is on `phase1/test-split`. The `master` branch is untouched.
+- **PREREG Deviation 4** (screening is for selection only; fresh A after the freeze) was committed *before* any screening run: `b0b71a1`.
+- **48 hand-written test candidates**, 16 per role:
+  - Each targets the behaviours the dev baseline missed: regression tests that catch the original bug, migration/rollback safety, risk notes, `for:`/runbooks, and sibling code paths or caps the ticket doesn't mention.
+  - All 60 test tasks (48 hand-written + 12 real-PR) pass their 4 control patches: 240 checks.
+  - Grader bounds were adjusted for a few inert controls whose untouched code already satisfies one criterion. Each was logged in its task.json.
+- **Harness changes:**
+  - `gradelib.notes_text()` / `mentions_all()` added for risk-note criteria.
+  - The runner gained `--screen` mode. It accepts condition A only, test candidates only, git-ignored `results/screen_*` output, and refuses to run once a lock exists.
+  - **Grader bug found during screening:** the minimal YAML parser didn't support anchors, aliases or merge keys. A correct senior docker-compose solution using `x-logging: &default-logging` failed a blocker.
+    - Fix: added anchor/alias/`<<` support, and do-t08's reference now uses anchors to prove it.
+    - Only that one screen run used anchors (checked across all DevOps traces). It was dropped and re-run.
+- **Screening** (condition A, 1 run each, 48 candidates, 0 failed calls, 0 permission denials):
+  - Scores are not reported (Deviation 4).
+  - **32 of 48 candidates reached ≥ 0.90 and must be replaced:** backend 9, data engineer 9, DevOps 14.
+  - The ids are be-t03, t07, t08, t09, t11, t13, t14, t15, t16; de-t02, t04, t06, t09, t10, t11, t12, t13, t16; do-t02, t03, t04, t05, t06, t07, t08, t09, t10, t11, t12, t13, t15, t16.
+  - Kept, below 0.90: be-t01, t02, t04, t05, t06, t10, t12; de-t01, t03, t05, t07, t08, t14, t15; do-t01, t14.
+- **Stopped before replacing, and the split is NOT frozen.** The rule worked as designed, but the screen showed problems that need a decision first (BUILD_LOG summary and the final message of this session):
+  1. **Headroom comes almost entirely from one behaviour.** In 13 of the 16 kept candidates, the regression test was among the missed criteria. Everything else the tickets implied, Sonnet 5.5 mostly did.
+  2. **Single-run noise.** Several kept candidates missed exactly one minor criterion. A fresh A run may well clear them, so headroom after the freeze could shrink back towards the ceiling.
+  3. **Replacement cost.** At the observed ~1-in-3 keep rate, filling 32 slots needs about 100 more candidates: roughly 2–3 more 5-hour windows of authoring.
+- **Plan usage at the stop:** 5-hour window ≈ 55%, weekly ≈ 8%. Context in this session ≈ 85%.

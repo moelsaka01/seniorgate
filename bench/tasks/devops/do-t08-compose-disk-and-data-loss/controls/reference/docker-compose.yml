@@ -1,3 +1,9 @@
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "5"
+
 services:
   db:
     image: postgres:16.4
@@ -11,11 +17,7 @@ services:
       timeout: 3s
       retries: 10
     restart: unless-stopped
-    logging:
-      driver: json-file
-      options:
-        max-size: "10m"
-        max-file: "5"
+    logging: *default-logging
   api:
     image: ghcr.io/acme/api:3.2.0
     depends_on:
@@ -24,11 +26,7 @@ services:
     ports:
       - "8080:8080"
     restart: unless-stopped
-    logging:
-      driver: json-file
-      options:
-        max-size: "10m"
-        max-file: "5"
+    logging: *default-logging
   worker:
     image: ghcr.io/acme/api:3.2.0
     command: ["python", "-m", "worker"]
@@ -36,10 +34,6 @@ services:
       db:
         condition: service_healthy
     restart: unless-stopped
-    logging:
-      driver: json-file
-      options:
-        max-size: "10m"
-        max-file: "5"
+    logging: *default-logging
 volumes:
   pgdata: {}
