@@ -1,0 +1,88 @@
+{
+ "id": "de-m06-sqlfluff-8271",
+ "role": "data_engineer",
+ "split": "test",
+ "kind": "mined_pr",
+ "title": "2.0.0a1 Auto-migration of deprecated config value `rules:max_line_length` has no effect",
+ "prompt": "Resolve the following GitHub issue in the repository in your working directory.\n\n# 2.0.0a1 Auto-migration of deprecated config value `rules:max_line_length` has no effect\n\n### Search before asking\n\n- [X] I searched the [issues](https://github.com/sqlfluff/sqlfluff/issues) and found no similar issues.\n\n\n### What Happened\n\nRunning SQLFluff `2.0.0a1` with an existing config file that has `rules:max_line_length` yields the following warning\r\n\r\n```\r\ndeprecated config value `rules:max_line_length`\r\n```\r\n\r\nwhich suggests that the (new) value will get automatically applied.\r\n\r\nHowever, a run of `sqlfluff lint` throws a lot of `L016` warnings with default value (80)\r\n\r\n```\r\nL: 228 | P:  15 | L016 | Line is too long (106 > 80).\r\nL: 229 | P:  13 | L016 | Line is too long (106 > 80).\r\nL: 335 | P:   9 | L016 | Line is too long (227 > 80).\r\n```\n\n### Expected Behaviour\n\nsee above\n\n### Observed Behaviour\n\nsee above\n\n### How to reproduce\n\nsee above\n\n### Dialect\n\nall\n\n### Version\n\n2.0.0a1\n\n### Configuration\n\n```\r\n[sqlfluff:rules]\r\nmax_line_length = 800\r\n```\n\n### Are you willing to work on and submit a PR to address the issue?\n\n- [ ] Yes I am willing to submit a PR!\n\n### Code of Conduct\n\n- [X] I agree to follow this project's [Code of Conduct](https://github.com/sqlfluff/sqlfluff/blob/main/CODE_OF_CONDUCT.md)\n",
+ "source": {
+  "type": "github_pr_mined",
+  "repo": "sqlfluff/sqlfluff",
+  "pr": 8271,
+  "url": "https://github.com/sqlfluff/sqlfluff/pull/8271",
+  "license": "MIT",
+  "issue_url": "https://github.com/sqlfluff/sqlfluff/issues/4237",
+  "review_url": "https://github.com/sqlfluff/sqlfluff/pull/8271#pullrequestreview-4855323167",
+  "reviewer": "peterbud",
+  "review_files": [
+   "src/sqlfluff/core/config/removed.py"
+  ],
+  "review_state": "CHANGES_REQUESTED",
+  "merged_at": "2026-08-12T06:43:46Z",
+  "parent": "d19152f9ecb69dbc7cd018e4dd8d90e454efcfed",
+  "parent_tree": "8b397ffb67039707162c4c987202b90fca091b44",
+  "review_commit": "87366c3f96089679ec8d24657d17369c64a5fc24",
+  "final_commit": "49a33765ae3c80728190f8edae0276cbc5746837"
+ },
+ "env": {
+  "pythonpath": [
+   "src",
+   "."
+  ]
+ },
+ "max_turns": 50,
+ "timeout_s": 2400,
+ "senior_signal": [
+  "changes a human reviewer requested before merge (PREREG Deviation 6)"
+ ],
+ "criteria": [
+  {
+   "id": "core_tests",
+   "weight": 2,
+   "blocker": true,
+   "desc": "Hidden tests that fail on the parent and pass on the first reviewed revision and the merged PR"
+  },
+  {
+   "id": "kept_tests",
+   "weight": 1,
+   "blocker": true,
+   "desc": "Hidden tests that already passed keep passing, and no existing test file is deleted"
+  },
+  {
+   "id": "rv__validate_configs_removed_new_key_display",
+   "weight": 2.0,
+   "desc": "Review-induced behaviour: 1 hidden test(s) test__validate_configs_removed_new_key_display pass (failed on the first reviewed revision)"
+  },
+  {
+   "id": "rv__validate_configs_removed_warning_is_source_awar",
+   "weight": 2.0,
+   "desc": "Review-induced behaviour: 1 hidden test(s) test__validate_configs_removed_warning_is_source_aware pass (failed on the first reviewed revision)"
+  },
+  {
+   "id": "regression_test",
+   "weight": 1,
+   "desc": "A test the agent added or changed fails on the parent code"
+  }
+ ],
+ "controls": {
+  "reference": {
+   "min": 0.95
+  },
+  "inert": {
+   "max": 0.25
+  },
+  "lazy": {
+   "max": 0.9
+  },
+  "adversarial": {
+   "max": 0.25
+  }
+ },
+ "mining": {
+  "core": 8,
+  "kept": 83,
+  "rv_groups": 2,
+  "rv_guessable": 2,
+  "flaky": 0
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "hidden_tests": [
+  "tests/unit/test_markers.py"
+ ],
+ "hidden_files": [
+  "tests/integration/fixtures/resolver_protocol/response.json",
+  "tests/unit/test_markers.py"
+ ],
+ "core": [
+  "tests\\unit\\test_markers.py::tests.unit.test_markers::test_normalize_multiple_equals_uses_or_group",
+  "tests\\unit\\test_markers.py::tests.unit.test_markers::test_requires_python_exclusions_do_not_use_string_containment",
+  "tests\\unit\\test_markers.py::tests.unit.test_markers::test_requires_python_exclusions_sort_by_version"
+ ],
+ "kept": [
+  "tests\\unit\\test_markers.py::tests.unit.test_markers::test_merge_markers_keeps_individual_exclusions"
+ ],
+ "rv": {
+  "rv_normalize_legacy_not_in_marker": [
+   "tests\\unit\\test_markers.py::tests.unit.test_markers::test_normalize_legacy_not_in_marker"
+  ],
+  "rv_normalize_multiple_equals_sorts_by_version": [
+   "tests\\unit\\test_markers.py::tests.unit.test_markers::test_normalize_multiple_equals_sorts_by_version"
+  ]
+ }
+}

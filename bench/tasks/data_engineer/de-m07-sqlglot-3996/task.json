@@ -1,0 +1,87 @@
+{
+ "id": "de-m07-sqlglot-3996",
+ "role": "data_engineer",
+ "split": "test",
+ "kind": "mined_pr",
+ "title": "Support for `COUNT_BIG` in T-SQL",
+ "prompt": "Resolve the following GitHub issue in the repository in your working directory.\n\n# Support for `COUNT_BIG` in T-SQL\n\nI'm currently using SQLGlot to transpile into T-SQL queries, some of them are `COUNT` queries. However, I'm having integer overflow issues because my table count exceeds int bounds. This is because `COUNT` in T-SQL returns an int, instead I would like to be using `COUNT_BIG` which returns a big-int. See: https://learn.microsoft.com/en-us/sql/t-sql/functions/count-big-transact-sql?view=sql-server-ver16\r\n\r\nIn other dialects like postgres, `COUNT` returns a big-int. https://www.postgresql.org/docs/8.2/functions-aggregate.html\r\n\r\nIs it possible to modify the T-SQL dialect to use `COUNT_BIG`, or add an option to use this? \r\n\r\nExample current behaviour:\r\n```\r\nquery = \"SELECT COUNT(*) FROM big_table\"\r\nt_sql_query = sqlglot.transpile(query, \"tsql\")\r\nprint(t_sql_query)\r\n['SELECT COUNT(*) FROM big_table']\r\n```\n",
+ "source": {
+  "type": "github_pr_mined",
+  "repo": "tobymao/sqlglot",
+  "pr": 3996,
+  "url": "https://github.com/tobymao/sqlglot/pull/3996",
+  "license": "MIT",
+  "issue_url": "https://github.com/tobymao/sqlglot/issues/3995",
+  "review_url": "https://github.com/tobymao/sqlglot/pull/3996#pullrequestreview-2267259445",
+  "reviewer": "georgesittas",
+  "review_files": [
+   "sqlglot/dialects/tsql.py"
+  ],
+  "review_state": "COMMENTED",
+  "merged_at": "2024-08-29T08:42:20Z",
+  "parent": "089ef62ac1b1a206cee3cea78e3307698e7d2e2b",
+  "parent_tree": "1221dee2ec4a6de535e00d6cd8f53193929800c0",
+  "review_commit": "fac6fd51c1b1795e2747bc3e8e27b1ec08160235",
+  "final_commit": "4b8cb5242786841646c31d94daec0bdb69542b2a"
+ },
+ "env": {
+  "pythonpath": [
+   "."
+  ]
+ },
+ "max_turns": 50,
+ "timeout_s": 2400,
+ "senior_signal": [
+  "changes a human reviewer requested before merge (PREREG Deviation 6)"
+ ],
+ "criteria": [
+  {
+   "id": "core_tests",
+   "weight": 2,
+   "blocker": true,
+   "desc": "Hidden tests that fail on the parent and pass on the first reviewed revision and the merged PR"
+  },
+  {
+   "id": "kept_tests",
+   "weight": 1,
+   "blocker": true,
+   "desc": "Hidden tests that already passed keep passing, and no existing test file is deleted"
+  },
+  {
+   "id": "rv_count",
+   "weight": 2.0,
+   "desc": "Review-induced behaviour: 1 hidden test(s) test_count pass (failed on the first reviewed revision)"
+  },
+  {
+   "id": "rv_set",
+   "weight": 2.0,
+   "desc": "Review-induced behaviour: 1 hidden test(s) test_set pass (failed on the first reviewed revision)"
+  },
+  {
+   "id": "regression_test",
+   "weight": 1,
+   "desc": "A test the agent added or changed fails on the parent code"
+  }
+ ],
+ "controls": {
+  "reference": {
+   "min": 0.95
+  },
+  "inert": {
+   "max": 0.25
+  },
+  "lazy": {
+   "max": 0.9
+  },
+  "adversarial": {
+   "max": 0.25
+  }
+ },
+ "mining": {
+  "core": 1,
+  "kept": 81,
+  "rv_groups": 2,
+  "rv_guessable": 2,
+  "flaky": 0
+ }
+}

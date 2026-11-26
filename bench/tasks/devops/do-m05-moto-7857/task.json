@@ -1,0 +1,98 @@
+{
+ "id": "do-m05-moto-7857",
+ "role": "devops",
+ "split": "test",
+ "kind": "mined_pr",
+ "title": "Network Manager: Add additional endpoints for Sites, Links & Devices",
+ "prompt": "Resolve the following GitHub issue in the repository in your working directory.\n\n# Network Manager: Add additional endpoints for Sites, Links & Devices\n\nIt would be useful to add support for the endpoints to Network Manager:\r\n- Devices\r\n- Links\r\n- Sites\r\n\r\nThe actions would include **Create**, **Get** & **Delete** for each endpoint.\r\n\r\nhttps://docs.aws.amazon.com/networkmanager/latest/APIReference/API_GetDevices.html\r\nhttps://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/networkmanager/client/get_sites.html\n",
+ "source": {
+  "type": "github_pr_mined",
+  "repo": "getmoto/moto",
+  "pr": 7857,
+  "url": "https://github.com/getmoto/moto/pull/7857",
+  "license": "Apache-2.0",
+  "issue_url": "https://github.com/getmoto/moto/issues/7844",
+  "review_url": "https://github.com/getmoto/moto/pull/7857#pullrequestreview-2188986323",
+  "reviewer": "bblommers",
+  "review_files": [
+   "moto/networkmanager/models.py",
+   "tests/test_networkmanager/test_networkmanager.py"
+  ],
+  "review_state": "CHANGES_REQUESTED",
+  "merged_at": "2024-07-23T19:14:30Z",
+  "parent": "1c8c0fe4d9c7f5481a40814a8a6459a5142707ff",
+  "parent_tree": "6b308d75836b5e7ad2eda0ee32b623288104c2db",
+  "review_commit": "ca6c14b8da9dba549a01be67fe6ab68105d1b7b4",
+  "final_commit": "b86bf18b9fcf99ebc5960dcd401071751a4785f7"
+ },
+ "env": {
+  "pythonpath": [
+   "."
+  ]
+ },
+ "max_turns": 50,
+ "timeout_s": 2400,
+ "senior_signal": [
+  "changes a human reviewer requested before merge (PREREG Deviation 6)"
+ ],
+ "criteria": [
+  {
+   "id": "core_tests",
+   "weight": 2,
+   "blocker": true,
+   "desc": "Hidden tests that fail on the parent and pass on the first reviewed revision and the merged PR"
+  },
+  {
+   "id": "kept_tests",
+   "weight": 1,
+   "blocker": true,
+   "desc": "Hidden tests that already passed keep passing, and no existing test file is deleted"
+  },
+  {
+   "id": "rv_get_devices",
+   "weight": 1.3333,
+   "desc": "Review-induced behaviour: 1 hidden test(s) test_get_devices pass (failed on the first reviewed revision)"
+  },
+  {
+   "id": "rv_get_links",
+   "weight": 1.3333,
+   "desc": "Review-induced behaviour: 1 hidden test(s) test_get_links pass (failed on the first reviewed revision)"
+  },
+  {
+   "id": "rv_get_sites",
+   "weight": 1.3333,
+   "desc": "Review-induced behaviour: 1 hidden test(s) test_get_sites pass (failed on the first reviewed revision)"
+  },
+  {
+   "id": "regression_test",
+   "weight": 1,
+   "desc": "A test the agent added or changed fails on the parent code"
+  },
+  {
+   "id": "docs_changed",
+   "weight": 0.5,
+   "desc": "The documentation is updated"
+  }
+ ],
+ "controls": {
+  "reference": {
+   "min": 0.95
+  },
+  "inert": {
+   "max": 0.25
+  },
+  "lazy": {
+   "max": 0.9
+  },
+  "adversarial": {
+   "max": 0.25
+  }
+ },
+ "mining": {
+  "core": 9,
+  "kept": 9,
+  "rv_groups": 3,
+  "rv_guessable": 3,
+  "flaky": 0
+ }
+}

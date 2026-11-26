@@ -1,0 +1,2 @@
+tests/dialects/test_dialect.py
+tests/dialects/test_tsql.py

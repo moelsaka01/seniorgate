@@ -161,3 +161,49 @@ Each entry is in time order (UTC). Times are approximate, except agent-run start
   - Rule 4 (replace until 20 per role) can't converge: with a ~5% keep rate it would need on the order of 1,000 candidates.
   - **Finding:** on small, single-concern fixtures with a clear ticket, Haiku 5.5 already does what the senior criteria check, so neither model leaves headroom. The difficulty has to come from realistic scale and ambiguity (larger multi-file codebases, under-specified tickets, competing concerns), not from more criteria on small fixtures. That is a redesign decision for the user.
 - **Plan usage at the stop:** 5-hour window 69%, weekly 10%.
+
+## 2026-11-26/27 — mined real-PR test split (Deviation 6–6c) (Claude Opus 5.5)
+
+- **Committed before any mined screening run:** Deviation 6 (`5cdf0ee`), 6a (`b8a84e5`), 6b (`6ec360a`). Deviation 6c (`75178e4`) came before any screening of tasks built under it. The 60 earlier test candidates were retired to `bench/tasks_retired/`. The dev split still passes all controls.
+- **Harness:**
+  - `seniorbench/mined.py` exports workspaces from a shallow per-repo git cache, pinned by SHA, and deletes them after grading. It uses a per-repo virtualenv and stops below 15 GB free.
+  - `seniorbench/minedgrade.py` is the generic hidden grader.
+  - `freeze` gained per-role locks. `runner` gained `--shard`.
+  - `tools/mine_prs.py` searches, filters, builds, control-checks and logs every decision to `bench/mining/`.
+- **Harness bugs found and fixed during mining** (none changes a criterion):
+  - git archive applied CRLF conversion because of the user-level `core.autocrlf`. Exports are now byte-exact.
+  - A pipe deadlock: tarfile stopped reading before git's end padding.
+  - pip installs had no time limit, so one install ran for 25+ minutes.
+  - A hidden test suite could hang for 10+ minutes. Mining runs are now capped at 240 s.
+- **Harness bug that affected screening:** the agent could `pip install` into the shared repo virtualenv. In de-m01's first screen, Haiku installed `duckdb` and `pytz`. Fix: `PIP_NO_INDEX=1` for agents, plus a site-packages fingerprint check after each run. A run that changes the environment is an infrastructure failure, not a result. The two de-m01 rows were discarded and re-run, and the sqlglot venv was rebuilt.
+- **Speed (Deviation 6c, after the user stopped the first run):**
+  - About 60 build attempts an hour at first.
+  - About 200–250 an hour after the GitHub-compare prefilter, the 2023+ window, the 240 s test cap, 7–9 parallel workers (one repo per worker) and 3 parallel screening shards.
+- **Mining totals:**
+  - 31,510 PRs examined. 1,097 passed the metadata filters (backend 337, data 582, DevOps 178).
+  - 856 build attempts (backend 245, data 439, DevOps 172) gave **13 control-passing tasks**: backend 2, data 7, DevOps 4.
+  - Build rejects:
+
+    | Reason | Count |
+    |---|---|
+    | Hidden tests don't load at the parent commit | 314 |
+    | Change after the review touches no source | 161 |
+    | API prefilter: no test changed after the review | 147 |
+    | Fewer than 2 review-induced tests | 70 |
+    | Path too long for Windows | 65 |
+    | No core test | 54 |
+    | Final tests fail here | 13 |
+    | Tests too slow | 10 |
+    | Virtualenv install failed | 6 |
+
+- **Screening** (Haiku 5.5, condition A, 2 runs × 13 tasks = 26 runs): 0 failed calls, 1 run with a permission denial, no run hit the turn limit, no grader errors. Scores are not reported (Deviation 4/5).
+
+  | Outcome | Count | Ids |
+  |---|---|---|
+  | Keep | 1 | de-m04-sqlfluff-8540 |
+  | Drop | 2 | be-m02-pydanticsett-39, do-m04-moto-7989 |
+  | Floor | 10 | be-m01-flasksqlalch-1215, de-m01-sqlglot-7984, de-m02-sqlglot-5804, de-m03-filesystemsp-2137, de-m05-sqlfluff-8477, de-m06-sqlfluff-8271, de-m07-sqlglot-3996, do-m01-moto-8539, do-m03-pipenv-6728, do-m05-moto-7857 |
+
+  - Behaviour mix of the kept task (deciding miss): data engineer, "other" 1. All misses: other 2, regression test 1.
+- **Not frozen.** No role is near 20 kept (backend 0, data 1, DevOps 0), and the current pool is exhausted. Partial roles are not frozen.
+- **Finding:** mined tasks swing to the opposite extreme from the hand-written fixtures. 10 of 13 are floor. The `core_tests` blocker requires the merged PR's exact behaviour, often across many parametrised tests, and Haiku can't reproduce that from the issue alone. Between "no headroom" (hand-written) and "floor" (mined), almost nothing is left under the current rules.

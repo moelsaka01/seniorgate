@@ -1,0 +1,2 @@
+tests/test_dynamodb/test_dynamodb.py
+tests/test_dynamodb/test_dynamodb_update_expressions.py

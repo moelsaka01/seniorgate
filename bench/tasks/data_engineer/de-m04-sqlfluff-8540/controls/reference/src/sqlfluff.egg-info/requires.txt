@@ -1,0 +1,20 @@
+platformdirs
+chardet
+click<8.5.0
+colorama>=0.3
+diff-cover>=2.5.0
+Jinja2
+pathspec
+pyyaml>=5.1
+regex
+tblib
+tqdm
+
+[:python_version < "3.11"]
+tomli
+
+[rs]
+sqlfluffrs==4.3.0
+
+[testutils]
+pytest

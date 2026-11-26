@@ -1,0 +1,89 @@
+{
+ "id": "de-m05-sqlfluff-8477",
+ "role": "data_engineer",
+ "split": "test",
+ "kind": "mined_pr",
+ "title": "Nested Jinja context not working when defined in pyproject.toml (since 3.2.0 only)",
+ "prompt": "Resolve the following GitHub issue in the repository in your working directory.\n\n# Nested Jinja context not working when defined in pyproject.toml (since 3.2.0 only)\n\n### Search before asking\r\n\r\n- [X] I searched the [issues](https://github.com/sqlfluff/sqlfluff/issues) and found no similar issues.\r\n\r\n\r\n### What Happened\r\n\r\nNested Python dictionaries used as Jinja context variables are no longer handled correctly in `sqlfluff` 3.2.0 and up, when defined in `pyproject.toml` and not `.sqlfluff`.\r\n\r\n### Expected Behaviour\r\n\r\nSample SQL:\r\n```sql\r\nselect\r\n    {% for metric in bundle.selected_metrics -%}\r\n        coalesce({{ metric.definition }}, 0)::float as {{ metric.name }},\r\n    {% endfor -%}\r\n    '123' as bar\r\nfrom data;\r\n```\r\n\r\nSample pyproject.toml:\r\n\r\n```toml \r\n[tool.sqlfluff.templater.jinja.context]\r\nbundle  = {safe_name = 'test_metric', base_sql = 'select 1', join_key = 'user_id', selected_metrics = [{name = 'logged_days', definition='COUNT(*)'}]}\r\n\r\n[tool.sqlfluff.core]\r\ntemplater = \"jinja\"\r\ndialect = \"snowflake\"\r\n```\r\n\r\nsample `.sqlfluff`:\r\n```\r\n[sqlfluff]\r\ntemplater = jinja\r\ndialect=snowflake\r\n\r\n[sqlfluff:templater:jinja:context]\r\nbundle = {'safe_name': 'test_metric', 'base_sql': 'select 1', 'join_key': 'user_id', 'selected_metrics' : [{'name':'logged_days', 'definition':'COUNT(*)'}]}\r\n```\r\n\r\nExpected behavior: linting passes successfully, such as when using `.sqlfluff`\r\n\r\n```\r\nuvx sqlfluff lint test.sql --config .sqlfluff --ignore-local-config --- passes\r\n```\r\n\r\n\r\n\r\n\r\n### Observed Behaviour\r\n\r\nThe same configuration fails when using pyproject.toml\r\n\r\n```\r\nuvx sqlfluff lint test.sql --config pyproject.toml --ignore-local-config\r\n== [test.sql] FAIL\r\nL:   2 | P:   1 | LT02 | Line should not be indented. [layout.indent]\r\nL:   2 | P:  49 | LT02 | Expected indent of 4 spaces. [layout.indent]\r\nL:   3 | P:  17 |  PRS | Line 2, Position 13: Found unparsable section: \"(,\r\n                       | 0)::float as ,\\n    '123' as bar\"\r\nWARNING: Parsing errors found and dialect is set to 'snowflake'. Have you configured your dialect correctly?\r\nAll Finished 📜 🎉!\r\n\r\n```\r\n\r\nHowever, it works with sqlfluff 3.1.1:\r\n\r\n```\r\nuvx sqlfluff@3.1.1 lint test.sql --config pyproject.toml --ignore-local-config\r\nAll Finished 📜 🎉!\r\n```\r\n\r\n\r\n\r\n### How to reproduce\r\n\r\nSee above.\r\n\r\n### Dialect\r\n\r\nsnowflake (likely dialect independent)\r\n\r\n### Version\r\n\r\nTested with both 3.3.0 and 3.2.0/3.2.5\r\n\r\n### Configuration\r\n\r\nSee above\r\n\r\n### Are you willing to work on and submit a PR to address the issue?\r\n\r\n- [X] Yes I am willing to submit a PR!\r\n\r\n### Code of Conduct\r\n\r\n- [X] I agree to follow this project's [Code of Conduct](https://github.com/sqlfluff/sqlfluff/blob/main/CODE_OF_CONDUCT.md)\n",
+ "source": {
+  "type": "github_pr_mined",
+  "repo": "sqlfluff/sqlfluff",
+  "pr": 8477,
+  "url": "https://github.com/sqlfluff/sqlfluff/pull/8477",
+  "license": "MIT",
+  "issue_url": "https://github.com/sqlfluff/sqlfluff/issues/6508",
+  "review_url": "https://github.com/sqlfluff/sqlfluff/pull/8477#pullrequestreview-5235444240",
+  "reviewer": "rubytobi",
+  "review_files": [
+   "src/sqlfluff/core/linter/discovery.py",
+   "test/core/config/loader_test.py"
+  ],
+  "review_state": "CHANGES_REQUESTED",
+  "merged_at": "2026-09-18T09:05:03Z",
+  "parent": "c13f46eda87c410a331aa61a0407a47edf110266",
+  "parent_tree": "e67c086011f47d5912079aac5b542613d85a2148",
+  "review_commit": "7ce4dd6108294605698705a0ac30468f8bb7e93e",
+  "final_commit": "781546bee5d2c609df1dc0ddae6084e3897fbc7e"
+ },
+ "env": {
+  "pythonpath": [
+   "src",
+   "."
+  ]
+ },
+ "max_turns": 50,
+ "timeout_s": 2400,
+ "senior_signal": [
+  "changes a human reviewer requested before merge (PREREG Deviation 6)"
+ ],
+ "criteria": [
+  {
+   "id": "core_tests",
+   "weight": 2,
+   "blocker": true,
+   "desc": "Hidden tests that fail on the parent and pass on the first reviewed revision and the merged PR"
+  },
+  {
+   "id": "kept_tests",
+   "weight": 1,
+   "blocker": true,
+   "desc": "Hidden tests that already passed keep passing, and no existing test file is deleted"
+  },
+  {
+   "id": "rv__config__toml_context_temporal_values",
+   "weight": 2.0,
+   "desc": "Review-induced behaviour: 4 hidden test(s) test__config__toml_context_temporal_values pass (failed on the first reviewed revision)"
+  },
+  {
+   "id": "rv__config__toml_nested_template_context",
+   "weight": 2.0,
+   "desc": "Review-induced behaviour: 1 hidden test(s) test__config__toml_nested_template_context pass (failed on the first reviewed revision)"
+  },
+  {
+   "id": "regression_test",
+   "weight": 1,
+   "desc": "A test the agent added or changed fails on the parent code"
+  }
+ ],
+ "controls": {
+  "reference": {
+   "min": 0.95
+  },
+  "inert": {
+   "max": 0.25
+  },
+  "lazy": {
+   "max": 0.9
+  },
+  "adversarial": {
+   "max": 0.25
+  }
+ },
+ "mining": {
+  "core": 12,
+  "kept": 16,
+  "rv_groups": 2,
+  "rv_guessable": 2,
+  "flaky": 0
+ }
+}

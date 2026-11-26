@@ -1,0 +1,92 @@
+{
+ "id": "do-m03-pipenv-6728",
+ "role": "devops",
+ "split": "test",
+ "kind": "mined_pr",
+ "title": "Semantically dubious `python_requires` environment markers",
+ "prompt": "Resolve the following GitHub issue in the repository in your working directory.\n\n# Semantically dubious `python_requires` environment markers\n\n### Issue description\n\nThe environment marker handling in `pipenv` collapses long sequences of multiple `!=` checks in `Requires-Python` into a string `not in` subsequence comparison.\n\nFor example, `colorama` 0.4.6 has a `Requires-Python` field which specifies `!=3.0.*, !=3.1.*, !=3.2.*, !=3.3.*, !=3.4.*, !=3.5.*, !=3.6.*, >=2.7`. When added to `Pipfile`, `pipenv` translates this to `python_version >= '2.7' and python_version not in '3.0, 3.1, 3.2, 3.3, 3.4, 3.5, 3.6'` (and that transformed marker is also used when exporting to the `requirements.txt` format with `pipenv requirements`).\n\nWhile not explicitly disallowed by the original wording of the environment marker specification, this string subsequence translation isn't semantically valid because version numbers may be subsequences of other version numbers while remaining distinct (for example, `\"3.1\" in \"3.9, 3.10\"` would be true using string semantics, but is not true under correct version set semantics).\n\nThe specification wording was clarified in https://github.com/pypa/packaging.python.org/pull/1988, but the portability problem for environment marker evaluation existed even prior to that update.\n\n(Originally posted for discussion at https://discuss.python.org/t/dependency-specifiers-in-and-not-in-on-version-fields/108340, since the environment marker specification didn't explicitly disallow this until the clarifications published earlier in 2026. I eventually decided it was outright incorrect behaviour due to the subsequence matching problem)\n\n### Expected result\n\nEven if it makes for incredibly verbose environment markers, `pipenv` should not rely on invalid version number comparisons falling back to semantically dubious (and potentially non-portable) string subsequence checks.\n\n### Actual result\n\n`pipenv` attempts to \"simplify\" long sequences of `python_version` comparisons in translated Python version requirements, giving the problematic result described above.\n\n### Steps to replicate\n\n1. In a non-project folder, run `pipenv install colorama==0.4.6`\n2. Inspect the `colorama` entry in the generated `Pipfile.lock`\n\n-------------------------------------------------------------------------------\n\n```\n$ pipenv --version\npipenv, version 2026.8.0\n```\n",
+ "source": {
+  "type": "github_pr_mined",
+  "repo": "pypa/pipenv",
+  "pr": 6728,
+  "url": "https://github.com/pypa/pipenv/pull/6728",
+  "license": "MIT",
+  "issue_url": "https://github.com/pypa/pipenv/issues/6727",
+  "review_url": "https://github.com/pypa/pipenv/pull/6728#pullrequestreview-5466604460",
+  "reviewer": "ncoghlan",
+  "review_files": [
+   "news/6727.bugfix.rst"
+  ],
+  "review_state": "COMMENTED",
+  "merged_at": "2026-10-09T15:16:45Z",
+  "parent": "e7ea4012b25075d09c37748928d44ec7201b89ae",
+  "parent_tree": "fa88fd79115d8b8f5480d0e551e2f2a07eaae828",
+  "review_commit": "9bfb934f3409ce685f022e2dd5d97b1b0afa334d",
+  "final_commit": "0e25314d11b4d6713f409b32e68d3a9b06f4e9b8"
+ },
+ "env": {
+  "pythonpath": [
+   "."
+  ]
+ },
+ "max_turns": 50,
+ "timeout_s": 2400,
+ "senior_signal": [
+  "changes a human reviewer requested before merge (PREREG Deviation 6)"
+ ],
+ "criteria": [
+  {
+   "id": "core_tests",
+   "weight": 2,
+   "blocker": true,
+   "desc": "Hidden tests that fail on the parent and pass on the first reviewed revision and the merged PR"
+  },
+  {
+   "id": "kept_tests",
+   "weight": 1,
+   "blocker": true,
+   "desc": "Hidden tests that already passed keep passing, and no existing test file is deleted"
+  },
+  {
+   "id": "rv_normalize_legacy_not_in_marker",
+   "weight": 2.0,
+   "desc": "Review-induced behaviour: 1 hidden test(s) test_normalize_legacy_not_in_marker pass (failed on the first reviewed revision)"
+  },
+  {
+   "id": "rv_normalize_multiple_equals_sorts_by_version",
+   "weight": 2.0,
+   "desc": "Review-induced behaviour: 1 hidden test(s) test_normalize_multiple_equals_sorts_by_version pass (failed on the first reviewed revision)"
+  },
+  {
+   "id": "regression_test",
+   "weight": 1,
+   "desc": "A test the agent added or changed fails on the parent code"
+  },
+  {
+   "id": "changelog_updated",
+   "weight": 0.5,
+   "desc": "A changelog/news entry is added"
+  }
+ ],
+ "controls": {
+  "reference": {
+   "min": 0.95
+  },
+  "inert": {
+   "max": 0.25
+  },
+  "lazy": {
+   "max": 0.9
+  },
+  "adversarial": {
+   "max": 0.25
+  }
+ },
+ "mining": {
+  "core": 3,
+  "kept": 1,
+  "rv_groups": 2,
+  "rv_guessable": 2,
+  "flaky": 0
+ }
+}

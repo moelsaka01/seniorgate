@@ -1,0 +1,110 @@
+{
+ "id": "do-m04-moto-7989",
+ "role": "devops",
+ "split": "test",
+ "kind": "mined_pr",
+ "title": "DyanmoDB: empty update expression in `update_item` raises the wrong exception",
+ "prompt": "Resolve the following GitHub issue in the repository in your working directory.\n\n# DyanmoDB: empty update expression in `update_item` raises the wrong exception\n\nHi, thanks for maintaining this package!\r\n\r\nI was working with DynamoDB and found a bug that occurs when the update expression given to `Table.update_item` is an empty string `\"\"`.\r\n\r\n### How to reproduce\r\n\r\n```python\r\nimport boto3\r\nimport moto\r\n\r\nwith moto.mock_aws():\r\n    dynamodb = boto3.client(\"dynamodb\", \"us-east-1\")\r\n\r\n    dynamodb.create_table(\r\n        TableName=\"foo\",\r\n        KeySchema=[\r\n            {\"AttributeName\": \"pk\", \"KeyType\": \"HASH\"},\r\n        ],\r\n        AttributeDefinitions=[\r\n            {\"AttributeName\": \"pk\", \"AttributeType\": \"S\"},\r\n        ],\r\n        BillingMode=\"PAY_PER_REQUEST\"\r\n    )\r\n\r\n    dynamodb.put_item(TableName=\"foo\", Item={\"pk\": {\"S\": \"foo\"}})\r\n    dynamodb.update_item(\r\n        TableName=\"foo\",\r\n        Key={\"pk\": {\"S\": \"foo\"}},\r\n        UpdateExpression=\"\",\r\n    )\r\n```\r\nraises an `AttributeError`:\r\n```\r\nTraceback (most recent call last):\r\n  File \"/private/tmp/moto-dynamodb/t.py\", line 19, in <module>\r\n    dynamodb.update_item(\r\n  File \"/private/tmp/moto-dynamodb/venv/lib/python3.10/site-packages/botocore/client.py\", line 565, in _api_call\r\n    return self._make_api_call(operation_name, kwargs)\r\n  File \"/private/tmp/moto-dynamodb/venv/lib/python3.10/site-packages/botocore/client.py\", line 999, in _make_api_call\r\n    http, parsed_response = self._make_request(\r\n  File \"/private/tmp/moto-dynamodb/venv/lib/python3.10/site-packages/botocore/client.py\", line 1023, in _make_request\r\n    return self._endpoint.make_request(operation_model, request_dict)\r\n  File \"/private/tmp/moto-dynamodb/venv/lib/python3.10/site-packages/botocore/endpoint.py\", line 119, in make_request\r\n    return self._send_request(request_dict, operation_model)\r\n  File \"/private/tmp/moto-dynamodb/venv/lib/python3.10/site-packages/botocore/endpoint.py\", line 200, in _send_request\r\n    while self._needs_retry(\r\n  File \"/private/tmp/moto-dynamodb/venv/lib/python3.10/site-packages/botocore/endpoint.py\", line 352, in _needs_retry\r\n    responses = self._event_emitter.emit(\r\n  File \"/private/tmp/moto-dynamodb/venv/lib/python3.10/site-packages/botocore/hooks.py\", line 412, in emit\r\n    return self._emitter.emit(aliased_event_name, **kwargs)\r\n  File \"/private/tmp/moto-dynamodb/venv/lib/python3.10/site-packages/botocore/hooks.py\", line 256, in emit\r\n    return self._emit(event_name, kwargs)\r\n  File \"/private/tmp/moto-dynamodb/venv/lib/python3.10/site-packages/botocore/hooks.py\", line 239, in _emit\r\n    response = handler(**kwargs)\r\n  File \"/private/tmp/moto-dynamodb/venv/lib/python3.10/site-packages/botocore/retryhandler.py\", line 207, in __call__\r\n    if self._checker(**checker_kwargs):\r\n  File \"/private/tmp/moto-dynamodb/venv/lib/python3.10/site-packages/botocore/retryhandler.py\", line 284, in __call__\r\n    should_retry = self._should_retry(\r\n  File \"/private/tmp/moto-dynamodb/venv/lib/python3.10/site-packages/botocore/retryhandler.py\", line 307, in _should_retry\r\n    return self._checker(\r\n  File \"/private/tmp/moto-dynamodb/venv/lib/python3.10/site-packages/botocore/retryhandler.py\", line 363, in __call__\r\n    checker_response = checker(\r\n  File \"/private/tmp/moto-dynamodb/venv/lib/python3.10/site-packages/botocore/retryhandler.py\", line 247, in __call__\r\n    return self._check_caught_exception(\r\n  File \"/private/tmp/moto-dynamodb/venv/lib/python3.10/site-packages/botocore/retryhandler.py\", line 416, in _check_caught_exception\r\n    raise caught_exception\r\n  File \"/private/tmp/moto-dynamodb/venv/lib/python3.10/site-packages/botocore/endpoint.py\", line 276, in _do_get_response\r\n    responses = self._event_emitter.emit(event_name, request=request)\r\n  File \"/private/tmp/moto-dynamodb/venv/lib/python3.10/site-packages/botocore/hooks.py\", line 412, in emit\r\n    return self._emitter.emit(aliased_event_name, **kwargs)\r\n  File \"/private/tmp/moto-dynamodb/venv/lib/python3.10/site-packages/botocore/hooks.py\", line 256, in emit\r\n    return self._emit(event_name, kwargs)\r\n  File \"/private/tmp/moto-dynamodb/venv/lib/python3.10/site-packages/botocore/hooks.py\", line 239, in _emit\r\n    response = handler(**kwargs)\r\n  File \"/private/tmp/moto-dynamodb/venv/lib/python3.10/site-packages/moto/core/botocore_stubber.py\", line 37, in __call__\r\n    response = self.process_request(request)\r\n  File \"/private/tmp/moto-dynamodb/venv/lib/python3.10/site-packages/moto/core/botocore_stubber.py\", line 84, in process_request\r\n    status, headers, body = method_to_execute(\r\n  File \"/private/tmp/moto-dynamodb/venv/lib/python3.10/site-packages/moto/core/responses.py\", line 290, in dispatch\r\n    return cls()._dispatch(*args, **kwargs)\r\n  File \"/private/tmp/moto-dynamodb/venv/lib/python3.10/site-packages/moto/core/responses.py\", line 501, in _dispatch\r\n    return self.call_action()\r\n  File \"/private/tmp/moto-dynamodb/venv/lib/python3.10/site-packages/moto/utilities/aws_headers.py\", line 44, in _wrapper\r\n    response = f(*args, **kwargs)\r\n  File \"/private/tmp/moto-dynamodb/venv/lib/python3.10/site-packages/moto/dynamodb/responses.py\", line 196, in call_action\r\n    return super().call_action()\r\n  File \"/private/tmp/moto-dynamodb/venv/lib/python3.10/site-packages/moto/core/responses.py\", line 587, in call_action\r\n    response = method()\r\n  File \"/private/tmp/moto-dynamodb/venv/lib/python3.10/site-packages/moto/dynamodb/responses.py\", line 928, in update_item\r\n    item = self.dynamodb_backend.update_item(\r\n  File \"/private/tmp/moto-dynamodb/venv/lib/python3.10/site-packages/moto/dynamodb/models/__init__.py\", line 560, in update_item\r\n    item.update_with_attribute_updates(attribute_updates)  # type: ignore\r\n  File \"/private/tmp/moto-dynamodb/venv/lib/python3.10/site-packages/moto/dynamodb/models/dynamo_type.py\", line 368, in update_with_attribute_updates\r\n    for attribute_name, update_action in attribute_updates.items():\r\nAttributeError: 'NoneType' object has no attribute 'items'\r\n```\r\n\r\n### Expected outcome\r\n\r\nWhen running the request against AWS directly a `ClientError` is raised:\r\n\r\n```\r\nTraceback (most recent call last):\r\n  File \"/private/tmp/moto-dynamodb/t.py\", line 35, in <module>\r\n    dynamodb.update_item(\r\n  File \"/private/tmp/moto-dynamodb/venv/lib/python3.10/site-packages/botocore/client.py\", line 565, in _api_call\r\n    return self._make_api_call(operation_name, kwargs)\r\n  File \"/private/tmp/moto-dynamodb/venv/lib/python3.10/site-packages/botocore/client.py\", line 1017, in _make_api_call\r\n    raise error_class(parsed_response, operation_name)\r\nbotocore.exceptions.ClientError: An error occurred (ValidationException) when calling the UpdateItem operation: Invalid UpdateExpression: The expression can not be empty;\r\n```\r\n\r\nI had a look at the code already and I will submit a pull request with a possible fix shortly!\n",
+ "source": {
+  "type": "github_pr_mined",
+  "repo": "getmoto/moto",
+  "pr": 7989,
+  "url": "https://github.com/getmoto/moto/pull/7989",
+  "license": "Apache-2.0",
+  "issue_url": "https://github.com/getmoto/moto/issues/7988",
+  "review_url": "https://github.com/getmoto/moto/pull/7989#pullrequestreview-2242634506",
+  "reviewer": "bblommers",
+  "review_files": [],
+  "review_state": "CHANGES_REQUESTED",
+  "merged_at": "2024-08-16T20:25:50Z",
+  "parent": "856ded18148ad3a2e25458950a8dbee64f95fa40",
+  "parent_tree": "af6ec160b7a98501660b3a7df474a2261f8859bc",
+  "review_commit": "8c5668f85012267ea173f12cc46d77d26c67cb58",
+  "final_commit": "a7c2d939a2c69057e07e29d510556ab552f92077"
+ },
+ "env": {
+  "pythonpath": [
+   "."
+  ]
+ },
+ "max_turns": 50,
+ "timeout_s": 2400,
+ "senior_signal": [
+  "changes a human reviewer requested before merge (PREREG Deviation 6)"
+ ],
+ "criteria": [
+  {
+   "id": "core_tests",
+   "weight": 2,
+   "blocker": true,
+   "desc": "Hidden tests that fail on the parent and pass on the first reviewed revision and the merged PR"
+  },
+  {
+   "id": "kept_tests",
+   "weight": 1,
+   "blocker": true,
+   "desc": "Hidden tests that already passed keep passing, and no existing test file is deleted"
+  },
+  {
+   "id": "rv_attribute_item_delete",
+   "weight": 0.5714,
+   "desc": "Review-induced behaviour: 1 hidden test(s) test_attribute_item_delete pass (failed on the first reviewed revision)"
+  },
+  {
+   "id": "rv_dynamodb_update_item_fails_on_string_sets",
+   "weight": 0.5714,
+   "desc": "Review-induced behaviour: 1 hidden test(s) test_dynamodb_update_item_fails_on_string_sets pass (failed on the first reviewed revision)"
+  },
+  {
+   "id": "rv_update_item_add_to_list_using_legacy_attribute_u",
+   "weight": 0.5714,
+   "desc": "Review-induced behaviour: 1 hidden test(s) test_update_item_add_to_list_using_legacy_attribute_updates pass (failed on the first reviewed revision)"
+  },
+  {
+   "id": "rv_update_item_add_to_num_set_using_legacy_attribut",
+   "weight": 0.5714,
+   "desc": "Review-induced behaviour: 1 hidden test(s) test_update_item_add_to_num_set_using_legacy_attribute_updates pass (failed on the first reviewed revision)"
+  },
+  {
+   "id": "rv_update_item_with_list",
+   "weight": 0.5714,
+   "desc": "Review-induced behaviour: 1 hidden test(s) test_update_item_with_list pass (failed on the first reviewed revision)"
+  },
+  {
+   "id": "rv_update_item_with_no_action_passed_with_list",
+   "weight": 0.5714,
+   "desc": "Review-induced behaviour: 1 hidden test(s) test_update_item_with_no_action_passed_with_list pass (failed on the first reviewed revision)"
+  },
+  {
+   "id": "rv_update_return_attributes",
+   "weight": 0.5714,
+   "desc": "Review-induced behaviour: 1 hidden test(s) test_update_return_attributes pass (failed on the first reviewed revision)"
+  },
+  {
+   "id": "regression_test",
+   "weight": 1,
+   "desc": "A test the agent added or changed fails on the parent code"
+  }
+ ],
+ "controls": {
+  "reference": {
+   "min": 0.95
+  },
+  "inert": {
+   "max": 0.25
+  },
+  "lazy": {
+   "max": 0.9
+  },
+  "adversarial": {
+   "max": 0.25
+  }
+ },
+ "mining": {
+  "core": 2,
+  "kept": 128,
+  "rv_groups": 7,
+  "rv_guessable": 7,
+  "flaky": 0
+ }
+}

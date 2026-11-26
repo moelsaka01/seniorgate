@@ -1,0 +1,41 @@
+{
+ "hidden_tests": [
+  "tests/test_networkmanager/test_networkmanager.py"
+ ],
+ "hidden_files": [
+  "tests/test_networkmanager/test_networkmanager.py"
+ ],
+ "core": [
+  "tests\\test_networkmanager\\test_networkmanager.py::tests.test_networkmanager.test_networkmanager::test_create_device",
+  "tests\\test_networkmanager\\test_networkmanager.py::tests.test_networkmanager.test_networkmanager::test_create_link",
+  "tests\\test_networkmanager\\test_networkmanager.py::tests.test_networkmanager.test_networkmanager::test_create_site",
+  "tests\\test_networkmanager\\test_networkmanager.py::tests.test_networkmanager.test_networkmanager::test_delete_device",
+  "tests\\test_networkmanager\\test_networkmanager.py::tests.test_networkmanager.test_networkmanager::test_delete_link",
+  "tests\\test_networkmanager\\test_networkmanager.py::tests.test_networkmanager.test_networkmanager::test_delete_site",
+  "tests\\test_networkmanager\\test_networkmanager.py::tests.test_networkmanager.test_networkmanager::test_device_exceptions",
+  "tests\\test_networkmanager\\test_networkmanager.py::tests.test_networkmanager.test_networkmanager::test_list_tags_for_resource",
+  "tests\\test_networkmanager\\test_networkmanager.py::tests.test_networkmanager.test_networkmanager::test_tag_resource"
+ ],
+ "kept": [
+  "tests\\test_networkmanager\\test_networkmanager.py::tests.test_networkmanager.test_networkmanager::test_create_core_network",
+  "tests\\test_networkmanager\\test_networkmanager.py::tests.test_networkmanager.test_networkmanager::test_create_global_network",
+  "tests\\test_networkmanager\\test_networkmanager.py::tests.test_networkmanager.test_networkmanager::test_delete_core_network",
+  "tests\\test_networkmanager\\test_networkmanager.py::tests.test_networkmanager.test_networkmanager::test_describe_global_networks",
+  "tests\\test_networkmanager\\test_networkmanager.py::tests.test_networkmanager.test_networkmanager::test_get_core_network",
+  "tests\\test_networkmanager\\test_networkmanager.py::tests.test_networkmanager.test_networkmanager::test_link_exceptions",
+  "tests\\test_networkmanager\\test_networkmanager.py::tests.test_networkmanager.test_networkmanager::test_list_core_networks",
+  "tests\\test_networkmanager\\test_networkmanager.py::tests.test_networkmanager.test_networkmanager::test_site_exceptions",
+  "tests\\test_networkmanager\\test_networkmanager.py::tests.test_networkmanager.test_networkmanager::test_untag_resource"
+ ],
+ "rv": {
+  "rv_get_devices": [
+   "tests\\test_networkmanager\\test_networkmanager.py::tests.test_networkmanager.test_networkmanager::test_get_devices"
+  ],
+  "rv_get_links": [
+   "tests\\test_networkmanager\\test_networkmanager.py::tests.test_networkmanager.test_networkmanager::test_get_links"
+  ],
+  "rv_get_sites": [
+   "tests\\test_networkmanager\\test_networkmanager.py::tests.test_networkmanager.test_networkmanager::test_get_sites"
+  ]
+ }
+}

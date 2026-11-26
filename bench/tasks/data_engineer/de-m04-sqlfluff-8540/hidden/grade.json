@@ -1,0 +1,58 @@
+{
+ "hidden_tests": [
+  "test/dialects/trino_test.py"
+ ],
+ "hidden_files": [
+  "test/dialects/trino_test.py",
+  "test/fixtures/dialects/trino/describe.sql",
+  "test/fixtures/dialects/trino/describe.yml",
+  "test/fixtures/dialects/trino/explain.sql",
+  "test/fixtures/dialects/trino/explain.yml",
+  "test/fixtures/dialects/trino/show.sql",
+  "test/fixtures/dialects/trino/show.yml"
+ ],
+ "core": [
+  "test\\dialects\\trino_test.py::test.dialects.trino_test::test_trino_show_accepts_single_catalog_identifiers[\"hive.sales\"-FROM-CURRENT ROLES]",
+  "test\\dialects\\trino_test.py::test.dialects.trino_test::test_trino_show_accepts_single_catalog_identifiers[\"hive.sales\"-FROM-ROLE GRANTS]",
+  "test\\dialects\\trino_test.py::test.dialects.trino_test::test_trino_show_accepts_single_catalog_identifiers[\"hive.sales\"-FROM-ROLES]",
+  "test\\dialects\\trino_test.py::test.dialects.trino_test::test_trino_show_accepts_single_catalog_identifiers[\"hive.sales\"-FROM-SCHEMAS]",
+  "test\\dialects\\trino_test.py::test.dialects.trino_test::test_trino_show_accepts_single_catalog_identifiers[\"hive.sales\"-IN-CURRENT ROLES]",
+  "test\\dialects\\trino_test.py::test.dialects.trino_test::test_trino_show_accepts_single_catalog_identifiers[\"hive.sales\"-IN-ROLE GRANTS]",
+  "test\\dialects\\trino_test.py::test.dialects.trino_test::test_trino_show_accepts_single_catalog_identifiers[\"hive.sales\"-IN-ROLES]",
+  "test\\dialects\\trino_test.py::test.dialects.trino_test::test_trino_show_accepts_single_catalog_identifiers[\"hive.sales\"-IN-SCHEMAS]",
+  "test\\dialects\\trino_test.py::test.dialects.trino_test::test_trino_show_accepts_single_catalog_identifiers[hive-FROM-CURRENT ROLES]",
+  "test\\dialects\\trino_test.py::test.dialects.trino_test::test_trino_show_accepts_single_catalog_identifiers[hive-FROM-ROLE GRANTS]",
+  "test\\dialects\\trino_test.py::test.dialects.trino_test::test_trino_show_accepts_single_catalog_identifiers[hive-FROM-ROLES]",
+  "test\\dialects\\trino_test.py::test.dialects.trino_test::test_trino_show_accepts_single_catalog_identifiers[hive-FROM-SCHEMAS]",
+  "test\\dialects\\trino_test.py::test.dialects.trino_test::test_trino_show_accepts_single_catalog_identifiers[hive-IN-CURRENT ROLES]",
+  "test\\dialects\\trino_test.py::test.dialects.trino_test::test_trino_show_accepts_single_catalog_identifiers[hive-IN-ROLE GRANTS]",
+  "test\\dialects\\trino_test.py::test.dialects.trino_test::test_trino_show_accepts_single_catalog_identifiers[hive-IN-ROLES]",
+  "test\\dialects\\trino_test.py::test.dialects.trino_test::test_trino_show_accepts_single_catalog_identifiers[hive-IN-SCHEMAS]"
+ ],
+ "kept": [],
+ "rv": {
+  "rv_trino_explain_merge": [
+   "test\\dialects\\trino_test.py::test.dialects.trino_test::test_trino_explain_merge[EXPLAIN (TYPE IO)]",
+   "test\\dialects\\trino_test.py::test.dialects.trino_test::test_trino_explain_merge[EXPLAIN ANALYZE]",
+   "test\\dialects\\trino_test.py::test.dialects.trino_test::test_trino_explain_merge[EXPLAIN]"
+  ],
+  "rv_trino_show_rejects_qualified_catalogs": [
+   "test\\dialects\\trino_test.py::test.dialects.trino_test::test_trino_show_rejects_qualified_catalogs[\"hive\".\"sales\"-FROM-CURRENT ROLES]",
+   "test\\dialects\\trino_test.py::test.dialects.trino_test::test_trino_show_rejects_qualified_catalogs[\"hive\".\"sales\"-FROM-ROLE GRANTS]",
+   "test\\dialects\\trino_test.py::test.dialects.trino_test::test_trino_show_rejects_qualified_catalogs[\"hive\".\"sales\"-FROM-ROLES]",
+   "test\\dialects\\trino_test.py::test.dialects.trino_test::test_trino_show_rejects_qualified_catalogs[\"hive\".\"sales\"-FROM-SCHEMAS]",
+   "test\\dialects\\trino_test.py::test.dialects.trino_test::test_trino_show_rejects_qualified_catalogs[\"hive\".\"sales\"-IN-CURRENT ROLES]",
+   "test\\dialects\\trino_test.py::test.dialects.trino_test::test_trino_show_rejects_qualified_catalogs[\"hive\".\"sales\"-IN-ROLE GRANTS]",
+   "test\\dialects\\trino_test.py::test.dialects.trino_test::test_trino_show_rejects_qualified_catalogs[\"hive\".\"sales\"-IN-ROLES]",
+   "test\\dialects\\trino_test.py::test.dialects.trino_test::test_trino_show_rejects_qualified_catalogs[\"hive\".\"sales\"-IN-SCHEMAS]",
+   "test\\dialects\\trino_test.py::test.dialects.trino_test::test_trino_show_rejects_qualified_catalogs[hive.sales-FROM-CURRENT ROLES]",
+   "test\\dialects\\trino_test.py::test.dialects.trino_test::test_trino_show_rejects_qualified_catalogs[hive.sales-FROM-ROLE GRANTS]",
+   "test\\dialects\\trino_test.py::test.dialects.trino_test::test_trino_show_rejects_qualified_catalogs[hive.sales-FROM-ROLES]",
+   "test\\dialects\\trino_test.py::test.dialects.trino_test::test_trino_show_rejects_qualified_catalogs[hive.sales-FROM-SCHEMAS]",
+   "test\\dialects\\trino_test.py::test.dialects.trino_test::test_trino_show_rejects_qualified_catalogs[hive.sales-IN-CURRENT ROLES]",
+   "test\\dialects\\trino_test.py::test.dialects.trino_test::test_trino_show_rejects_qualified_catalogs[hive.sales-IN-ROLE GRANTS]",
+   "test\\dialects\\trino_test.py::test.dialects.trino_test::test_trino_show_rejects_qualified_catalogs[hive.sales-IN-ROLES]",
+   "test\\dialects\\trino_test.py::test.dialects.trino_test::test_trino_show_rejects_qualified_catalogs[hive.sales-IN-SCHEMAS]"
+  ]
+ }
+}

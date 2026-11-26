@@ -1,0 +1,51 @@
+{
+ "hidden_tests": [
+  "test/core/config/loader_test.py"
+ ],
+ "hidden_files": [
+  "test/core/config/loader_test.py"
+ ],
+ "core": [
+  "test\\core\\config\\loader_test.py::test.core.config.loader_test::test__config__toml_context_temporal_values[12:34:56-12:34:56-jinja]",
+  "test\\core\\config\\loader_test.py::test.core.config.loader_test::test__config__toml_context_temporal_values[12:34:56-12:34:56-python]",
+  "test\\core\\config\\loader_test.py::test.core.config.loader_test::test__config__toml_context_temporal_values[2026-09-12-2026-09-12-jinja]",
+  "test\\core\\config\\loader_test.py::test.core.config.loader_test::test__config__toml_context_temporal_values[2026-09-12-2026-09-12-python]",
+  "test\\core\\config\\loader_test.py::test.core.config.loader_test::test__config__toml_context_temporal_values[2026-09-12T12:34:56-2026-09-12 12:34:56-jinja]",
+  "test\\core\\config\\loader_test.py::test.core.config.loader_test::test__config__toml_context_temporal_values[2026-09-12T12:34:56-2026-09-12 12:34:56-python]",
+  "test\\core\\config\\loader_test.py::test.core.config.loader_test::test__config__toml_context_temporal_values[2026-09-12T12:34:56Z-2026-09-12 12:34:56+00:00-jinja]",
+  "test\\core\\config\\loader_test.py::test.core.config.loader_test::test__config__toml_context_temporal_values[2026-09-12T12:34:56Z-2026-09-12 12:34:56+00:00-python]",
+  "test\\core\\config\\loader_test.py::test.core.config.loader_test::test__config__toml_ini_context_equivalence[jinja]",
+  "test\\core\\config\\loader_test.py::test.core.config.loader_test::test__config__toml_ini_context_equivalence[python]",
+  "test\\core\\config\\loader_test.py::test.core.config.loader_test::test__config__toml_nested_template_context[jinja]",
+  "test\\core\\config\\loader_test.py::test.core.config.loader_test::test__config__toml_nested_template_context[python]"
+ ],
+ "kept": [
+  "test\\core\\config\\loader_test.py::test.core.config.loader_test::test__config__format_toml_parse_error_line_only_location",
+  "test\\core\\config\\loader_test.py::test.core.config.loader_test::test__config__format_toml_parse_error_regex_location",
+  "test\\core\\config\\loader_test.py::test.core.config.loader_test::test__config__load_extra_config_dir",
+  "test\\core\\config\\loader_test.py::test.core.config.loader_test::test__config__load_extra_config_tilde",
+  "test\\core\\config\\loader_test.py::test.core.config.loader_test::test__config__load_file_dir",
+  "test\\core\\config\\loader_test.py::test.core.config.loader_test::test__config__load_file_f",
+  "test\\core\\config\\loader_test.py::test.core.config.loader_test::test__config__load_file_missing_extra",
+  "test\\core\\config\\loader_test.py::test.core.config.loader_test::test__config__load_from_string",
+  "test\\core\\config\\loader_test.py::test.core.config.loader_test::test__config__load_nested",
+  "test\\core\\config\\loader_test.py::test.core.config.loader_test::test__config__load_placeholder_cfg",
+  "test\\core\\config\\loader_test.py::test.core.config.loader_test::test__config__load_toml",
+  "test\\core\\config\\loader_test.py::test.core.config.loader_test::test__config__load_toml_invalid_syntax",
+  "test\\core\\config\\loader_test.py::test.core.config.loader_test::test__config__load_toml_utf8_bom_hint",
+  "test\\core\\config\\loader_test.py::test.core.config.loader_test::test__config__load_user_appdir_config",
+  "test\\core\\config\\loader_test.py::test.core.config.loader_test::test__config__load_with_config_dir",
+  "test\\core\\config\\loader_test.py::test.core.config.loader_test::test__config__toml_list_config"
+ ],
+ "rv": {
+  "rv__config__toml_context_temporal_values": [
+   "test\\core\\config\\loader_test.py::test.core.config.loader_test::test__config__toml_context_temporal_values[12:34:56-12:34:56-dbt]",
+   "test\\core\\config\\loader_test.py::test.core.config.loader_test::test__config__toml_context_temporal_values[2026-09-12-2026-09-12-dbt]",
+   "test\\core\\config\\loader_test.py::test.core.config.loader_test::test__config__toml_context_temporal_values[2026-09-12T12:34:56-2026-09-12 12:34:56-dbt]",
+   "test\\core\\config\\loader_test.py::test.core.config.loader_test::test__config__toml_context_temporal_values[2026-09-12T12:34:56Z-2026-09-12 12:34:56+00:00-dbt]"
+  ],
+  "rv__config__toml_nested_template_context": [
+   "test\\core\\config\\loader_test.py::test.core.config.loader_test::test__config__toml_nested_template_context[dbt]"
+  ]
+ }
+}

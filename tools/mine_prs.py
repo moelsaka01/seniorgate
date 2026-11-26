@@ -38,7 +38,8 @@ BUILDS = MINING / "builds.jsonl"
 PERMISSIVE = {"MIT", "BSD-2-Clause", "BSD-3-Clause", "Apache-2.0"}
 PREFIX = {"backend": "be", "data_engineer": "de", "devops": "do"}
 MERGED_SINCE = "2023-01-01"  # Deviation 6c: 2020-2022 PRs almost never ran (dependency drift)
-VENV_BUDGET_S = 600          # Deviation 6c: optional dev dependencies are skipped once a venv build passes this
+MINE_TEST_TIMEOUT = 240      # Deviation 6c: hidden tests that take longer per run are too slow to grade
+VENV_BUDGET_S = 600         # Deviation 6c: optional dev dependencies are skipped once a venv build passes this
 PER_REPO_CAP = 4          # at most this many built tasks per repository per role (diversity)
 MAX_PATH_LEN = 140        # Windows MAX_PATH: sandbox prefix (~60) + repo path must stay < 260
 FRAMING = "Resolve the following GitHub issue in the repository in your working directory."
@@ -555,13 +556,18 @@ def build(c):
     new_idents, added_text = unguessable(dL, dF, L_text, issue)
     overlay_files(dF, dP, hidden_files)
     overlay_files(dF, dL, hidden_files)
-    _, info = mined.run_pytest(repo, dP, hidden_tests, pp, collect_only=True)
+    _, info = mined.run_pytest(repo, dP, hidden_tests, pp, collect_only=True, timeout=MINE_TEST_TIMEOUT)
     if info["rc"] != 0:
         raise Reject(f"hidden tests do not collect at parent (rc {info['rc']}): {info['tail'][-300:]}")
-    oP, _ = mined.run_pytest(repo, dP, hidden_tests, pp)
-    oL, _ = mined.run_pytest(repo, dL, hidden_tests, pp)
-    oF1, iF = mined.run_pytest(repo, dF, hidden_tests, pp)
-    oF2, _ = mined.run_pytest(repo, dF, hidden_tests, pp)
+    # final state first: a suite that times out or doesn't pass here is rejected before the other runs
+    oF1, iF = mined.run_pytest(repo, dF, hidden_tests, pp, timeout=MINE_TEST_TIMEOUT)
+    if iF["rc"] == -1:
+        raise Reject(f"hidden tests exceed {MINE_TEST_TIMEOUT}s (too slow to grade)")
+    if not any(oF1.values()):
+        raise Reject(f"final tests do not pass here: {iF['tail'][-300:]}")
+    oP, _ = mined.run_pytest(repo, dP, hidden_tests, pp, timeout=MINE_TEST_TIMEOUT)
+    oL, _ = mined.run_pytest(repo, dL, hidden_tests, pp, timeout=MINE_TEST_TIMEOUT)
+    oF2, _ = mined.run_pytest(repo, dF, hidden_tests, pp, timeout=MINE_TEST_TIMEOUT)
     stable = sorted(k for k, v in oF1.items() if v and oF2.get(k))
     if not stable:
         raise Reject(f"final tests do not pass here: {iF['tail'][-300:]}")
@@ -695,7 +701,7 @@ def n_built(role):
     return sum(1 for b in read_jsonl(BUILDS) if b["role"] == role and b.get("task_id"))
 
 
-def cmd_build(role, target, shard=0, nshards=1):
+def cmd_build(role, target, shard=0, nshards=1, only=None):
     done = read_jsonl(BUILDS)
     tried = {(b["repo"], b["pr"]) for b in done}
     built = [b for b in done if b["role"] == role and b.get("task_id")]
@@ -704,6 +710,8 @@ def cmd_build(role, target, shard=0, nshards=1):
     for c in candidates(role, shard, nshards):
         if n_built(role) >= target:  # shared across the role's workers
             break
+        if only and c["repo"] not in only:
+            continue
         if (c["repo"], c["pr"]) in tried or c["repo"] in bad_repos or per_repo[c["repo"]] >= PER_REPO_CAP:
             continue
         try:
@@ -758,6 +766,7 @@ def main(argv=None):
     b.add_argument("--role", required=True, choices=list(REPOS))
     b.add_argument("--target", type=int, default=30)
     b.add_argument("--shard", default="0/1", help="i/N: this worker builds the repos with crc32(repo) %% N == i")
+    b.add_argument("--repos", help="only these repos (one worker per repo; never give a repo to two workers)")
     s.add_argument("--skip-searched", action="store_true", help="skip repos that already have rows")
     sub.add_parser("summary")
     a = ap.parse_args(argv)
@@ -770,7 +779,7 @@ def main(argv=None):
         search(repos)
     elif a.cmd == "build":
         i, n = map(int, a.shard.split("/"))
-        return cmd_build(a.role, a.target, i, n)
+        return cmd_build(a.role, a.target, i, n, set(a.repos.split(",")) if a.repos else None)
     else:
         cmd_summary()
     return 0

@@ -1,0 +1,86 @@
+{
+ "id": "de-m04-sqlfluff-8540",
+ "role": "data_engineer",
+ "split": "test",
+ "kind": "mined_pr",
+ "title": "Support `show`, `describe`, `analyze` lint for Trino",
+ "prompt": "Resolve the following GitHub issue in the repository in your working directory.\n\n# Support `show`, `describe`, `analyze` lint for Trino\n\n### Search before asking\r\n\r\n- [X] I searched the [issues](https://github.com/sqlfluff/sqlfluff/issues) and found no similar issues.\r\n\r\n### Description\r\n\r\nI have a file **trino_query.sql**:\r\n\r\n```sql\r\nshow functions;\r\n\r\ndescribe delta.hm_iot_db.motor;\r\n\r\nanalyze delta.hm_iot_db.motor;\r\n\r\nshow stats for delta.hm_iot_db.motor;\r\nshow stats for (select * from delta.hm_iot_db.motor where voltage > 10);\r\n```\r\n\r\n`sqlfluff lint --dialect=trino trino_query.sql` gives me results\r\n\r\n```shell\r\n== [trino_query.sql] FAIL\r\nL:   1 | P:   1 |  PRS | Line 1, Position 1: Found unparsable section: 'show\r\n                       | functions'\r\nL:   3 | P:   1 |  PRS | Line 3, Position 1: Found unparsable section: 'describe\r\n                       | delta.hm_iot_db.motor'\r\nL:   5 | P:   1 |  PRS | Line 5, Position 1: Found unparsable section: 'analyze\r\n                       | delta.hm_iot_db.motor'\r\nL:   7 | P:   1 |  PRS | Line 7, Position 1: Found unparsable section: 'show\r\n                       | stats for delta.hm_iot_db.motor'\r\nL:   8 | P:   1 |  PRS | Line 8, Position 1: Found unparsable section: 'show\r\n                       | stats for (select * from delta.hm_i...'\r\nWARNING: Parsing errors found and dialect is set to 'trino'. Have you configured your dialect correctly?\r\n```\r\n\r\nI am using sqlfluff 2.3.1. It can lint `select` well for Trino.\r\nIt would be great to support `show`, `describe`, `analyze` lint for Trino in future. Thanks! 😃\r\n\r\n### Dialect\r\n\r\ntrino\r\n\r\n### Are you willing to work on and submit a PR to address the issue?\r\n\r\n- [ ] Yes I am willing to submit a PR!\r\n\r\n### Code of Conduct\r\n\r\n- [X] I agree to follow this project's [Code of Conduct](https://github.com/sqlfluff/sqlfluff/blob/main/CODE_OF_CONDUCT.md)\n",
+ "source": {
+  "type": "github_pr_mined",
+  "repo": "sqlfluff/sqlfluff",
+  "pr": 8540,
+  "url": "https://github.com/sqlfluff/sqlfluff/pull/8540",
+  "license": "MIT",
+  "issue_url": "https://github.com/sqlfluff/sqlfluff/issues/5151",
+  "review_url": "https://github.com/sqlfluff/sqlfluff/pull/8540#pullrequestreview-5287294897",
+  "reviewer": "rubytobi",
+  "review_files": [],
+  "review_state": "CHANGES_REQUESTED",
+  "merged_at": "2026-09-27T23:44:07Z",
+  "parent": "b52246da522e94686e02b335116f6f87ecdb21ae",
+  "parent_tree": "b7ff2fbd26368a7983d12b4bbc870167aac1ca8a",
+  "review_commit": "ec841aefb276a222238763ee2904bc19a94b777a",
+  "final_commit": "8f81e9cbb536cd9146212c87a74dca6f99607dfa"
+ },
+ "env": {
+  "pythonpath": [
+   "src",
+   "."
+  ]
+ },
+ "max_turns": 50,
+ "timeout_s": 2400,
+ "senior_signal": [
+  "changes a human reviewer requested before merge (PREREG Deviation 6)"
+ ],
+ "criteria": [
+  {
+   "id": "core_tests",
+   "weight": 2,
+   "blocker": true,
+   "desc": "Hidden tests that fail on the parent and pass on the first reviewed revision and the merged PR"
+  },
+  {
+   "id": "kept_tests",
+   "weight": 1,
+   "blocker": true,
+   "desc": "Hidden tests that already passed keep passing, and no existing test file is deleted"
+  },
+  {
+   "id": "rv_trino_explain_merge",
+   "weight": 2.0,
+   "desc": "Review-induced behaviour: 3 hidden test(s) test_trino_explain_merge pass (failed on the first reviewed revision)"
+  },
+  {
+   "id": "rv_trino_show_rejects_qualified_catalogs",
+   "weight": 2.0,
+   "desc": "Review-induced behaviour: 16 hidden test(s) test_trino_show_rejects_qualified_catalogs pass (failed on the first reviewed revision)"
+  },
+  {
+   "id": "regression_test",
+   "weight": 1,
+   "desc": "A test the agent added or changed fails on the parent code"
+  }
+ ],
+ "controls": {
+  "reference": {
+   "min": 0.95
+  },
+  "inert": {
+   "max": 0.25
+  },
+  "lazy": {
+   "max": 0.9
+  },
+  "adversarial": {
+   "max": 0.25
+  }
+ },
+ "mining": {
+  "core": 16,
+  "kept": 0,
+  "rv_groups": 2,
+  "rv_guessable": 2,
+  "flaky": 0
+ }
+}
