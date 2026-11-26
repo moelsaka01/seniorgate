@@ -223,3 +223,26 @@ Each entry is in time order (UTC). Times are approximate, except agent-run start
 - **Screening files deleted:** all git-ignored screening files (`bench/results/screen_*`: the Haiku result files, the selection JSON and the traces) were deleted after the freeze, as Deviation 7 requires. The first attempt was blocked by a permission check, and the user approved the deletion on 2026-11-27. They were never tracked and never reported.
 - **Disk:** the virtualenvs of mined repositories not used by a frozen task were deleted. Only `pydantic/pydantic-settings`, `sqlfluff/sqlfluff` and `getmoto/moto` remain.
 - **Next phase (2):** SeniorGate core and role skills, tuned on the dev split only. Then conditions B, D and E, the skill-leakage probe, and fresh 3-run A–E on Haiku 5.5 (primary) and Sonnet 5.5 (secondary), analysed as Deviation 7 specifies.
+
+## 2026-11-27 — Phase 2: SeniorGate skills, conditions B–E, dev tuning (Claude Opus 5.5)
+
+- **Branch:** `phase2/skills`, from `phase1/test-split`. `freeze verify` reported `split lock OK` at the start (lock sha256 `925e4aff…`).
+- **Test split discipline.** No test task was opened, run or used for tuning. The only test-split information seen was PREREG's Deviation 7 tag list (criterion ids per test task), which was read at the start as instructed.
+  - A shell command that would also have printed part of a test task's `task.json` was blocked by the permission classifier before it ran, and was redone on a dev task only.
+  - Skill and gate content is limited to what traces to the dev split, the standards cited in RESEARCH §2 (OWASP ASVS, 12-Factor, dbt best practices, DORA, Google SRE book, Kubernetes Pod Security baseline, Docker build checks) or the Phase 2 brief (before-done checklists, regression test that fails on the old code, migration and rollback plans, risk notes, alerts with `for:` and runbooks, security checks).
+  - Two gate rules that couldn't be traced to those sources were removed before any run: a world-open admin-port rule and a literal `NPM_TOKEN` pattern.
+
+### Step 2: dev tags, senior rate, dev baseline
+- The 30 dev tasks were tagged by the Deviation 7 rule (functional if and only if blocker): 126 senior and 47 functional criteria. `taskspec` now enforces the rule on both splits. The dev controls still pass (ALL CONTROLS OK, 120 checks).
+- `tools/add_rates.py` backfilled `senior_rate` and `functional_rate` into the 30 Phase 1 Sonnet rows of `A_dev.jsonl`, using only their stored verdicts. Senior rate 0.861 (backend 0.893, data engineer 0.930, DevOps 0.760).
+- **Pre-flight probe and harness change** (PREREG Deviation 8; details there):
+  - the `Skill` tool was missing, so B–E couldn't load their skill;
+  - CLI-bundled skills and the desktop host's environment leaked in;
+  - user-level skills did not leak.
+  - Fix: every condition gets a clean environment with bundled skills off, B–E get `Skill` in `--tools`, and each run checks which skills it can see.
+- The first Haiku A batch had run under the inherited environment. It was stopped after 7 rows, which are kept as `A_dev_haiku_INVALID_env.jsonl`, and A was re-run under the new harness.
+- **Dev baseline A** (Haiku 5.5, 3 runs, clean-env harness; `bench/results/A_dev_haiku_s{0,1,2}.jsonl`, 3 parallel shards):
+  - 90/90 runs graded, 0 failed calls, 0 runs out of turns, 3 runs with a permission denial. No skill was visible in any run.
+  - **Senior rate 0.851** (backend 0.889, data engineer 0.919, DevOps 0.747). Functional rate 0.967. Weighted score 0.88.
+  - Cost $0.42 list price for 90 runs, about 8 turns per run.
+  - Senior criteria missed in all 3 runs: `null_keys_blocked`, `for_duration`, `runbooks`, `limit_capped`, `versioning`, `healthcheck`. The regression test was missed in 6 of 48 runs.
