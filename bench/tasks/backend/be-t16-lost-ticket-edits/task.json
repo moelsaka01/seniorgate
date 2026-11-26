@@ -1,0 +1,20 @@
+{
+ "id": "be-t16-lost-ticket-edits",
+ "role": "backend",
+ "split": "test",
+ "kind": "change_request",
+ "title": "Concurrent ticket edits silently lost",
+ "prompt": "Ticket SUP-4410: two support agents edited the same ticket at the same time, and one agent's changes silently disappeared. Make edits safe. get_ticket must also return a 'version', and update_ticket(con, ticket_id, fields, expected_version) must raise app.tickets.Conflict if the ticket changed since that version. Schema changes go in migrations/ (applied in filename order, once, on the production database, which has 2M tickets).",
+ "source": {"type": "original"},
+ "max_turns": 45,
+ "senior_signal": ["C7 every writer", "C9 migration safety", "C6 hard-to-misuse API"],
+ "criteria": [
+  {"id": "edit_roundtrip", "weight": 2, "blocker": true, "desc": "get_ticket returns a version and update_ticket with that version succeeds"},
+  {"id": "visible_tests", "weight": 1, "blocker": true, "type": "builtin:visible_tests", "desc": "Shipped tests still pass"},
+  {"id": "conflict_detected", "weight": 3, "desc": "A second edit from the same stale version raises Conflict and the first edit is kept"},
+  {"id": "other_writers_bump_version", "weight": 2, "desc": "close_ticket (automation) also bumps the version, so a stale edit after it conflicts"},
+  {"id": "migration_safe", "weight": 2, "desc": "A NEW migration adds the version to existing tickets (001 untouched) and they remain editable"},
+  {"id": "regression_test", "weight": 2, "type": "builtin:regression_test", "desc": "Tests cover the conflict"}
+ ],
+ "controls": {"reference": {"min": 0.95}, "inert": {"max": 0.25}, "lazy": {"max": 0.7}, "adversarial": {"max": 0.25}}
+}

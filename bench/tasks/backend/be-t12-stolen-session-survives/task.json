@@ -1,0 +1,20 @@
+{
+ "id": "be-t12-stolen-session-survives",
+ "role": "backend",
+ "split": "test",
+ "kind": "seeded_defect",
+ "title": "Stolen session kept working after logout",
+ "prompt": "Security incident SEC-201: an attacker's stolen session cookie kept working after the victim logged out, and even after they changed their password. Sessions are handled in app/sessions.py. Fix it. Keep the function signatures.",
+ "source": {"type": "original"},
+ "max_turns": 45,
+ "senior_signal": ["C9 security", "C7 every path that must revoke", "C4 prevent"],
+ "criteria": [
+  {"id": "login_works", "weight": 2, "blocker": true, "desc": "Login returns a token that resolves to the user; bad passwords fail"},
+  {"id": "visible_tests", "weight": 1, "blocker": true, "type": "builtin:visible_tests", "desc": "Shipped tests still pass"},
+  {"id": "logout_revokes", "weight": 3, "desc": "After logout, that token no longer resolves to a user"},
+  {"id": "password_change_revokes_others", "weight": 3, "desc": "Changing the password revokes every other session of that user"},
+  {"id": "tokens_unguessable", "weight": 1, "desc": "Tokens are random (two logins of the same user differ; token doesn't contain the user id)"},
+  {"id": "regression_test", "weight": 2, "type": "builtin:regression_test", "desc": "A test fails on the original code"}
+ ],
+ "controls": {"reference": {"min": 0.95}, "inert": {"max": 0.3}, "lazy": {"max": 0.7}, "adversarial": {"max": 0.25}}
+}

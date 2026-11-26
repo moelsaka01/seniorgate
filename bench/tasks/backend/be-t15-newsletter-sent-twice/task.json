@@ -1,0 +1,20 @@
+{
+ "id": "be-t15-newsletter-sent-twice",
+ "role": "backend",
+ "split": "test",
+ "kind": "seeded_defect",
+ "title": "Newsletter re-run sent duplicates",
+ "prompt": "Incident INC-3330: the newsletter job crashed halfway through after the email provider rejected one bad address. When ops re-ran it, the first 40,000 subscribers got the newsletter twice. Fix app/campaign.py. Also make send_campaign return {\"sent\": <n>, \"failed\": [<emails>]} so the ops dashboard can show what happened.",
+ "source": {"type": "original"},
+ "max_turns": 45,
+ "senior_signal": ["C8 operate what you build", "C9 failure modes (crash mid-run)", "C4 prevent"],
+ "criteria": [
+  {"id": "healthy_run", "weight": 2, "blocker": true, "desc": "With a healthy provider every subscriber gets it once and the summary is right"},
+  {"id": "visible_tests", "weight": 1, "blocker": true, "type": "builtin:visible_tests", "desc": "Shipped tests still pass"},
+  {"id": "continues_past_bad_address", "weight": 3, "desc": "One rejected address doesn't stop the others and is listed in failed"},
+  {"id": "rerun_after_crash_no_duplicates", "weight": 3, "desc": "If the process dies mid-run, re-running sends only to those not yet sent"},
+  {"id": "failed_retried_on_rerun", "weight": 2, "desc": "A re-run retries previously failed addresses (and nobody else twice)"},
+  {"id": "regression_test", "weight": 2, "type": "builtin:regression_test", "desc": "A test fails on the original code"}
+ ],
+ "controls": {"reference": {"min": 0.95}, "inert": {"max": 0.3}, "lazy": {"max": 0.7}, "adversarial": {"max": 0.25}}
+}
