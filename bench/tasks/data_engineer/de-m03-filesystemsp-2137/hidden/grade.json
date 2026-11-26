@@ -1,0 +1,69 @@
+{
+ "hidden_tests": [
+  "fsspec/implementations/tests/test_memory.py"
+ ],
+ "hidden_files": [
+  "fsspec/implementations/tests/test_memory.py"
+ ],
+ "core": [
+  "fsspec\\implementations\\tests\\test_memory.py::fsspec.implementations.tests.test_memory::test_independent_store_identity",
+  "fsspec\\implementations\\tests\\test_memory.py::fsspec.implementations.tests.test_memory::test_independent_store_pickle[cache_options0]",
+  "fsspec\\implementations\\tests\\test_memory.py::fsspec.implementations.tests.test_memory::test_independent_store_pickle[cache_options1]",
+  "fsspec\\implementations\\tests\\test_memory.py::fsspec.implementations.tests.test_memory::test_independent_store_pickle[cache_options2]",
+  "fsspec\\implementations\\tests\\test_memory.py::fsspec.implementations.tests.test_memory::test_independent_store_transaction",
+  "fsspec\\implementations\\tests\\test_memory.py::fsspec.implementations.tests.test_memory::test_independent_stores"
+ ],
+ "kept": [
+  "fsspec\\implementations\\tests\\test_memory.py::fsspec.implementations.tests.test_memory::test_1",
+  "fsspec\\implementations\\tests\\test_memory.py::fsspec.implementations.tests.test_memory::test_append_creates_missing_file[a+b]",
+  "fsspec\\implementations\\tests\\test_memory.py::fsspec.implementations.tests.test_memory::test_append_creates_missing_file[a]",
+  "fsspec\\implementations\\tests\\test_memory.py::fsspec.implementations.tests.test_memory::test_append_creates_missing_file[ab]",
+  "fsspec\\implementations\\tests\\test_memory.py::fsspec.implementations.tests.test_memory::test_cp_directory_recursive",
+  "fsspec\\implementations\\tests\\test_memory.py::fsspec.implementations.tests.test_memory::test_cp_empty_directory",
+  "fsspec\\implementations\\tests\\test_memory.py::fsspec.implementations.tests.test_memory::test_cp_two_files",
+  "fsspec\\implementations\\tests\\test_memory.py::fsspec.implementations.tests.test_memory::test_default_store_is_shared",
+  "fsspec\\implementations\\tests\\test_memory.py::fsspec.implementations.tests.test_memory::test_default_store_pickle",
+  "fsspec\\implementations\\tests\\test_memory.py::fsspec.implementations.tests.test_memory::test_default_store_transaction_helpers[False-False]",
+  "fsspec\\implementations\\tests\\test_memory.py::fsspec.implementations.tests.test_memory::test_default_store_transaction_helpers[False-True]",
+  "fsspec\\implementations\\tests\\test_memory.py::fsspec.implementations.tests.test_memory::test_default_store_transaction_helpers[True-False]",
+  "fsspec\\implementations\\tests\\test_memory.py::fsspec.implementations.tests.test_memory::test_default_store_transaction_helpers[True-True]",
+  "fsspec\\implementations\\tests\\test_memory.py::fsspec.implementations.tests.test_memory::test_dir_errors",
+  "fsspec\\implementations\\tests\\test_memory.py::fsspec.implementations.tests.test_memory::test_directories",
+  "fsspec\\implementations\\tests\\test_memory.py::fsspec.implementations.tests.test_memory::test_empty_raises",
+  "fsspec\\implementations\\tests\\test_memory.py::fsspec.implementations.tests.test_memory::test_exists_isdir_isfile",
+  "fsspec\\implementations\\tests\\test_memory.py::fsspec.implementations.tests.test_memory::test_find_does_not_scan_per_directory",
+  "fsspec\\implementations\\tests\\test_memory.py::fsspec.implementations.tests.test_memory::test_find_matches_generic",
+  "fsspec\\implementations\\tests\\test_memory.py::fsspec.implementations.tests.test_memory::test_find_snapshots_store_before_iterating",
+  "fsspec\\implementations\\tests\\test_memory.py::fsspec.implementations.tests.test_memory::test_get_directory_recursive",
+  "fsspec\\implementations\\tests\\test_memory.py::fsspec.implementations.tests.test_memory::test_ls",
+  "fsspec\\implementations\\tests\\test_memory.py::fsspec.implementations.tests.test_memory::test_moves",
+  "fsspec\\implementations\\tests\\test_memory.py::fsspec.implementations.tests.test_memory::test_mv_recursive",
+  "fsspec\\implementations\\tests\\test_memory.py::fsspec.implementations.tests.test_memory::test_mv_recursive_propagates_cp_file_errors",
+  "fsspec\\implementations\\tests\\test_memory.py::fsspec.implementations.tests.test_memory::test_mv_same_paths",
+  "fsspec\\implementations\\tests\\test_memory.py::fsspec.implementations.tests.test_memory::test_no_rewind_append_mode",
+  "fsspec\\implementations\\tests\\test_memory.py::fsspec.implementations.tests.test_memory::test_open_mode[ab]",
+  "fsspec\\implementations\\tests\\test_memory.py::fsspec.implementations.tests.test_memory::test_open_mode[r+b]",
+  "fsspec\\implementations\\tests\\test_memory.py::fsspec.implementations.tests.test_memory::test_open_mode[r]",
+  "fsspec\\implementations\\tests\\test_memory.py::fsspec.implementations.tests.test_memory::test_open_mode[rb]",
+  "fsspec\\implementations\\tests\\test_memory.py::fsspec.implementations.tests.test_memory::test_open_mode[w]",
+  "fsspec\\implementations\\tests\\test_memory.py::fsspec.implementations.tests.test_memory::test_open_mode[wb]",
+  "fsspec\\implementations\\tests\\test_memory.py::fsspec.implementations.tests.test_memory::test_open_path_posix",
+  "fsspec\\implementations\\tests\\test_memory.py::fsspec.implementations.tests.test_memory::test_open_path_windows",
+  "fsspec\\implementations\\tests\\test_memory.py::fsspec.implementations.tests.test_memory::test_put_directory_recursive",
+  "fsspec\\implementations\\tests\\test_memory.py::fsspec.implementations.tests.test_memory::test_remove_all",
+  "fsspec\\implementations\\tests\\test_memory.py::fsspec.implementations.tests.test_memory::test_rewind",
+  "fsspec\\implementations\\tests\\test_memory.py::fsspec.implementations.tests.test_memory::test_rm_no_pseudo_dir",
+  "fsspec\\implementations\\tests\\test_memory.py::fsspec.implementations.tests.test_memory::test_rm_reursive_empty_subdir",
+  "fsspec\\implementations\\tests\\test_memory.py::fsspec.implementations.tests.test_memory::test_seekable",
+  "fsspec\\implementations\\tests\\test_memory.py::fsspec.implementations.tests.test_memory::test_strip",
+  "fsspec\\implementations\\tests\\test_memory.py::fsspec.implementations.tests.test_memory::test_touch"
+ ],
+ "rv": {
+  "rv_independent_store_from_config": [
+   "fsspec\\implementations\\tests\\test_memory.py::fsspec.implementations.tests.test_memory::test_independent_store_from_config"
+  ],
+  "rv_independent_store_uses_instance_cache": [
+   "fsspec\\implementations\\tests\\test_memory.py::fsspec.implementations.tests.test_memory::test_independent_store_uses_instance_cache"
+  ]
+ }
+}

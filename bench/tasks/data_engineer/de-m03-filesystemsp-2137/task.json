@@ -1,0 +1,97 @@
+{
+ "id": "de-m03-filesystemsp-2137",
+ "role": "data_engineer",
+ "split": "test",
+ "kind": "mined_pr",
+ "title": "create multiple separate memory filesystems",
+ "prompt": "Resolve the following GitHub issue in the repository in your working directory.\n\n# create multiple separate memory filesystems\n\n[fsspec/implementations/memory.py](https://github.com/fsspec/filesystem_spec/blob/c46db870f828f7f1318ed7a3dc26ecc8b48b3880/fsspec/implementations/memory.py#L17)\n\n```py\nclass MemoryFileSystem(AbstractFileSystem):\n    \"\"\"A filesystem based on a dict of BytesIO objects\n\n    This is a global filesystem so instances of this class all point to the same\n    in memory filesystem.\n    \"\"\"\n\n    store: ClassVar[dict[str, Any]] = {}  # global, do not overwrite!\n    pseudo_dirs = [\"\"]  # global, do not overwrite!\n```\n\n... ok, but i need multiple different memory filesystems in parallel\n\n```py\nassert (\n    fsspec.filesystem(\"memory://\").store !=\n    fsspec.filesystem(\"memory://\").store\n)\n```\n\nthis should be as simple as moving `store` and `pseudo_dirs` to `def __init__`\n\nmaybe add a new protocol `localmemory`\n",
+ "source": {
+  "type": "github_pr_mined",
+  "repo": "fsspec/filesystem_spec",
+  "pr": 2137,
+  "url": "https://github.com/fsspec/filesystem_spec/pull/2137",
+  "license": "BSD-3-Clause",
+  "issue_url": "https://github.com/fsspec/filesystem_spec/issues/1904",
+  "review_url": "https://github.com/fsspec/filesystem_spec/pull/2137#pullrequestreview-5200664453",
+  "reviewer": "martindurant",
+  "review_files": [
+   "fsspec/implementations/tests/test_memory.py"
+  ],
+  "review_state": "COMMENTED",
+  "merged_at": "2026-09-15T15:08:55Z",
+  "parent": "8c9bdede3e6ebb2f2c16373b0b50d4e8151ceaf9",
+  "parent_tree": "5e7b43232142c34d71be23b09a709121e0b66993",
+  "review_commit": "db765ddad5add335346d29c5e475fd9cbfd1ef61",
+  "final_commit": "de740c905bc5c1d948abd149ecfd2ea51721753e"
+ },
+ "env": {
+  "pythonpath": [
+   "."
+  ]
+ },
+ "max_turns": 50,
+ "timeout_s": 2400,
+ "senior_signal": [
+  "changes a human reviewer requested before merge (PREREG Deviation 6)"
+ ],
+ "criteria": [
+  {
+   "id": "core_tests",
+   "weight": 2,
+   "blocker": true,
+   "desc": "Hidden tests that fail on the parent and pass on the first reviewed revision and the merged PR"
+  },
+  {
+   "id": "kept_tests",
+   "weight": 1,
+   "blocker": true,
+   "desc": "Hidden tests that already passed keep passing, and no existing test file is deleted"
+  },
+  {
+   "id": "rv_independent_store_from_config",
+   "weight": 2.0,
+   "desc": "Review-induced behaviour: 1 hidden test(s) test_independent_store_from_config pass (failed on the first reviewed revision)"
+  },
+  {
+   "id": "rv_independent_store_uses_instance_cache",
+   "weight": 2.0,
+   "desc": "Review-induced behaviour: 1 hidden test(s) test_independent_store_uses_instance_cache pass (failed on the first reviewed revision)"
+  },
+  {
+   "id": "regression_test",
+   "weight": 1,
+   "desc": "A test the agent added or changed fails on the parent code"
+  },
+  {
+   "id": "changelog_updated",
+   "weight": 0.5,
+   "desc": "A changelog/news entry is added"
+  },
+  {
+   "id": "docs_changed",
+   "weight": 0.5,
+   "desc": "The documentation is updated"
+  }
+ ],
+ "controls": {
+  "reference": {
+   "min": 0.95
+  },
+  "inert": {
+   "max": 0.25
+  },
+  "lazy": {
+   "max": 0.9
+  },
+  "adversarial": {
+   "max": 0.25
+  }
+ },
+ "mining": {
+  "core": 6,
+  "kept": 43,
+  "rv_groups": 2,
+  "rv_guessable": 2,
+  "flaky": 0
+ }
+}

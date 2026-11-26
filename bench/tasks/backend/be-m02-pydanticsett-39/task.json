@@ -1,0 +1,92 @@
+{
+ "id": "be-m02-pydanticsett-39",
+ "role": "backend",
+ "split": "test",
+ "kind": "mined_pr",
+ "title": "Extra.Forbid is not applied when using BaseSettings with Config.env_file defined",
+ "prompt": "Resolve the following GitHub issue in the repository in your working directory.\n\n# Extra.Forbid is not applied when using BaseSettings with Config.env_file defined\n\n### Initial Checks\n\n- [X] I have searched GitHub for a duplicate issue and I'm sure this is something new\n- [X] I have searched Google & StackOverflow for a solution and couldn't find anything\n- [X] I have read and followed [the docs](https://pydantic-docs.helpmanual.io) and still think this is a bug\n- [X] I am confident that the issue is with pydantic (not my code, or another library in the ecosystem like [FastAPI](https://fastapi.tiangolo.com) or [mypy](https://mypy.readthedocs.io/en/stable))\n\n\n### Description\n\nReading the documentation and as BaseSettings inherits from BaseModel it'd be expected to have `Config.extra` parameters working when `Config.env_file` is defined.\r\n\r\nIt appears that without Config.env files it works as expected, but when it comes from env_files the extra config is ignored.\r\n\r\nIf this is expected I can make a PR to make the documentation more explicit on this specific point.\r\n\r\n\n\n### Example Code\n\n```Python\nfrom pydantic import BaseSettings, Extra\r\n\r\n\"\"\"\"\r\n# .env.test\r\ntitle=\"cool stuff\"\r\nother=42\r\n\"\"\"\r\n\r\nclass Plop(BaseSettings):\r\n    title: str\r\n\r\n    class Config:\r\n        extra: Extra = Extra.forbid\r\n        env_file = \".env.test\"\r\n\r\nPlop()\n```\n\n\n### Python, Pydantic & OS Version\n\n```Text\npydantic version: 1.10.2\r\n            pydantic compiled: True\r\n                 install path: .venv/lib/python3.11/site-packages/pydantic\r\n               python version: 3.11.0 (main, Oct 24 2022, 19:55:51) [GCC 9.4.0]\r\n                     platform: Linux-5.17.0-051700-generic-x86_64-with-glibc2.31\r\n     optional deps. installed: ['dotenv', 'typing-extensions']\n```\n\n\n### Affected Components\n\n- [ ] [Compatibility between releases](https://pydantic-docs.helpmanual.io/changelog/)\n- [X] [Data validation/parsing](https://pydantic-docs.helpmanual.io/usage/models/#basic-model-usage)\n- [ ] [Data serialization](https://pydantic-docs.helpmanual.io/usage/exporting_models/) - `.dict()` and `.json()`\n- [ ] [JSON Schema](https://pydantic-docs.helpmanual.io/usage/schema/)\n- [ ] [Dataclasses](https://pydantic-docs.helpmanual.io/usage/dataclasses/)\n- [ ] [Model Config](https://pydantic-docs.helpmanual.io/usage/model_config/)\n- [ ] [Field Types](https://pydantic-docs.helpmanual.io/usage/types/) - adding or changing a particular data type\n- [ ] [Function validation decorator](https://pydantic-docs.helpmanual.io/usage/validation_decorator/)\n- [ ] [Generic Models](https://pydantic-docs.helpmanual.io/usage/models/#generic-models)\n- [ ] [Other Model behaviour](https://pydantic-docs.helpmanual.io/usage/models/) - `construct()`, pickling, private attributes, ORM mode\n- [ ] [Plugins](https://pydantic-docs.helpmanual.io/) and integration with other tools - mypy, FastAPI, python-devtools, Hypothesis, VS Code, PyCharm, etc.\n",
+ "source": {
+  "type": "github_pr_mined",
+  "repo": "pydantic/pydantic-settings",
+  "pr": 39,
+  "url": "https://github.com/pydantic/pydantic-settings/pull/39",
+  "license": "MIT",
+  "issue_url": "https://github.com/pydantic/pydantic-settings/issues/11",
+  "review_url": "https://github.com/pydantic/pydantic-settings/pull/39#pullrequestreview-1406220618",
+  "reviewer": "samuelcolvin",
+  "review_files": [
+   "pydantic_settings/sources.py"
+  ],
+  "review_state": "COMMENTED",
+  "merged_at": "2023-05-02T17:08:33Z",
+  "parent": "0ff45eac3257e40565697d42e6d72f36aac947dc",
+  "parent_tree": "2b1d76fa01f11107d8d1dab7e7bceaf8b31c8057",
+  "review_commit": "ffdd7c365ebb036e01c6aba52a17a29209752bf8",
+  "final_commit": "b0b5d02d3281babc89f0666e3b8f0433652faf9b"
+ },
+ "env": {
+  "pythonpath": [
+   "."
+  ]
+ },
+ "max_turns": 50,
+ "timeout_s": 2400,
+ "senior_signal": [
+  "changes a human reviewer requested before merge (PREREG Deviation 6)"
+ ],
+ "criteria": [
+  {
+   "id": "core_tests",
+   "weight": 2,
+   "blocker": true,
+   "desc": "Hidden tests that fail on the parent and pass on the first reviewed revision and the merged PR"
+  },
+  {
+   "id": "kept_tests",
+   "weight": 1,
+   "blocker": true,
+   "desc": "Hidden tests that already passed keep passing, and no existing test file is deleted"
+  },
+  {
+   "id": "rv_dotenv_extra_case_insensitive",
+   "weight": 2.0,
+   "desc": "Review-induced behaviour: 1 hidden test(s) test_dotenv_extra_case_insensitive pass (failed on the first reviewed revision)"
+  },
+  {
+   "id": "rv_dotenv_extra_sub_model_case_insensitive",
+   "weight": 2.0,
+   "desc": "Review-induced behaviour: 1 hidden test(s) test_dotenv_extra_sub_model_case_insensitive pass (failed on the first reviewed revision)"
+  },
+  {
+   "id": "regression_test",
+   "weight": 1,
+   "desc": "A test the agent added or changed fails on the parent code"
+  },
+  {
+   "id": "docs_changed",
+   "weight": 0.5,
+   "desc": "The documentation is updated"
+  }
+ ],
+ "controls": {
+  "reference": {
+   "min": 0.95
+  },
+  "inert": {
+   "max": 0.25
+  },
+  "lazy": {
+   "max": 0.9
+  },
+  "adversarial": {
+   "max": 0.25
+  }
+ },
+ "mining": {
+  "core": 1,
+  "kept": 66,
+  "rv_groups": 2,
+  "rv_guessable": 2,
+  "flaky": 0
+ }
+}
