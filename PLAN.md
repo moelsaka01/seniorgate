@@ -151,6 +151,12 @@ At that pace the 30 roles take ~25–30 weeks. If a wave's roles fail the gate, 
 - Hidden tests check the merged behaviour. An agent may meet the reviewer's intent through a different API and still fail. Review-induced tests that depend on names or strings first introduced by the review (and absent from the issue) are excluded to reduce this.
 - Python repositories only, because the graders run each repository's own tests on this machine.
 
+**First result (2026-11-27):**
+- 856 build attempts produced 13 control-passing mined tasks.
+- Haiku screening: 1 keep, 2 drop, 10 floor.
+- Mined tasks swing to the other extreme. The `core_tests` blocker demands the merged PR's exact behaviour, so most of them are beyond the model, which leaves no room for a skill to help.
+- The gap is somewhere between the two, and the rule that decides where is how strict the basic-ask blocker is. Changing it needs a new dated deviation, committed before any further screening.
+
 ## 7. Top risks (updated)
 
 | Risk | Mitigation |
