@@ -164,7 +164,32 @@ def agent_env(spec, ws):
     env["PATH"] = str(scripts) + os.pathsep + env.get("PATH", "")
     env["VIRTUAL_ENV"] = str(v)
     env["PYTHONPATH"] = _pythonpath(ws, spec.get("env", {}).get("pythonpath"))
+    env["PIP_NO_INDEX"] = "1"  # the shared repo virtualenv must not change between runs (see fingerprint)
     return env
+
+
+def site_packages(repo):
+    v = venv_dir(repo)
+    return v / "Lib" / "site-packages" if os.name == "nt" else next((v / "lib").glob("python*/site-packages"))
+
+
+def fingerprint(repo) -> str:
+    return "|".join(sorted(p.name for p in site_packages(repo).iterdir()))
+
+
+def fingerprint_file(repo) -> pathlib.Path:
+    return venv_dir(repo).with_suffix(".fp")
+
+
+def save_fingerprint(repo):
+    fingerprint_file(repo).write_text(fingerprint(repo), encoding="utf-8")
+
+
+def venv_unchanged(spec) -> bool:
+    if not is_mined(spec):
+        return True
+    f = fingerprint_file(spec["source"]["repo"])
+    return f.exists() and f.read_text(encoding="utf-8") == fingerprint(spec["source"]["repo"])
 
 
 def test_env(repo, ws, pythonpath):

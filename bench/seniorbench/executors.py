@@ -83,6 +83,8 @@ def claude_code(task_dir: pathlib.Path, spec: dict, sandbox: pathlib.Path, condi
     except subprocess.TimeoutExpired as e:
         raise ExecutorError(f"timeout after {timeout}s") from e
     trace_path.write_text(cp.stdout, encoding="utf-8")
+    if not mined.venv_unchanged(spec):
+        raise ExecutorError("the shared repository virtualenv changed during the run (rebuild it; not recorded)")
     result = None
     for line in cp.stdout.splitlines():
         try:
