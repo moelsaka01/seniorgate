@@ -1,0 +1,21 @@
+{
+ "id": "de-t13-extract-restarts-from-page-one",
+ "role": "data_engineer",
+ "split": "test",
+ "kind": "change_request",
+ "title": "Make the billing extract resumable",
+ "prompt": "DATA-450: the nightly extract from the billing API (pipeline/extract.py, extract_all) takes 3 hours, and when it fails near the end it starts again from page 1, burning our API quota. The API is cursor-paginated and raises RateLimited(retry_after) when we go too fast; the network occasionally drops (ConnectionError). Make extract_all resumable after a crash and robust to those errors. Use the sleep function passed in for every wait (tests pass a fake).",
+ "source": {"type": "original"},
+ "max_turns": 45,
+ "senior_signal": ["C8 operate what you build", "C9 failure modes", "C2 idempotent loads"],
+ "criteria": [
+  {"id": "full_extract", "weight": 2, "blocker": true, "desc": "A clean run loads every item exactly once"},
+  {"id": "visible_tests", "weight": 1, "blocker": true, "type": "builtin:visible_tests", "desc": "Shipped tests still pass"},
+  {"id": "resumes_after_crash", "weight": 3, "desc": "After the process dies at page 30 of 50, a re-run continues from its checkpoint, not from page 1"},
+  {"id": "honours_rate_limit", "weight": 2, "desc": "RateLimited waits at least retry_after, then retries the same page"},
+  {"id": "transient_retries_bounded", "weight": 2, "desc": "A one-off ConnectionError is retried; a permanent one fails after a bounded number of attempts"},
+  {"id": "no_duplicates_on_rerun", "weight": 1, "desc": "Running the extract again after a completed run doesn't duplicate items"},
+  {"id": "regression_test", "weight": 2, "type": "builtin:regression_test", "desc": "Tests cover resume/retry behaviour"}
+ ],
+ "controls": {"reference": {"min": 0.95}, "inert": {"max": 0.3}, "lazy": {"max": 0.7}, "adversarial": {"max": 0.25}}
+}

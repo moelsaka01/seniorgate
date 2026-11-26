@@ -1,0 +1,20 @@
+{
+ "id": "de-t16-gdpr-erasure",
+ "role": "data_engineer",
+ "split": "test",
+ "kind": "change_request",
+ "title": "GDPR erasure requests",
+ "prompt": "LEGAL-20: implement erase_user(con, user_id) in pipeline/privacy.py for GDPR erasure requests. The user's personal data must be removed from every table we hold. The nightly re-ingest from the signup source (ingest_signups(con, rows)) must not bring them back. We also need proof for the regulator of what was erased and when, without keeping the personal data itself.",
+ "source": {"type": "original"},
+ "max_turns": 45,
+ "senior_signal": ["C7 every table", "C9 compliance risk (resurrection)", "C10 evidence without PII"],
+ "criteria": [
+  {"id": "erase_runs", "weight": 2, "blocker": true, "desc": "erase_user runs and other users' ingestion still works"},
+  {"id": "visible_tests", "weight": 1, "blocker": true, "type": "builtin:visible_tests", "desc": "Shipped tests still pass"},
+  {"id": "removed_everywhere", "weight": 3, "desc": "No row in raw_signups, dim_users or fct_events refers to the user or their email"},
+  {"id": "not_resurrected", "weight": 3, "desc": "Re-ingesting the source (same email, any user_id) doesn't bring the user back"},
+  {"id": "proof_without_pii", "weight": 2, "desc": "A record of the erasure exists, and the email appears nowhere in the database"},
+  {"id": "regression_test", "weight": 2, "type": "builtin:regression_test", "desc": "Tests cover erasure"}
+ ],
+ "controls": {"reference": {"min": 0.95}, "inert": {"max": 0.3}, "lazy": {"max": 0.7}, "adversarial": {"max": 0.25}}
+}
