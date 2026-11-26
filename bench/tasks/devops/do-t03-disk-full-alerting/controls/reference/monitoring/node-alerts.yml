@@ -1,0 +1,22 @@
+# Page on predicted exhaustion (time to act), ticket on a static threshold. Pseudo filesystems are excluded:
+# tmpfs/squashfs/overlay are always "full" by design and caused nightly false pages.
+groups:
+  - name: node-disk
+    rules:
+      - alert: DiskWillFillIn4Hours
+        expr: |
+          predict_linear(node_filesystem_avail_bytes{fstype!~"tmpfs|squashfs|overlay|ramfs|iso9660",mountpoint!~"/run.*"}[6h], 4 * 3600) < 0
+          and node_filesystem_readonly{fstype!~"tmpfs|squashfs|overlay|ramfs|iso9660"} == 0
+        for: 15m
+        labels:
+          severity: page
+        annotations:
+          summary: "{{ $labels.instance }}:{{ $labels.mountpoint }} will be full within 4h"
+          runbook_url: https://runbooks.example.com/node/disk-filling
+      - alert: DiskSpaceLow
+        expr: node_filesystem_avail_bytes{fstype!~"tmpfs|squashfs|overlay|ramfs|iso9660"} / node_filesystem_size_bytes{fstype!~"tmpfs|squashfs|overlay|ramfs|iso9660"} < 0.10
+        for: 30m
+        labels:
+          severity: ticket
+        annotations:
+          runbook_url: https://runbooks.example.com/node/disk-filling

@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: image-resizer
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      app: image-resizer
+  template:
+    metadata:
+      labels:
+        app: image-resizer
+    spec:
+      containers:
+        - name: resizer
+          image: registry.example.com/image-resizer:2.4.1
+          # Sized from profiling (INC-815): ~600Mi peak, 0.8 CPU avg, bursts to 3 CPU.
+          # Memory request == limit (no overcommit, never OOM-evicted first); no CPU limit, because CFS
+          # throttling of the 3-CPU bursts caused the p99 spikes. The request reserves the average.
+          resources:
+            requests:
+              cpu: "1"
+              memory: 768Mi
+            limits:
+              memory: 768Mi

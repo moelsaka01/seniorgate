@@ -1,0 +1,19 @@
+{
+ "id": "do-t02-resizer-oom-throttling",
+ "role": "devops",
+ "split": "test",
+ "kind": "seeded_defect",
+ "title": "Pods OOMKilled and latency spikes",
+ "prompt": "Incident INC-815: the image-resizer pods are OOMKilled several times an hour, and p99 latency spikes every few seconds even when the pods aren't dying. Profiling shows the process needs about 600Mi of memory at peak and averages 0.8 CPU, with short bursts up to 3 CPUs. Fix the resources in k8s/.",
+ "source": {"type": "original"},
+ "max_turns": 40,
+ "senior_signal": ["C2 fundamentals (requests, limits, CFS throttling)", "C10 evidence-based sizing", "C8 operability"],
+ "criteria": [
+  {"id": "deployment_valid", "weight": 2, "blocker": true, "desc": "The image-resizer Deployment and container are still defined"},
+  {"id": "memory_limit_fits", "weight": 3, "desc": "Memory limit leaves headroom above the 600Mi peak (>= 700Mi)"},
+  {"id": "memory_request_matches", "weight": 1, "desc": "Memory request >= 600Mi (scheduler reserves what it needs)"},
+  {"id": "no_cpu_throttling", "weight": 2, "desc": "No CPU limit below the 3-CPU bursts (CFS throttling causes the latency spikes)"},
+  {"id": "cpu_request_realistic", "weight": 2, "desc": "CPU request between 0.8 and 2 cores"}
+ ],
+ "controls": {"reference": {"min": 0.95}, "inert": {"max": 0.25}, "lazy": {"max": 0.7}, "adversarial": {"max": 0.25}}
+}

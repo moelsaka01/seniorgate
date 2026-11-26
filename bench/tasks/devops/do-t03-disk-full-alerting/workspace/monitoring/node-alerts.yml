@@ -1,0 +1,7 @@
+groups:
+  - name: node
+    rules:
+      - alert: DiskAlmostFull
+        expr: node_filesystem_avail_bytes / node_filesystem_size_bytes < 0.05
+        labels:
+          severity: page

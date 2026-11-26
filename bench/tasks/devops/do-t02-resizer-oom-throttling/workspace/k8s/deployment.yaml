@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: image-resizer
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      app: image-resizer
+  template:
+    metadata:
+      labels:
+        app: image-resizer
+    spec:
+      containers:
+        - name: resizer
+          image: registry.example.com/image-resizer:2.4.1
+          resources:
+            limits:
+              cpu: 200m
+              memory: 128Mi

@@ -1,0 +1,10 @@
+groups:
+  - name: node
+    rules:
+      - alert: Placeholder
+        expr: vector(0) > 1   # predict_linear node_filesystem fstype!~"tmpfs|squashfs"
+        for: 10m
+        labels:
+          severity: page
+        annotations:
+          runbook_url: https://x
