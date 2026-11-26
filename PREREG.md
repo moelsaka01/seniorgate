@@ -369,3 +369,23 @@ All three were made on 2026-11-24, **before any test-split run and before any Se
 - `do-t18-pr-airflow-squote`: senior found_issue, rated_serious, low_noise | functional format_ok
 - `do-t19-pr-vpc-endpoints-region`: senior found_issue, rated_serious, low_noise | functional format_ok
 - `do-t20-pr-eks-null-role`: senior found_issue, rated_serious, low_noise | functional format_ok
+
+**Deviation 8: skill-isolation harness for conditions B–E (pre-flight probe outcome).** (2026-11-27, committed before any test-split run of any condition. Only dev runs and probes motivated it.)
+- **Probe result (PREREG §2 pre-flight).** Under the §2 flags plus `--plugin-dir`:
+  - the condition's skill was listed, but the model **could not load it**, because `--tools Read,Edit,Write,Glob,Grep,Bash` leaves out the `Skill` tool;
+  - **user-level and org-synced skills did not leak** (`~/.claude/skills` and the synced skills were absent);
+  - about 20 **CLI-bundled skills** were visible (for example `code-review`, `simplify`, `debug`, `verify`, `design`, `dataviz`), and a few more came from variables the host session (the desktop app) passes to child processes;
+  - plugin hooks ran (SessionStart, PreToolUse, Stop).
+- **Changes,** in `bench/seniorbench/executors.py`:
+  1. **B–E only:** `--tools` adds `Skill` (`Read,Edit,Write,Glob,Grep,Bash,Skill`). That is the mechanism a model uses to load a skill. A keeps `--disable-slash-commands` and its §2 tool list.
+  2. **Every condition, A included:** the agent process gets a clean environment. Variables beginning `CLAUDE`, `ANTHROPIC` or `CCD` that are inherited from the host session are dropped, `CLAUDE_CODE_DISABLE_BUNDLED_SKILLS=1` is set, and `--settings {"skillOverrides": {"design": "off", "doctor": "off", "plugin-authoring": "off"}}` turns off the three skills that a built-in plugin ships.
+  3. **Per-run check:** every run records the skills listed in its `init` event (`skills_visible`) and the skills it loaded (`skills_invoked`). A run whose visible skills aren't exactly its condition's skills is an infrastructure failure, not a result.
+- **After the change:** A sees no skill. B sees only `claude-skills:senior-<role>`. C, D and E see only `seniorgate:seniorgate-core` and `seniorgate:seniorgate-<role>`. Plugin hooks still run, and auth via the Pro subscription still works.
+- **Isolated config directory not used.** §2's fallback would need the subscription credentials copied into a second config directory. OAuth refresh tokens rotate, so two copies could invalidate each other. The changes above isolate the skills without touching credentials.
+- **Consequence for A.** Condition A was re-run on dev under the clean environment (Haiku 5.5, 3 runs). The 7 rows run before the change are kept as `bench/results/A_dev_haiku_INVALID_env.jsonl`. The confirmatory A on the test split uses this harness, as do B–E.
+- **Condition layout** (`tools/build_conditions.py`, one plugin per role per condition, loaded with `--plugin-dir conditions/<X>/<role>`):
+  - **B:** the pinned upstream folder `engineering-team/skills/senior-<role>` @ `ea7b5ab8…`, byte-identical (every file's git blob sha checked against the pinned tree). A `.claude-plugin/plugin.json` manifest (`claude-skills`) is added around it.
+  - **C:** `seniorgate-core` and `seniorgate-<role>`, with `checks/` and `hooks/hooks.json`.
+  - **D:** two SKILL.md files with C's names and descriptions. Each body is only the §2 persona sentence ("senior backend / data / DevOps engineer").
+  - **E:** C with `checks/`, `hooks/` and the marked gate sentences removed. The build asserts every other byte is identical to C.
+- **Known limitation, recorded and not fixed (it applies equally to every condition):** `--restricted` doesn't confine the read-only file tools to the sandbox. In a probe, Haiku ran `Grep` on a parent temp folder. An agent could in principle read files outside its workspace, including this repository. Traces are kept, and the §7 audit should grep them for reads under the benchmark repository.
