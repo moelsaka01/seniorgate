@@ -56,7 +56,8 @@ def venv_python(repo: str) -> pathlib.Path:
 
 
 def _git(repo, *args, timeout=900, **kw):
-    return subprocess.run(["git", "--git-dir", str(git_dir(repo)), *args], check=True, capture_output=True,
+    return subprocess.run(["git", "-c", "core.autocrlf=false", "-c", "core.eol=lf", "--git-dir", str(git_dir(repo)),
+                           *args], check=True, capture_output=True,
                           timeout=timeout, **kw)
 
 
@@ -96,7 +97,9 @@ def export(repo: str, sha: str, dest: pathlib.Path):
     fetch(repo, sha)
     dest = pathlib.Path(dest)
     dest.mkdir(parents=True, exist_ok=False)
-    p = subprocess.Popen(["git", "--git-dir", str(git_dir(repo)), "archive", "--format=tar", sha],
+    # byte-exact tree: no CRLF conversion from a user-level core.autocrlf
+    p = subprocess.Popen(["git", "-c", "core.autocrlf=false", "-c", "core.eol=lf", "--git-dir", str(git_dir(repo)),
+                          "archive", "--format=tar", sha],
                          stdout=subprocess.PIPE)
     with tarfile.open(fileobj=p.stdout, mode="r|") as tf:
         for m in tf:
@@ -109,7 +112,10 @@ def export(repo: str, sha: str, dest: pathlib.Path):
                 out.parent.mkdir(parents=True, exist_ok=True)
                 with tf.extractfile(m) as src, open(out, "wb") as f:
                     shutil.copyfileobj(src, f)
-    if p.wait() != 0:
+        while p.stdout.read(65536):  # drain the end-of-archive padding, or git blocks on a full pipe (Windows)
+            pass
+    p.stdout.close()
+    if p.wait(timeout=600) != 0:
         raise RuntimeError(f"git archive {repo}@{sha} failed")
 
 

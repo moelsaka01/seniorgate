@@ -33,7 +33,7 @@ PRS = MINING / "prs.jsonl"
 BUILDS = MINING / "builds.jsonl"
 PERMISSIVE = {"MIT", "BSD-2-Clause", "BSD-3-Clause", "Apache-2.0"}
 PREFIX = {"backend": "be", "data_engineer": "de", "devops": "do"}
-MERGED_SINCE = "2023-01-01"
+MERGED_SINCE = "2020-01-01"
 PER_REPO_CAP = 4          # at most this many built tasks per repository per role (diversity)
 MAX_PATH_LEN = 140        # Windows MAX_PATH: sandbox prefix (~60) + repo path must stay < 260
 FRAMING = "Resolve the following GitHub issue in the repository in your working directory."
@@ -46,14 +46,30 @@ REPOS = {
                 "encode/uvicorn", "sanic-org/sanic", "falconry/falcon", "tortoise/tortoise-orm",
                 "piccolo-orm/piccolo", "urllib3/urllib3", "psf/requests", "fastapi/sqlmodel", "aio-libs/aiohttp",
                 "vitalik/django-ninja", "pallets-eco/flask-sqlalchemy", "graphql-python/graphene",
-                "encode/django-rest-framework", "python-jsonschema/jsonschema", "slackapi/bolt-python"],
+                "encode/django-rest-framework", "python-jsonschema/jsonschema", "slackapi/bolt-python",
+                # extended before any screening (BUILD_LOG 2026-11-26): low yield from the first list
+                "Kludex/starlette", "Kludex/uvicorn", "tornadoweb/tornado", "benoitc/gunicorn", "pallets/quart",
+                "bottlepy/bottle", "graphql-python/graphql-core", "rq/rq", "python-arq/arq", "collerek/ormar",
+                "coleifer/peewee", "coleifer/huey", "marshmallow-code/webargs", "marshmallow-code/apispec",
+                "python-restx/flask-restx", "fastapi-users/fastapi-users", "pydantic/pydantic-settings",
+                "jd/tenacity", "authlib/authlib", "jpadilla/pyjwt", "python-openapi/openapi-core",
+                "kvesteri/sqlalchemy-utils", "dpgaspar/Flask-AppBuilder", "jazzband/djangorestframework-simplejwt",
+                "mitmproxy/mitmproxy", "reflex-dev/reflex", "Kludex/python-multipart", "encode/databases",
+                "twisted/twisted"],
     "data_engineer": ["dlt-hub/dlt", "dbt-labs/dbt-core", "tobymao/sqlglot", "sqlfluff/sqlfluff",
                       "apache/iceberg-python", "great-expectations/great_expectations", "unionai-oss/pandera",
                       "kedro-org/kedro", "spotify/luigi", "ibis-project/ibis", "fsspec/filesystem_spec",
                       "fsspec/s3fs", "meltano/sdk", "meltano/meltano", "narwhals-dev/narwhals", "TobikoData/sqlmesh",
                       "dask/dask", "feast-dev/feast", "frictionlessdata/frictionless-py",
                       "datacontract/datacontract-cli", "petl-developers/petl", "PrefectHQ/prefect",
-                      "dagster-io/dagster", "apache/arrow-adbc"],
+                      "dagster-io/dagster", "apache/arrow-adbc",
+                      "dask/distributed", "zarr-developers/zarr-python", "pydata/xarray", "apache/hamilton",
+                      "sodadata/soda-core", "elementary-data/elementary", "Netflix/metaflow", "flyteorg/flytekit",
+                      "kedro-org/kedro-plugins", "OpenLineage/OpenLineage", "awslabs/aws-sdk-pandas",
+                      "googleapis/python-bigquery", "transferwise/pipelinewise", "fugue-project/fugue",
+                      "pyjanitor-devs/pyjanitor", "jazzband/tablib", "agronholm/apscheduler", "duckdb/dbt-duckdb",
+                      "dbt-labs/dbt-adapters", "dbt-labs/dbt-common", "mage-ai/mage-ai", "scrapy/scrapy",
+                      "modin-project/modin", "Unstructured-IO/unstructured", "amundsen-io/amundsen"],
     "devops": ["pre-commit/pre-commit", "tox-dev/tox", "wntrblm/nox", "docker/docker-py", "bridgecrewio/checkov",
                "getmoto/moto", "ansible/molecule", "ansible/ansible-lint", "prometheus/client_python", "nolar/kopf",
                "getsentry/sentry-python", "jazzband/pip-tools", "pypa/pipx", "pypa/hatch", "python-poetry/poetry",
@@ -61,7 +77,14 @@ REPOS = {
                "ansible/ansible-runner", "apache/libcloud", "Yelp/detect-secrets", "commitizen-tools/commitizen",
                "python-semantic-release/python-semantic-release", "copier-org/copier", "cookiecutter/cookiecutter",
                "pytest-dev/pytest-testinfra", "aws/aws-sam-cli", "healthchecks/healthchecks",
-               "open-telemetry/opentelemetry-python", "hynek/structlog"],
+               "open-telemetry/opentelemetry-python", "hynek/structlog",
+               "zalando/patroni", "certbot/certbot", "jertel/elastalert2", "PyCQA/bandit", "pypa/pip-audit",
+               "pypa/twine", "pypa/build", "pypa/cibuildwheel", "pypa/pip", "pypa/setuptools", "conda/conda",
+               "elastic/apm-agent-python", "newrelic/newrelic-python-agent", "aws/chalice", "boto/botocore",
+               "aws/aws-cli", "amplify-education/python-hcl2", "spack/spack", "jupyterhub/jupyterhub",
+               "tox-dev/pipdeptree", "pre-commit/pre-commit-hooks", "pypa/pipenv", "ansible/ansible-compat",
+               "ansible/ansible-navigator", "ansible/ansible-builder", "kubernetes-client/python",
+               "localstack/localstack"],
 }
 ROLE_OF = {r: role for role, rs in REPOS.items() for r in rs}
 BOT = re.compile(r"bot\b|\[bot\]|copilot|coderabbit|greptile|sourcery|codecov|dependabot|renovate|github-actions|"
@@ -232,7 +255,8 @@ def search(repos):
 
 def _pip(py, *args, cwd=None, timeout=1800):
     env = dict(mined.test_env("x/x", cwd or ".", ["."]), PIP_NO_CACHE_DIR="1", PIP_DISABLE_PIP_VERSION_CHECK="1",
-               SETUPTOOLS_SCM_PRETEND_VERSION="99.0.0")
+               SETUPTOOLS_SCM_PRETEND_VERSION="99.0.0", AIOHTTP_NO_EXTENSIONS="1",
+               FROZENLIST_NO_EXTENSIONS="1", MULTIDICT_NO_EXTENSIONS="1", YARL_NO_EXTENSIONS="1")
     env.pop("PYTHONPATH", None)
     try:
         cp = subprocess.run([str(py), "-m", "pip", "install", "-q", "--no-input", *args], cwd=cwd, env=env,
@@ -266,6 +290,7 @@ def ensure_venv(repo, src: pathlib.Path):
     groups = {"test", "tests", "testing", "dev", "develop", "development"}
     extras, extra_reqs = [], []
     pp = src / "pyproject.toml"
+    cfg = {}
     if pp.exists():
         try:
             cfg = tomllib.loads(pp.read_text(encoding="utf-8"))
@@ -290,6 +315,10 @@ def ensure_venv(repo, src: pathlib.Path):
     if not ok and extras:
         ok, out = _pip(py, str(src), cwd=src)
     notes.append(f"install {target}: {ok}")
+    name = cfg.get("project", {}).get("name") if pp.exists() else None
+    if not ok and name:  # e.g. C extensions that need a compiler: take the released wheel for its dependencies;
+        ok, out = _pip(py, f"{name}[{','.join(extras)}]" if extras else name)  # the workspace copy shadows it
+        notes.append(f"fallback: released {name}: {ok}")
     if not ok:
         vd.with_suffix(".log").write_text(out, encoding="utf-8")
         bad_mark.write_text("package install failed")
@@ -300,14 +329,14 @@ def ensure_venv(repo, src: pathlib.Path):
                           "requirements/tests*.txt", "tests/requirements*.txt", "requirements/testing*.txt")
             for p in sorted(src.glob(pat))]
     for r in reqs:
-        ok, _ = _pip(py, "-r", str(r), cwd=src)
+        ok, _ = _pip(py, "-r", str(r), cwd=src, timeout=900)
         notes.append(f"-r {r.relative_to(src)}: {ok}")
     extra_reqs = [r for r in dict.fromkeys(extra_reqs) if not r.startswith(("-e", "."))]
     if extra_reqs:
-        ok, _ = _pip(py, *extra_reqs, cwd=src)
+        ok, _ = _pip(py, *extra_reqs, cwd=src, timeout=900)
         if not ok:
             for r in extra_reqs:
-                _pip(py, r, cwd=src)
+                _pip(py, r, cwd=src, timeout=300)
         notes.append(f"dev deps {len(extra_reqs)}: {ok}")
     ok, out = _pip(py, "pytest")
     notes.append(f"pytest: {ok}")
@@ -601,7 +630,7 @@ def cmd_build(role, target):
     tried = {(b["repo"], b["pr"]) for b in done}
     built = [b for b in done if b["role"] == role and b.get("task_id")]
     per_repo = collections.Counter(b["repo"] for b in built)
-    bad_repos = {b["repo"] for b in done if b.get("reason", "").startswith("virtualenv install failed")}
+    bad_repos = {r for r in REPOS[role] if mined.venv_dir(r).with_suffix(".failed").exists()}
     for c in candidates(role):
         if len(built) >= target:
             break

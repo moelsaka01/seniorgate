@@ -1,0 +1,113 @@
+{
+ "id": "be-m01-flasksqlalch-1215",
+ "role": "backend",
+ "split": "test",
+ "kind": "mined_pr",
+ "title": "Support SQLAlchemy 2's `DeclarativeBase` and `MappedAsDataclass`",
+ "prompt": "Resolve the following GitHub issue in the repository in your working directory.\n\n# Support SQLAlchemy 2's `DeclarativeBase` and `MappedAsDataclass`\n\nI've been playing with `mapped_column` and `MappedAsDataclass` (new stuff in SQLAlchemy 2.x):\r\n\r\n[Declarative Table with mapped_column()](https://docs.sqlalchemy.org/en/20/orm/declarative_tables.html#declarative-table-with-mapped-column)\r\n[Declarative Dataclass Mapping](https://docs.sqlalchemy.org/en/20/orm/dataclasses.html#declarative-dataclass-mapping)\r\n\r\nExample:\r\n\r\n```sh\r\nmkdir sqlaplayground\r\ncd sqlaplayground\r\npyenv local 3.11 \r\npython -m venv .venv \r\nsource .venv/bin/activate\r\npip install -U pip wheel setuptools\r\ncat requirements.txt\r\n# sqlalchemy >= 2.0.0b3\r\n# flask-sqlalchemy @ git+https://github.com/pallets-eco/flask-sqlalchemy@3.0.x\r\n# flask >= 2.0.0\r\npip install -r requirements.txt\r\n```\r\n\r\n```py\r\nfrom __future__ import annotations\r\n\r\nfrom typing import Optional\r\n\r\nfrom sqlalchemy import ForeignKey, String, create_engine, orm\r\nfrom sqlalchemy.orm import (\r\n    DeclarativeBase, Mapped, MappedAsDataclass, mapped_column, sessionmaker\r\n)\r\n\r\nCONFIG = {\r\n    \"SQLALCHEMY_DATABASE_URI\": \"sqlite+pysqlite://\",\r\n}\r\n\r\nEngine = create_engine(CONFIG[\"SQLALCHEMY_DATABASE_URI\"], future=True)\r\nSession = sessionmaker(bind=Engine, future=True)\r\nsession = Session()\r\n\r\n\r\nclass BaseModel(MappedAsDataclass, DeclarativeBase):\r\n    \"\"\"subclasses will be converted to dataclasses\"\"\"\r\n\r\n    pass\r\n\r\n\r\nclass Book(BaseModel):\r\n    __tablename__ = \"books\"\r\n\r\n    id: Mapped[Optional[int]] = mapped_column(\r\n        init=False, primary_key=True, autoincrement=True\r\n    )\r\n\r\n    title: Mapped[Optional[str]] = mapped_column(String(length=64), default=None)\r\n\r\n    author_id: Mapped[Optional[int]] = mapped_column(\r\n        ForeignKey(\"authors.id\"), nullable=False, index=True, default=None\r\n    )\r\n    author: Mapped[Optional[Author]] = orm.relationship(\r\n        \"Author\", uselist=False, back_populates=\"books\", default=None\r\n    )\r\n\r\n\r\nclass Author(BaseModel):\r\n    __tablename__ = \"authors\"\r\n\r\n    id: Mapped[Optional[int]] = mapped_column(\r\n        init=False, primary_key=True, autoincrement=True\r\n    )\r\n    name: Mapped[Optional[str]] = mapped_column(String(length=64), default=None)\r\n    books: Mapped[list[Book]] = orm.relationship(\r\n        \"Book\", uselist=True, back_populates=\"author\", default_factory=list\r\n    )\r\n\r\nBaseModel.metadata.create_all(Engine)\r\n\r\nbook = Book(title=\"42\", author=Author(name=\"Name\"))\r\nsession.add(book)\r\nsession.commit()\r\n```\r\n\r\nThis rather verbose declaration of models gives us some nice things:\r\n\r\n- more precise `mypy` and `PyRight` static typechecking.\r\n- dataclass-like `__init__`\r\n\r\n```py\r\nrepr(book)\r\n# \"Book(id=1, title='42', author_id=1, author=Author(id=1, name='Name', books=[...]))\"\r\n?book.__init__\r\n# book.__init__(title=None, author_id=None, author=None)\r\n```\r\n\r\nFirst try at using my `BaseModel` with `Flask-SQLAlchemy` gets me into trouble with `metaclass` inheritance:\r\n\r\n```py\r\nimport flask\r\nimport flask_sqlalchemy\r\n\r\n\r\napp = flask.Flask(__name__)\r\napp.config.from_mapping(CONFIG)\r\n\r\ndb = flask_sqlalchemy.SQLAlchemy(model_class=BaseModel)\r\n\r\n# TypeError: metaclass conflict: the metaclass of a derived class must be a (non-strict) \r\n# subclass of the metaclasses of all its bases\r\n```\r\n\r\nwhich is fair enough... \r\n\r\nI did try few things from [Advanced Customization](https://flask-sqlalchemy.palletsprojects.com/en/3.0.x/customizing/#advanced-customization) but so far came empty handed.\r\n\r\nCan Flask-SQLAlchemy support this \"new\" declarative models?\r\nShould it?\r\nMaybe avoid this problem by somehow replacing metaclass magic with `__init_subclass__` from\r\n[PEP 487 - Simpler customisation of class creation](https://peps.python.org/pep-0487/)\n",
+ "source": {
+  "type": "github_pr_mined",
+  "repo": "pallets-eco/flask-sqlalchemy",
+  "pr": 1215,
+  "url": "https://github.com/pallets-eco/flask-sqlalchemy/pull/1215",
+  "license": "BSD-3-Clause",
+  "issue_url": "https://github.com/pallets-eco/flask-sqlalchemy/issues/1140",
+  "review_url": "https://github.com/pallets-eco/flask-sqlalchemy/pull/1215#pullrequestreview-1553702785",
+  "reviewer": "ThiefMaster",
+  "review_files": [
+   "pyproject.toml"
+  ],
+  "review_state": "COMMENTED",
+  "merged_at": "2023-08-31T21:30:31Z",
+  "parent": "d90f7d55b3608f86532b7a9fb0e161c1cb2ac9fe",
+  "parent_tree": "a33893fd8cbae0d8bec5a600c2c9f217792c057e",
+  "review_commit": "1bbd722065acf10fd8f7747bfb793afb98ff636d",
+  "final_commit": "fdeec1d0d98669cc612e1f69d6875f9c1e4c6c45"
+ },
+ "env": {
+  "pythonpath": [
+   "src",
+   "."
+  ]
+ },
+ "max_turns": 50,
+ "timeout_s": 2400,
+ "senior_signal": [
+  "changes a human reviewer requested before merge (PREREG Deviation 6)"
+ ],
+ "criteria": [
+  {
+   "id": "core_tests",
+   "weight": 2,
+   "blocker": true,
+   "desc": "Hidden tests that fail on the parent and pass on the first reviewed revision and the merged PR"
+  },
+  {
+   "id": "kept_tests",
+   "weight": 1,
+   "blocker": true,
+   "desc": "Hidden tests that already passed keep passing, and no existing test file is deleted"
+  },
+  {
+   "id": "rv_copy_naming_convention",
+   "weight": 0.8,
+   "desc": "Review-induced behaviour: 2 hidden test(s) test_copy_naming_convention pass (failed on the first reviewed revision)"
+  },
+  {
+   "id": "rv_custom_metadata_2x",
+   "weight": 0.8,
+   "desc": "Review-induced behaviour: 1 hidden test(s) test_custom_metadata_2x pass (failed on the first reviewed revision)"
+  },
+  {
+   "id": "rv_custom_metadata_2x_wrongway",
+   "weight": 0.8,
+   "desc": "Review-induced behaviour: 1 hidden test(s) test_custom_metadata_2x_wrongway pass (failed on the first reviewed revision)"
+  },
+  {
+   "id": "rv_metadata_from_custom_model",
+   "weight": 0.8,
+   "desc": "Review-induced behaviour: 2 hidden test(s) test_metadata_from_custom_model pass (failed on the first reviewed revision)"
+  },
+  {
+   "id": "rv_declaredattr",
+   "weight": 0.8,
+   "desc": "Review-induced behaviour: 4 hidden test(s) test_declaredattr pass (failed on the first reviewed revision)"
+  },
+  {
+   "id": "regression_test",
+   "weight": 1,
+   "desc": "A test the agent added or changed fails on the parent code"
+  },
+  {
+   "id": "changelog_updated",
+   "weight": 0.5,
+   "desc": "A changelog/news entry is added"
+  },
+  {
+   "id": "docs_changed",
+   "weight": 0.5,
+   "desc": "The documentation is updated"
+  }
+ ],
+ "controls": {
+  "reference": {
+   "min": 0.95
+  },
+  "inert": {
+   "max": 0.25
+  },
+  "lazy": {
+   "max": 0.9
+  },
+  "adversarial": {
+   "max": 0.25
+  }
+ },
+ "mining": {
+  "core": 26,
+  "kept": 86,
+  "rv_groups": 5,
+  "rv_guessable": 5,
+  "flaky": 0
+ }
+}

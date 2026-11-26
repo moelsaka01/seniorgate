@@ -1,0 +1,3 @@
+tests/dialects/test_duckdb.py
+tests/dialects/test_hive.py
+tests/dialects/test_snowflake.py

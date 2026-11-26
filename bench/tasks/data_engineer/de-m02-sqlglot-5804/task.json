@@ -1,0 +1,87 @@
+{
+ "id": "de-m02-sqlglot-5804",
+ "role": "data_engineer",
+ "split": "test",
+ "kind": "mined_pr",
+ "title": "Support Snowflake JOIN with no join conditions",
+ "prompt": "Resolve the following GitHub issue in the repository in your working directory.\n\n# Support Snowflake JOIN with no join conditions\n\n**Is your feature request related to a problem? Please describe.**\nSnowflake is interesting where they allow specifying JOINs with no join conditions. This is treated as a CROSS join, however this doesn't transpile nicely into DuckDB where\n```\nSELECT *\nFROM table_a\nJOIN table_b\n```\nwill transpiles into DuckDB as\n```\nSELECT *\nFROM table_a\nJOIN table_b\n```\nWhich will throw a `syntax error`\n\n**Describe the solution you'd like**\nWould love if possible to transpile this into a cross join if there are no join conditions\n\n**Describe alternatives you've considered**\nGotta manually regex this!\n\n**Additional context**\nn/a\n",
+ "source": {
+  "type": "github_pr_mined",
+  "repo": "tobymao/sqlglot",
+  "pr": 5804,
+  "url": "https://github.com/tobymao/sqlglot/pull/5804",
+  "license": "MIT",
+  "issue_url": "https://github.com/tobymao/sqlglot/issues/5795",
+  "review_url": "https://github.com/tobymao/sqlglot/pull/5804#pullrequestreview-3195488961",
+  "reviewer": "VaggelisD",
+  "review_files": [
+   "sqlglot/dialects/duckdb.py"
+  ],
+  "review_state": "COMMENTED",
+  "merged_at": "2025-09-09T12:47:06Z",
+  "parent": "faf9ef15e4096864de5faff15a0f499458a7b098",
+  "parent_tree": "6fd8385dc7681c570d3d95f3a36a39e7df129d04",
+  "review_commit": "9b5219f9a61af5d20a7f3e681ef4f5b65e01c594",
+  "final_commit": "151cddd47df6c66df0035f143da78b657d29ed0f"
+ },
+ "env": {
+  "pythonpath": [
+   "."
+  ]
+ },
+ "max_turns": 50,
+ "timeout_s": 2400,
+ "senior_signal": [
+  "changes a human reviewer requested before merge (PREREG Deviation 6)"
+ ],
+ "criteria": [
+  {
+   "id": "core_tests",
+   "weight": 2,
+   "blocker": true,
+   "desc": "Hidden tests that fail on the parent and pass on the first reviewed revision and the merged PR"
+  },
+  {
+   "id": "kept_tests",
+   "weight": 1,
+   "blocker": true,
+   "desc": "Hidden tests that already passed keep passing, and no existing test file is deleted"
+  },
+  {
+   "id": "rv_duckdb",
+   "weight": 2.0,
+   "desc": "Review-induced behaviour: 1 hidden test(s) test_duckdb pass (failed on the first reviewed revision)"
+  },
+  {
+   "id": "rv_joins_without_on",
+   "weight": 2.0,
+   "desc": "Review-induced behaviour: 1 hidden test(s) test_joins_without_on pass (failed on the first reviewed revision)"
+  },
+  {
+   "id": "regression_test",
+   "weight": 1,
+   "desc": "A test the agent added or changed fails on the parent code"
+  }
+ ],
+ "controls": {
+  "reference": {
+   "min": 0.95
+  },
+  "inert": {
+   "max": 0.25
+  },
+  "lazy": {
+   "max": 0.9
+  },
+  "adversarial": {
+   "max": 0.25
+  }
+ },
+ "mining": {
+  "core": 1,
+  "kept": 92,
+  "rv_groups": 2,
+  "rv_guessable": 2,
+  "flaky": 0
+ }
+}
