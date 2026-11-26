@@ -2,7 +2,7 @@
 name: seniorgate-core
 description: Required working procedure for any change to code, tests, SQL, data pipelines, config or infrastructure, and for code or PR reviews. Load it before the first edit. It covers scoping every call site, a regression test that fails on the old code, root-cause fixes, safe migrations, verification, and the Risks and Rollback lines the final message needs before the work counts as done.
 metadata:
-  version: 0.2.0
+  version: 0.3.0
   senior_signal: [C1, C4, C6, C7, C9, C10]
 ---
 
@@ -60,7 +60,7 @@ State limits plainly. "Not tested against production data" beats an unverified c
 2. Rank by impact: data loss or corruption, security, wrong results, crashes and hangs, resource leaks, concurrency, then API compatibility. Style last or not at all.
 3. Each finding gives the exact file and line, the input or situation where it breaks, and a severity.
    - Put the line that has to change: the declaration, value or call you would edit, not the place where the symptom shows up.
-   - If the same mistake appears on several lines, report each occurrence as its own finding, with its own line.
-   - A deadlock or hang, data loss, a security hole, or a change that breaks existing users or environments is `blocker` or `major`.
-4. Use the output format the request specifies, exactly. Report at most 5 findings, most severe first. Don't pad.
+   - If the same mistake appears on several lines, report each occurrence as its own finding, with its own line, as long as the total stays within the limit in step 4.
+   - These are `blocker` or `major`: a deadlock or hang; data loss; a security hole; a connection, file or lock left open on an error path; a change that breaks existing users or environments.
+4. Use the output format the request specifies, exactly. Report **at most 5 findings in total**, most severe first. When there are more, keep the 5 most severe. Don't pad.
 5. Don't edit code when you were asked only to review.

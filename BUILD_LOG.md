@@ -275,6 +275,7 @@ Each entry is in time order (UTC). Times are approximate, except agent-run start
 | Iter | Skill version | Change | Dev senior rate C (A = 0.851) | Δ vs A |
 |---|---|---|---|---|
 | 1 | 0.1.0 (`a541146`) | First version | **0.936** (backend 0.987, data 0.909, DevOps 0.912) | +8.4 pp |
+| 2 | 0.2.0 (`086b2fa`) | Iteration-1 lessons: review line anchoring, severity, repeated occurrences; nulls in join columns; new input columns optional; untrack committed secrets; clamp oversized page size | **0.952** (backend 0.969, data 0.972, DevOps 0.914) | +10.0 pp |
 
 - **Iteration 1** (`C1_dev_haiku_s*.jsonl`):
   - 90/90 runs graded, 0 failed calls. Every run loaded `seniorgate-core` plus its role module.
@@ -287,3 +288,10 @@ Each entry is in time order (UTC). Times are approximate, except agent-run start
     - de-d05: C made the newly added CSV column required, so old files stopped loading (a functional break). → A column added in a newer file version is optional, and both formats are tested.
     - do-d06: `.env` was git-ignored but left tracked. → Delete it or untrack it (`git rm --cached`), and say which.
     - be-d07: an oversized page size was rejected rather than clamped. → Clamp to the maximum; reject only nonsensical values.
+- **Iteration 2** (`C2_dev_haiku_s0..5.jsonl`, 6 shards):
+  - 90/90 runs graded, 0 failed calls. 89/90 runs loaded a skill. The gate blocked 7 runs. Functional rate 1.000. $0.0084 per run, 14.0 turns.
+  - Against C1: +1.6 pp. All five targeted misses were fixed (de-d05, de-d06, de-d09, do-d06, be-d07). Single-criterion drops of 1 run in 3 on be-d06, de-d04 and de-d10 look like run-to-run noise.
+  - **Misses read:**
+    - do-d10: one review listed 9 findings. The "each occurrence" rule overrode the 5-finding cap. → The cap applies to the total; keep the 5 most severe.
+    - be-d09: a connection leak on an error path was rated minor or nit in 2 of 3 runs. → Leaked connections, files or locks on an error path are blocker/major.
+    - do-d09: the partition issue is found but anchored on other occurrences (5 of them, all before line 346). Not tuned further: chasing one specific line would be fitting the grader.

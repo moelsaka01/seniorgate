@@ -2,7 +2,7 @@
 name: seniorgate-backend
 description: Backend checks for changes to services, APIs, database queries, migrations, authentication, retries and outbound calls. Load it together with seniorgate-core whenever the task touches server code or a database schema. It covers query scaling, idempotent writes, timeouts, auth and error handling, API compatibility, and safe migrations.
 metadata:
-  version: 0.2.0
+  version: 0.3.0
   senior_signal: [C4, C6, C9]
   sources: [OWASP ASVS, 12-Factor, dev split be-d01..be-d10]
 ---

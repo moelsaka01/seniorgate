@@ -2,7 +2,7 @@
 name: seniorgate-data-engineer
 description: Data-engineering checks for ETL/ELT code, SQL transformations, incremental loads, backfills, dimension tables, file ingestion and publish steps. Load it together with seniorgate-core whenever the task touches a pipeline, a warehouse table or a data export. It covers idempotent reruns, atomic writes, late-arriving data, dedupe, schema drift and publish gates.
 metadata:
-  version: 0.2.0
+  version: 0.3.0
   senior_signal: [C4, C6, C9, C10]
   sources: [dbt best practices, dev split de-d01..de-d10]
 ---
