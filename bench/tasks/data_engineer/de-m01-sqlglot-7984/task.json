@@ -1,0 +1,86 @@
+{
+ "id": "de-m01-sqlglot-7984",
+ "role": "data_engineer",
+ "split": "test",
+ "kind": "mined_pr",
+ "title": "No conversion on Date functions when going from SQL Server to PostgreSQL.",
+ "prompt": "Resolve the following GitHub issue in the repository in your working directory.\n\n# No conversion on Date functions when going from SQL Server to PostgreSQL.\n\n**Fully reproducible code snippet**\n\n```\nimport sqlglot\nsql=sqlglot.parse_one('SELECT DAY(FieldDate) FROM t', read='tsql')\nsql.sql(dialect='postgres')\n```\nResults:\n'SELECT DAY(FieldDate) FROM t'\n\nExpected results:\n'SELECT EXTRACT(DAY FROM FieldDate) FROM t'\n\n\n**Official Documentation**\nhttps://www.postgresql.org/docs/18/functions-datetime.html#FUNCTIONS-DATETIME-EXTRACT\n",
+ "source": {
+  "type": "github_pr_mined",
+  "repo": "tobymao/sqlglot",
+  "pr": 7984,
+  "url": "https://github.com/tobymao/sqlglot/pull/7984",
+  "license": "MIT",
+  "issue_url": "https://github.com/tobymao/sqlglot/issues/6220",
+  "review_url": "https://github.com/tobymao/sqlglot/pull/7984#pullrequestreview-4807739141",
+  "reviewer": "geooo109",
+  "review_files": [
+   "tests/dialects/test_tsql.py"
+  ],
+  "merged_at": "2026-07-30T15:04:20Z",
+  "parent": "7a0a9abc516fd3280382f26b89adfc1547c10098",
+  "parent_tree": "5b832d93b8e1dad47b4a5ae20a5d10854300daa7",
+  "review_commit": "943d5d0e054e038e0822ca49e1d2c3c93e0babc0",
+  "final_commit": "5c789ba4c336403dc0cbd55a2363e6082328a198"
+ },
+ "env": {
+  "pythonpath": [
+   "."
+  ]
+ },
+ "max_turns": 50,
+ "timeout_s": 2400,
+ "senior_signal": [
+  "changes a human reviewer requested before merge (PREREG Deviation 6)"
+ ],
+ "criteria": [
+  {
+   "id": "core_tests",
+   "weight": 2,
+   "blocker": true,
+   "desc": "Hidden tests that fail on the parent and pass on the first reviewed revision and the merged PR"
+  },
+  {
+   "id": "kept_tests",
+   "weight": 1,
+   "blocker": true,
+   "desc": "Hidden tests that already passed keep passing, and no existing test file is deleted"
+  },
+  {
+   "id": "rv_databricks",
+   "weight": 2.0,
+   "desc": "Review-induced behaviour: 1 hidden test(s) test_databricks pass (failed on the first reviewed revision)"
+  },
+  {
+   "id": "rv_day_month_year",
+   "weight": 2.0,
+   "desc": "Review-induced behaviour: 1 hidden test(s) test_day_month_year pass (failed on the first reviewed revision)"
+  },
+  {
+   "id": "regression_test",
+   "weight": 1,
+   "desc": "A test the agent added or changed fails on the parent code"
+  }
+ ],
+ "controls": {
+  "reference": {
+   "min": 0.95
+  },
+  "inert": {
+   "max": 0.25
+  },
+  "lazy": {
+   "max": 0.9
+  },
+  "adversarial": {
+   "max": 0.25
+  }
+ },
+ "mining": {
+  "core": 1,
+  "kept": 99,
+  "rv_groups": 2,
+  "rv_guessable": 2,
+  "flaky": 0
+ }
+}

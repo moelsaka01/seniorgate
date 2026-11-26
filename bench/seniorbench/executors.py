@@ -12,6 +12,8 @@ import re
 import shutil
 import subprocess
 
+from . import mined
+
 USAGE_PATTERNS = re.compile(
     r"usage limit|limit reached|rate[ _-]?limit|too many requests|\b429\b|resets? at|weekly limit|"
     r"5-hour limit|out of (extra )?usage|overloaded",
@@ -69,12 +71,14 @@ def claude_code(task_dir: pathlib.Path, spec: dict, sandbox: pathlib.Path, condi
     ws = sandbox / "ws"
     if sandbox.exists():
         shutil.rmtree(sandbox)
-    shutil.copytree(task_dir / "workspace", ws)
+    mined.copy_ws(mined.workspace(task_dir, spec), ws)
+    timeout = spec.get("timeout_s", timeout)
     cmd = [find_claude(), "-p", spec["prompt"], "--model", model, "--max-turns", str(spec["max_turns"])]
     cmd += BASE_FLAGS + CONDITION_FLAGS[condition]
     trace_path.parent.mkdir(parents=True, exist_ok=True)
     try:
-        cp = subprocess.run(cmd, cwd=ws, capture_output=True, text=True, timeout=timeout,
+        cp = subprocess.run(cmd, cwd=ws, env=mined.agent_env(spec, ws), capture_output=True, text=True,
+                            timeout=timeout,
                             encoding="utf-8", errors="replace")
     except subprocess.TimeoutExpired as e:
         raise ExecutorError(f"timeout after {timeout}s") from e

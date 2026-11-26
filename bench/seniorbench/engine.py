@@ -21,15 +21,15 @@ import sys
 import tempfile
 import uuid
 
-from . import taskspec
+from . import mined, taskspec
 
 BLOCKER_CAP = 0.25
 LIB_DIR = pathlib.Path(__file__).resolve().parent
-GRADE_TIMEOUT = 600
+GRADE_TIMEOUT = 2400  # mined tasks run the repo tests up to three times
 
 
 def _copy_ws(src: pathlib.Path, dst: pathlib.Path):
-    shutil.copytree(src, dst, ignore=shutil.ignore_patterns("__pycache__", ".pytest_cache", "*.pyc"))
+    shutil.copytree(src, dst, ignore=shutil.ignore_patterns("__pycache__", ".pytest_cache", "*.pyc", ".sb_complete"))
 
 
 def apply_overlay(ws: pathlib.Path, overlay: pathlib.Path):
@@ -128,7 +128,7 @@ def grade(task_dir, final_ws, final_message: str = "") -> dict:
     """Grade a final workspace (+ the agent's final message). Never mutates final_ws (grading happens on a copy)."""
     task_dir, final_ws = pathlib.Path(task_dir), pathlib.Path(final_ws)
     spec = taskspec.load(task_dir)
-    original_ws = task_dir / "workspace"
+    original_ws = mined.workspace(task_dir, spec)
     with tempfile.TemporaryDirectory() as td:
         ws = pathlib.Path(td) / "ws"
         _copy_ws(final_ws, ws)

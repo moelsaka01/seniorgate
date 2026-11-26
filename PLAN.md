@@ -131,6 +131,26 @@ At that pace the 30 roles take ~25–30 weeks. If a wave's roles fail the gate, 
 - `acceptEdits` mode silently blocked normal shell edits in 10 of 30 runs, so the harness switched to `auto` mode (PREREG Deviation 1).
 - Graders can now read the agent's final message (Deviation 2).
 
+## 6a. Where the senior gap actually is (2026-11-26)
+
+**Small, clear tasks have no headroom, on Sonnet 5.5 or on Haiku 5.5.**
+- Sonnet screening (Deviation 4): 32 of 48 hand-written candidates scored ≥ 0.90 in a single run. In most of the rest, the only miss was the regression test.
+- Haiku screening (Deviation 5, 2 runs × 60 tasks): 3 keep, 2 floor, 55 drop. Haiku already does what the senior criteria check on small, single-concern fixtures with a clear ticket.
+- Adding more criteria to small fixtures doesn't fix this. A model that reads the whole fixture in one pass sees every trap. The headroom rules in §6 (several traps, symptom-only tickets, decoys) weren't enough at this scale.
+
+**The headroom showed up in real PRs.** Real-PR tasks were 12 of 60 candidates (20%), but gave 3 of the 5 tasks with headroom (kept or dropped only by the balance cap). What made the difference was realistic scale (a real codebase rather than a fixture), under-specified requests, and criteria set by a human reviewer rather than by the task author.
+
+**So the test split now comes from real merged PRs (PREREG Deviation 6), mined, not hand-written:**
+- Task = the repository at the PR's parent commit, plus the linked issue as written (vague is fine).
+- Senior criteria = what the reviewer's requested changes made true, measured mechanically. These are the final PR's tests that pass on the merged version but failed on the first reviewed revision. Added to them: a regression test that fails on the parent, and the changelog or docs when the merged PR has them.
+- `tools/mine_prs.py` finds the candidates through `gh`, applies the filters, builds each task, and control-checks it. Every examined PR and build attempt is logged with its reason in `bench/mining/`, so a human reviews the outputs rather than each task.
+- Screening and selection are unchanged (Deviation 5: Haiku, 2 runs, `screen.py`). A role freezes when it reaches 20 kept tasks.
+
+**Trade-offs, stated up front:**
+- Public PRs may be in training data. Results are reported with PR dates.
+- Hidden tests check the merged behaviour. An agent may meet the reviewer's intent through a different API and still fail. Review-induced tests that depend on names or strings first introduced by the review (and absent from the issue) are excluded to reduce this.
+- Python repositories only, because the graders run each repository's own tests on this machine.
+
 ## 7. Top risks (updated)
 
 | Risk | Mitigation |

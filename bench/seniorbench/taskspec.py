@@ -20,7 +20,7 @@ import pathlib
 
 ROLES = {"backend", "data_engineer", "devops"}
 SPLITS = {"dev", "test"}
-KINDS = {"seeded_defect", "pr_review", "change_request"}
+KINDS = {"seeded_defect", "pr_review", "change_request", "mined_pr"}  # mined_pr: PREREG Deviation 6
 REQUIRED_CONTROLS = {"reference", "inert", "lazy", "adversarial"}
 
 
@@ -52,7 +52,12 @@ def validate(spec: dict, task_dir: pathlib.Path):
     need(any(c.get("blocker") for c in spec["criteria"]), "at least one blocker required")
     need(any(not c.get("blocker") for c in spec["criteria"]), "at least one non-blocker (senior) criterion required")
     need(REQUIRED_CONTROLS <= set(spec["controls"]), f"controls must include {sorted(REQUIRED_CONTROLS)}")
-    need((task_dir / "workspace").is_dir(), "workspace/ missing")
+    if spec["kind"] == "mined_pr":
+        for k in ("repo", "pr", "url", "license", "parent", "review_commit", "final_commit"):
+            need(k in spec["source"], f"source.{k} missing")
+        need((task_dir / "hidden" / "grade.json").is_file(), "hidden/grade.json missing")
+    else:
+        need((task_dir / "workspace").is_dir(), "workspace/ missing")
     need((task_dir / "hidden" / "grade.py").is_file(), "hidden/grade.py missing")
     for name in ("reference", "lazy", "adversarial"):
         need((task_dir / "controls" / name).is_dir(), f"controls/{name}/ missing")

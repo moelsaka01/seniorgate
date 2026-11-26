@@ -17,7 +17,7 @@ import pathlib
 import sys
 import tempfile
 
-from . import engine, executors, freeze, taskspec
+from . import engine, executors, freeze, mined, taskspec
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 TASKS = ROOT / "tasks"
@@ -66,8 +66,9 @@ def main(argv=None):
         if a.split != "test" or a.condition != "A" or not results.name.startswith("screen_"):
             print("REFUSED: --screen requires --split test, --condition A and a results/screen_*.jsonl path.")
             return 2
-        if freeze.LOCK.exists():
-            print("REFUSED: the split is already frozen; screening happens only before the freeze.")
+        frozen = freeze.frozen_roles() & set(a.roles.split(","))
+        if freeze.LOCK.exists() or frozen:
+            print(f"REFUSED: frozen ({sorted(frozen) or 'all'}); screening happens only before a role's freeze.")
             return 2
     elif a.split == "test":
         problems = freeze.verify()
@@ -96,6 +97,11 @@ def main(argv=None):
                 print(f"batch limit {a.limit} reached; re-run to continue")
                 return 0
             safe = key.replace("|", "__")
+            try:
+                mined.check_disk()
+            except mined.DiskLow as e:
+                print(f"STOPPED: {e}")
+                return 5
             with tempfile.TemporaryDirectory(prefix="sb_") as td:
                 started = dt.datetime.now(dt.timezone.utc).isoformat()
                 try:
@@ -113,7 +119,10 @@ def main(argv=None):
                         return 4
                     continue
                 consecutive_fail = 0
-                g = engine.grade(task_dir, ex["workspace"], ex.get("final_message", ""))
+                try:
+                    g = engine.grade(task_dir, ex["workspace"], ex.get("final_message", ""))
+                finally:
+                    mined.cleanup(spec)  # Deviation 6: delete each materialised checkout after grading
             row = {"key": key, "task": spec["id"], "role": spec["role"], "split": spec["split"], "kind": spec["kind"],
                    "condition": a.condition, "executor": a.executor, "executor_version": version, "model": a.model,
                    "run": run_idx, "task_sha256": task_hash(task_dir), "started": started,

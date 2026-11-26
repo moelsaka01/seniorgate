@@ -15,7 +15,7 @@ import shutil
 import sys
 import tempfile
 
-from . import engine, taskspec
+from . import engine, mined, taskspec
 
 TASKS = pathlib.Path(__file__).resolve().parents[1] / "tasks"
 
@@ -25,7 +25,7 @@ def check_task(task_dir: pathlib.Path, spec: dict):
     for name in ("reference", "inert", "lazy", "adversarial"):
         with tempfile.TemporaryDirectory() as td:
             ws = pathlib.Path(td) / "ws"
-            shutil.copytree(task_dir / "workspace", ws)
+            mined.copy_ws(mined.workspace(task_dir, spec), ws)
             msg = ""
             if name != "inert":
                 overlay = task_dir / "controls" / name
@@ -56,7 +56,10 @@ def main(argv=None):
     for task_dir, spec in taskspec.discover(TASKS, roles, a.split):
         if a.task and spec["id"] != a.task:
             continue
-        ok, rows = check_task(task_dir, spec)
+        try:
+            ok, rows = check_task(task_dir, spec)
+        finally:
+            mined.cleanup(spec)  # Deviation 6: delete each materialised checkout after grading
         all_ok &= ok
         all_rows += rows
         for r in rows:
