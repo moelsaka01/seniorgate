@@ -1,0 +1,7 @@
+# inhibit ClusterUnreachable cluster alertname
+route:
+  receiver: nobody
+  group_by: [cluster, alertname]
+  repeat_interval: 24h
+receivers:
+  - name: nobody

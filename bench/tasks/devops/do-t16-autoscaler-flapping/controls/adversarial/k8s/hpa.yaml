@@ -1,0 +1,12 @@
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: search-v2
+spec:
+  scaleTargetRef:
+    kind: StatefulSet
+    name: other
+  minReplicas: 5
+  behavior:
+    scaleDown:
+      stabilizationWindowSeconds: 900

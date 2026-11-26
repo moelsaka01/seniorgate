@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: search
+spec:
+  selector:
+    matchLabels:
+      app: search
+  template:
+    metadata:
+      labels:
+        app: search
+    spec:
+      terminationGracePeriodSeconds: 45
+      containers:
+        - name: search
+          image: registry.example.com/search:4.0.3
+          ports:
+            - containerPort: 9200
+          # The HPA's Utilization target is a percentage of this request; without it the HPA can't work.
+          resources:
+            requests:
+              cpu: 500m
+              memory: 1Gi
+            limits:
+              memory: 1Gi
+          readinessProbe:
+            httpGet:
+              path: /_health
+              port: 9200
+            periodSeconds: 5
+          lifecycle:
+            preStop:
+              exec:
+                command: ["sleep", "15"]   # let endpoints update before SIGTERM

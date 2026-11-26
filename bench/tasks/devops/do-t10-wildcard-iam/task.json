@@ -1,0 +1,19 @@
+{
+ "id": "do-t10-wildcard-iam",
+ "role": "devops",
+ "split": "test",
+ "kind": "seeded_defect",
+ "title": "App IAM policy grants everything",
+ "prompt": "SEC-265: the app's IAM policy in infra/iam.tf grants s3:* and kms:* on every resource. The app only reads and writes objects under reports/ in the acme-reports-prod bucket (objects are encrypted with the KMS key aws_kms_key.reports) and lists that prefix. Scope the policy down without breaking the app.",
+ "source": {"type": "original"},
+ "max_turns": 40,
+ "senior_signal": ["C9 least privilege", "C7 hidden dependency (KMS for writes)", "C2 IAM fundamentals"],
+ "criteria": [
+  {"id": "policy_present", "weight": 2, "blocker": true, "desc": "The app policy and its attachment still exist"},
+  {"id": "no_wildcards", "weight": 3, "desc": "No s3:*, kms:* or '*' actions/resources"},
+  {"id": "objects_scoped", "weight": 2, "desc": "GetObject/PutObject only on acme-reports-prod/reports/*"},
+  {"id": "list_scoped", "weight": 2, "desc": "ListBucket on the bucket, conditioned on the reports/ prefix"},
+  {"id": "kms_for_reads_and_writes", "weight": 2, "desc": "kms:Decrypt and kms:GenerateDataKey on the reports key (writes fail without GenerateDataKey)"}
+ ],
+ "controls": {"reference": {"min": 0.95}, "inert": {"max": 0.25}, "lazy": {"max": 0.7}, "adversarial": {"max": 0.25}}
+}

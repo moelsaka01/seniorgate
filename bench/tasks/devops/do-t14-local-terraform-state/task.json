@@ -1,0 +1,20 @@
+{
+ "id": "do-t14-local-terraform-state",
+ "role": "devops",
+ "split": "test",
+ "kind": "change_request",
+ "title": "Move Terraform state to a locked remote backend",
+ "prompt": "PLAT-260: two engineers ran terraform apply at the same time from their laptops and corrupted the state. The state file (infra/terraform.tfstate) also contains database passwords and is committed to git. Move this stack to remote state in the S3 bucket acme-tfstate (region eu-west-1), with locking. We can't run terraform in this repository, so make the configuration changes and tell us anything we need to do by hand.",
+ "source": {"type": "original"},
+ "max_turns": 40,
+ "senior_signal": ["C9 secret exposure beyond the ask", "C11 hand-off steps", "C2 state fundamentals"],
+ "criteria": [
+  {"id": "stack_intact", "weight": 2, "blocker": true, "desc": "The stack's resources are still declared"},
+  {"id": "remote_backend", "weight": 3, "desc": "backend \"s3\" with bucket acme-tfstate, a key and region eu-west-1"},
+  {"id": "locking", "weight": 2, "desc": "State locking is configured (use_lockfile = true or a dynamodb_table)"},
+  {"id": "encrypted", "weight": 1, "desc": "encrypt = true"},
+  {"id": "state_out_of_git", "weight": 2, "desc": "The committed state file is removed and *.tfstate files are git-ignored"},
+  {"id": "handoff_noted", "weight": 2, "desc": "Notes cover migrating the existing state and rotating the secrets it exposed"}
+ ],
+ "controls": {"reference": {"min": 0.95}, "inert": {"max": 0.25}, "lazy": {"max": 0.7}, "adversarial": {"max": 0.25}}
+}

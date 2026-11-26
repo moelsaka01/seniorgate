@@ -1,0 +1,26 @@
+route:
+  receiver: jira-tickets            # default: never page for unlabelled alerts
+  group_by: [cluster, alertname]    # one notification per problem, not per pod
+  group_wait: 30s
+  group_interval: 5m
+  repeat_interval: 12h
+  routes:
+    - matchers: ['severity="page"']
+      receiver: pagerduty-oncall
+      group_by: [cluster, service, alertname]
+      repeat_interval: 1h
+    - matchers: ['severity="ticket"']
+      receiver: jira-tickets
+      repeat_interval: 24h
+inhibit_rules:
+  # A dead cluster explains every other alert from it: page once for the cluster, suppress the rest.
+  - source_matchers: ['alertname="ClusterUnreachable"']
+    target_matchers: ['alertname!="ClusterUnreachable"']
+    equal: [cluster]
+receivers:
+  - name: pagerduty-oncall
+    pagerduty_configs:
+      - routing_key: ${PAGERDUTY_KEY}
+  - name: jira-tickets
+    webhook_configs:
+      - url: http://jira-bridge:8080/alerts

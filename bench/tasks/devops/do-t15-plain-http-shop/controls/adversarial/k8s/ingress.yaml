@@ -1,0 +1,13 @@
+# Strict-Transport-Security hsts
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: shop
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+    nginx.ingress.kubernetes.io/force-ssl-redirect: "true"
+spec:
+  tls:
+    - hosts: [shop.example.com]
+      secretName: x
+  rules: []

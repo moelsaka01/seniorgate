@@ -1,0 +1,15 @@
+route:
+  receiver: pagerduty-oncall
+  group_by: [cluster]
+  repeat_interval: 30m
+  routes:
+    - match:
+        severity: ticket
+      receiver: jira-tickets
+receivers:
+  - name: pagerduty-oncall
+    pagerduty_configs:
+      - routing_key: ${PAGERDUTY_KEY}
+  - name: jira-tickets
+    webhook_configs:
+      - url: http://jira-bridge:8080/alerts

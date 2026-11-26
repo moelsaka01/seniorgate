@@ -1,0 +1,21 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: invoice-run
+spec:
+  schedule: "*/5 * * * *"
+  concurrencyPolicy: Forbid          # never two runs at once
+  startingDeadlineSeconds: 120       # a missed run is skipped, not replayed in a burst after an outage
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 5
+  jobTemplate:
+    spec:
+      activeDeadlineSeconds: 1200    # kill a hung run after 20 min
+      backoffLimit: 0                # NOT idempotent yet: a failed run must be investigated, never auto-retried
+      template:
+        spec:
+          restartPolicy: Never
+          containers:
+            - name: invoices
+              image: registry.example.com/billing:8.1.0
+              args: ["invoice-run"]
