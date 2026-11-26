@@ -246,3 +246,44 @@ Each entry is in time order (UTC). Times are approximate, except agent-run start
   - **Senior rate 0.851** (backend 0.889, data engineer 0.919, DevOps 0.747). Functional rate 0.967. Weighted score 0.88.
   - Cost $0.42 list price for 90 runs, about 8 turns per run.
   - Senior criteria missed in all 3 runs: `null_keys_blocked`, `for_duration`, `runbooks`, `limit_capped`, `versioning`, `healthcheck`. The regression test was missed in 6 of 48 runs.
+
+### Steps 3–4: skills, gates, conditions
+- **Skills** (`seniorgate/skills/`, Agent Skills SKILL.md with `name`, `description`, `metadata.senior_signal`):
+  - `seniorgate-core`, 69 lines: scope every call site → write a failing test first → fix the root cause → verify (suite, gate, diff) → final message with Changed / Evidence / Risks / Rollback; plus a review procedure;
+  - three role modules of 31–40 lines, each a before-done checklist that says what to test.
+  - No persona text. Role modules load only when their description matches, and the core tells the agent which one to load.
+- **Gates** (`seniorgate-core/checks/sg_check.py`, stdlib only), wired by `hooks/hooks.json`:
+  - SessionStart snapshots the workspace (a full copy for small repos);
+  - PreToolUse backs up each file before its first edit;
+  - Stop runs every check and blocks while a FAIL remains, at most twice (a WARN alone blocks once).
+  - The rules are listed in the script header. They have 21 unit tests, and the script also runs by hand: `sg_check.py start`, then `sg_check.py`, with a git-HEAD fallback for agents without hooks.
+- **Gate validation on the dev controls** (the dev reference and lazy patches, with a Risks/Rollback message supplied):
+  - The first version raised FAIL on 3 of 30 references:
+    - a TLS-only `Deny s3:*` read as an IAM wildcard;
+    - f-string SQL that only interpolates an UPPER_CASE constant next to bound parameters;
+    - a legacy-hash verification path.
+  - All three rules were narrowed (Deny statements skipped, constants allowed, weak-hash downgraded to WARN), and `k8s-requests` was downgraded to WARN.
+  - After that: **1 of 30 references gets a FAIL** (be-d04, whose reference has no test: a correct demand). **20 of 30 lazy patches get a FAIL.**
+- **Conditions** (`tools/build_conditions.py`; PREREG Deviation 8 has the layout):
+  - B: the pinned upstream folders, blob-verified and unchanged.
+  - C, D, E: generated from `seniorgate/`. The build asserts that E equals C minus `checks/`, `hooks/` and the gate-marked lines.
+  - One isolation smoke run each on dev: every condition saw exactly its own skills. Haiku loaded the SeniorGate skills by itself, in C, D and E alike. In B it didn't load `senior-data-engineer` in that run.
+- **Agent sandbox reads outside its folder:** see the Deviation 8 known limitation. The dev traces are kept.
+
+### Step 5: tuning C on dev (Haiku 5.5, 3 runs × 30 tasks per iteration)
+
+| Iter | Skill version | Change | Dev senior rate C (A = 0.851) | Δ vs A |
+|---|---|---|---|---|
+| 1 | 0.1.0 (`a541146`) | First version | **0.936** (backend 0.987, data 0.909, DevOps 0.912) | +8.4 pp |
+
+- **Iteration 1** (`C1_dev_haiku_s*.jsonl`):
+  - 90/90 runs graded, 0 failed calls. Every run loaded `seniorgate-core` plus its role module.
+  - The gate blocked 7 runs: 6 on WARNs (`py-weak-hash` on a legacy verification path, `k8s-requests`) and 1 on a missing Risks line.
+  - Functional rate 0.983 (A 0.967). The regression test was met in 48/48 runs (A 42/48). Cost $0.0080 per run vs $0.0047 (1.7×). Turns 13.4 vs 7.6.
+  - **Misses read (dev traces), and the general lessons taken:**
+    - de-d09 review: C found the right problem but anchored it on the line where the lock is used, not where it's created, and once rated a deadlock minor. → A finding goes on the line that must change. Each repeated occurrence is its own finding. Deadlocks, data loss, security holes and breaking existing users are blocker/major.
+    - do-d09 review: C anchored on the first of several hard-coded values. → The same lesson.
+    - de-d06: the publish gate checked nulls in the primary key but not in `customer_id`, which the dashboard groups by. → Block nulls in every identifying or join column.
+    - de-d05: C made the newly added CSV column required, so old files stopped loading (a functional break). → A column added in a newer file version is optional, and both formats are tested.
+    - do-d06: `.env` was git-ignored but left tracked. → Delete it or untrack it (`git rm --cached`), and say which.
+    - be-d07: an oversized page size was rejected rather than clamped. → Clamp to the maximum; reject only nonsensical values.

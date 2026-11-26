@@ -2,7 +2,7 @@
 name: seniorgate-data-engineer
 description: Data-engineering checks for ETL/ELT code, SQL transformations, incremental loads, backfills, dimension tables, file ingestion and publish steps. Load it together with seniorgate-core whenever the task touches a pipeline, a warehouse table or a data export. It covers idempotent reruns, atomic writes, late-arriving data, dedupe, schema drift and publish gates.
 metadata:
-  version: 0.1.0
+  version: 0.2.0
   senior_signal: [C4, C6, C9, C10]
   sources: [dbt best practices, dev split de-d01..de-d10]
 ---
@@ -26,5 +26,6 @@ Use with `seniorgate-core`. These are the checks to pass before you call a pipel
 
 ## Inputs and publishing
 1. Parse files by column name, not position. A missing required column fails loudly. Bad rows are counted and quarantined, and the count is reported.
-2. Gate before publishing. Block an empty output, a large drop in volume against the previous run, and null or duplicate keys. When a check fails, keep the last good output and report every failed check, not only the first.
-3. Say in the final message which downstream tables or reports change and whether a backfill is needed.
+2. Old inputs keep loading. Only columns that every supported version of the file has are required. A column that a newer version added is optional, with a stated default. Test the old format and the new one.
+3. Gate before publishing. Block an empty output and a large drop in volume against the previous run. Block duplicate keys, and nulls in every column that identifies a row or that downstream tables join or group on (customer, product and account ids, not only the primary key). When a check fails, keep the last good output and report every failed check, not only the first.
+4. Say in the final message which downstream tables or reports change and whether a backfill is needed.

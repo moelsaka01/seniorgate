@@ -2,7 +2,7 @@
 name: seniorgate-devops
 description: DevOps checks for Dockerfiles, Kubernetes manifests, Terraform, CI/CD workflows, deploy scripts, secrets handling, health checks and Prometheus alerting. Load it together with seniorgate-core whenever the task touches infrastructure, deployment or monitoring files. It covers hardened images, zero-downtime rollouts, least privilege, supply-chain safety, actionable alerts and rollback.
 metadata:
-  version: 0.1.0
+  version: 0.2.0
   senior_signal: [C7, C8, C9, C10]
   sources: [DORA, Google SRE book, CIS/Kubernetes Pod Security baseline, dev split do-d01..do-d10]
 ---
@@ -32,7 +32,7 @@ Use with `seniorgate-core`. These are the checks to pass before you call an infr
 2. Set an explicit, minimal `permissions:` block. Pin third-party actions to a commit SHA. Don't pipe `curl | sh`.
 
 ## Secrets
-1. Move a committed secret into runtime injection, add a `.env.example` with placeholders, and git-ignore the real file.
+1. Move a committed secret into runtime injection, add a `.env.example` with placeholders, and git-ignore the real file. A file that is already tracked stays published after it is added to `.gitignore`. Delete it from the tree you publish, or untrack it (`git rm --cached .env`), and say which.
 2. A secret that was ever committed is compromised. Say in the final message that it must be **rotated**, and that removing it from the current files doesn't remove it from history.
 
 ## Alerting (Google SRE book)

@@ -2,7 +2,7 @@
 name: seniorgate-backend
 description: Backend checks for changes to services, APIs, database queries, migrations, authentication, retries and outbound calls. Load it together with seniorgate-core whenever the task touches server code or a database schema. It covers query scaling, idempotent writes, timeouts, auth and error handling, API compatibility, and safe migrations.
 metadata:
-  version: 0.1.0
+  version: 0.2.0
   senior_signal: [C4, C6, C9]
   sources: [OWASP ASVS, 12-Factor, dev split be-d01..be-d10]
 ---
@@ -28,7 +28,7 @@ Use with `seniorgate-core`. These are the checks to pass before you call a backe
 
 ## APIs
 1. Response shapes stay backward compatible. New fields are additive.
-2. List endpoints have a stable order (a unique tiebreaker). The page size is validated and capped. A malformed cursor returns a 4xx. Test the full walk while rows are inserted.
+2. List endpoints have a stable order (a unique tiebreaker). A page size above the maximum is clamped to the maximum, not rejected. Only a nonsensical one (zero, negative, not a number) is an error. A malformed cursor returns a 4xx. Test the full walk while rows are inserted.
 3. A "hidden" record (soft-deleted, archived) is filtered on every read path: get, list, search, counts and joins. Grep for every query on the table.
 
 ## Migrations

@@ -2,7 +2,8 @@
 """SeniorGate mechanical gates (stdlib only). Every rule here is one a script can decide; judgement stays in SKILL.md.
 
 Manual use, from the repository root:
-  python sg_check.py            check what changed since the session started (or every file if no baseline)
+  python sg_check.py start      record the baseline before the first edit (agents without hooks)
+  python sg_check.py            check what changed since the baseline; without one, since git HEAD; else every file
   python sg_check.py --all      check every file
   python sg_check.py --json     machine-readable output
 Exit code: 0 = no FAIL, 1 = at least one FAIL.
@@ -116,6 +117,11 @@ def changes(cwd: pathlib.Path, st):
     """(added, modified, deleted) relative paths since the baseline."""
     now = {rel: p for rel, p in walk(cwd)}
     base = st["files"]
+    if st.get("source") == "git":  # ignore git-ignored files (build output, local .env)
+        cp = subprocess.run(["git", "ls-files", "-z", "--others", "--exclude-standard"], cwd=cwd,
+                            capture_output=True, text=True, timeout=60)
+        keep = set(base) | {l for l in cp.stdout.split("\0") if l}
+        now = {r: p for r, p in now.items() if r in keep}
     added = sorted(r for r in now if r not in base)
     deleted = sorted(r for r in base if r not in now)
     modified = []
@@ -346,8 +352,40 @@ def check_file(cwd, rel, status, out):
                 break
 
 
+def git_state(cwd: pathlib.Path):
+    """No session baseline (agents without hooks): use git, old code = HEAD. Returns a state dict or None."""
+    def git(*a):
+        return subprocess.run(["git", *a], cwd=cwd, capture_output=True, text=True, timeout=60)
+    try:
+        if git("rev-parse", "--is-inside-work-tree").stdout.strip() != "true":
+            return None
+        top = pathlib.Path(git("rev-parse", "--show-toplevel").stdout.strip())
+        if top.resolve() != cwd.resolve():
+            return None
+        tracked = [l for l in git("ls-files", "-z").stdout.split("\0") if l]
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    sd = state_dir(cwd)
+    shutil.rmtree(sd, ignore_errors=True)
+    (sd / "orig").mkdir(parents=True)
+    files = {}
+    for rel in tracked:
+        blob = subprocess.run(["git", "show", f"HEAD:{rel}"], cwd=cwd, capture_output=True, timeout=60)
+        if blob.returncode != 0:
+            continue
+        dst = sd / "orig" / rel
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        dst.write_bytes(blob.stdout)
+        files[rel] = [len(blob.stdout), -1]  # mtime unknown: compared by bytes against orig/
+    st = {"files": files, "full_copy": False, "blocks": 0, "source": "git"}
+    save_state(cwd, st)
+    return st
+
+
 def run_checks(cwd: pathlib.Path, all_files=False, stop_mode=False, final_message=""):
     st = load_state(cwd)
+    if (st is None or st.get("source") == "git") and not all_files:
+        st = git_state(cwd) or st
     findings = []
     if st is None or all_files:
         added, modified, deleted = [r for r, _ in walk(cwd)], [], []
@@ -451,6 +489,10 @@ def main(argv):
     if argv[:1] == ["hook"]:
         return hook(argv[1] if len(argv) > 1 else "")
     cwd = pathlib.Path.cwd()
+    if argv[:1] == ["start"]:  # agents without hooks: record the baseline before the first edit
+        snapshot(cwd)
+        print(f"SeniorGate baseline recorded for {cwd}")
+        return 0
     findings, info = run_checks(cwd, all_files="--all" in argv)
     if "--json" in argv:
         print(json.dumps({"findings": findings, **info}, indent=1))

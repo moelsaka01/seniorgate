@@ -41,6 +41,8 @@ def main(a_pat, b_pat):
           f"second={statistics.mean(mb[t] for t in common):.3f}  diff={statistics.mean(diffs) * 100:+.1f} pp")
     for ro in sorted(set(role.values())):
         ts = [t for t in common if role[t] == ro]
+        if not ts:
+            continue
         print(f"  {ro:<14} first={statistics.mean(ma[t] for t in ts):.3f} second={statistics.mean(mb[t] for t in ts):.3f}"
               f"  diff={statistics.mean(mb[t] - ma[t] for t in ts) * 100:+.1f} pp")
     fa, fb = task_means(a, "functional_rate"), task_means(b, "functional_rate")

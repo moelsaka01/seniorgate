@@ -93,6 +93,27 @@ class RegressionGate(Repo):
         self.assertNotIn(("FAIL", "regression-test"), self.rules())
 
 
+class GitMode(Repo):
+    """Agents without hooks: no session baseline, so the old code is git HEAD."""
+    def setUp(self):
+        super().setUp()
+        import subprocess
+        self.write("app.py", APP)
+        self.write("test_app.py", OLD_TEST)
+        self.write(".gitignore", "build/\n")
+        for cmd in (["init", "-q"], ["add", "-A"], ["-c", "user.email=t@t", "-c", "user.name=t", "commit", "-qm", "x"]):
+            subprocess.run(["git", *cmd], cwd=self.root, check=True, capture_output=True)
+
+    def test_git_baseline(self):
+        self.write("app.py", "def add(a, b):\n    return a + b\n")
+        self.write("build/out.py", "x = 1\n")  # ignored: not a change
+        self.assertIn(("FAIL", "regression-test"), self.rules())
+        self.write("test_app.py", GOOD_TEST)
+        r = self.rules()
+        self.assertNotIn(("FAIL", "regression-test"), r)
+        self.assertNotIn(("FAIL", "tests-pass"), r)
+
+
 class StopHook(Repo):
     def setUp(self):
         super().setUp()
