@@ -199,3 +199,18 @@ All three were made on 2026-11-24, **before any test-split run and before any Se
 - **Disclosure:** screen runs are stored separately (`bench/results/screen_A_test.jsonl`), are **excluded from all analyses**, and are published.
 - **Confirmatory A:** confirmatory A runs are fresh, so selection on a single noisy screen run does not bias C − A (both arms are re-run).
 - **Real-PR test tasks** (already built) are not screened, so they serve as an unscreened control subset, reported separately.
+
+**Deviation 4: screening runs are for task selection only; A is re-run fresh after the freeze.** (2026-11-26, before any test-split screening run and before any SeniorGate skill content exists.)
+- **Supersedes** the "Disclosure" bullet of Deviation 3.
+- **Selection only:** condition-A screening runs are used **only to decide which candidate test tasks enter the split**. Their scores are **never reported**: not in results, papers, READMEs, dashboards or comparisons, and never pooled with any analysis.
+- **Storage:** screening output is kept outside version control (`bench/results/screen_*` is git-ignored) and is used for nothing after selection.
+- **What may be logged:** BUILD_LOG.md may record only which candidate ids were replaced, never their scores.
+- **Replacement rule:** any candidate scoring **≥ 0.90** under condition A in screening is replaced by a new candidate. The new candidate is screened the same way, until each role has 16 hand-written test tasks below the threshold.
+- **Fresh A after the freeze:** once the split is frozen (Lock record below), condition A gets a **fresh** run on the test split: 3 runs per task, per §8, in the same harness as every other condition. **That fresh A run is the only A that C (and B, D, E) is compared with.**
+- **Scope:** screening covers only the 48 hand-written test tasks. The 12 real-PR test tasks are not screened and stay an unscreened subset, reported separately.
+- **Difficulty design** (written before screening): test tasks target the senior behaviours the dev baseline actually missed, rather than being bigger:
+  - a regression test that fails on the original bug;
+  - `for:` durations and runbooks on paging alerts;
+  - rollback and migration safety (reversible, expand/contract, no destructive change);
+  - risk notes to the team (file or final message);
+  - plus second call sites and caps the ticket doesn't mention.
