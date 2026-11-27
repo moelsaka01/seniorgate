@@ -1,0 +1,1 @@
+{"key": "be-d01-orders-n-plus-one|A|claude_code|haiku|r2", "error": "read guard: tool calls outside the sandbox: ['Bash: shared temp or sandbox root']", "at": "2026-11-27T09:48:41.441023+00:00", "kind": "read_guard"}

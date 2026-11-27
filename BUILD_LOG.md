@@ -326,3 +326,29 @@ Each entry is in time order (UTC). Times are approximate, except agent-run start
   - fresh 3-run A–E on the 63 test tasks, Haiku 5.5 (primary) then Sonnet 5.5 (secondary), with the Deviation 8 harness;
   - controls re-checked first (PREREG §5);
   - cost: about 945 Haiku runs at roughly $0.005–0.009 each.
+
+### Deviation 8a: final harness and dev re-run (after the user's review of Deviation 8)
+- **Changes** (PREREG Deviation 8a and its addendum):
+  - the plugin is staged inside each run's sandbox;
+  - file-tool deny rules cover the repository and the mined-task git/workspace cache;
+  - sandboxes moved to `C:\sbx`, each with a private `TEMP`;
+  - every tool call is audited after the run; a breach is re-run once, a second breach is excluded, and counts are reported per condition;
+  - the CLI is pinned to 2.1.322 with auto-update off;
+  - A gets the same tool list as B–E (with `Skill`) instead of `--disable-slash-commands`;
+  - traces are kept per results file.
+- **Probes:** Read, Grep and Glob on `C:\SeniorGate` are refused. A sees zero skills with `Skill` present, and invoking a built-in skill is refused. The audit flags the repository, the cache, other sandboxes and shared temp paths, while passing the run's own sandbox and the virtualenvs. A stub test of the runner showed re-run once, then exclusion on resume.
+- **First attempt superseded.** One A run (be-d01) wrote scratch files to a folder it made in the system temp directory, because its sandbox lived there. That led to the private-TEMP addendum. The 14 rows are kept as `AC8a_dev_haiku_SUPERSEDED_shared_temp.jsonl`.
+- **Final dev pair (Haiku 5.5, 3 runs, 30 tasks; `A8a2_dev_haiku_s*`, `C8a2_dev_haiku_s*`):**
+
+  | | A | C (0.3.1) | C − A |
+  |---|---|---|---|
+  | Senior rate | 0.867 | 0.958 | **+9.1 pp** (Deviation 8 harness: +10.3 pp) |
+  | Backend / data / DevOps | 0.924 / 0.911 / 0.766 | 1.000 / 0.958 / 0.917 | +7.6 / +4.8 / +15.0 pp |
+  | Functional rate | 0.978 | 0.978 | 0 |
+  | Cost per run, turns | $0.0047, 7.5 | $0.0081, 14.2 | 1.7× |
+  | Read guard: invalid / re-run / excluded | 1 / 1 / 0 | 0 / 0 / 0 | |
+
+  - The gain moved by −1.2 pp: A rose 1.6 pp and C rose 0.3 pp. That is within run-to-run noise at 3 runs × 30 tasks, so it is not a noticeable drop.
+  - All 180 runs saw exactly their condition's skills.
+  - Runs with a permission denial: A 2, C 8. The C denials are Claude Code's own working-directory boundary (Glob/Grep into the staged skill folder, Writes of helper scripts outside `ws/`), not the 8a deny rules. The Deviation 8 runs had them too (C3: 4).
+- **Residual gap, caught by the backstop.** The one invalid A run created scratch files under `/tmp`. In the agent's Git Bash, `/tmp` maps to the real Windows user temp folder regardless of the per-run `TEMP`. The audit invalidated the run, and its re-run was clean. Both cases so far are A on be-d01 doing scratch benchmarking. If this recurs in Phase 3 it will show in the per-condition counts. A fix would remap `/tmp` for the agent's shell.
