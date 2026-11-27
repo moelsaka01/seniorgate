@@ -276,6 +276,7 @@ Each entry is in time order (UTC). Times are approximate, except agent-run start
 |---|---|---|---|---|
 | 1 | 0.1.0 (`a541146`) | First version | **0.936** (backend 0.987, data 0.909, DevOps 0.912) | +8.4 pp |
 | 2 | 0.2.0 (`086b2fa`) | Iteration-1 lessons: review line anchoring, severity, repeated occurrences; nulls in join columns; new input columns optional; untrack committed secrets; clamp oversized page size | **0.952** (backend 0.969, data 0.972, DevOps 0.914) | +10.0 pp |
+| 3 | 0.3.0 (`26d7365`) | Review cap applies to the total; leaks on error paths are blocker/major | **0.955** (backend 1.000, data 0.950, DevOps 0.914) | +10.3 pp |
 
 - **Iteration 1** (`C1_dev_haiku_s*.jsonl`):
   - 90/90 runs graded, 0 failed calls. Every run loaded `seniorgate-core` plus its role module.
@@ -295,3 +296,15 @@ Each entry is in time order (UTC). Times are approximate, except agent-run start
     - do-d10: one review listed 9 findings. The "each occurrence" rule overrode the 5-finding cap. → The cap applies to the total; keep the 5 most severe.
     - be-d09: a connection leak on an error path was rated minor or nit in 2 of 3 runs. → Leaked connections, files or locks on an error path are blocker/major.
     - do-d09: the partition issue is found but anchored on other occurrences (5 of them, all before line 346). Not tuned further: chasing one specific line would be fitting the grader.
+- **Iteration 3** (`C3_dev_haiku_s0..5.jsonl`):
+  - 90/90 runs graded, 0 failed calls. 90/90 runs loaded the skills. The gate blocked 6 runs. Functional rate 0.989. $0.0082 per run, 13.6 turns.
+  - Against C2: +0.3 pp. be-d09 and be-d06 recovered. de-d09 dropped in one run of three: that run wrote a single correct finding (the lock held across remote I/O) and left out the reentrancy one. Not caused by the cap rule, so read as model variance.
+  - Harness fix: shard 5 crashed at the Windows temp-directory cleanup (a file still locked), after its row had been recorded. The runner now uses `ignore_cleanup_errors=True`. The shard was resumed with no lost or duplicated rows.
+- **Stopped after iteration 3 of the 5 allowed: the gains flattened** (+8.4 → +10.0 → +10.3 pp against A; the last step is +0.3 pp, inside run-to-run noise at 3 runs × 30 tasks).
+  - The remaining dev misses are mostly review line-anchoring on do-d09 and do-d10, plus single runs. Chasing them further would mean fitting specific graders.
+  - **Frozen for Phase 3: SeniorGate 0.3.0**, local git tag `seniorgate-v0.3.0`.
+- **Dev summary (Haiku 5.5, 3 runs, 30 tasks; tuning data, not a confirmatory result):**
+  - A: senior rate 0.851, functional 0.967, $0.0047 per run.
+  - C 0.3.0: senior rate 0.955, functional 0.989, $0.0082 per run. That is **1.75× A's cost**; PLAN §3 item 8 asks for a written justification above 1.5×, due with the release notes after Phase 3.
+- **B, D and E** were built and smoke-tested once each on dev for isolation only. They weren't run in full on dev and weren't compared against C, so that nothing about C was tuned against them.
+- **Trace check:** no Haiku dev trace has a tool call touching the benchmark repository (bench/, PREREG, BUILD_LOG, tools, gate tests). The agents read only their own skill folders.

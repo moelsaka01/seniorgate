@@ -107,7 +107,7 @@ def main(argv=None):
             except mined.DiskLow as e:
                 print(f"STOPPED: {e}")
                 return 5
-            with tempfile.TemporaryDirectory(prefix="sb_") as td:
+            with tempfile.TemporaryDirectory(prefix="sb_", ignore_cleanup_errors=True) as td:
                 started = dt.datetime.now(dt.timezone.utc).isoformat()
                 try:
                     ex = executors.claude_code(task_dir, spec, pathlib.Path(td) / "box", a.condition, a.model,
