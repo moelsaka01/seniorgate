@@ -64,14 +64,84 @@ BASE_FLAGS = [
 # - skills bundled with the CLI are turned off (env + skillOverrides for the three a built-in plugin ships), so in
 #   B-E the model can see only its condition's skills. User-level (~/.claude/skills) and org-synced skills were
 #   already invisible under --restricted / --setting-sources "".
+#
+# PREREG Deviation 8a (read guard, CLI pin, tool parity), also applied to EVERY condition:
+# - every condition gets the same tool list, including Skill; A has no plugin and loads no skill (asserted per run);
+# - the condition's plugin is copied into the run's own sandbox, so no path into this repository reaches the model;
+# - permission deny rules for the file tools on this repository and on the mined-task git/workspace cache;
+# - after each run, the agent's tool calls are audited: a call that names this repository, the mined-task cache
+#   (other than the virtualenvs on PATH), another run's sandbox or the shared temp root is an infrastructure failure;
+# - the CLI version is pinned (the runner refuses any other) and the CLI's auto-updater is off.
+REPO_ROOT = pathlib.Path(__file__).resolve().parents[2]
+PINNED_CLI = "2.1.322"
 BUILTIN_PLUGIN_SKILLS = ("design", "doctor", "plugin-authoring")
-BASE_FLAGS += ["--settings", json.dumps({"skillOverrides": {s: "off" for s in BUILTIN_PLUGIN_SKILLS}})]
-ENV_DROP_PREFIXES = ("CLAUDE", "ANTHROPIC", "CCD")
-ENV_SET = {"CLAUDE_CODE_DISABLE_BUNDLED_SKILLS": "1"}
 
-CONDITIONS_DIR = pathlib.Path(__file__).resolve().parents[2] / "conditions"
+
+def _posix(p) -> str:
+    return str(p).replace("\\", "/").rstrip("/")
+
+
+def _deny_rules():
+    roots = [REPO_ROOT, mined.CACHE / "git", mined.CACHE / "ws"]
+    rules = []
+    for r in roots:
+        p = _posix(r)  # C:/SeniorGate
+        drive, rest = p[0].lower(), p[2:]
+        for form in (f"//{drive}{rest}/**", f"//{drive.upper()}:{rest}/**", f"{p}/**"):
+            rules += [f"{tool}({form})" for tool in ("Read", "Edit", "Write", "Glob", "Grep")]
+    return rules
+
+
+SETTINGS = {"skillOverrides": {s: "off" for s in BUILTIN_PLUGIN_SKILLS}, "permissions": {"deny": _deny_rules()}}
+BASE_FLAGS[BASE_FLAGS.index("--tools") + 1] = "Read,Edit,Write,Glob,Grep,Bash,Skill"
+BASE_FLAGS += ["--settings", json.dumps(SETTINGS)]
+ENV_DROP_PREFIXES = ("CLAUDE", "ANTHROPIC", "CCD")
+ENV_SET = {"CLAUDE_CODE_DISABLE_BUNDLED_SKILLS": "1", "DISABLE_AUTOUPDATER": "1"}
+
+CONDITIONS_DIR = REPO_ROOT / "conditions"
 ROLE_DIRS = {"backend": "backend", "data_engineer": "data-engineer", "devops": "devops"}
-SKILL_TOOLS = "Read,Edit,Write,Glob,Grep,Bash,Skill"  # B-E: the Skill tool is how a model loads a skill
+
+
+def _forms(p) -> list:
+    """Lower-case spellings of an absolute Windows path as an agent might write it (C:/x, /c/x, /mnt/c/x)."""
+    s = _posix(p).lower()
+    return [s, f"/{s[0]}{s[2:]}", f"/mnt/{s[0]}{s[2:]}"]
+
+
+def audit_tool_calls(stdout: str, sandbox_root: pathlib.Path) -> list:
+    """Deviation 8a: names of forbidden locations that the agent's tool calls refer to (empty = clean run)."""
+    import re
+    import tempfile
+    own = _posix(sandbox_root).lower()
+    forbidden = {"benchmark repository": _forms(REPO_ROOT), "mined-task cache": _forms(mined.CACHE)}
+    temp_forms = _forms(tempfile.gettempdir())
+    own_name = own.rsplit("/", 1)[-1]
+    found = []
+    for line in stdout.splitlines():
+        if '"tool_use"' not in line:
+            continue
+        try:
+            ev = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        for c in (ev.get("message") or {}).get("content") or []:
+            if c.get("type") != "tool_use":
+                continue
+            s = json.dumps(c.get("input") or {}).replace("\\\\", "/").replace("\\", "/").lower()
+            for what, forms in forbidden.items():
+                for f in forms:
+                    for m in re.finditer(re.escape(f), s):
+                        if what == "mined-task cache" and s[m.end():].startswith("/venv"):
+                            continue  # the repository virtualenv is on the agent's PATH by design
+                        found.append(f"{c.get('name')}: {what}")
+            for m in re.finditer(r"\bsb_[a-z0-9_]{4,}", s):
+                if m.group(0) != own_name:
+                    found.append(f"{c.get('name')}: another run's sandbox ({m.group(0)})")
+            for f in temp_forms:
+                for m in re.finditer(re.escape(f), s):
+                    if not s[m.end():].startswith("/" + own_name):
+                        found.append(f"{c.get('name')}: shared temp root")
+    return sorted(set(found))
 
 
 def agent_env(spec, ws) -> dict:
@@ -81,21 +151,23 @@ def agent_env(spec, ws) -> dict:
     return env
 
 
-def condition_flags(condition: str, role: str) -> list:
-    """A: no skills at all. B-E: that condition's plugin for the task's role (PREREG §2: one plugin per role)."""
+def stage_plugin(condition: str, role: str, sandbox: pathlib.Path):
+    """B-E: copy the condition's plugin for the role into the run's sandbox (Deviation 8a). None for A."""
     if condition == "A":
-        return ["--disable-slash-commands"]  # no skills, no commands
-    plugin = CONDITIONS_DIR / condition / ROLE_DIRS[role]
-    if not (plugin / ".claude-plugin" / "plugin.json").is_file():
-        raise ExecutorError(f"condition {condition} has no plugin for {role} at {plugin} (build it first)")
-    return ["--plugin-dir", str(plugin)]
+        return None
+    src = CONDITIONS_DIR / condition / ROLE_DIRS[role]
+    if not (src / ".claude-plugin" / "plugin.json").is_file():
+        raise ExecutorError(f"condition {condition} has no plugin for {role} at {src} (build it first)")
+    dst = sandbox / "plugin"
+    shutil.copytree(src, dst, ignore=shutil.ignore_patterns("__pycache__"))
+    return dst
 
 
-def flags_for(condition: str, role: str) -> list:
-    flags = list(BASE_FLAGS)
-    if condition != "A":
-        flags[flags.index("--tools") + 1] = SKILL_TOOLS
-    return flags + condition_flags(condition, role)
+def flags_for(condition: str, plugin) -> list:
+    """A: no plugin, so no skills (Deviation 8a: A has the same tool list as B-E, including Skill; bundled skills are
+    off and the per-run check asserts zero visible skills; `--disable-slash-commands` would remove the Skill tool).
+    B-E: that condition's plugin for the task's role (PREREG §2: one plugin per role)."""
+    return list(BASE_FLAGS) + ([] if condition == "A" else ["--plugin-dir", str(plugin)])
 
 
 def expected_skills(condition: str, role: str) -> set:
@@ -126,12 +198,12 @@ def collect_gate_state(ws: pathlib.Path):
 
 def claude_code(task_dir: pathlib.Path, spec: dict, sandbox: pathlib.Path, condition: str, model: str,
                 trace_path: pathlib.Path, timeout: int = 1200) -> dict:
-    flags = flags_for(condition, spec["role"])
     want_skills = expected_skills(condition, spec["role"])
     ws = sandbox / "ws"
     if sandbox.exists():
         shutil.rmtree(sandbox)
     mined.copy_ws(mined.workspace(task_dir, spec), ws)
+    flags = flags_for(condition, stage_plugin(condition, spec["role"], sandbox))
     timeout = spec.get("timeout_s", timeout)
     cmd = [find_claude(), "-p", spec["prompt"], "--model", model, "--max-turns", str(spec["max_turns"])]
     cmd += flags
@@ -163,6 +235,10 @@ def claude_code(task_dir: pathlib.Path, spec: dict, sandbox: pathlib.Path, condi
     # Per-run pre-flight (PREREG §2, Deviation 8): the model must see exactly its condition's skills
     if visible is not None and set(visible) != want_skills:
         raise ExecutorError(f"skill isolation failed: visible={visible} expected={sorted(want_skills)}")
+    # Deviation 8a: a run whose tool calls reach outside its sandbox into protected locations is not a result
+    breaches = audit_tool_calls(cp.stdout, sandbox.parent)
+    if breaches:
+        raise ExecutorError(f"read guard: tool calls outside the sandbox: {breaches}")
     blob = (cp.stderr or "") + (json.dumps(result) if result else cp.stdout[-4000:])
     if result is None:
         if USAGE_PATTERNS.search(blob):

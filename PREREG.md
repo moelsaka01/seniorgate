@@ -389,3 +389,27 @@ All three were made on 2026-11-24, **before any test-split run and before any Se
   - **D:** two SKILL.md files with C's names and descriptions. Each body is only the §2 persona sentence ("senior backend / data / DevOps engineer").
   - **E:** C with `checks/`, `hooks/` and the marked gate sentences removed. The build asserts every other byte is identical to C.
 - **Known limitation, recorded and not fixed (it applies equally to every condition):** `--restricted` doesn't confine the read-only file tools to the sandbox. In a probe, Haiku ran `Grep` on a parent temp folder. An agent could in principle read files outside its workspace, including this repository. Traces are kept, and the §7 audit should grep them for reads under the benchmark repository.
+
+**Deviation 8a: read guard, pinned CLI and identical tool lists.** (2026-11-27, committed before any test-split run of any condition. It follows the user's review of Deviation 8, and was motivated only by probes and dev runs.)
+- **Why.** Deviation 8 recorded that the agent's file tools aren't confined to its sandbox, and called the risk equal across conditions. That was too generous:
+  - the hidden graders of the test tasks live in this repository;
+  - the mined-task git cache (`C:\sbcache\git`) holds the merged PR commits;
+  - parallel shards put other runs' sandboxes in the same temp folder;
+  - under C, D and E the skill's base directory (shown to the model) was inside this repository, so those conditions were told where the repository is and A wasn't;
+  - SeniorGate's core tells the agent to search widely.
+- **Changes** (`bench/seniorbench/executors.py`, `runner.py`), applied to **every** condition:
+  1. **Plugin staged in the sandbox.** For B–E, the condition's plugin is copied into the run's own sandbox (`<sandbox>/plugin`) and loaded from there. No path into this repository reaches the model.
+  2. **Deny rules.** `--settings` adds `permissions.deny` for `Read`, `Edit`, `Write`, `Glob` and `Grep` on this repository and on `C:\sbcache\git` and `C:\sbcache\ws`. A probe confirmed that Read, Grep and Glob on `C:\SeniorGate\…` are refused under these flags.
+  3. **Tool-call audit.** After every run, the agent's tool calls are scanned, and a run is an **infrastructure failure** (not recorded as a result, re-run per §8) if any call names:
+     - this repository,
+     - the mined-task cache other than the virtualenvs on `PATH`,
+     - another run's sandbox,
+     - the shared temp root.
+     The audit covers `Bash` commands, which the deny rules can't reach.
+  4. **Pinned CLI.** The runner refuses any Claude Code version other than **2.1.322**, and the auto-updater is off for the agent (`DISABLE_AUTOUPDATER=1`). Reason: the bundled-skill off-list and the isolation check are specific to this version.
+  5. **Identical tool lists.** Every condition, A included, gets `Read,Edit,Write,Glob,Grep,Bash,Skill`.
+     - A no longer passes `--disable-slash-commands`, because that flag removes the `Skill` tool.
+     - A loads no plugin, bundled skills are off, and the per-run check asserts that A sees **zero** skills. A probe confirmed this: zero skills visible, and invoking a built-in skill is refused.
+     - This supersedes §2's "A: `--disable-slash-commands`" and Deviation 8's "A keeps `--disable-slash-commands` and its §2 tool list".
+  6. **Traces** are kept per results file (`results/traces/<results file>/`), so runs with the same key in different files no longer overwrite each other.
+- **Consequence.** A and C (SeniorGate 0.3.1) are re-run on dev under this harness (Haiku 5.5, 3 runs) before Phase 3, so that the last dev pair and the confirmatory run share one harness. The Deviation 8 dev runs stay in the record unchanged. No skill content changes.

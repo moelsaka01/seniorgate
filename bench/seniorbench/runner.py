@@ -80,7 +80,8 @@ def main(argv=None):
             return 2
 
     failures = results.with_suffix(".failures.jsonl")
-    traces = results.parent / ("screen_traces" if a.screen else "traces")
+    # one trace folder per results file, so later runs with the same keys (dev iterations) never overwrite earlier ones
+    traces = results.parent / ("screen_traces" if a.screen else "traces") / results.stem
     done = load_done(results)
     tasks = taskspec.discover(TASKS, set(a.roles.split(",")), a.split)
     if a.screen and not a.include_pr:
@@ -88,6 +89,9 @@ def main(argv=None):
     shard_i, shard_n = map(int, a.shard.split("/"))
     tasks = [(d, s) for d, s in tasks if zlib.crc32(s["id"].encode()) % shard_n == shard_i]  # stable per task
     version = executors.claude_version()
+    if not version.startswith(executors.PINNED_CLI + " "):  # PREREG Deviation 8a: the executor version is pinned
+        print(f"REFUSED: Claude Code CLI is {version!r}; the benchmark pins {executors.PINNED_CLI}.")
+        return 2
     new, consecutive_fail = 0, 0
     print(f"{len(tasks)} tasks x {a.runs} runs, condition {a.condition}, {version}, {len(done)} already done")
 
