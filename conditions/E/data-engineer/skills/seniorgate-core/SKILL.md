@@ -2,7 +2,7 @@
 name: seniorgate-core
 description: Required working procedure for any change to code, tests, SQL, data pipelines, config or infrastructure, and for code or PR reviews. Load it before the first edit. It covers scoping every call site, a regression test that fails on the old code, root-cause fixes, safe migrations, verification, and the Risks and Rollback lines the final message needs before the work counts as done.
 metadata:
-  version: 0.3.0
+  version: 0.3.1
   senior_signal: [C1, C4, C6, C7, C9, C10]
 ---
 

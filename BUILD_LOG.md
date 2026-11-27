@@ -308,3 +308,21 @@ Each entry is in time order (UTC). Times are approximate, except agent-run start
   - C 0.3.0: senior rate 0.955, functional 0.989, $0.0082 per run. That is **1.75× A's cost**; PLAN §3 item 8 asks for a written justification above 1.5×, due with the release notes after Phase 3.
 - **B, D and E** were built and smoke-tested once each on dev for isolation only. They weren't run in full on dev and weren't compared against C, so that nothing about C was tuned against them.
 - **Trace check:** no Haiku dev trace has a tool call touching the benchmark repository (bench/, PREREG, BUILD_LOG, tools, gate tests). The agents read only their own skill folders.
+- **0.3.1 (after the stop, not a tuning change):** the gate compares files with line endings normalised, so a CRLF checkout (`core.autocrlf`) isn't read as modified against git `HEAD`. This matters only in the git-fallback mode used by the adapters. A 3-task C smoke on dev (be-d05, de-d06, do-d05; 1 run each) gave senior rate 1.0 on all three, with the skills loaded and the gate working (`smoke_C031.jsonl`, git-ignored). **Phase 3 runs C at 0.3.1** (tag `seniorgate-v0.3.1`; `seniorgate-v0.3.0` is the last tuned version).
+
+### Step 6: adapters and README
+- `tools/build_adapters.py` (run by `build_conditions.py`) builds everything from `seniorgate/`:
+  - `dist/claude-plugin/`: all four skills, checks and hooks;
+  - `adapters/.agents/skills/`: Agent Skills folders for Codex, Gemini CLI, Antigravity, Cursor and Copilot;
+  - `adapters/AGENTS.md` (Codex) and `adapters/GEMINI.md` (Gemini CLI / Antigravity): the same body, i.e. the core procedure, where the role modules are, and `sg_check.py start` before the first edit.
+- Agents without hooks run the gate by hand at step 4. Without a session baseline, the gate falls back to git `HEAD`. A smoke test from a throwaway git repository with only the adapter files caught a code change that had no test (exit 1).
+- **Not tested end to end with Codex, Gemini CLI or Antigravity.** That needs installs and sign-ins (PLAN §4, Tier 1).
+- README rewritten as a draft. It makes **no performance claims**, and it marks the adapters as untested and the confirmatory results as not yet run.
+
+### Status at end of Phase 2
+- `freeze verify`: see the closing commit. No test task was opened, run or tuned on.
+- Usage at the stop: 5-hour window and weekly figures are in the final message of this session.
+- **Next (Phase 3):**
+  - fresh 3-run A–E on the 63 test tasks, Haiku 5.5 (primary) then Sonnet 5.5 (secondary), with the Deviation 8 harness;
+  - controls re-checked first (PREREG §5);
+  - cost: about 945 Haiku runs at roughly $0.005–0.009 each.

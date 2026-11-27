@@ -23,7 +23,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 SRC = ROOT / "seniorgate"
 COND = ROOT / "conditions"
 ROLES = {"backend": "backend", "data-engineer": "data engineer", "devops": "DevOps"}  # dir -> persona wording
-VERSION = "0.3.0"
+VERSION = "0.3.1"
 GATE_OPEN, GATE_CLOSE = "<!-- gate -->", "<!-- /gate -->"
 PERSONA = "You are a senior {role} engineer. Apply senior-level judgement, care and rigour to this task."
 

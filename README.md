@@ -48,7 +48,8 @@ The adapters for Codex and Gemini/Antigravity are generated but **not yet tested
 |---|---|
 | Pre-registration | [PREREG.md](PREREG.md), Deviations 1–8 |
 | Test split | 63 tasks, frozen (`bench/SPLITS.lock.json`, sha256 `925e4aff…`). Not opened, run or tuned on in Phase 2 |
-| Dev split | 30 tasks. All skill tuning happened here (log in [BUILD_LOG.md](BUILD_LOG.md)) |
+| Dev split | 30 tasks. All skill tuning happened here (3 iterations, logged in [BUILD_LOG.md](BUILD_LOG.md)). Dev numbers are tuning data, not results |
+| Version under test | SeniorGate 0.3.1 (git tag `seniorgate-v0.3.1`) |
 | Conditions | A no skill · B best competitor (pinned) · C SeniorGate · D persona only · E SeniorGate without gates (`conditions/`) |
 | Confirmatory results | **Not run yet** (Phase 3) |
 

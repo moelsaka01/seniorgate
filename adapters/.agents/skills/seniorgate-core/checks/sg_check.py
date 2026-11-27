@@ -129,8 +129,8 @@ def changes(cwd: pathlib.Path, st):
         if rel in base:
             s = p.stat()
             if [s.st_size, s.st_mtime_ns] != base[rel] or st.get("full_copy"):  # small repo: compare bytes always
-                orig = original_bytes(cwd, rel)
-                if orig is None or orig != p.read_bytes():
+                orig, cur = original_bytes(cwd, rel), p.read_bytes()
+                if orig is None or orig.replace(b"\r\n", b"\n") != cur.replace(b"\r\n", b"\n"):  # autocrlf checkouts
                     modified.append(rel)
     return added, sorted(modified), deleted
 
