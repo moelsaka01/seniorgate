@@ -53,6 +53,15 @@ The adapters for Codex and Gemini/Antigravity are generated but **not yet tested
 | Conditions | A no skill · B best competitor (pinned) · C SeniorGate · D persona only · E SeniorGate without gates (`conditions/`) |
 | Confirmatory results | **Not run yet** (Phase 3) |
 
+## Limitations (known before the confirmatory run)
+
+- **The skill author saw the test criterion names.** PREREG lists the names of every test task's criteria (Deviation 7), and the author of the SeniorGate skills read PREREG before writing them. No test task, grader or trace was opened.
+  - Mitigation: every checklist item and gate rule must trace to a dev task, a standard cited in RESEARCH §2, or the Phase 2 brief (PREREG Deviation 8a).
+  - Residual risk: that knowledge may still have shaped what was written. Treat a C-over-A gain with that in mind.
+- **Agents run on the same machine as the benchmark.** File-tool deny rules, a per-run private temp folder and a post-run audit of every tool call guard against reading the graders or other runs. An audited breach invalidates the run (re-run once, then excluded), and invalid counts are reported per condition (Deviation 8a). This is a guard, not an OS-level sandbox.
+- **Haiku 5.5 is the primary model, and the tasks have little headroom** (dev condition A already meets most senior criteria). Results may be inconclusive.
+- **Adapters for Codex and Gemini/Antigravity aren't tested end to end yet.**
+
 ## Run the harness
 
 You need Python 3.12 (standard library only) and the Claude Code CLI. Run everything from `bench/`:

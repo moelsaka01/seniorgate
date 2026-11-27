@@ -100,6 +100,10 @@ ENV_SET = {"CLAUDE_CODE_DISABLE_BUNDLED_SKILLS": "1", "DISABLE_AUTOUPDATER": "1"
 
 CONDITIONS_DIR = REPO_ROOT / "conditions"
 ROLE_DIRS = {"backend": "backend", "data_engineer": "data-engineer", "devops": "devops"}
+# Deviation 8a: sandboxes live under a dedicated root outside the system temp folder, and each run gets its own TEMP
+# inside its sandbox, so the agent never learns (or writes to) a folder that other runs share.
+SANDBOX_ROOT = pathlib.Path(os.environ.get("SB_SANDBOX_ROOT", r"C:\sbx"))
+SYSTEM_TEMP = pathlib.Path(__import__("tempfile").gettempdir())
 
 
 def _forms(p) -> list:
@@ -111,10 +115,9 @@ def _forms(p) -> list:
 def audit_tool_calls(stdout: str, sandbox_root: pathlib.Path) -> list:
     """Deviation 8a: names of forbidden locations that the agent's tool calls refer to (empty = clean run)."""
     import re
-    import tempfile
     own = _posix(sandbox_root).lower()
     forbidden = {"benchmark repository": _forms(REPO_ROOT), "mined-task cache": _forms(mined.CACHE)}
-    temp_forms = _forms(tempfile.gettempdir())
+    temp_forms = _forms(SYSTEM_TEMP) + _forms(SANDBOX_ROOT)  # shared parents: only <root>/<own sandbox> is allowed
     own_name = own.rsplit("/", 1)[-1]
     found = []
     for line in stdout.splitlines():
@@ -140,14 +143,16 @@ def audit_tool_calls(stdout: str, sandbox_root: pathlib.Path) -> list:
             for f in temp_forms:
                 for m in re.finditer(re.escape(f), s):
                     if not s[m.end():].startswith("/" + own_name):
-                        found.append(f"{c.get('name')}: shared temp root")
+                        found.append(f"{c.get('name')}: shared temp or sandbox root")
     return sorted(set(found))
 
 
-def agent_env(spec, ws) -> dict:
+def agent_env(spec, ws, tmp=None) -> dict:
     env = mined.agent_env(spec, ws) or dict(os.environ)
     env = {k: v for k, v in env.items() if not k.upper().startswith(ENV_DROP_PREFIXES)}
     env.update(ENV_SET)
+    if tmp is not None:  # Deviation 8a: a private temp folder inside the run's sandbox
+        env.update({"TEMP": str(tmp), "TMP": str(tmp), "TMPDIR": str(tmp)})
     return env
 
 
@@ -178,13 +183,12 @@ def expected_skills(condition: str, role: str) -> set:
     return {f"{name}:{p.parent.name}" for p in plugin.glob("skills/*/SKILL.md")}
 
 
-def collect_gate_state(ws: pathlib.Path):
-    """Read and delete the SeniorGate gate's per-workspace state (it lives in the temp dir, keyed by the workspace
-    path). Returns the stop-gate decisions, or None when no gate ran (conditions A, B, D, E)."""
+def collect_gate_state(ws: pathlib.Path, tmp: pathlib.Path):
+    """Read and delete the SeniorGate gate's per-workspace state (it lives in the run's temp dir, keyed by the
+    workspace path). Returns the stop-gate decisions, or None when no gate ran (conditions A, B, D, E)."""
     import hashlib
-    import tempfile
     key = hashlib.sha1(str(ws.resolve()).lower().encode()).hexdigest()[:16]
-    sd = pathlib.Path(tempfile.gettempdir()) / "seniorgate-state" / key
+    sd = tmp / "seniorgate-state" / key
     if not sd.exists():
         return None
     try:
@@ -204,12 +208,14 @@ def claude_code(task_dir: pathlib.Path, spec: dict, sandbox: pathlib.Path, condi
         shutil.rmtree(sandbox)
     mined.copy_ws(mined.workspace(task_dir, spec), ws)
     flags = flags_for(condition, stage_plugin(condition, spec["role"], sandbox))
+    tmp = sandbox / "tmp"
+    tmp.mkdir()
     timeout = spec.get("timeout_s", timeout)
     cmd = [find_claude(), "-p", spec["prompt"], "--model", model, "--max-turns", str(spec["max_turns"])]
     cmd += flags
     trace_path.parent.mkdir(parents=True, exist_ok=True)
     try:
-        cp = subprocess.run(cmd, cwd=ws, env=agent_env(spec, ws), capture_output=True, text=True,
+        cp = subprocess.run(cmd, cwd=ws, env=agent_env(spec, ws, tmp), capture_output=True, text=True,
                             timeout=timeout,
                             encoding="utf-8", errors="replace")
     except subprocess.TimeoutExpired as e:
@@ -218,7 +224,7 @@ def claude_code(task_dir: pathlib.Path, spec: dict, sandbox: pathlib.Path, condi
     if not mined.venv_unchanged(spec):
         raise ExecutorError("the shared repository virtualenv changed during the run (rebuild it; not recorded)")
     result, visible, invoked = None, None, []
-    gate_events = collect_gate_state(ws)  # condition C only: what the SeniorGate stop gate decided (measurement)
+    gate_events = collect_gate_state(ws, tmp)  # condition C only: what the SeniorGate stop gate decided (measurement)
     for line in cp.stdout.splitlines():
         try:
             ev = json.loads(line)

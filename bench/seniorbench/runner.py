@@ -10,6 +10,7 @@
   is never used for tuning; it runs only for pre-registered confirmatory analyses).
 """
 import argparse
+import collections
 import datetime as dt
 import hashlib
 import json
@@ -88,59 +89,81 @@ def main(argv=None):
         tasks = [(d, s) for d, s in tasks if s["kind"] != "pr_review"]  # real-PR tasks stay unscreened
     shard_i, shard_n = map(int, a.shard.split("/"))
     tasks = [(d, s) for d, s in tasks if zlib.crc32(s["id"].encode()) % shard_n == shard_i]  # stable per task
+    executors.SANDBOX_ROOT.mkdir(parents=True, exist_ok=True)
     version = executors.claude_version()
     if not version.startswith(executors.PINNED_CLI + " "):  # PREREG Deviation 8a: the executor version is pinned
         print(f"REFUSED: Claude Code CLI is {version!r}; the benchmark pins {executors.PINNED_CLI}.")
         return 2
     new, consecutive_fail = 0, 0
+    # PREREG Deviation 8a: a run that fails the read guard (its tool calls reached the benchmark repository, the
+    # mined-task cache, another sandbox or a shared temp root) is invalid and re-run ONCE; a key that fails twice is
+    # excluded (never recorded). Counts per condition are reported from the failures file (report.py).
+    guard_fails = collections.Counter()
+    if failures.exists():
+        for line in failures.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                f = json.loads(line)
+                if f.get("kind") == "read_guard":
+                    guard_fails[f["key"]] += 1
     print(f"{len(tasks)} tasks x {a.runs} runs, condition {a.condition}, {version}, {len(done)} already done")
 
-    for run_idx in range(a.runs):
-        for task_dir, spec in tasks:
-            if a.task and spec["id"] != a.task:
-                continue
-            key = f"{spec['id']}|{a.condition}|{a.executor}|{a.model}|r{run_idx}"
-            if key in done:
-                continue
-            if a.limit and new >= a.limit:
-                print(f"batch limit {a.limit} reached; re-run to continue")
-                return 0
-            safe = key.replace("|", "__")
+    pending = [(run_idx, task_dir, spec) for run_idx in range(a.runs) for task_dir, spec in tasks]
+    while pending:
+        run_idx, task_dir, spec = pending.pop(0)
+        if a.task and spec["id"] != a.task:
+            continue
+        key = f"{spec['id']}|{a.condition}|{a.executor}|{a.model}|r{run_idx}"
+        if key in done:
+            continue
+        if guard_fails[key] >= 2:
+            print(f"EXCLUDED {key}: failed the read guard twice (Deviation 8a); not re-run again")
+            continue
+        if a.limit and new >= a.limit:
+            print(f"batch limit {a.limit} reached; re-run to continue")
+            return 0
+        safe = key.replace("|", "__")
+        try:
+            mined.check_disk()
+        except mined.DiskLow as e:
+            print(f"STOPPED: {e}")
+            return 5
+        with tempfile.TemporaryDirectory(prefix="sb_", dir=executors.SANDBOX_ROOT, ignore_cleanup_errors=True) as td:
+            started = dt.datetime.now(dt.timezone.utc).isoformat()
             try:
-                mined.check_disk()
-            except mined.DiskLow as e:
-                print(f"STOPPED: {e}")
-                return 5
-            with tempfile.TemporaryDirectory(prefix="sb_", ignore_cleanup_errors=True) as td:
-                started = dt.datetime.now(dt.timezone.utc).isoformat()
-                try:
-                    ex = executors.claude_code(task_dir, spec, pathlib.Path(td) / "box", a.condition, a.model,
-                                               traces / f"{safe}.jsonl")
-                except executors.UsageLimitError as e:
-                    print(f"USAGE LIMIT hit at {key}: {e}\nStopped. Nothing recorded for this call. Resume later.")
-                    return 3
-                except executors.ExecutorError as e:
-                    consecutive_fail += 1
-                    append(failures, {"key": key, "error": str(e), "at": started})
-                    print(f"FAILED (not recorded as result) {key}: {e}")
-                    if consecutive_fail >= 3:
-                        print("3 consecutive executor failures; stopping.")
-                        return 4
+                ex = executors.claude_code(task_dir, spec, pathlib.Path(td) / "box", a.condition, a.model,
+                                           traces / f"{safe}{'__retry' if guard_fails[key] else ''}.jsonl")
+            except executors.UsageLimitError as e:
+                print(f"USAGE LIMIT hit at {key}: {e}\nStopped. Nothing recorded for this call. Resume later.")
+                return 3
+            except executors.ExecutorError as e:
+                guard = str(e).startswith("read guard")
+                append(failures, {"key": key, "error": str(e), "at": started,
+                                  "kind": "read_guard" if guard else "executor"})
+                print(f"FAILED (not recorded as result) {key}: {e}")
+                if guard:
+                    guard_fails[key] += 1
+                    if guard_fails[key] < 2:
+                        pending.append((run_idx, task_dir, spec))  # the one re-run, after the current pass
                     continue
-                consecutive_fail = 0
-                try:
-                    g = engine.grade(task_dir, ex["workspace"], ex.get("final_message", ""))
-                finally:
-                    mined.cleanup(spec)  # Deviation 6: delete each materialised checkout after grading
-            row = {"key": key, "task": spec["id"], "role": spec["role"], "split": spec["split"], "kind": spec["kind"],
-                   "condition": a.condition, "executor": a.executor, "executor_version": version, "model": a.model,
-                   "run": run_idx, "task_sha256": task_hash(task_dir), "started": started,
-                   **{k: v for k, v in ex.items() if k != "workspace"}, **g}
-            append(results, row)
-            done.add(key)
-            new += 1
-            print(f"{key}: score={g['score']:.2f} blockers_failed={g['blockers_failed']} "
-                  f"turns={ex['num_turns']} cost=${ex['cost_usd_list'] or 0:.3f}")
+                consecutive_fail += 1
+                if consecutive_fail >= 3:
+                    print("3 consecutive executor failures; stopping.")
+                    return 4
+                continue
+            consecutive_fail = 0
+            try:
+                g = engine.grade(task_dir, ex["workspace"], ex.get("final_message", ""))
+            finally:
+                mined.cleanup(spec)  # Deviation 6: delete each materialised checkout after grading
+        row = {"key": key, "task": spec["id"], "role": spec["role"], "split": spec["split"], "kind": spec["kind"],
+               "condition": a.condition, "executor": a.executor, "executor_version": version, "model": a.model,
+               "run": run_idx, "task_sha256": task_hash(task_dir), "started": started,
+               **{k: v for k, v in ex.items() if k != "workspace"}, **g}
+        append(results, row)
+        done.add(key)
+        new += 1
+        print(f"{key}: score={g['score']:.2f} blockers_failed={g['blockers_failed']} "
+              f"turns={ex['num_turns']} cost=${ex['cost_usd_list'] or 0:.3f}")
     print("done")
     return 0
 

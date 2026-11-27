@@ -413,3 +413,28 @@ All three were made on 2026-11-24, **before any test-split run and before any Se
      - This supersedes §2's "A: `--disable-slash-commands`" and Deviation 8's "A keeps `--disable-slash-commands` and its §2 tool list".
   6. **Traces** are kept per results file (`results/traces/<results file>/`), so runs with the same key in different files no longer overwrite each other.
 - **Consequence.** A and C (SeniorGate 0.3.1) are re-run on dev under this harness (Haiku 5.5, 3 runs) before Phase 3, so that the last dev pair and the confirmatory run share one harness. The Deviation 8 dev runs stay in the record unchanged. No skill content changes.
+
+**Deviation 8a, addendum** (2026-11-27, same day, appended before any test-split run of any condition, at the user's request after reviewing 8a; part of 8a):
+1. **Private temp folders.** In the first dev run under 8a, one A run wrote scratch files to a folder it created in the shared system temp directory, because its sandbox lived under it. To prevent this:
+   - sandboxes now live under a dedicated root (`C:\sbx`, outside the system temp directory);
+   - each run gets its own `TEMP`/`TMP`/`TMPDIR` inside its sandbox, which is where the SeniorGate gate also keeps its state;
+   - the audit treats any tool call that names the system temp directory, or the sandbox root other than the run's own sandbox, as a breach.
+   The 14 rows and 1 read-guard failure from that partial run are kept, superseded, in `bench/results/AC8a_dev_haiku_SUPERSEDED_shared_temp.jsonl`.
+2. **Both A and C (SeniorGate 0.3.1) are re-run on dev** under this final harness (Haiku 5.5, 3 runs), so the dev comparison and the confirmatory run share one harness. If C's dev gain over A drops noticeably from the Deviation 8 figure (+10.3 pp), the user is told before Phase 3.
+3. **Trace audit as a backstop to the deny rules, with a fixed retry rule.** A run is **invalid** if any of its tool calls reads, lists or writes:
+   - the benchmark repository,
+   - the mined-task cache (other than the virtualenvs),
+   - another run's sandbox,
+   - a shared temp or sandbox root.
+
+   Rules for invalid runs:
+   - an invalid run is never a result and is **re-run once**;
+   - if the re-run is also invalid, that run is **excluded**, and the task mean uses its remaining runs;
+   - both traces are kept (the re-run's trace has a `__retry` suffix);
+   - the number of invalid attempts, re-runs and exclusions is **reported per condition** (`python -m seniorbench.report`, from each results file's `.failures.jsonl`).
+
+   Other infrastructure failures keep the §8 rule (re-run, never recorded).
+4. **Disclosure.**
+   - The author of the SeniorGate skills (Claude Opus 5.5, in the Phase 2 session) had read PREREG, including the Deviation 7 list of test-criterion names per test task, before writing any skill content. No test task file, workspace, grader or trace was opened.
+   - **Mitigation: the traceability rule** (BUILD_LOG, Phase 2). Every checklist item and gate rule must trace to a dev task, a standard cited in RESEARCH §2, or the user's Phase 2 brief. Two gate rules that couldn't be traced this way were removed before any run.
+   - **Residual risk:** knowing the criterion names may still have shaped which general items were written or how they were worded. This can't be ruled out, and it is reported with the results.

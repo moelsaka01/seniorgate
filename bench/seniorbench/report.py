@@ -1,14 +1,40 @@
-"""Summarise a results file: mean score per role, per-criterion pass rates, cost.
+"""Summarise results: mean score per role, senior rate, per-criterion pass rates, cost, and (PREREG Deviation 8a)
+read-guard invalid and excluded runs per condition, from the matching .failures.jsonl files.
 
   python -m seniorbench.report results/A_dev.jsonl
+  python -m seniorbench.report "results/A_test_haiku_s*.jsonl"     (a glob joins shard files)
 """
 import collections
+import glob
 import json
 import sys
 
 
-def main(path):
-    rows = [json.loads(l) for l in open(path, encoding="utf-8") if l.strip()]
+def guard_summary(paths):
+    """Per condition: runs invalidated by the read guard, and keys excluded after failing it twice."""
+    fails = collections.Counter()
+    by_cond = collections.defaultdict(lambda: [0, 0, 0])  # invalid attempts, keys re-run, keys excluded
+    for p in paths:
+        try:
+            lines = open(p.replace(".jsonl", ".failures.jsonl"), encoding="utf-8").read().splitlines()
+        except OSError:
+            continue
+        for line in lines:
+            f = json.loads(line) if line.strip() else {}
+            if f.get("kind") == "read_guard":
+                fails[f["key"]] += 1
+    for key, n in fails.items():
+        c = by_cond[key.split("|")[1]]
+        c[0] += n
+        c[1] += 1
+        c[2] += n >= 2
+    return dict(by_cond)
+
+
+def main(pattern):
+    paths = sorted(p for p in glob.glob(pattern) if not p.endswith(".failures.jsonl")) or [pattern]
+    path = pattern
+    rows = [json.loads(l) for p in paths for l in open(p, encoding="utf-8") if l.strip()]
     by_role = collections.defaultdict(list)
     for r in rows:
         by_role[r["role"]].append(r)
@@ -42,6 +68,11 @@ def main(path):
     print("\nmost-failed criteria (pass/total):")
     for k, (p, t) in sorted(crit.items(), key=lambda kv: kv[1][0] / kv[1][1])[:20]:
         print(f"  {k:<28}{p}/{t}")
+    g = guard_summary(paths)
+    print("\nread guard (Deviation 8a): invalid attempts / runs re-run / runs excluded, per condition:")
+    for cond in sorted({r["condition"] for r in rows} | set(g)):
+        inv, rerun, excl = g.get(cond, [0, 0, 0])
+        print(f"  {cond}: {inv} / {rerun} / {excl}")
     print("\nper task:")
     for r in sorted(rows, key=lambda r: (r["task"], r.get("run", 0))):
         failed = [k for k, v in r["criteria"].items() if not v]
