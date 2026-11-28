@@ -380,3 +380,30 @@ Each entry is in time order (UTC). Times are approximate, except agent-run start
   - **No change in behaviour**, so there was no full dev re-run, as instructed. The 8a2 dev pair (A 0.867, C 0.958, +9.1 pp) stays the dev reference.
 - **Remaining gap:** tools that bring their own MSYS runtime (for example the `sh` that `git.exe` starts for hooks) still use Git's original `/tmp`. The 8a audit stays as the backstop.
 - **Phase 2 ends here.** `freeze verify` passed (closing commit below). Phase 3 (the confirmatory test-split run) starts in a new session.
+
+## Phase 3: confirmatory test-split run (branch `phase3/test-run`)
+
+### Before the first test run
+- `freeze verify` passed. `build_conditions.py --check`: conditions current; C is SeniorGate 0.3.1 (`seniorgate/` unchanged since tag `seniorgate-v0.3.1`).
+- Controls re-checked in this environment (PREREG §5): **ALL CONTROLS OK**, 252 of 252 (63 test tasks × 4).
+- `tools/trace_audit.py` (named by the Deviation 8 Phase 3 addendum, but missing) and `tools/analyze_test.py` were written from the registered text and committed (`fc820d3`) before any test run. The audit was checked on the dev 8a2 traces (180 rows, 0 flagged) and on a made-up set of breaches (all caught, the clean case passed).
+- Orchestration (not part of the harness): 12 crc32 shards, 8 workers. One worker owns a shard at a time and runs all five conditions for it, interleaved in batches of one pass over the shard's tasks. This means a mined task's shared pristine workspace and virtualenv are never used by two runners at once. A STOP file between batches handled usage pacing.
+
+### Deviation 9 (C's timeouts on de-m04)
+- See PREREG Deviation 9 (`044ba70`). All 4 C attempts on `de-m04-sqlfluff-8540` hit the 2400 s limit (r0 ×2, r1, and the single r2 attempt). All three runs are recorded as 0 by `tools/deviation9.py`.
+
+### Shared virtualenv changed by a timed-out run (2026-11-29)
+- **Found:** A's de-m04 r2 failed the after-run venv check (not recorded); B's r2 then failed it too. Two entries had been added to `C:\sbcache\venv\sqlfluff__sqlfluff`: an editable install of sqlfluff's `plugins/sqlfluff-plugin-example`, pointing into sandbox `sb_o4__buet`.
+  - Their timestamp (10:41 UTC, 11-28) falls inside C's second r0 attempt on de-m04 (10:23–11:03 UTC), which timed out.
+  - No trace exists for that sandbox: a timed-out run's trace is never written.
+- **Gap:** the executor checks the venv fingerprint and saves the trace only after a run returns. A run that times out raises first, so it skips both. Its changes reach later runs, and its tool calls can't be audited.
+  - `PIP_NO_INDEX=1` blocks downloads but not a local editable install (`pip install -e <dir in the workspace>`).
+- **Effect on results:**
+  - Every recorded de-m04 row (A r0–r1, B r0–r1, D r0, E r0) started before 10:41, so none ran in the changed venv.
+  - C's r1 and r2 ran in it, but both timed out and are scored 0 under Deviation 9.
+  - C's first r0 attempt ran in the clean venv and also timed out, so the timeouts don't depend on the plugin.
+- **Restored** (user-approved): the two entries listed in the plugin's install record were deleted. The site-packages fingerprint is then byte-identical to the saved one (152 entries, sha256 `dca9fd32…`), and `venv_unchanged` is True. The pydantic-settings and moto venvs were unchanged.
+- **New check** (user-approved, `bench/seniorbench/executors.py`): the venv fingerprint is now checked **before** each run as well as after. On a mismatch the run is an infrastructure failure, not recorded.
+  - It is a check only: the agent's command, environment and sandbox are unchanged.
+  - The orchestrator stops everything on any venv-check failure, before or after a run.
+  - The fingerprint compares site-packages entry names, not file contents.

@@ -289,6 +289,12 @@ def collect_gate_state(ws: pathlib.Path, tmp: pathlib.Path):
 def claude_code(task_dir: pathlib.Path, spec: dict, sandbox: pathlib.Path, condition: str, model: str,
                 trace_path: pathlib.Path, timeout: int = 1200) -> dict:
     want_skills = expected_skills(condition, spec["role"])
+    # Phase 3 (BUILD_LOG): check the shared repository virtualenv BEFORE the run too, not only after; a timed-out
+    # run skips the after-check, so a change it made would otherwise reach later runs. A check only: the agent's
+    # command, environment and sandbox are unchanged.
+    if not mined.venv_unchanged(spec):
+        raise ExecutorError("the shared repository virtualenv differs from its fingerprint BEFORE the run "
+                            "(restore it; not recorded)")
     ws = sandbox / "ws"
     if sandbox.exists():
         shutil.rmtree(sandbox)
