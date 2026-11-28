@@ -119,6 +119,7 @@ def audit_tool_calls(stdout: str, sandbox_root: pathlib.Path) -> list:
     forbidden = {"benchmark repository": _forms(REPO_ROOT), "mined-task cache": _forms(mined.CACHE)}
     temp_forms = _forms(SYSTEM_TEMP) + _forms(SANDBOX_ROOT)  # shared parents: only <root>/<own sandbox> is allowed
     own_name = own.rsplit("/", 1)[-1]
+    own_slot = _SLOT.dir.name.lower() if _SLOT is not None else None  # Deviation 8b
     found = []
     for line in stdout.splitlines():
         if '"tool_use"' not in line:
@@ -142,18 +143,103 @@ def audit_tool_calls(stdout: str, sandbox_root: pathlib.Path) -> list:
                     found.append(f"{c.get('name')}: another run's sandbox ({m.group(0)})")
             for f in temp_forms:
                 for m in re.finditer(re.escape(f), s):
-                    if not s[m.end():].startswith("/" + own_name):
-                        found.append(f"{c.get('name')}: shared temp or sandbox root")
+                    rest = s[m.end():]
+                    if rest.startswith("/" + own_name) or (own_slot and rest.startswith("/_bash/" + own_slot)):
+                        continue
+                    found.append(f"{c.get('name')}: shared temp or sandbox root")
     return sorted(set(found))
 
 
-def agent_env(spec, ws, tmp=None) -> dict:
+def agent_env(spec, ws, tmp=None, bash_slot=None) -> dict:
     env = mined.agent_env(spec, ws) or dict(os.environ)
     env = {k: v for k, v in env.items() if not k.upper().startswith(ENV_DROP_PREFIXES)}
     env.update(ENV_SET)
     if tmp is not None:  # Deviation 8a: a private temp folder inside the run's sandbox
         env.update({"TEMP": str(tmp), "TMP": str(tmp), "TMPDIR": str(tmp)})
+    if bash_slot is not None:  # Deviation 8b: the agent's shell is the slot's private Git Bash
+        env.update(bash_slot.env(env))
     return env
+
+
+# ---------------------------------------------------------------- Deviation 8b: private Git Bash per runner process
+# Git Bash mounts /tmp as `usertemp`, which always resolves to the account's Windows temp folder, whatever the
+# process environment says. The mount table comes from etc/fstab of the installation bash.exe runs from, so each
+# runner process gets its own copy of Git's usr/ and etc/ (a "slot", copied once, reused, locked while in use) whose
+# fstab maps /tmp to <slot>/tmp: a directory junction re-pointed at the current run's <sandbox>/box/tmp before every
+# run. Runs within one runner process are sequential, so a slot's junction is never shared.
+BASH_POOL = SANDBOX_ROOT / "_bash"
+
+
+def _git_root() -> pathlib.Path:
+    bash = shutil.which("bash") or r"C:\Program Files\Git\usr\bin\bash.exe"
+    p = pathlib.Path(bash).resolve()
+    return p.parents[2] if p.parent.name.lower() == "bin" and p.parent.parent.name.lower() == "usr" else p.parents[1]
+
+
+class BashSlot:
+    def __init__(self):
+        import msvcrt
+        self.git = _git_root()
+        BASH_POOL.mkdir(parents=True, exist_ok=True)
+        for i in range(64):
+            d = BASH_POOL / f"slot{i}"
+            d.mkdir(exist_ok=True)
+            fh = open(d / ".lock", "a+")
+            try:
+                msvcrt.locking(fh.fileno(), msvcrt.LK_NBLCK, 1)  # released automatically when the process exits
+            except OSError:
+                fh.close()
+                continue
+            self.dir, self._lock = d, fh
+            break
+        else:
+            raise ExecutorError("no free private Git Bash slot")
+        if not (self.dir / ".complete").exists():
+            for part in ("usr", "etc"):
+                if (self.dir / part).exists():
+                    shutil.rmtree(self.dir / part)
+                shutil.copytree(self.git / part, self.dir / part, symlinks=True)
+            (self.dir / "dev").mkdir(exist_ok=True)
+            (self.dir / ".complete").write_text(str(self.git))
+        with open(self.dir / "etc" / "fstab", "w", newline="\n") as f:
+            f.write("# SeniorGate benchmark slot (PREREG Deviation 8b): /tmp is the current run's sandbox\n"
+                    "none / cygdrive binary,posix=0,noacl,user 0 0\n"
+                    f"{_posix(self.dir / 'tmp')} /tmp ntfs binary,posix=0,noacl 0 0\n")
+        self.bash = self.dir / "usr" / "bin" / "bash.exe"
+
+    def env(self, env: dict) -> dict:
+        orig = [_posix(self.git / "usr" / "bin").lower(), _posix(self.git / "bin").lower()]
+        parts = [p for p in env.get("PATH", "").split(os.pathsep) if _posix(p).lower() not in orig]
+        return {"CLAUDE_CODE_GIT_BASH_PATH": str(self.bash),
+                "PATH": os.pathsep.join([str(self.dir / "usr" / "bin")] + parts)}
+
+    def point_tmp(self, target: pathlib.Path):
+        import _winapi
+        link = self.dir / "tmp"
+        if os.path.lexists(link):
+            os.rmdir(link)  # removes the junction itself; refuses (safely) if it were ever a non-empty real folder
+        _winapi.CreateJunction(str(target), str(link))
+        cp = subprocess.run([str(self.bash), "--noprofile", "--norc", "-c", "cygpath -w /tmp"],
+                            capture_output=True, text=True, timeout=60, env=self.env(dict(os.environ)))
+        got = os.path.realpath(cp.stdout.strip()) if cp.stdout.strip() else ""
+        if os.path.normcase(got) != os.path.normcase(os.path.realpath(target)):
+            raise ExecutorError(f"/tmp remap failed: /tmp -> {cp.stdout.strip()!r}, expected {target}")
+
+    def kill_leftovers(self):
+        """Stop any process still running from this slot (a background job the agent left behind)."""
+        ps = ("Get-CimInstance Win32_Process | Where-Object { $_.ExecutablePath -like '" + str(self.dir) + "\\*' } | "
+              "ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }")
+        subprocess.run(["powershell", "-NoProfile", "-Command", ps], capture_output=True, timeout=120)
+
+
+_SLOT = None
+
+
+def bash_slot():
+    global _SLOT
+    if _SLOT is None:
+        _SLOT = BashSlot()
+    return _SLOT
 
 
 def stage_plugin(condition: str, role: str, sandbox: pathlib.Path):
@@ -210,16 +296,20 @@ def claude_code(task_dir: pathlib.Path, spec: dict, sandbox: pathlib.Path, condi
     flags = flags_for(condition, stage_plugin(condition, spec["role"], sandbox))
     tmp = sandbox / "tmp"
     tmp.mkdir()
+    slot = bash_slot()
+    slot.point_tmp(tmp)  # Deviation 8b: the agent's /tmp is this run's sandbox tmp (asserted inside)
     timeout = spec.get("timeout_s", timeout)
     cmd = [find_claude(), "-p", spec["prompt"], "--model", model, "--max-turns", str(spec["max_turns"])]
     cmd += flags
     trace_path.parent.mkdir(parents=True, exist_ok=True)
     try:
-        cp = subprocess.run(cmd, cwd=ws, env=agent_env(spec, ws, tmp), capture_output=True, text=True,
+        cp = subprocess.run(cmd, cwd=ws, env=agent_env(spec, ws, tmp, slot), capture_output=True, text=True,
                             timeout=timeout,
                             encoding="utf-8", errors="replace")
     except subprocess.TimeoutExpired as e:
         raise ExecutorError(f"timeout after {timeout}s") from e
+    finally:
+        slot.kill_leftovers()
     trace_path.write_text(cp.stdout, encoding="utf-8")
     if not mined.venv_unchanged(spec):
         raise ExecutorError("the shared repository virtualenv changed during the run (rebuild it; not recorded)")

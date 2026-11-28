@@ -352,3 +352,31 @@ Each entry is in time order (UTC). Times are approximate, except agent-run start
   - All 180 runs saw exactly their condition's skills.
   - Runs with a permission denial: A 2, C 8. The C denials are Claude Code's own working-directory boundary (Glob/Grep into the staged skill folder, Writes of helper scripts outside `ws/`), not the 8a deny rules. The Deviation 8 runs had them too (C3: 4).
 - **Residual gap, caught by the backstop.** The one invalid A run created scratch files under `/tmp`. In the agent's Git Bash, `/tmp` maps to the real Windows user temp folder regardless of the per-run `TEMP`. The audit invalidated the run, and its re-run was clean. Both cases so far are A on be-d01 doing scratch benchmarking. If this recurs in Phase 3 it will show in the per-condition counts. A fix would remap `/tmp` for the agent's shell.
+
+### Deviation 8b: `/tmp` inside the sandbox (2026-11-28)
+- **Diagnosis.**
+  - Inside the agent's Bash, `TEMP`, `TMP` and `TMPDIR` already pointed at the sandbox (8a), but `mount` showed `/tmp` as `usertemp` → `C:\Users\…\AppData\Local\Temp`.
+  - A probe write to `/tmp` landed in the system temp folder, and the 8a audit didn't flag it, because it doesn't recognise a literal `/tmp`.
+  - Running Git Bash directly with `TMP`/`TEMP` set confirmed that `usertemp` ignores the process environment.
+- **Fix** (PREREG Deviation 8b):
+  - private Git Bash slots `C:\sbx\_bash\slotN` (a copy of Git's `usr/` and `etc/`, about 200 MB per slot, copied once, locked per runner process);
+  - each slot's `fstab` maps `/tmp` to a per-slot junction, re-pointed at the run's `box\tmp` and asserted before every run;
+  - the agent gets `CLAUDE_CODE_GIT_BASH_PATH` set to the slot's bash, with the slot's `usr\bin` first on `PATH` and the original Git `usr\bin`/`bin` removed;
+  - leftover processes from the slot are stopped after every run.
+- **Probe** (Haiku, the real executor environment):
+  - a redirect, `mkdir -p` and `cp` to `/tmp` all landed in `box\tmp`;
+  - nothing appeared in the system temp folder;
+  - `cp` and `bash` resolved to the slot's `/usr/bin`;
+  - the audit was clean.
+- **Smoke** (1 run each, A and C 0.3.1, two runner processes in parallel → `slot0` and `slot1`; `smoke_8b_*.jsonl`, git-ignored):
+
+  | Task | A senior rate | C senior rate | A, C 8a2 dev task means |
+  |---|---|---|---|
+  | be-d01 | 0.67 | 1.00 | 0.67, 1.00 |
+  | de-d03 | 1.00 | 1.00 | 1.00, 0.92 |
+  | do-d06 | 1.00 | 1.00 | 0.93, 1.00 |
+
+  - 0 read-guard failures, 0 permission denials, functional rate 1.0 throughout. C loaded core and role skills in all 3 runs, and the gate ran without blocking. No smoke run used `/tmp`.
+  - **No change in behaviour**, so there was no full dev re-run, as instructed. The 8a2 dev pair (A 0.867, C 0.958, +9.1 pp) stays the dev reference.
+- **Remaining gap:** tools that bring their own MSYS runtime (for example the `sh` that `git.exe` starts for hooks) still use Git's original `/tmp`. The 8a audit stays as the backstop.
+- **Phase 2 ends here.** `freeze verify` passed (closing commit below). Phase 3 (the confirmatory test-split run) starts in a new session.
