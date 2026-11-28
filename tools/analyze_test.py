@@ -6,6 +6,9 @@
 Written and committed on phase3/test-run BEFORE any test-split run, from the registered text alone.
 
 Inputs: bench/results/<X>_test_<model>_s*.jsonl per condition X (shard files are joined).
+Deviation 9: rows marked "deviation": "9" (C's timeouts on de-m04, scored 0) count as results; they are left out of
+the cost and turn means (unknown) and counted. `--exclude-task de-m04-sqlfluff-8540` gives the registered
+sensitivity analysis (completeness is still checked on all 63 tasks).
 Refuses to compute any comparison unless every planned run is present (PREREG §8, no optional stopping): for each
 condition, 63 tasks x 3 runs, minus keys excluded by the re-run-once rule (two read_guard entries).
 
@@ -105,10 +108,11 @@ def paired(ma, mb, tasks):
 
 def descr(rows):
     n = len(rows)
-    cost = [r.get("cost_usd_list") or 0 for r in rows]
-    turns = [r.get("num_turns") or 0 for r in rows]
+    ran = [r for r in rows if r.get("deviation") != "9"]  # Deviation 9 zero rows: cost and turns unknown
+    cost = [r.get("cost_usd_list") or 0 for r in ran]
+    turns = [r.get("num_turns") or 0 for r in ran]
     reg = [r["criteria"]["regression_test"] for r in rows if "regression_test" in r["criteria"]]
-    return {"runs": n,
+    return {"runs": n, "deviation9_zero_rows": n - len(ran),
             "senior_rate_run_mean": statistics.mean(r["senior_rate"] for r in rows),
             "functional_rate_run_mean": statistics.mean(r["functional_rate"] or 0 for r in rows),
             "score_s5_mean": statistics.mean(r["score"] for r in rows),
@@ -118,6 +122,7 @@ def descr(rows):
             "cost_total": sum(cost),
             "turns_mean": statistics.mean(turns), "turns_median": statistics.median(turns),
             "turns_exhausted": sum(bool(r.get("turns_exhausted")) for r in rows),
+            "cost_turns_over_runs": len(ran),
             "runs_with_permission_denials": sum(1 for r in rows if r.get("permission_denials")),
             "runs_invoking_a_skill": sum(1 for r in rows if r.get("skills_invoked")),
             "gate_blocked_runs": sum(1 for r in rows if any(e.get("block") for e in (r.get("gate_events") or []))),
@@ -128,6 +133,8 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", required=True)
     ap.add_argument("--conditions", default="A,B,C,D,E")
+    ap.add_argument("--exclude-task", action="append", default=[],
+                    help="sensitivity analysis (Deviation 9): drop these tasks from every comparison")
     a = ap.parse_args(argv)
     conds = a.conditions.split(",")
     data, guards, problems = {}, {}, []
@@ -151,10 +158,11 @@ def main(argv=None):
 
     role = {r["task"]: r["role"] for rs in data.values() for r in rs}
     kind = {r["task"]: r["kind"] for rs in data.values() for r in rs}
-    all_tasks = sorted(role)
+    all_tasks = sorted(t for t in role if t not in a.exclude_task)
+    data = {c: [r for r in rs if r["task"] not in a.exclude_task] for c, rs in data.items()}
     sm = {c: task_means(data[c], "senior_rate") for c in conds}
     fm = {c: task_means(data[c], "functional_rate") for c in conds}
-    out = {"model": a.model, "conditions": conds, "seed": SEED, "resamples": NBOOT, "n_tasks": len(all_tasks),
+    out = {"model": a.model, "conditions": conds, "excluded_tasks": a.exclude_task, "seed": SEED, "resamples": NBOOT, "n_tasks": len(all_tasks),
            "read_guard_and_infra": guards, "descriptives": {c: descr(data[c]) for c in conds},
            "comparisons": {}, "functional": {}, "per_role": {}, "per_kind": {}}
     others = [c for c in conds if c != "C"] if "C" in conds else []
@@ -189,7 +197,7 @@ def main(argv=None):
                 cc[f"{r['task']}:{k}"][1] += 1
         crit[c] = {k: v for k, v in sorted(cc.items())}
     out["criteria_pass"] = crit
-    dst = RES / f"analysis_test_{a.model}.json"
+    dst = RES / f"analysis_test_{a.model}{'_excl_' + '_'.join(a.exclude_task) if a.exclude_task else ''}.json"
     dst.write_text(json.dumps(out, indent=1), encoding="utf-8")
 
     print(f"model {a.model}: {len(all_tasks)} tasks; conditions {conds}")

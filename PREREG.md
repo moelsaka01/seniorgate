@@ -457,3 +457,19 @@ All three were made on 2026-11-24, **before any test-split run and before any Se
 - **Probe** (Haiku, the real executor environment and flags). An agent Bash command wrote to `/tmp` by redirection, `mkdir -p` and `cp`. All three files landed in the run's `box\tmp`, none in the system temp folder, `cp` and `bash` resolved to the slot's `/usr/bin`, and the audit was clean.
 - **Scope of the check.** Per the user's instruction, A and C (SeniorGate 0.3.1) get a 1-run smoke on be-d01 and two other dev tasks. A full dev re-run happens only if the smoke shows a change in behaviour.
 - **Remaining gap, recorded.** Programs that ship their own MSYS runtime (for example the `sh` that `git.exe` starts for hooks) still use Git's original `/tmp`. The 8a audit stays as the backstop.
+
+**Deviation 9: C's repeated wall-clock timeouts on de-m04 are scored 0.** (2026-11-29, committed during the Haiku test run and **before any condition comparison is computed**, at the user's decision. No skill, harness, grader or task file changes.)
+- **What happened.** In the Haiku test run, every condition-C attempt on the mined task `de-m04-sqlfluff-8540` hit the task's 2400 s wall-clock limit: run r0 twice and r1 once. A, B, D and E finished the same task in about 4–7 minutes.
+  - E is C without the gates, so the likely cause is the SeniorGate stop gate on a large repository. It copies the whole workspace to rebuild the old code, runs the changed tests there and the tests again on the new code (up to 180 s each), and may block the stop twice.
+  - Under §8, a timeout is an infrastructure failure: re-run, never recorded. Here a re-run repeats the timeout, so C could never get a de-m04 result, and the registered analysis (which refuses incomplete data) could not run.
+- **Rule.**
+  - C's de-m04 runs r0 and r1 are recorded as **failed results**: every criterion unmet, senior rate 0, functional rate 0, §5 score 0. They are written by `tools/deviation9.py` and marked `"deviation": "9"`, `"subtype": "timeout_scored_zero"`.
+  - C's de-m04 run r2 gets **one** attempt. If it times out, it is recorded as 0 in the same way. If it finishes, it is graded normally. **No further retries.**
+  - This rule covers only C on de-m04 in the Haiku test run. Any other key that times out repeatedly is still re-run under §8, and the run stops for a decision. Whether the rule applies to the Sonnet secondary is decided before that run, not assumed.
+- **Why 0.** A run that never finished within its budget delivered nothing that a user could use. 0 is the worst case for C. A and B score a senior rate of 0.0 on this task in their recorded runs, so the effect on the pooled means is small.
+- **Reporting.**
+  - The main analysis uses the 0s.
+  - A **sensitivity analysis with de-m04 excluded** from every comparison is reported alongside.
+  - Cost and turns for the zero-scored rows are unknown (the CLI's result event is lost on a timeout). They are left out of the cost and turn means and reported as a count.
+  - RESULTS.md names the gate's large-repository slowness as a **finding** (a cost of C, not noise).
+- **No gate fix during Phase 3.** The fix goes into a later SeniorGate version with its own dev check.
