@@ -51,7 +51,7 @@ The adapters for Codex and Gemini/Antigravity are generated but **not yet tested
 | Dev split | 30 tasks. All skill tuning happened here (3 iterations, logged in [BUILD_LOG.md](BUILD_LOG.md)). Dev numbers are tuning data, not results |
 | Version under test | SeniorGate 0.3.1 (git tag `seniorgate-v0.3.1`) |
 | Conditions | A no skill · B best competitor (pinned) · C SeniorGate · D persona only · E SeniorGate without gates (`conditions/`) |
-| Confirmatory results | Haiku 5.5 (primary): done, [RESULTS.md](RESULTS.md). Sonnet 5.5 (secondary, A and C): see RESULTS.md |
+| Confirmatory results | Haiku 5.5 (primary): done, [RESULTS.md](RESULTS.md). Sonnet 5.5 (secondary, A and C): **pending**, 126 of 378 runs recorded, not analysed |
 
 ## Results (test split, confirmatory; Haiku 5.5, 3 runs × 63 tasks × 5 conditions)
 

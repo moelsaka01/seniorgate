@@ -440,3 +440,13 @@ Each entry is in time order (UTC). Times are approximate, except agent-run start
 - **Deviation 9 is not applied to Sonnet.** The orchestrator, which is not part of the harness, stops everything if any Sonnet key times out twice, for a decision.
 - `--model sonnet` resolved to `claude-sonnet-5-5` (checked in the recorded rows' `model_usage`).
 - **Usage per run:** about 0.75 points of the 5-hour window and about 0.1 points of weekly usage. The full 378 runs need roughly 36 weekly points, so the run cannot finish under the 60% weekly stop this week.
+- **Stopped for usage pacing** (2026-11-29). STOP was written at 63% of the 5-hour window, and the batches in progress finished, ending at 74%. 126 of 378 runs are recorded (A 62, C 64), with 0 failures, 0 read-guard hits and 0 timeouts.
+- **Weekly usage is 53%.** The measured rate is about 0.06 weekly points per run, so the remaining 252 runs need about 15 points, over the 60% stop. **Sonnet is recorded as pending.**
+- No Sonnet comparison has been computed. It resumes with the same command, then gets the trace audit and the registered analysis.
+- Note for pacing: the STOP file is only read between runner calls, and each call runs up to one shard pass, about 9 runs. With 8 workers, roughly 20–25 Sonnet runs finish after STOP.
+
+### Phase 3 status
+- Haiku: complete, audited and analysed (RESULTS.md). Sonnet: pending, as above.
+- No skill, harness or grader change in Phase 3, apart from the user-approved pre-run venv check (`d96e445`, a check only) and the audit boundary (Deviation 10, tool code only).
+- `freeze verify` passed at the end (closing commit). Nothing is pushed.
+- Leftover sandboxes from the timed-out Haiku runs remain in `C:\sbx` (5 folders). They hold partial workspaces only and are not used by any run.

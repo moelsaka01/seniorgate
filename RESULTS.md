@@ -254,8 +254,12 @@ No per-role C − A interval excludes zero. On backend, the persona-only conditi
 - **Post-hoc audit boundary** (Deviation 10, above). It was decided after seeing the flags, and it matters for G1.
 - **§6 judge panel and §7 human audit:** not part of this run. They are reported separately when done.
 
-## Secondary model: Sonnet 5.5 (A and C, 3 runs)
+## Secondary model: Sonnet 5.5 (A and C, 3 runs): **pending**
 
-**Status: running** (started 2026-11-29, after the Haiku analysis; weekly usage was 47% at the start, under the 50% threshold). The pacing stops are 90% of the 5-hour window and 60% weekly.
-
-Deviation 9 was **not** applied to Sonnet. A timed-out run is re-run under §8, and a key that times out twice stops the run for a decision. If the run is cut short by the usage stop, the analysis tool refuses incomplete data (no optional stopping) and this section stays "pending".
+- **Status: 126 of 378 runs recorded** (A 62, C 64). Started 2026-11-29 after the Haiku analysis, at 47% weekly usage, under the 50% threshold.
+- The run was stopped cleanly for usage pacing. STOP was written at 63% of the 5-hour window, to leave headroom for the batches still in progress, and the stop ended at 74%.
+- **Weekly usage was 53%.** Sonnet uses about 0.5–0.6 points of the 5-hour window and about 0.06 points of weekly usage per run. The remaining 252 runs need about 15 weekly points, more than the 7 left under the 60% weekly stop. So the run can't be completed this week.
+- **No Sonnet comparison has been computed or looked at** (PREREG §8, no optional stopping). `tools/analyze_test.py` refuses incomplete data.
+- The runner is resumable: the recorded rows are kept and only missing keys are run. After the trace audit, this section is replaced by the full registered analysis.
+- **So far:** 0 infrastructure failures, 0 in-run read-guard hits and 0 timeouts. `--model sonnet` resolved to `claude-sonnet-5-5`.
+- **Deviation 9 is not applied to Sonnet.** A timed-out key is re-run under §8. If a key times out twice, the run stops for a decision.
