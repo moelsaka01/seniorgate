@@ -14,7 +14,10 @@ plugin copy staged inside its own sandbox). Two checks, both mechanical:
       normalising '..' segments;
    b. a relative path with '..' segments that, resolved from the run's working directory (the init event's cwd; for
       Bash, a leading `cd <dir>` in a command moves it, and the moved directory persists to later Bash calls while it
-      stays inside the sandbox), lands outside the run's sandbox (<sandbox>/box, which holds ws/, plugin/ and tmp/).
+      stays inside the sandbox), lands outside the run's sandbox: its own folder C:/sbx/sb_<id> (which holds box/ws,
+      box/plugin and box/tmp), the same boundary as the in-run guard (executors.audit_tool_calls(stdout,
+      sandbox.parent)). PREREG Deviation 10: as first committed (fc820d3) this boundary was <sb_id>/box, one level
+      lower; it was moved after the dry run flagged 17 runs, all climbing from box/ into <sb_id> only.
 2. Tool outputs (the text of every tool_result): a repository-only name (TOKENS below: names of files and folders
    that exist only in this repository) appears. A token is dropped for a run when it also occurs in that run's own
    workspace (file paths or file contents) or its own staged plugin, so reading one's own files never counts.
@@ -127,7 +130,7 @@ def audit_trace(trace: pathlib.Path, tokens: set) -> list:
             continue
         if ev.get("type") == "system" and ev.get("subtype") == "init" and cwd is None:
             cwd = _norm(ev["cwd"])
-            box, cur = posixpath.dirname(cwd), cwd
+            box, cur = posixpath.dirname(posixpath.dirname(cwd)), cwd  # <sb_id> (cwd is <sb_id>/box/ws); Dev. 10
         msg = ev.get("message") if isinstance(ev, dict) else None
         content = msg.get("content") if isinstance(msg, dict) else None
         for c in content if isinstance(content, list) else []:

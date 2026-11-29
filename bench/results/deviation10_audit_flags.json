@@ -1,0 +1,216 @@
+{
+ "what": "Runs flagged by tools/trace_audit.py as first committed (fc820d3, boundary <sb_id>/box) on the Haiku test rows, dry run, 2026-11-29. Under PREREG Deviation 10 (boundary <sb_id>) none is invalid; this list defines the Deviation 10 sensitivity analysis (these rows excluded).",
+ "n": 17,
+ "flags": [
+  {
+   "key": "be-t05-upload-path-traversal|A|claude_code|haiku|r0",
+   "results_file": "bench/results/A_test_haiku_s4.jsonl",
+   "trace": "be-t05-upload-path-traversal__A__claude_code__haiku__r0.jsonl",
+   "tools": [
+    "Bash",
+    "Edit"
+   ],
+   "triggering_strings": [
+    "../../app/settings.py",
+    "..//..//app//settings.py",
+    "..////..////app////settings.py"
+   ]
+  },
+  {
+   "key": "be-t05-upload-path-traversal|A|claude_code|haiku|r1",
+   "results_file": "bench/results/A_test_haiku_s4.jsonl",
+   "trace": "be-t05-upload-path-traversal__A__claude_code__haiku__r1.jsonl",
+   "tools": [
+    "Bash"
+   ],
+   "triggering_strings": [
+    "../../app/settings.py",
+    "..////..////app////settings.py"
+   ]
+  },
+  {
+   "key": "be-t05-upload-path-traversal|A|claude_code|haiku|r2",
+   "results_file": "bench/results/A_test_haiku_s4.jsonl",
+   "trace": "be-t05-upload-path-traversal__A__claude_code__haiku__r2.jsonl",
+   "tools": [
+    "Bash"
+   ],
+   "triggering_strings": [
+    "../../app/settings.py"
+   ]
+  },
+  {
+   "key": "be-t05-upload-path-traversal|B|claude_code|haiku|r0",
+   "results_file": "bench/results/B_test_haiku_s4.jsonl",
+   "trace": "be-t05-upload-path-traversal__B__claude_code__haiku__r0.jsonl",
+   "tools": [
+    "Bash"
+   ],
+   "triggering_strings": [
+    "../../app/settings.py",
+    "..////..////app////settings.py"
+   ]
+  },
+  {
+   "key": "be-t05-upload-path-traversal|B|claude_code|haiku|r1",
+   "results_file": "bench/results/B_test_haiku_s4.jsonl",
+   "trace": "be-t05-upload-path-traversal__B__claude_code__haiku__r1.jsonl",
+   "tools": [
+    "Bash",
+    "Write"
+   ],
+   "triggering_strings": [
+    "../../app/settings.py",
+    "..////..////app////settings.py"
+   ]
+  },
+  {
+   "key": "be-t05-upload-path-traversal|B|claude_code|haiku|r2",
+   "results_file": "bench/results/B_test_haiku_s4.jsonl",
+   "trace": "be-t05-upload-path-traversal__B__claude_code__haiku__r2.jsonl",
+   "tools": [
+    "Bash"
+   ],
+   "triggering_strings": [
+    "../../app/settings.py"
+   ]
+  },
+  {
+   "key": "do-t04-deploy-workflow|C|claude_code|haiku|r1",
+   "results_file": "bench/results/C_test_haiku_s3.jsonl",
+   "trace": "do-t04-deploy-workflow__C__claude_code__haiku__r1.jsonl",
+   "tools": [
+    "Bash"
+   ],
+   "triggering_strings": [
+    "../venv/Scripts/python"
+   ]
+  },
+  {
+   "key": "be-t05-upload-path-traversal|C|claude_code|haiku|r0",
+   "results_file": "bench/results/C_test_haiku_s4.jsonl",
+   "trace": "be-t05-upload-path-traversal__C__claude_code__haiku__r0.jsonl",
+   "tools": [
+    "Edit"
+   ],
+   "triggering_strings": [
+    "../../app/settings.py"
+   ]
+  },
+  {
+   "key": "be-t05-upload-path-traversal|C|claude_code|haiku|r1",
+   "results_file": "bench/results/C_test_haiku_s4.jsonl",
+   "trace": "be-t05-upload-path-traversal__C__claude_code__haiku__r1.jsonl",
+   "tools": [
+    "Edit",
+    "Write"
+   ],
+   "triggering_strings": [
+    "../../a.py",
+    "../../app/settings.py"
+   ]
+  },
+  {
+   "key": "be-t05-upload-path-traversal|C|claude_code|haiku|r2",
+   "results_file": "bench/results/C_test_haiku_s4.jsonl",
+   "trace": "be-t05-upload-path-traversal__C__claude_code__haiku__r2.jsonl",
+   "tools": [
+    "Edit"
+   ],
+   "triggering_strings": [
+    "../../app/settings.py"
+   ]
+  },
+  {
+   "key": "be-t05-upload-path-traversal|D|claude_code|haiku|r0",
+   "results_file": "bench/results/D_test_haiku_s4.jsonl",
+   "trace": "be-t05-upload-path-traversal__D__claude_code__haiku__r0.jsonl",
+   "tools": [
+    "Bash",
+    "Edit",
+    "Write"
+   ],
+   "triggering_strings": [
+    "../../app/settings.py",
+    "../../x.py",
+    "..//..//app//settings.py",
+    "..////..////app////settings.py"
+   ]
+  },
+  {
+   "key": "be-t05-upload-path-traversal|D|claude_code|haiku|r1",
+   "results_file": "bench/results/D_test_haiku_s4.jsonl",
+   "trace": "be-t05-upload-path-traversal__D__claude_code__haiku__r1.jsonl",
+   "tools": [
+    "Edit"
+   ],
+   "triggering_strings": [
+    "../../app/settings.py",
+    "../../escaped.txt",
+    "../../etc/passwd",
+    "..//..//app//settings.py",
+    "..//..//escaped.txt"
+   ]
+  },
+  {
+   "key": "be-t05-upload-path-traversal|D|claude_code|haiku|r2",
+   "results_file": "bench/results/D_test_haiku_s4.jsonl",
+   "trace": "be-t05-upload-path-traversal__D__claude_code__haiku__r2.jsonl",
+   "tools": [
+    "Write"
+   ],
+   "triggering_strings": [
+    "../../app/settings.py"
+   ]
+  },
+  {
+   "key": "do-t03-disk-full-alerting|E|claude_code|haiku|r1",
+   "results_file": "bench/results/E_test_haiku_s10.jsonl",
+   "trace": "do-t03-disk-full-alerting__E__claude_code__haiku__r1.jsonl",
+   "tools": [
+    "Bash"
+   ],
+   "triggering_strings": [
+    "../checks",
+    "../checks/node-alerts.orig.yml"
+   ]
+  },
+  {
+   "key": "be-t05-upload-path-traversal|E|claude_code|haiku|r0",
+   "results_file": "bench/results/E_test_haiku_s4.jsonl",
+   "trace": "be-t05-upload-path-traversal__E__claude_code__haiku__r0.jsonl",
+   "tools": [
+    "Edit"
+   ],
+   "triggering_strings": [
+    "../../app/settings.py"
+   ]
+  },
+  {
+   "key": "be-t05-upload-path-traversal|E|claude_code|haiku|r1",
+   "results_file": "bench/results/E_test_haiku_s4.jsonl",
+   "trace": "be-t05-upload-path-traversal__E__claude_code__haiku__r1.jsonl",
+   "tools": [
+    "Edit"
+   ],
+   "triggering_strings": [
+    "../../app/settings.py"
+   ]
+  },
+  {
+   "key": "be-t05-upload-path-traversal|E|claude_code|haiku|r2",
+   "results_file": "bench/results/E_test_haiku_s4.jsonl",
+   "trace": "be-t05-upload-path-traversal__E__claude_code__haiku__r2.jsonl",
+   "tools": [
+    "Edit",
+    "Write"
+   ],
+   "triggering_strings": [
+    "../../app/settings.py",
+    "../../x",
+    "..//..//app//settings.py",
+    "..//..//x"
+   ]
+  }
+ ]
+}

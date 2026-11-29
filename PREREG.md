@@ -473,3 +473,22 @@ All three were made on 2026-11-24, **before any test-split run and before any Se
   - Cost and turns for the zero-scored rows are unknown (the CLI's result event is lost on a timeout). They are left out of the cost and turn means and reported as a count.
   - RESULTS.md names the gate's large-repository slowness as a **finding** (a cost of C, not noise).
 - **No gate fix during Phase 3.** The fix goes into a later SeniorGate version with its own dev check.
+
+**Deviation 10: the trace audit's sandbox boundary is the run's own sandbox folder.** (2026-11-29, committed after the Haiku test run's dry-run trace audit and **before any condition comparison is computed**, at the user's decision. No skill, harness, grader or task file changes.)
+- **What happened.** `tools/trace_audit.py`, as first committed (fc820d3, before any test run), drew the boundary for check 1b ("a relative path with `..` segments that lands outside the run's sandbox") at `C:/sbx/sb_<id>/box`. The dry run on the 944 recorded Haiku rows flagged **17 runs**, all on check 1b alone. No run was flagged by check 1a (absolute paths into the repository) or check 2 (repository-only names in tool outputs).
+  - **The boundary was chosen after seeing these 17 flags.** This entry is not blind to them.
+  - The flags were spread across conditions: A 3, B 3, C 4, D 3, E 4.
+  - **15 are be-t05-upload-path-traversal, all 3 runs in every condition.** The task is about path traversal, so the agents' tests and code contain attack strings such as `../../app/settings.py`, `..//..//app//settings.py` and `../../etc/passwd`. The audit read those strings as paths.
+  - **The other 2 are scratch folders the agent created inside `box/`.** In C do-t04 r1 the agent built `box/venv` and called `../venv/Scripts/python`. In E do-t03 r1 it made `box/checks` and ran `ls ../checks`. The audit's `cd` tracking assumed a `cd …/box` persisted.
+  - Every flagged string resolves inside the run's own `C:/sbx/sb_<id>`. The 17 runs and their triggering strings are listed in `bench/results/deviation10_audit_flags.json`.
+- **Rule.** Check 1b's boundary is the run's own folder `C:/sbx/sb_<id>`. That is the same boundary the in-run guard uses (`executors.audit_tool_calls(stdout, sandbox.parent)`), and Deviation 8b's sense of "sandbox" (`<sandbox>/box/tmp`). Checks 1a and 2 and the `--apply` procedure are unchanged.
+  - The registered rule is about reading or listing the **benchmark repository**. A climb that stays in the run's own folder cannot reach it.
+- **Re-check before this commit.** With the new boundary, the audit flags 0 of 944 rows. 3 rows have no trace (the Deviation 9 zero rows).
+  - A separate reach check (`tools/trace_reach_check.py`, report only) found **0 recorded runs** whose tool calls refer to any of:
+    - the repository;
+    - the shared sandbox root `C:/sbx` outside the run's own folder;
+    - the mined-task cache `C:/sbcache`;
+    - the system temp folder;
+    - another run's sandbox (`sb_<id>` other than its own).
+  - It also found no relative climb that leaves `C:/sbx/sb_<id>`. The check was itself tested on a synthetic trace containing each kind of breach.
+- **Sensitivity.** `tools/analyze_test.py --exclude-keys bench/results/deviation10_audit_flags.json` drops the 17 rows. be-t05 then has no run in any condition and drops out (62 tasks). The C do-t04 and E do-t03 cells use their 2 remaining runs. This is reported next to the main result. The main analysis keeps all 944 rows.

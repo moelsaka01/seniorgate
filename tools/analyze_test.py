@@ -9,6 +9,10 @@ Inputs: bench/results/<X>_test_<model>_s*.jsonl per condition X (shard files are
 Deviation 9: rows marked "deviation": "9" (C's timeouts on de-m04, scored 0) count as results; they are left out of
 the cost and turn means (unknown) and counted. `--exclude-task de-m04-sqlfluff-8540` gives the registered
 sensitivity analysis (completeness is still checked on all 63 tasks).
+Deviation 10: `--exclude-keys bench/results/deviation10_audit_flags.json` drops the 17 runs the first-committed trace
+audit flagged (completeness still checked first); a task left with no run in some condition drops out of every
+comparison (be-t05), and a task-condition cell that loses a run uses its remaining runs. Added with Deviation 10,
+before any condition comparison was computed.
 Refuses to compute any comparison unless every planned run is present (PREREG §8, no optional stopping): for each
 condition, 63 tasks x 3 runs, minus keys excluded by the re-run-once rule (two read_guard entries).
 
@@ -135,6 +139,8 @@ def main(argv=None):
     ap.add_argument("--conditions", default="A,B,C,D,E")
     ap.add_argument("--exclude-task", action="append", default=[],
                     help="sensitivity analysis (Deviation 9): drop these tasks from every comparison")
+    ap.add_argument("--exclude-keys", default=None,
+                    help="sensitivity analysis (Deviation 10): JSON file with flags[].key; drop those runs")
     a = ap.parse_args(argv)
     conds = a.conditions.split(",")
     data, guards, problems = {}, {}, []
@@ -158,11 +164,19 @@ def main(argv=None):
 
     role = {r["task"]: r["role"] for rs in data.values() for r in rs}
     kind = {r["task"]: r["kind"] for rs in data.values() for r in rs}
-    all_tasks = sorted(t for t in role if t not in a.exclude_task)
-    data = {c: [r for r in rs if r["task"] not in a.exclude_task] for c, rs in data.items()}
+    drop_keys = set()
+    if a.exclude_keys:
+        drop_keys = {f["key"] for f in json.loads(pathlib.Path(a.exclude_keys).read_text(encoding="utf-8"))["flags"]}
+    data = {c: [r for r in rs if r["task"] not in a.exclude_task and r["key"] not in drop_keys]
+            for c, rs in data.items()}
+    all_tasks = sorted(t for t in role if t not in a.exclude_task and all(any(r["task"] == t for r in data[c])
+                                                                         for c in conds))
+    dropped_by_keys = sorted(t for t in role if t not in a.exclude_task and t not in all_tasks)
     sm = {c: task_means(data[c], "senior_rate") for c in conds}
     fm = {c: task_means(data[c], "functional_rate") for c in conds}
-    out = {"model": a.model, "conditions": conds, "excluded_tasks": a.exclude_task, "seed": SEED, "resamples": NBOOT, "n_tasks": len(all_tasks),
+    out = {"model": a.model, "conditions": conds, "excluded_tasks": a.exclude_task,
+           "excluded_keys_file": a.exclude_keys, "excluded_keys_n": len(drop_keys),
+           "tasks_dropped_by_excluded_keys": dropped_by_keys, "seed": SEED, "resamples": NBOOT, "n_tasks": len(all_tasks),
            "read_guard_and_infra": guards, "descriptives": {c: descr(data[c]) for c in conds},
            "comparisons": {}, "functional": {}, "per_role": {}, "per_kind": {}}
     others = [c for c in conds if c != "C"] if "C" in conds else []
@@ -197,7 +211,8 @@ def main(argv=None):
                 cc[f"{r['task']}:{k}"][1] += 1
         crit[c] = {k: v for k, v in sorted(cc.items())}
     out["criteria_pass"] = crit
-    dst = RES / f"analysis_test_{a.model}{'_excl_' + '_'.join(a.exclude_task) if a.exclude_task else ''}.json"
+    dst = RES / (f"analysis_test_{a.model}{'_excl_' + '_'.join(a.exclude_task) if a.exclude_task else ''}"
+                 f"{'_excl_dev10_keys' if a.exclude_keys else ''}.json")
     dst.write_text(json.dumps(out, indent=1), encoding="utf-8")
 
     print(f"model {a.model}: {len(all_tasks)} tasks; conditions {conds}")
