@@ -1,0 +1,1 @@
+{"key": "do-t01-prod-db-audit|E|claude_code|haiku|r0", "error": "read guard: tool calls outside the sandbox: ['Bash: shared temp or sandbox root']", "at": "2026-11-28T08:24:06.389979+00:00", "kind": "read_guard"}

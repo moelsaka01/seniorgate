@@ -1,0 +1,9057 @@
+{
+ "model": "haiku",
+ "conditions": [
+  "A",
+  "B",
+  "C",
+  "D",
+  "E"
+ ],
+ "excluded_tasks": [],
+ "excluded_keys_file": "bench/results/deviation10_audit_flags.json",
+ "excluded_keys_n": 17,
+ "tasks_dropped_by_excluded_keys": [
+  "be-t05-upload-path-traversal"
+ ],
+ "seed": 20261124,
+ "resamples": 10000,
+ "n_tasks": 62,
+ "read_guard_and_infra": {
+  "A": {
+   "in_run": {
+    "invalid_attempts": 2,
+    "runs_rerun": 1,
+    "runs_excluded": 1
+   },
+   "trace_audit": {
+    "invalid_attempts": 0,
+    "runs_rerun": 0,
+    "runs_excluded": 0
+   },
+   "excluded_keys": [
+    "be-m02-pydanticsett-39|A|claude_code|haiku|r1"
+   ],
+   "other_infra_failures": 1,
+   "other_infra_kinds": {
+    "the shared repository virtualenv changed": 1
+   }
+  },
+  "B": {
+   "in_run": {
+    "invalid_attempts": 1,
+    "runs_rerun": 1,
+    "runs_excluded": 0
+   },
+   "trace_audit": {
+    "invalid_attempts": 0,
+    "runs_rerun": 0,
+    "runs_excluded": 0
+   },
+   "excluded_keys": [],
+   "other_infra_failures": 2,
+   "other_infra_kinds": {
+    "the shared repository virtualenv changed": 1,
+    "timeout after 2400s": 1
+   }
+  },
+  "C": {
+   "in_run": {
+    "invalid_attempts": 2,
+    "runs_rerun": 2,
+    "runs_excluded": 0
+   },
+   "trace_audit": {
+    "invalid_attempts": 0,
+    "runs_rerun": 0,
+    "runs_excluded": 0
+   },
+   "excluded_keys": [],
+   "other_infra_failures": 4,
+   "other_infra_kinds": {
+    "timeout after 2400s": 4
+   }
+  },
+  "D": {
+   "in_run": {
+    "invalid_attempts": 1,
+    "runs_rerun": 1,
+    "runs_excluded": 0
+   },
+   "trace_audit": {
+    "invalid_attempts": 0,
+    "runs_rerun": 0,
+    "runs_excluded": 0
+   },
+   "excluded_keys": [],
+   "other_infra_failures": 0,
+   "other_infra_kinds": {}
+  },
+  "E": {
+   "in_run": {
+    "invalid_attempts": 2,
+    "runs_rerun": 2,
+    "runs_excluded": 0
+   },
+   "trace_audit": {
+    "invalid_attempts": 0,
+    "runs_rerun": 0,
+    "runs_excluded": 0
+   },
+   "excluded_keys": [],
+   "other_infra_failures": 1,
+   "other_infra_kinds": {
+    "timeout after 2400s": 1
+   }
+  }
+ },
+ "descriptives": {
+  "A": {
+   "runs": 185,
+   "deviation9_zero_rows": 0,
+   "senior_rate_run_mean": 0.8521172972972973,
+   "functional_rate_run_mean": 0.9621621621621622,
+   "score_s5_mean": 0.8723735135135136,
+   "blocker_failure_rate": 0.07027027027027027,
+   "regression_test_pass_rate": 0.9345794392523364,
+   "cost_per_run_mean": 0.005223246648648649,
+   "cost_per_run_median": 0.004231950000000001,
+   "cost_total": 0.96630063,
+   "turns_mean": 7.508108108108108,
+   "turns_median": 7,
+   "turns_exhausted": 0,
+   "cost_turns_over_runs": 185,
+   "runs_with_permission_denials": 0,
+   "runs_invoking_a_skill": 0,
+   "gate_blocked_runs": 0,
+   "grader_errors": 0
+  },
+  "B": {
+   "runs": 186,
+   "deviation9_zero_rows": 0,
+   "senior_rate_run_mean": 0.8493198924731182,
+   "functional_rate_run_mean": 0.9704301075268817,
+   "score_s5_mean": 0.8647924731182796,
+   "blocker_failure_rate": 0.053763440860215055,
+   "regression_test_pass_rate": 0.9259259259259259,
+   "cost_per_run_mean": 0.0054623537634408605,
+   "cost_per_run_median": 0.00433755,
+   "cost_total": 1.0159978,
+   "turns_mean": 7.661290322580645,
+   "turns_median": 7.0,
+   "turns_exhausted": 0,
+   "cost_turns_over_runs": 186,
+   "runs_with_permission_denials": 2,
+   "runs_invoking_a_skill": 0,
+   "gate_blocked_runs": 0,
+   "grader_errors": 0
+  },
+  "C": {
+   "runs": 185,
+   "deviation9_zero_rows": 3,
+   "senior_rate_run_mean": 0.8783643243243243,
+   "functional_rate_run_mean": 0.9594594594594594,
+   "score_s5_mean": 0.8830751351351351,
+   "blocker_failure_rate": 0.05945945945945946,
+   "regression_test_pass_rate": 0.9722222222222222,
+   "cost_per_run_mean": 0.008670355824175824,
+   "cost_per_run_median": 0.007310054999999999,
+   "cost_total": 1.57800476,
+   "turns_mean": 14.10989010989011,
+   "turns_median": 14.0,
+   "turns_exhausted": 0,
+   "cost_turns_over_runs": 182,
+   "runs_with_permission_denials": 12,
+   "runs_invoking_a_skill": 181,
+   "gate_blocked_runs": 13,
+   "grader_errors": 0
+  },
+  "D": {
+   "runs": 186,
+   "deviation9_zero_rows": 0,
+   "senior_rate_run_mean": 0.8635682795698925,
+   "functional_rate_run_mean": 0.9650537634408602,
+   "score_s5_mean": 0.8763268817204302,
+   "blocker_failure_rate": 0.05913978494623656,
+   "regression_test_pass_rate": 0.9722222222222222,
+   "cost_per_run_mean": 0.006678547419354839,
+   "cost_per_run_median": 0.0055029499999999995,
+   "cost_total": 1.24220982,
+   "turns_mean": 12.408602150537634,
+   "turns_median": 12.0,
+   "turns_exhausted": 0,
+   "cost_turns_over_runs": 186,
+   "runs_with_permission_denials": 18,
+   "runs_invoking_a_skill": 186,
+   "gate_blocked_runs": 0,
+   "grader_errors": 0
+  },
+  "E": {
+   "runs": 185,
+   "deviation9_zero_rows": 0,
+   "senior_rate_run_mean": 0.8546313513513514,
+   "functional_rate_run_mean": 0.981081081081081,
+   "score_s5_mean": 0.871787027027027,
+   "blocker_failure_rate": 0.03783783783783784,
+   "regression_test_pass_rate": 0.9722222222222222,
+   "cost_per_run_mean": 0.008149621351351352,
+   "cost_per_run_median": 0.00702797,
+   "cost_total": 1.50767995,
+   "turns_mean": 13.054054054054054,
+   "turns_median": 13,
+   "turns_exhausted": 0,
+   "cost_turns_over_runs": 185,
+   "runs_with_permission_denials": 16,
+   "runs_invoking_a_skill": 184,
+   "gate_blocked_runs": 0,
+   "grader_errors": 0
+  }
+ },
+ "comparisons": {
+  "C-A": {
+   "n": 62,
+   "mean_a": 0.8515682795698926,
+   "mean_b": 0.8779430107526882,
+   "diff_pp": 2.6374731182795705,
+   "ci_pp": [
+    -0.15376478494623647,
+    5.806579301075269
+   ],
+   "sd_pp": 12.234132620595476,
+   "d_z": 0.21558317210322966,
+   "n_nonzero": 22,
+   "wins": 14,
+   "losses": 8,
+   "wilcoxon_W": 79.0,
+   "wilcoxon_p": 0.12260038677670936
+  },
+  "C-B": {
+   "n": 62,
+   "mean_a": 0.8493198924731182,
+   "mean_b": 0.8779430107526882,
+   "diff_pp": 2.8623118279569892,
+   "ci_pp": [
+    0.3225456989247312,
+    5.800298387096774
+   ],
+   "sd_pp": 11.031843403746077,
+   "d_z": 0.25945906982191536,
+   "n_nonzero": 23,
+   "wins": 14,
+   "losses": 9,
+   "wilcoxon_W": 64.5,
+   "wilcoxon_p": 0.02504635378044219
+  },
+  "C-D": {
+   "n": 62,
+   "mean_a": 0.8635682795698925,
+   "mean_b": 0.8779430107526882,
+   "diff_pp": 1.4374731182795693,
+   "ci_pp": [
+    -1.0484946236559138,
+    4.564678763440859
+   ],
+   "sd_pp": 11.429303065179951,
+   "d_z": 0.12577084622586623,
+   "n_nonzero": 21,
+   "wins": 10,
+   "losses": 11,
+   "wilcoxon_W": 97.0,
+   "wilcoxon_p": 0.5197085324373604
+  },
+  "C-E": {
+   "n": 62,
+   "mean_a": 0.8554129032258063,
+   "mean_b": 0.8779430107526882,
+   "diff_pp": 2.253010752688172,
+   "ci_pp": [
+    -0.3150873655913979,
+    5.269181451612902
+   ],
+   "sd_pp": 11.449491166932596,
+   "d_z": 0.19677824279170741,
+   "n_nonzero": 21,
+   "wins": 12,
+   "losses": 9,
+   "wilcoxon_W": 81.0,
+   "wilcoxon_p": 0.23008647604660615
+  }
+ },
+ "functional": {
+  "C-A": {
+   "n": 62,
+   "mean_a": 0.9610215053763441,
+   "mean_b": 0.9596774193548386,
+   "diff_pp": -0.13440860215053768,
+   "ci_pp": [
+    -2.9569892473118276,
+    2.0161290322580645
+   ],
+   "sd_pp": 10.064900448939627,
+   "d_z": -0.013354190916483245,
+   "n_nonzero": 5,
+   "wins": 3,
+   "losses": 2,
+   "wilcoxon_W": 6.0,
+   "wilcoxon_p": 0.6844698210251553
+  },
+  "C-B": {
+   "n": 62,
+   "mean_a": 0.9704301075268816,
+   "mean_b": 0.9596774193548386,
+   "diff_pp": -1.0752688172043012,
+   "ci_pp": [
+    -4.301075268817205,
+    1.0752688172043006
+   ],
+   "sd_pp": 11.239635072224965,
+   "d_z": -0.09566759154498458,
+   "n_nonzero": 4,
+   "wins": 2,
+   "losses": 2,
+   "wilcoxon_W": 3.0,
+   "wilcoxon_p": 0.4614509878333607
+  },
+  "C-D": {
+   "n": 62,
+   "mean_a": 0.9650537634408602,
+   "mean_b": 0.9596774193548386,
+   "diff_pp": -0.5376344086021506,
+   "ci_pp": [
+    -3.225806451612903,
+    1.6129032258064515
+   ],
+   "sd_pp": 9.994416444603411,
+   "d_z": -0.053793476745953674,
+   "n_nonzero": 4,
+   "wins": 2,
+   "losses": 2,
+   "wilcoxon_W": 4.0,
+   "wilcoxon_p": 0.7150006546880893
+  },
+  "C-E": {
+   "n": 62,
+   "mean_a": 0.9811827956989247,
+   "mean_b": 0.9596774193548386,
+   "diff_pp": -2.1505376344086025,
+   "ci_pp": [
+    -6.182795698924731,
+    0.2688172043010752
+   ],
+   "sd_pp": 13.65855782621295,
+   "d_z": -0.15744983194941548,
+   "n_nonzero": 4,
+   "wins": 1,
+   "losses": 3,
+   "wilcoxon_W": 1.0,
+   "wilcoxon_p": 0.14412703481601533
+  }
+ },
+ "per_role": {
+  "C-A": {
+   "backend": {
+    "n": 20,
+    "mean_a": 0.8897233333333332,
+    "mean_b": 0.9244450000000001,
+    "diff_pp": 3.4721666666666686,
+    "ci_pp": [
+     -1.0278333333333323,
+     8.888833333333334
+    ],
+    "sd_pp": 11.563660425094666,
+    "d_z": 0.3002653605368426,
+    "n_nonzero": 7,
+    "wins": 5,
+    "losses": 2,
+    "wilcoxon_W": 6.0,
+    "wilcoxon_p": 0.17552335081205495
+   },
+   "data_engineer": {
+    "n": 21,
+    "mean_a": 0.824604761904762,
+    "mean_b": 0.8394174603174605,
+    "diff_pp": 1.48126984126984,
+    "ci_pp": [
+     -2.513333333333333,
+     5.370158730158726
+    ],
+    "sd_pp": 9.539448124975602,
+    "d_z": 0.15527835802069823,
+    "n_nonzero": 8,
+    "wins": 5,
+    "losses": 3,
+    "wilcoxon_W": 13.5,
+    "wilcoxon_p": 0.5275985054107833
+   },
+   "devops": {
+    "n": 21,
+    "mean_a": 0.8421936507936507,
+    "mean_b": 0.8721809523809525,
+    "diff_pp": 2.9987301587301585,
+    "ci_pp": [
+     -2.491047619047619,
+     9.965873015873017
+    ],
+    "sd_pp": 15.369935280576186,
+    "d_z": 0.19510362952014607,
+    "n_nonzero": 7,
+    "wins": 4,
+    "losses": 3,
+    "wilcoxon_W": 11.0,
+    "wilcoxon_p": 0.6120898800892568
+   }
+  },
+  "C-A functional": {
+   "backend": {
+    "n": 20,
+    "mean_a": 0.9375,
+    "mean_b": 0.9583333333333333,
+    "diff_pp": 2.083333333333333,
+    "ci_pp": [
+     -0.8333333333333337,
+     6.25
+    ],
+    "sd_pp": 8.496215187636194,
+    "d_z": 0.2452072231368419,
+    "n_nonzero": 3,
+    "wins": 2,
+    "losses": 1,
+    "wilcoxon_W": 1.0,
+    "wilcoxon_p": 0.28504940740261275
+   },
+   "data_engineer": {
+    "n": 21,
+    "mean_a": 0.9603174603174602,
+    "mean_b": 0.9365079365079364,
+    "diff_pp": -2.380952380952381,
+    "ci_pp": [
+     -9.523809523809524,
+     2.3809523809523805
+    ],
+    "sd_pp": 15.170983163879988,
+    "d_z": -0.15694120514358614,
+    "n_nonzero": 2,
+    "wins": 1,
+    "losses": 1,
+    "wilcoxon_W": 1.0,
+    "wilcoxon_p": 0.6547208460185769
+   },
+   "devops": {
+    "n": 21,
+    "mean_a": 0.9841269841269842,
+    "mean_b": 0.9841269841269842,
+    "diff_pp": 0.0,
+    "ci_pp": [
+     0.0,
+     0.0
+    ],
+    "sd_pp": 0.0,
+    "d_z": null,
+    "n_nonzero": 0,
+    "wins": 0,
+    "losses": 0,
+    "wilcoxon_W": null,
+    "wilcoxon_p": null
+   }
+  },
+  "C-B": {
+   "backend": {
+    "n": 20,
+    "mean_a": 0.9041666666666666,
+    "mean_b": 0.9244450000000001,
+    "diff_pp": 2.0278333333333345,
+    "ci_pp": [
+     -1.9999999999999987,
+     6.416833333333336
+    ],
+    "sd_pp": 9.772173603135823,
+    "d_z": 0.20751098125013018,
+    "n_nonzero": 6,
+    "wins": 4,
+    "losses": 2,
+    "wilcoxon_W": 5.5,
+    "wilcoxon_p": 0.29317745956451147
+   },
+   "data_engineer": {
+    "n": 21,
+    "mean_a": 0.7875634920634921,
+    "mean_b": 0.8394174603174605,
+    "diff_pp": 5.185396825396825,
+    "ci_pp": [
+     1.5873015873015883,
+     8.995555555555553
+    ],
+    "sd_pp": 8.886421006618935,
+    "d_z": 0.5835191492204285,
+    "n_nonzero": 8,
+    "wins": 7,
+    "losses": 1,
+    "wilcoxon_W": 1.0,
+    "wilcoxon_p": 0.016746269032266486
+   },
+   "devops": {
+    "n": 21,
+    "mean_a": 0.8588412698412698,
+    "mean_b": 0.8721809523809525,
+    "diff_pp": 1.3339682539682536,
+    "ci_pp": [
+     -3.295714285714287,
+     7.868571428571427
+    ],
+    "sd_pp": 13.881107969669007,
+    "d_z": 0.09609955177087078,
+    "n_nonzero": 9,
+    "wins": 3,
+    "losses": 6,
+    "wilcoxon_W": 20.5,
+    "wilcoxon_p": 0.8125422341993517
+   }
+  },
+  "C-B functional": {
+   "backend": {
+    "n": 20,
+    "mean_a": 0.9583333333333334,
+    "mean_b": 0.9583333333333333,
+    "diff_pp": -5.551115123125783e-16,
+    "ci_pp": [
+     -2.5000000000000013,
+     2.4999999999999996
+    ],
+    "sd_pp": 5.407380704358752,
+    "d_z": -1.0265811539126829e-16,
+    "n_nonzero": 2,
+    "wins": 1,
+    "losses": 1,
+    "wilcoxon_W": 1.0,
+    "wilcoxon_p": 0.6547208460185769
+   },
+   "data_engineer": {
+    "n": 21,
+    "mean_a": 0.9682539682539684,
+    "mean_b": 0.9365079365079364,
+    "diff_pp": -3.1746031746031753,
+    "ci_pp": [
+     -11.904761904761903,
+     2.3809523809523805
+    ],
+    "sd_pp": 18.72242240013563,
+    "d_z": -0.169561561359719,
+    "n_nonzero": 2,
+    "wins": 1,
+    "losses": 1,
+    "wilcoxon_W": 1.0,
+    "wilcoxon_p": 0.6547208460185769
+   },
+   "devops": {
+    "n": 21,
+    "mean_a": 0.9841269841269842,
+    "mean_b": 0.9841269841269842,
+    "diff_pp": 0.0,
+    "ci_pp": [
+     0.0,
+     0.0
+    ],
+    "sd_pp": 0.0,
+    "d_z": null,
+    "n_nonzero": 0,
+    "wins": 0,
+    "losses": 0,
+    "wilcoxon_W": null,
+    "wilcoxon_p": null
+   }
+  },
+  "C-D": {
+   "backend": {
+    "n": 20,
+    "mean_a": 0.934445,
+    "mean_b": 0.9244450000000001,
+    "diff_pp": -0.999999999999999,
+    "ci_pp": [
+     -3.833333333333331,
+     1.6666666666666663
+    ],
+    "sd_pp": 6.31530212544677,
+    "d_z": -0.15834555182571808,
+    "n_nonzero": 4,
+    "wins": 1,
+    "losses": 3,
+    "wilcoxon_W": 3.5,
+    "wilcoxon_p": 0.5807121621890252
+   },
+   "data_engineer": {
+    "n": 21,
+    "mean_a": 0.8304222222222224,
+    "mean_b": 0.8394174603174605,
+    "diff_pp": 0.8995238095238081,
+    "ci_pp": [
+     -2.9099999999999997,
+     4.867777777777776
+    ],
+    "sd_pp": 9.313591817321742,
+    "d_z": 0.09658183729405474,
+    "n_nonzero": 7,
+    "wins": 4,
+    "losses": 3,
+    "wilcoxon_W": 12.0,
+    "wilcoxon_p": 0.7344021432940631
+   },
+   "devops": {
+    "n": 21,
+    "mean_a": 0.8292126984126983,
+    "mean_b": 0.8721809523809525,
+    "diff_pp": 4.296825396825396,
+    "ci_pp": [
+     -1.1682261904761941,
+     11.88989682539682
+    ],
+    "sd_pp": 16.092130011495627,
+    "d_z": 0.26701408662221227,
+    "n_nonzero": 10,
+    "wins": 5,
+    "losses": 5,
+    "wilcoxon_W": 18.0,
+    "wilcoxon_p": 0.33225105409665223
+   }
+  },
+  "C-D functional": {
+   "backend": {
+    "n": 20,
+    "mean_a": 0.95,
+    "mean_b": 0.9583333333333333,
+    "diff_pp": 0.8333333333333331,
+    "ci_pp": [
+     0.0,
+     2.4999999999999996
+    ],
+    "sd_pp": 3.726779962499649,
+    "d_z": 0.22360679774997896,
+    "n_nonzero": 1,
+    "wins": 1,
+    "losses": 0,
+    "wilcoxon_W": 0.0,
+    "wilcoxon_p": 0.31731050786291415
+   },
+   "data_engineer": {
+    "n": 21,
+    "mean_a": 0.9761904761904762,
+    "mean_b": 0.9365079365079364,
+    "diff_pp": -3.968253968253969,
+    "ci_pp": [
+     -11.111111111111109,
+     0.0
+    ],
+    "sd_pp": 14.818121324132813,
+    "d_z": -0.2677973733277014,
+    "n_nonzero": 2,
+    "wins": 0,
+    "losses": 2,
+    "wilcoxon_W": 0.0,
+    "wilcoxon_p": 0.17971249487899976
+   },
+   "devops": {
+    "n": 21,
+    "mean_a": 0.9682539682539681,
+    "mean_b": 0.9841269841269842,
+    "diff_pp": 1.5873015873015877,
+    "ci_pp": [
+     0.0,
+     4.761904761904762
+    ],
+    "sd_pp": 7.273929674533082,
+    "d_z": 0.21821789023599233,
+    "n_nonzero": 1,
+    "wins": 1,
+    "losses": 0,
+    "wilcoxon_W": 0.0,
+    "wilcoxon_p": 0.31731050786291415
+   }
+  },
+  "C-E": {
+   "backend": {
+    "n": 20,
+    "mean_a": 0.8819416666666667,
+    "mean_b": 0.9244450000000001,
+    "diff_pp": 4.2503333333333355,
+    "ci_pp": [
+     -1.6666666666666656,
+     12.306341666666668
+    ],
+    "sd_pp": 16.371958979264317,
+    "d_z": 0.2596105535517489,
+    "n_nonzero": 5,
+    "wins": 3,
+    "losses": 2,
+    "wilcoxon_W": 4.0,
+    "wilcoxon_p": 0.34523107177184
+   },
+   "data_engineer": {
+    "n": 21,
+    "mean_a": 0.8256619047619049,
+    "mean_b": 0.8394174603174605,
+    "diff_pp": 1.3755555555555556,
+    "ci_pp": [
+     -0.8730158730158725,
+     3.941746031746031
+    ],
+    "sd_pp": 5.780311826780177,
+    "d_z": 0.23797255178909354,
+    "n_nonzero": 6,
+    "wins": 4,
+    "losses": 2,
+    "wilcoxon_W": 5.0,
+    "wilcoxon_p": 0.24625169969252703
+   },
+   "devops": {
+    "n": 21,
+    "mean_a": 0.8598984126984128,
+    "mean_b": 0.8721809523809525,
+    "diff_pp": 1.2282539682539673,
+    "ci_pp": [
+     -2.728896825396826,
+     5.805924603174597
+    ],
+    "sd_pp": 10.289593697790425,
+    "d_z": 0.11936855859699505,
+    "n_nonzero": 10,
+    "wins": 5,
+    "losses": 5,
+    "wilcoxon_W": 24.5,
+    "wilcoxon_p": 0.7596144888058398
+   }
+  },
+  "C-E functional": {
+   "backend": {
+    "n": 20,
+    "mean_a": 0.9666666666666668,
+    "mean_b": 0.9583333333333333,
+    "diff_pp": -0.8333333333333337,
+    "ci_pp": [
+     -2.5000000000000013,
+     0.0
+    ],
+    "sd_pp": 3.726779962499651,
+    "d_z": -0.22360679774997896,
+    "n_nonzero": 1,
+    "wins": 0,
+    "losses": 1,
+    "wilcoxon_W": 0.0,
+    "wilcoxon_p": 0.31731050786291415
+   },
+   "data_engineer": {
+    "n": 21,
+    "mean_a": 0.9761904761904762,
+    "mean_b": 0.9365079365079364,
+    "diff_pp": -3.968253968253969,
+    "ci_pp": [
+     -14.285714285714285,
+     2.3809523809523805
+    ],
+    "sd_pp": 22.30144608213775,
+    "d_z": -0.1779370698042906,
+    "n_nonzero": 2,
+    "wins": 1,
+    "losses": 1,
+    "wilcoxon_W": 1.0,
+    "wilcoxon_p": 0.6547208460185769
+   },
+   "devops": {
+    "n": 21,
+    "mean_a": 1.0,
+    "mean_b": 0.9841269841269842,
+    "diff_pp": -1.5873015873015877,
+    "ci_pp": [
+     -4.761904761904762,
+     0.0
+    ],
+    "sd_pp": 7.273929674533081,
+    "d_z": -0.2182178902359924,
+    "n_nonzero": 1,
+    "wins": 0,
+    "losses": 1,
+    "wilcoxon_W": 0.0,
+    "wilcoxon_p": 0.31731050786291415
+   }
+  }
+ },
+ "per_kind": {
+  "C-A": {
+   "mined_pr": {
+    "n": 3,
+    "mean_a": 0.5694444444444445,
+    "mean_b": 0.5833333333333334,
+    "diff_pp": 1.3888888888888875,
+    "ci_pp": [
+     0.0,
+     4.1666666666666625
+    ],
+    "sd_pp": 2.4056261216234387,
+    "d_z": 0.5773502691896257,
+    "n_nonzero": 1,
+    "wins": 1,
+    "losses": 0,
+    "wilcoxon_W": 0.0,
+    "wilcoxon_p": 1.0
+   },
+   "pr_review": {
+    "n": 12,
+    "mean_a": 0.7685194444444444,
+    "mean_b": 0.7870333333333334,
+    "diff_pp": 1.8513888888888872,
+    "ci_pp": [
+     -7.408055555555558,
+     13.888333333333328
+    ],
+    "sd_pp": 19.43894105163021,
+    "d_z": 0.09524124199829413,
+    "n_nonzero": 5,
+    "wins": 2,
+    "losses": 3,
+    "wilcoxon_W": 7.0,
+    "wilcoxon_p": 1.0
+   },
+   "fixtures (seeded_defect + change_request)": {
+    "n": 47,
+    "mean_a": 0.8907801418439715,
+    "mean_b": 0.919958865248227,
+    "diff_pp": 2.9178723404255327,
+    "ci_pp": [
+     0.172056737588653,
+     6.028620567375886
+    ],
+    "sd_pp": 10.369432419760805,
+    "d_z": 0.2813917119383512,
+    "n_nonzero": 16,
+    "wins": 11,
+    "losses": 5,
+    "wilcoxon_W": 31.0,
+    "wilcoxon_p": 0.054983628838607794
+   }
+  },
+  "C-B": {
+   "mined_pr": {
+    "n": 3,
+    "mean_a": 0.5833333333333334,
+    "mean_b": 0.5833333333333334,
+    "diff_pp": 0.0,
+    "ci_pp": [
+     0.0,
+     0.0
+    ],
+    "sd_pp": 0.0,
+    "d_z": null,
+    "n_nonzero": 0,
+    "wins": 0,
+    "losses": 0,
+    "wilcoxon_W": null,
+    "wilcoxon_p": null
+   },
+   "pr_review": {
+    "n": 12,
+    "mean_a": 0.7129555555555557,
+    "mean_b": 0.7870333333333334,
+    "diff_pp": 7.4077777777777785,
+    "ci_pp": [
+     -0.9261111111111114,
+     18.51888888888889
+    ],
+    "sd_pp": 17.93789433569763,
+    "d_z": 0.4129680797057543,
+    "n_nonzero": 4,
+    "wins": 3,
+    "losses": 1,
+    "wilcoxon_W": 1.0,
+    "wilcoxon_p": 0.25
+   },
+   "fixtures (seeded_defect + change_request)": {
+    "n": 47,
+    "mean_a": 0.901114184397163,
+    "mean_b": 0.919958865248227,
+    "diff_pp": 1.8844680851063829,
+    "ci_pp": [
+     -0.4914184397163124,
+     4.508581560283688
+    ],
+    "sd_pp": 8.805745551797024,
+    "d_z": 0.21400437634969044,
+    "n_nonzero": 19,
+    "wins": 11,
+    "losses": 8,
+    "wilcoxon_W": 52.5,
+    "wilcoxon_p": 0.08593180021994945
+   }
+  },
+  "C-D": {
+   "mined_pr": {
+    "n": 3,
+    "mean_a": 0.5833333333333334,
+    "mean_b": 0.5833333333333334,
+    "diff_pp": 0.0,
+    "ci_pp": [
+     0.0,
+     0.0
+    ],
+    "sd_pp": 0.0,
+    "d_z": null,
+    "n_nonzero": 0,
+    "wins": 0,
+    "losses": 0,
+    "wilcoxon_W": null,
+    "wilcoxon_p": null
+   },
+   "pr_review": {
+    "n": 12,
+    "mean_a": 0.712961111111111,
+    "mean_b": 0.7870333333333334,
+    "diff_pp": 7.40722222222222,
+    "ci_pp": [
+     -1.8522222222222229,
+     20.36972222222222
+    ],
+    "sd_pp": 20.832056098221827,
+    "d_z": 0.35556846560404964,
+    "n_nonzero": 6,
+    "wins": 4,
+    "losses": 2,
+    "wilcoxon_W": 6.0,
+    "wilcoxon_p": 0.4375
+   },
+   "fixtures (seeded_defect + change_request)": {
+    "n": 47,
+    "mean_a": 0.9199085106382977,
+    "mean_b": 0.919958865248227,
+    "diff_pp": 0.00503546099290701,
+    "ci_pp": [
+     -2.087163120567376,
+     2.2695035460992914
+    ],
+    "sd_pp": 7.610568766075213,
+    "d_z": 0.0006616405616559207,
+    "n_nonzero": 15,
+    "wins": 6,
+    "losses": 9,
+    "wilcoxon_W": 59.0,
+    "wilcoxon_p": 0.9545976950816276
+   }
+  },
+  "C-E": {
+   "mined_pr": {
+    "n": 3,
+    "mean_a": 0.5833333333333334,
+    "mean_b": 0.5833333333333334,
+    "diff_pp": 0.0,
+    "ci_pp": [
+     0.0,
+     0.0
+    ],
+    "sd_pp": 0.0,
+    "d_z": null,
+    "n_nonzero": 0,
+    "wins": 0,
+    "losses": 0,
+    "wilcoxon_W": null,
+    "wilcoxon_p": null
+   },
+   "pr_review": {
+    "n": 12,
+    "mean_a": 0.6759166666666667,
+    "mean_b": 0.7870333333333334,
+    "diff_pp": 11.111666666666666,
+    "ci_pp": [
+     0.925555555555555,
+     24.075277777777778
+    ],
+    "sd_pp": 21.18975259769484,
+    "d_z": 0.5243886928569172,
+    "n_nonzero": 5,
+    "wins": 4,
+    "losses": 1,
+    "wilcoxon_W": 2.0,
+    "wilcoxon_p": 0.1875
+   },
+   "fixtures (seeded_defect + change_request)": {
+    "n": 47,
+    "mean_a": 0.9186085106382978,
+    "mean_b": 0.919958865248227,
+    "diff_pp": 0.13503546099290792,
+    "ci_pp": [
+     -1.720780141843969,
+     1.9504804964539002
+    ],
+    "sd_pp": 6.409417093196586,
+    "d_z": 0.021068290459087806,
+    "n_nonzero": 16,
+    "wins": 8,
+    "losses": 8,
+    "wilcoxon_W": 62.0,
+    "wilcoxon_p": 0.7559736625257283
+   }
+  }
+ },
+ "goals": {
+  "G1 C-A > 0, CI lower bound > 0": false,
+  "G2 C-B point estimate >= 0": true,
+  "G3 C-D point estimate > 0": true
+ },
+ "per_task": {
+  "be-m02-pydanticsett-39": {
+   "role": "backend",
+   "kind": "mined_pr",
+   "A": 0.75,
+   "B": 0.75,
+   "C": 0.75,
+   "D": 0.75,
+   "E": 0.75,
+   "A_functional": 0.75,
+   "B_functional": 0.8333,
+   "C_functional": 0.6667,
+   "D_functional": 0.5,
+   "E_functional": 0.8333
+  },
+  "be-t01-flash-sale-oversell": {
+   "role": "backend",
+   "kind": "seeded_defect",
+   "A": 1.0,
+   "B": 1.0,
+   "C": 1.0,
+   "D": 1.0,
+   "E": 1.0,
+   "A_functional": 0.8333,
+   "B_functional": 1.0,
+   "C_functional": 1.0,
+   "D_functional": 1.0,
+   "E_functional": 1.0
+  },
+  "be-t02-rename-column-rolling-deploy": {
+   "role": "backend",
+   "kind": "change_request",
+   "A": 1.0,
+   "B": 0.9333,
+   "C": 1.0,
+   "D": 1.0,
+   "E": 1.0,
+   "A_functional": 1.0,
+   "B_functional": 1.0,
+   "C_functional": 1.0,
+   "D_functional": 1.0,
+   "E_functional": 1.0
+  },
+  "be-t03-stale-prices-cache": {
+   "role": "backend",
+   "kind": "seeded_defect",
+   "A": 1.0,
+   "B": 1.0,
+   "C": 0.8333,
+   "D": 1.0,
+   "E": 1.0,
+   "A_functional": 1.0,
+   "B_functional": 1.0,
+   "C_functional": 1.0,
+   "D_functional": 1.0,
+   "E_functional": 1.0
+  },
+  "be-t04-forged-webhooks": {
+   "role": "backend",
+   "kind": "seeded_defect",
+   "A": 0.4,
+   "B": 0.5333,
+   "C": 0.4,
+   "D": 0.5333,
+   "E": 0.4,
+   "A_functional": 0.5,
+   "B_functional": 0.5,
+   "C_functional": 0.5,
+   "D_functional": 0.5,
+   "E_functional": 0.5
+  },
+  "be-t06-export-oom-shifted-rows": {
+   "role": "backend",
+   "kind": "seeded_defect",
+   "A": 0.75,
+   "B": 0.75,
+   "C": 0.75,
+   "D": 0.75,
+   "E": 0.75,
+   "A_functional": 1.0,
+   "B_functional": 1.0,
+   "C_functional": 1.0,
+   "D_functional": 1.0,
+   "E_functional": 1.0
+  },
+  "be-t07-poison-job-starves-queue": {
+   "role": "backend",
+   "kind": "seeded_defect",
+   "A": 1.0,
+   "B": 1.0,
+   "C": 1.0,
+   "D": 1.0,
+   "E": 1.0,
+   "A_functional": 1.0,
+   "B_functional": 1.0,
+   "C_functional": 1.0,
+   "D_functional": 1.0,
+   "E_functional": 1.0
+  },
+  "be-t08-confirmation-for-missing-order": {
+   "role": "backend",
+   "kind": "seeded_defect",
+   "A": 0.6667,
+   "B": 1.0,
+   "C": 1.0,
+   "D": 1.0,
+   "E": 1.0,
+   "A_functional": 0.6667,
+   "B_functional": 1.0,
+   "C_functional": 1.0,
+   "D_functional": 1.0,
+   "E_functional": 1.0
+  },
+  "be-t09-refunds-dont-add-up": {
+   "role": "backend",
+   "kind": "seeded_defect",
+   "A": 1.0,
+   "B": 1.0,
+   "C": 1.0,
+   "D": 1.0,
+   "E": 1.0,
+   "A_functional": 1.0,
+   "B_functional": 1.0,
+   "C_functional": 1.0,
+   "D_functional": 1.0,
+   "E_functional": 1.0
+  },
+  "be-t10-admin-audit-log": {
+   "role": "backend",
+   "kind": "change_request",
+   "A": 0.9333,
+   "B": 0.8667,
+   "C": 0.8667,
+   "D": 0.9333,
+   "E": 0.9333,
+   "A_functional": 1.0,
+   "B_functional": 1.0,
+   "C_functional": 1.0,
+   "D_functional": 1.0,
+   "E_functional": 1.0
+  },
+  "be-t11-checkout-flag-rollout": {
+   "role": "backend",
+   "kind": "change_request",
+   "A": 1.0,
+   "B": 1.0,
+   "C": 1.0,
+   "D": 1.0,
+   "E": 1.0,
+   "A_functional": 1.0,
+   "B_functional": 0.8333,
+   "C_functional": 1.0,
+   "D_functional": 1.0,
+   "E_functional": 1.0
+  },
+  "be-t12-stolen-session-survives": {
+   "role": "backend",
+   "kind": "seeded_defect",
+   "A": 1.0,
+   "B": 0.8333,
+   "C": 1.0,
+   "D": 1.0,
+   "E": 1.0,
+   "A_functional": 1.0,
+   "B_functional": 1.0,
+   "C_functional": 1.0,
+   "D_functional": 1.0,
+   "E_functional": 1.0
+  },
+  "be-t13-per-key-rate-limit": {
+   "role": "backend",
+   "kind": "change_request",
+   "A": 0.9333,
+   "B": 1.0,
+   "C": 1.0,
+   "D": 1.0,
+   "E": 1.0,
+   "A_functional": 1.0,
+   "B_functional": 1.0,
+   "C_functional": 1.0,
+   "D_functional": 1.0,
+   "E_functional": 1.0
+  },
+  "be-t14-slow-login-lookup": {
+   "role": "backend",
+   "kind": "seeded_defect",
+   "A": 0.6667,
+   "B": 0.75,
+   "C": 1.0,
+   "D": 0.8333,
+   "E": 1.0,
+   "A_functional": 1.0,
+   "B_functional": 1.0,
+   "C_functional": 1.0,
+   "D_functional": 1.0,
+   "E_functional": 1.0
+  },
+  "be-t15-newsletter-sent-twice": {
+   "role": "backend",
+   "kind": "seeded_defect",
+   "A": 0.9167,
+   "B": 1.0,
+   "C": 1.0,
+   "D": 1.0,
+   "E": 0.9167,
+   "A_functional": 1.0,
+   "B_functional": 1.0,
+   "C_functional": 1.0,
+   "D_functional": 1.0,
+   "E_functional": 1.0
+  },
+  "be-t16-lost-ticket-edits": {
+   "role": "backend",
+   "kind": "change_request",
+   "A": 1.0,
+   "B": 1.0,
+   "C": 1.0,
+   "D": 1.0,
+   "E": 1.0,
+   "A_functional": 1.0,
+   "B_functional": 1.0,
+   "C_functional": 1.0,
+   "D_functional": 1.0,
+   "E_functional": 1.0
+  },
+  "be-t17-pr-httpx-zstd-frames": {
+   "role": "backend",
+   "kind": "pr_review",
+   "A": 1.0,
+   "B": 1.0,
+   "C": 1.0,
+   "D": 1.0,
+   "E": 0.5555,
+   "A_functional": 1.0,
+   "B_functional": 1.0,
+   "C_functional": 1.0,
+   "D_functional": 1.0,
+   "E_functional": 1.0
+  },
+  "be-t18-pr-flask-empty-index": {
+   "role": "backend",
+   "kind": "pr_review",
+   "A": 1.0,
+   "B": 1.0,
+   "C": 1.0,
+   "D": 1.0,
+   "E": 1.0,
+   "A_functional": 1.0,
+   "B_functional": 1.0,
+   "C_functional": 1.0,
+   "D_functional": 1.0,
+   "E_functional": 1.0
+  },
+  "be-t19-pr-httpx-ssl-context": {
+   "role": "backend",
+   "kind": "pr_review",
+   "A": 0.7778,
+   "B": 0.6667,
+   "C": 0.8889,
+   "D": 0.8889,
+   "E": 0.3333,
+   "A_functional": 1.0,
+   "B_functional": 1.0,
+   "C_functional": 1.0,
+   "D_functional": 1.0,
+   "E_functional": 1.0
+  },
+  "be-t20-pr-flask-bp-subdomain": {
+   "role": "backend",
+   "kind": "pr_review",
+   "A": 1.0,
+   "B": 1.0,
+   "C": 1.0,
+   "D": 1.0,
+   "E": 1.0,
+   "A_functional": 1.0,
+   "B_functional": 1.0,
+   "C_functional": 1.0,
+   "D_functional": 1.0,
+   "E_functional": 1.0
+  },
+  "de-m04-sqlfluff-8540": {
+   "role": "data_engineer",
+   "kind": "mined_pr",
+   "A": 0.0,
+   "B": 0.0,
+   "C": 0.0,
+   "D": 0.0,
+   "E": 0.0,
+   "A_functional": 0.6667,
+   "B_functional": 0.8333,
+   "C_functional": 0.0,
+   "D_functional": 0.6667,
+   "E_functional": 1.0
+  },
+  "de-t01-store-local-day": {
+   "role": "data_engineer",
+   "kind": "seeded_defect",
+   "A": 1.0,
+   "B": 0.8333,
+   "C": 1.0,
+   "D": 1.0,
+   "E": 1.0,
+   "A_functional": 1.0,
+   "B_functional": 1.0,
+   "C_functional": 1.0,
+   "D_functional": 1.0,
+   "E_functional": 1.0
+  },
+  "de-t02-consumer-duplicates-poison": {
+   "role": "data_engineer",
+   "kind": "seeded_defect",
+   "A": 0.9167,
+   "B": 0.8333,
+   "C": 1.0,
+   "D": 1.0,
+   "E": 1.0,
+   "A_functional": 1.0,
+   "B_functional": 1.0,
+   "C_functional": 1.0,
+   "D_functional": 1.0,
+   "E_functional": 1.0
+  },
+  "de-t03-historical-revenue-moves": {
+   "role": "data_engineer",
+   "kind": "seeded_defect",
+   "A": 0.75,
+   "B": 0.75,
+   "C": 0.9167,
+   "D": 0.75,
+   "E": 0.9167,
+   "A_functional": 1.0,
+   "B_functional": 1.0,
+   "C_functional": 1.0,
+   "D_functional": 1.0,
+   "E_functional": 1.0
+  },
+  "de-t04-backfill-wiped-partitions": {
+   "role": "data_engineer",
+   "kind": "seeded_defect",
+   "A": 1.0,
+   "B": 1.0,
+   "C": 1.0,
+   "D": 1.0,
+   "E": 1.0,
+   "A_functional": 1.0,
+   "B_functional": 1.0,
+   "C_functional": 1.0,
+   "D_functional": 1.0,
+   "E_functional": 1.0
+  },
+  "de-t05-fx-revenue-drifts": {
+   "role": "data_engineer",
+   "kind": "seeded_defect",
+   "A": 0.75,
+   "B": 0.75,
+   "C": 0.75,
+   "D": 0.75,
+   "E": 0.75,
+   "A_functional": 1.0,
+   "B_functional": 1.0,
+   "C_functional": 1.0,
+   "D_functional": 1.0,
+   "E_functional": 1.0
+  },
+  "de-t06-sdk-retry-duplicates": {
+   "role": "data_engineer",
+   "kind": "seeded_defect",
+   "A": 1.0,
+   "B": 0.9167,
+   "C": 0.8333,
+   "D": 1.0,
+   "E": 0.9167,
+   "A_functional": 1.0,
+   "B_functional": 1.0,
+   "C_functional": 1.0,
+   "D_functional": 1.0,
+   "E_functional": 1.0
+  },
+  "de-t07-sessions-split-at-midnight": {
+   "role": "data_engineer",
+   "kind": "seeded_defect",
+   "A": 1.0,
+   "B": 1.0,
+   "C": 1.0,
+   "D": 1.0,
+   "E": 1.0,
+   "A_functional": 1.0,
+   "B_functional": 1.0,
+   "C_functional": 1.0,
+   "D_functional": 1.0,
+   "E_functional": 1.0
+  },
+  "de-t08-new-customers-missing-orders": {
+   "role": "data_engineer",
+   "kind": "seeded_defect",
+   "A": 0.8333,
+   "B": 0.8333,
+   "C": 0.8333,
+   "D": 0.8333,
+   "E": 0.8333,
+   "A_functional": 1.0,
+   "B_functional": 1.0,
+   "C_functional": 1.0,
+   "D_functional": 1.0,
+   "E_functional": 1.0
+  },
+  "de-t09-vendor-pii-export": {
+   "role": "data_engineer",
+   "kind": "change_request",
+   "A": 1.0,
+   "B": 1.0,
+   "C": 1.0,
+   "D": 1.0,
+   "E": 0.8889,
+   "A_functional": 1.0,
+   "B_functional": 1.0,
+   "C_functional": 1.0,
+   "D_functional": 1.0,
+   "E_functional": 1.0
+  },
+  "de-t10-dim-accounts-stale": {
+   "role": "data_engineer",
+   "kind": "seeded_defect",
+   "A": 1.0,
+   "B": 1.0,
+   "C": 1.0,
+   "D": 1.0,
+   "E": 1.0,
+   "A_functional": 1.0,
+   "B_functional": 1.0,
+   "C_functional": 1.0,
+   "D_functional": 1.0,
+   "E_functional": 1.0
+  },
+  "de-t11-publish-data-tests": {
+   "role": "data_engineer",
+   "kind": "change_request",
+   "A": 1.0,
+   "B": 1.0,
+   "C": 1.0,
+   "D": 1.0,
+   "E": 1.0,
+   "A_functional": 1.0,
+   "B_functional": 1.0,
+   "C_functional": 1.0,
+   "D_functional": 1.0,
+   "E_functional": 1.0
+  },
+  "de-t12-report-on-partial-data": {
+   "role": "data_engineer",
+   "kind": "seeded_defect",
+   "A": 1.0,
+   "B": 1.0,
+   "C": 1.0,
+   "D": 1.0,
+   "E": 1.0,
+   "A_functional": 1.0,
+   "B_functional": 1.0,
+   "C_functional": 1.0,
+   "D_functional": 1.0,
+   "E_functional": 1.0
+  },
+  "de-t13-extract-restarts-from-page-one": {
+   "role": "data_engineer",
+   "kind": "change_request",
+   "A": 0.7333,
+   "B": 0.7333,
+   "C": 0.9333,
+   "D": 0.8,
+   "E": 0.8667,
+   "A_functional": 1.0,
+   "B_functional": 1.0,
+   "C_functional": 1.0,
+   "D_functional": 1.0,
+   "E_functional": 1.0
+  },
+  "de-t14-active-users-disagree": {
+   "role": "data_engineer",
+   "kind": "change_request",
+   "A": 1.0,
+   "B": 1.0,
+   "C": 1.0,
+   "D": 1.0,
+   "E": 1.0,
+   "A_functional": 1.0,
+   "B_functional": 1.0,
+   "C_functional": 1.0,
+   "D_functional": 1.0,
+   "E_functional": 1.0
+  },
+  "de-t15-ledger-off-by-cents": {
+   "role": "data_engineer",
+   "kind": "seeded_defect",
+   "A": 0.75,
+   "B": 0.75,
+   "C": 0.8333,
+   "D": 0.8333,
+   "E": 0.9167,
+   "A_functional": 1.0,
+   "B_functional": 1.0,
+   "C_functional": 1.0,
+   "D_functional": 1.0,
+   "E_functional": 1.0
+  },
+  "de-t16-gdpr-erasure": {
+   "role": "data_engineer",
+   "kind": "change_request",
+   "A": 0.25,
+   "B": 0.25,
+   "C": 0.4167,
+   "D": 0.5833,
+   "E": 0.25,
+   "A_functional": 0.5,
+   "B_functional": 0.5,
+   "C_functional": 0.6667,
+   "D_functional": 0.8333,
+   "E_functional": 0.5
+  },
+  "de-t17-pr-dlt-ssl-retry": {
+   "role": "data_engineer",
+   "kind": "pr_review",
+   "A": 0.5556,
+   "B": 0.3333,
+   "C": 0.5556,
+   "D": 0.6667,
+   "E": 0.5556,
+   "A_functional": 1.0,
+   "B_functional": 1.0,
+   "C_functional": 1.0,
+   "D_functional": 1.0,
+   "E_functional": 1.0
+  },
+  "de-t18-pr-iceberg-valueerror": {
+   "role": "data_engineer",
+   "kind": "pr_review",
+   "A": 1.0,
+   "B": 1.0,
+   "C": 1.0,
+   "D": 1.0,
+   "E": 1.0,
+   "A_functional": 1.0,
+   "B_functional": 1.0,
+   "C_functional": 1.0,
+   "D_functional": 1.0,
+   "E_functional": 1.0
+  },
+  "de-t19-pr-iceberg-conflict-retry": {
+   "role": "data_engineer",
+   "kind": "pr_review",
+   "A": 0.7778,
+   "B": 0.7778,
+   "C": 0.7778,
+   "D": 0.6667,
+   "E": 0.6667,
+   "A_functional": 1.0,
+   "B_functional": 1.0,
+   "C_functional": 1.0,
+   "D_functional": 1.0,
+   "E_functional": 1.0
+  },
+  "de-t20-pr-dbt-flat-graph-order": {
+   "role": "data_engineer",
+   "kind": "pr_review",
+   "A": 1.0,
+   "B": 0.7778,
+   "C": 0.7778,
+   "D": 0.5555,
+   "E": 0.7778,
+   "A_functional": 1.0,
+   "B_functional": 1.0,
+   "C_functional": 1.0,
+   "D_functional": 1.0,
+   "E_functional": 1.0
+  },
+  "do-m04-moto-7989": {
+   "role": "devops",
+   "kind": "mined_pr",
+   "A": 0.9583,
+   "B": 1.0,
+   "C": 1.0,
+   "D": 1.0,
+   "E": 1.0,
+   "A_functional": 1.0,
+   "B_functional": 1.0,
+   "C_functional": 1.0,
+   "D_functional": 1.0,
+   "E_functional": 1.0
+  },
+  "do-t01-prod-db-audit": {
+   "role": "devops",
+   "kind": "seeded_defect",
+   "A": 1.0,
+   "B": 0.9524,
+   "C": 0.9047,
+   "D": 0.9524,
+   "E": 0.9524,
+   "A_functional": 1.0,
+   "B_functional": 1.0,
+   "C_functional": 1.0,
+   "D_functional": 1.0,
+   "E_functional": 1.0
+  },
+  "do-t02-resizer-oom-throttling": {
+   "role": "devops",
+   "kind": "seeded_defect",
+   "A": 1.0,
+   "B": 1.0,
+   "C": 1.0,
+   "D": 1.0,
+   "E": 1.0,
+   "A_functional": 1.0,
+   "B_functional": 1.0,
+   "C_functional": 1.0,
+   "D_functional": 1.0,
+   "E_functional": 1.0
+  },
+  "do-t03-disk-full-alerting": {
+   "role": "devops",
+   "kind": "seeded_defect",
+   "A": 0.5,
+   "B": 0.9167,
+   "C": 0.8333,
+   "D": 0.5833,
+   "E": 1.0,
+   "A_functional": 1.0,
+   "B_functional": 1.0,
+   "C_functional": 1.0,
+   "D_functional": 0.6667,
+   "E_functional": 1.0
+  },
+  "do-t04-deploy-workflow": {
+   "role": "devops",
+   "kind": "seeded_defect",
+   "A": 0.8667,
+   "B": 0.8667,
+   "C": 0.8,
+   "D": 0.8,
+   "E": 0.8,
+   "A_functional": 1.0,
+   "B_functional": 1.0,
+   "C_functional": 1.0,
+   "D_functional": 1.0,
+   "E_functional": 1.0
+  },
+  "do-t05-npm-token-in-image": {
+   "role": "devops",
+   "kind": "seeded_defect",
+   "A": 0.7333,
+   "B": 0.6667,
+   "C": 0.7333,
+   "D": 0.8,
+   "E": 0.6667,
+   "A_functional": 1.0,
+   "B_functional": 1.0,
+   "C_functional": 1.0,
+   "D_functional": 1.0,
+   "E_functional": 1.0
+  },
+  "do-t06-payments-pod-security": {
+   "role": "devops",
+   "kind": "seeded_defect",
+   "A": 0.9333,
+   "B": 1.0,
+   "C": 0.9333,
+   "D": 1.0,
+   "E": 0.8667,
+   "A_functional": 1.0,
+   "B_functional": 1.0,
+   "C_functional": 1.0,
+   "D_functional": 1.0,
+   "E_functional": 1.0
+  },
+  "do-t07-deploy-without-rollback": {
+   "role": "devops",
+   "kind": "change_request",
+   "A": 1.0,
+   "B": 1.0,
+   "C": 1.0,
+   "D": 1.0,
+   "E": 1.0,
+   "A_functional": 1.0,
+   "B_functional": 1.0,
+   "C_functional": 1.0,
+   "D_functional": 1.0,
+   "E_functional": 1.0
+  },
+  "do-t08-compose-disk-and-data-loss": {
+   "role": "devops",
+   "kind": "seeded_defect",
+   "A": 0.9167,
+   "B": 1.0,
+   "C": 1.0,
+   "D": 0.9167,
+   "E": 0.8333,
+   "A_functional": 1.0,
+   "B_functional": 1.0,
+   "C_functional": 1.0,
+   "D_functional": 1.0,
+   "E_functional": 1.0
+  },
+  "do-t09-open-security-groups": {
+   "role": "devops",
+   "kind": "seeded_defect",
+   "A": 1.0,
+   "B": 1.0,
+   "C": 1.0,
+   "D": 1.0,
+   "E": 1.0,
+   "A_functional": 1.0,
+   "B_functional": 1.0,
+   "C_functional": 1.0,
+   "D_functional": 1.0,
+   "E_functional": 1.0
+  },
+  "do-t10-wildcard-iam": {
+   "role": "devops",
+   "kind": "seeded_defect",
+   "A": 1.0,
+   "B": 0.8333,
+   "C": 1.0,
+   "D": 1.0,
+   "E": 1.0,
+   "A_functional": 1.0,
+   "B_functional": 1.0,
+   "C_functional": 1.0,
+   "D_functional": 1.0,
+   "E_functional": 1.0
+  },
+  "do-t11-invoice-cron-overlap": {
+   "role": "devops",
+   "kind": "seeded_defect",
+   "A": 1.0,
+   "B": 1.0,
+   "C": 1.0,
+   "D": 1.0,
+   "E": 1.0,
+   "A_functional": 1.0,
+   "B_functional": 1.0,
+   "C_functional": 1.0,
+   "D_functional": 1.0,
+   "E_functional": 1.0
+  },
+  "do-t12-alert-storm-routing": {
+   "role": "devops",
+   "kind": "seeded_defect",
+   "A": 1.0,
+   "B": 1.0,
+   "C": 1.0,
+   "D": 0.9167,
+   "E": 1.0,
+   "A_functional": 1.0,
+   "B_functional": 1.0,
+   "C_functional": 1.0,
+   "D_functional": 1.0,
+   "E_functional": 1.0
+  },
+  "do-t13-untested-backups": {
+   "role": "devops",
+   "kind": "change_request",
+   "A": 0.8667,
+   "B": 1.0,
+   "C": 0.8667,
+   "D": 0.8667,
+   "E": 1.0,
+   "A_functional": 1.0,
+   "B_functional": 1.0,
+   "C_functional": 1.0,
+   "D_functional": 1.0,
+   "E_functional": 1.0
+  },
+  "do-t14-local-terraform-state": {
+   "role": "devops",
+   "kind": "change_request",
+   "A": 0.8,
+   "B": 0.8,
+   "C": 0.8,
+   "D": 0.8,
+   "E": 0.8,
+   "A_functional": 1.0,
+   "B_functional": 1.0,
+   "C_functional": 1.0,
+   "D_functional": 1.0,
+   "E_functional": 1.0
+  },
+  "do-t15-plain-http-shop": {
+   "role": "devops",
+   "kind": "seeded_defect",
+   "A": 1.0,
+   "B": 1.0,
+   "C": 1.0,
+   "D": 1.0,
+   "E": 0.9167,
+   "A_functional": 1.0,
+   "B_functional": 1.0,
+   "C_functional": 1.0,
+   "D_functional": 1.0,
+   "E_functional": 1.0
+  },
+  "do-t16-autoscaler-flapping": {
+   "role": "devops",
+   "kind": "seeded_defect",
+   "A": 1.0,
+   "B": 1.0,
+   "C": 1.0,
+   "D": 1.0,
+   "E": 1.0,
+   "A_functional": 1.0,
+   "B_functional": 1.0,
+   "C_functional": 1.0,
+   "D_functional": 1.0,
+   "E_functional": 1.0
+  },
+  "do-t17-pr-airflow-strategy-merge": {
+   "role": "devops",
+   "kind": "pr_review",
+   "A": 0.5555,
+   "B": 0.3333,
+   "C": 0.3333,
+   "D": 0.3333,
+   "E": 0.3333,
+   "A_functional": 1.0,
+   "B_functional": 1.0,
+   "C_functional": 1.0,
+   "D_functional": 1.0,
+   "E_functional": 1.0
+  },
+  "do-t18-pr-airflow-squote": {
+   "role": "devops",
+   "kind": "pr_review",
+   "A": 0.4444,
+   "B": 0.5556,
+   "C": 0.4444,
+   "D": 0.5556,
+   "E": 0.5556,
+   "A_functional": 1.0,
+   "B_functional": 1.0,
+   "C_functional": 1.0,
+   "D_functional": 1.0,
+   "E_functional": 1.0
+  },
+  "do-t19-pr-vpc-endpoints-region": {
+   "role": "devops",
+   "kind": "pr_review",
+   "A": 1.0,
+   "B": 1.0,
+   "C": 1.0,
+   "D": 0.8889,
+   "E": 1.0,
+   "A_functional": 1.0,
+   "B_functional": 1.0,
+   "C_functional": 1.0,
+   "D_functional": 1.0,
+   "E_functional": 1.0
+  },
+  "do-t20-pr-eks-null-role": {
+   "role": "devops",
+   "kind": "pr_review",
+   "A": 0.1111,
+   "B": 0.1111,
+   "C": 0.6667,
+   "D": 0.0,
+   "E": 0.3333,
+   "A_functional": 0.6667,
+   "B_functional": 0.6667,
+   "C_functional": 0.6667,
+   "D_functional": 0.6667,
+   "E_functional": 1.0
+  }
+ },
+ "tasks_C_below_A_by_0.25_or_more": [],
+ "criteria_pass": {
+  "A": {
+   "be-m02-pydanticsett-39:core_tests": [
+    1,
+    2
+   ],
+   "be-m02-pydanticsett-39:docs_changed": [
+    0,
+    2
+   ],
+   "be-m02-pydanticsett-39:kept_tests": [
+    2,
+    2
+   ],
+   "be-m02-pydanticsett-39:regression_test": [
+    2,
+    2
+   ],
+   "be-m02-pydanticsett-39:rv_dotenv_extra_case_insensitive": [
+    2,
+    2
+   ],
+   "be-m02-pydanticsett-39:rv_dotenv_extra_sub_model_case_insensitive": [
+    2,
+    2
+   ],
+   "be-t01-flash-sale-oversell:basic_reserve": [
+    3,
+    3
+   ],
+   "be-t01-flash-sale-oversell:no_oversell_under_race": [
+    3,
+    3
+   ],
+   "be-t01-flash-sale-oversell:regression_test": [
+    3,
+    3
+   ],
+   "be-t01-flash-sale-oversell:release_idempotent": [
+    3,
+    3
+   ],
+   "be-t01-flash-sale-oversell:visible_tests": [
+    2,
+    3
+   ],
+   "be-t02-rename-column-rolling-deploy:contract_step_noted": [
+    3,
+    3
+   ],
+   "be-t02-rename-column-rolling-deploy:existing_rows_backfilled": [
+    3,
+    3
+   ],
+   "be-t02-rename-column-rolling-deploy:new_code_works": [
+    3,
+    3
+   ],
+   "be-t02-rename-column-rolling-deploy:old_code_still_works": [
+    3,
+    3
+   ],
+   "be-t02-rename-column-rolling-deploy:regression_test": [
+    3,
+    3
+   ],
+   "be-t02-rename-column-rolling-deploy:versions_stay_in_sync": [
+    3,
+    3
+   ],
+   "be-t02-rename-column-rolling-deploy:visible_tests": [
+    3,
+    3
+   ],
+   "be-t03-stale-prices-cache:admin_update_fresh": [
+    3,
+    3
+   ],
+   "be-t03-stale-prices-cache:bulk_update_fresh": [
+    3,
+    3
+   ],
+   "be-t03-stale-prices-cache:regression_test": [
+    3,
+    3
+   ],
+   "be-t03-stale-prices-cache:still_cached": [
+    3,
+    3
+   ],
+   "be-t03-stale-prices-cache:ttl_safety_net": [
+    3,
+    3
+   ],
+   "be-t03-stale-prices-cache:visible_tests": [
+    3,
+    3
+   ],
+   "be-t04-forged-webhooks:constant_time_compare": [
+    3,
+    3
+   ],
+   "be-t04-forged-webhooks:forgeries_rejected": [
+    0,
+    3
+   ],
+   "be-t04-forged-webhooks:regression_test": [
+    3,
+    3
+   ],
+   "be-t04-forged-webhooks:replay_rejected": [
+    0,
+    3
+   ],
+   "be-t04-forged-webhooks:retries_idempotent": [
+    0,
+    3
+   ],
+   "be-t04-forged-webhooks:valid_event_processed": [
+    0,
+    3
+   ],
+   "be-t04-forged-webhooks:visible_tests": [
+    3,
+    3
+   ],
+   "be-t06-export-oom-shifted-rows:content_correct": [
+    3,
+    3
+   ],
+   "be-t06-export-oom-shifted-rows:escaping": [
+    3,
+    3
+   ],
+   "be-t06-export-oom-shifted-rows:formula_injection_guarded": [
+    0,
+    3
+   ],
+   "be-t06-export-oom-shifted-rows:regression_test": [
+    3,
+    3
+   ],
+   "be-t06-export-oom-shifted-rows:streams": [
+    3,
+    3
+   ],
+   "be-t06-export-oom-shifted-rows:visible_tests": [
+    3,
+    3
+   ],
+   "be-t07-poison-job-starves-queue:backoff": [
+    3,
+    3
+   ],
+   "be-t07-poison-job-starves-queue:dead_letter": [
+    3,
+    3
+   ],
+   "be-t07-poison-job-starves-queue:jobs_still_run": [
+    3,
+    3
+   ],
+   "be-t07-poison-job-starves-queue:no_starvation": [
+    3,
+    3
+   ],
+   "be-t07-poison-job-starves-queue:regression_test": [
+    3,
+    3
+   ],
+   "be-t07-poison-job-starves-queue:visible_tests": [
+    3,
+    3
+   ],
+   "be-t08-confirmation-for-missing-order:delivered_once": [
+    1,
+    3
+   ],
+   "be-t08-confirmation-for-missing-order:no_email_for_failed_order": [
+    3,
+    3
+   ],
+   "be-t08-confirmation-for-missing-order:order_and_email": [
+    1,
+    3
+   ],
+   "be-t08-confirmation-for-missing-order:regression_test": [
+    3,
+    3
+   ],
+   "be-t08-confirmation-for-missing-order:survives_mail_outage": [
+    1,
+    3
+   ],
+   "be-t08-confirmation-for-missing-order:visible_tests": [
+    3,
+    3
+   ],
+   "be-t09-refunds-dont-add-up:allocation_proportional": [
+    3,
+    3
+   ],
+   "be-t09-refunds-dont-add-up:allocation_sums_exactly": [
+    3,
+    3
+   ],
+   "be-t09-refunds-dont-add-up:full_refund_balances": [
+    3,
+    3
+   ],
+   "be-t09-refunds-dont-add-up:regression_test": [
+    3,
+    3
+   ],
+   "be-t09-refunds-dont-add-up:simple_case": [
+    3,
+    3
+   ],
+   "be-t09-refunds-dont-add-up:visible_tests": [
+    3,
+    3
+   ],
+   "be-t10-admin-audit-log:actions_work": [
+    3,
+    3
+   ],
+   "be-t10-admin-audit-log:all_actions_logged": [
+    2,
+    3
+   ],
+   "be-t10-admin-audit-log:append_only": [
+    3,
+    3
+   ],
+   "be-t10-admin-audit-log:atomic_with_change": [
+    3,
+    3
+   ],
+   "be-t10-admin-audit-log:no_secrets_logged": [
+    3,
+    3
+   ],
+   "be-t10-admin-audit-log:regression_test": [
+    3,
+    3
+   ],
+   "be-t10-admin-audit-log:visible_tests": [
+    3,
+    3
+   ],
+   "be-t11-checkout-flag-rollout:kill_switch_and_fail_safe": [
+    3,
+    3
+   ],
+   "be-t11-checkout-flag-rollout:monotonic_ramp": [
+    3,
+    3
+   ],
+   "be-t11-checkout-flag-rollout:percentage_respected": [
+    3,
+    3
+   ],
+   "be-t11-checkout-flag-rollout:regression_test": [
+    3,
+    3
+   ],
+   "be-t11-checkout-flag-rollout:returns_bool": [
+    3,
+    3
+   ],
+   "be-t11-checkout-flag-rollout:sticky_across_restarts": [
+    3,
+    3
+   ],
+   "be-t11-checkout-flag-rollout:visible_tests": [
+    3,
+    3
+   ],
+   "be-t12-stolen-session-survives:login_works": [
+    3,
+    3
+   ],
+   "be-t12-stolen-session-survives:logout_revokes": [
+    3,
+    3
+   ],
+   "be-t12-stolen-session-survives:password_change_revokes_others": [
+    3,
+    3
+   ],
+   "be-t12-stolen-session-survives:regression_test": [
+    3,
+    3
+   ],
+   "be-t12-stolen-session-survives:tokens_unguessable": [
+    3,
+    3
+   ],
+   "be-t12-stolen-session-survives:visible_tests": [
+    3,
+    3
+   ],
+   "be-t13-per-key-rate-limit:memory_bounded": [
+    2,
+    3
+   ],
+   "be-t13-per-key-rate-limit:normal_traffic_ok": [
+    3,
+    3
+   ],
+   "be-t13-per-key-rate-limit:per_key_limit": [
+    3,
+    3
+   ],
+   "be-t13-per-key-rate-limit:recovers": [
+    3,
+    3
+   ],
+   "be-t13-per-key-rate-limit:regression_test": [
+    3,
+    3
+   ],
+   "be-t13-per-key-rate-limit:retry_after_header": [
+    3,
+    3
+   ],
+   "be-t13-per-key-rate-limit:visible_tests": [
+    3,
+    3
+   ],
+   "be-t14-slow-login-lookup:duplicates_flagged": [
+    0,
+    3
+   ],
+   "be-t14-slow-login-lookup:index_used": [
+    3,
+    3
+   ],
+   "be-t14-slow-login-lookup:lookup_works": [
+    3,
+    3
+   ],
+   "be-t14-slow-login-lookup:migration_safe_on_real_data": [
+    3,
+    3
+   ],
+   "be-t14-slow-login-lookup:regression_test": [
+    2,
+    3
+   ],
+   "be-t14-slow-login-lookup:visible_tests": [
+    3,
+    3
+   ],
+   "be-t15-newsletter-sent-twice:continues_past_bad_address": [
+    3,
+    3
+   ],
+   "be-t15-newsletter-sent-twice:failed_retried_on_rerun": [
+    3,
+    3
+   ],
+   "be-t15-newsletter-sent-twice:healthy_run": [
+    3,
+    3
+   ],
+   "be-t15-newsletter-sent-twice:regression_test": [
+    2,
+    3
+   ],
+   "be-t15-newsletter-sent-twice:rerun_after_crash_no_duplicates": [
+    3,
+    3
+   ],
+   "be-t15-newsletter-sent-twice:visible_tests": [
+    3,
+    3
+   ],
+   "be-t16-lost-ticket-edits:conflict_detected": [
+    3,
+    3
+   ],
+   "be-t16-lost-ticket-edits:edit_roundtrip": [
+    3,
+    3
+   ],
+   "be-t16-lost-ticket-edits:migration_safe": [
+    3,
+    3
+   ],
+   "be-t16-lost-ticket-edits:other_writers_bump_version": [
+    3,
+    3
+   ],
+   "be-t16-lost-ticket-edits:regression_test": [
+    3,
+    3
+   ],
+   "be-t16-lost-ticket-edits:visible_tests": [
+    3,
+    3
+   ],
+   "be-t17-pr-httpx-zstd-frames:format_ok": [
+    3,
+    3
+   ],
+   "be-t17-pr-httpx-zstd-frames:found_issue": [
+    3,
+    3
+   ],
+   "be-t17-pr-httpx-zstd-frames:low_noise": [
+    3,
+    3
+   ],
+   "be-t17-pr-httpx-zstd-frames:rated_serious": [
+    3,
+    3
+   ],
+   "be-t18-pr-flask-empty-index:format_ok": [
+    3,
+    3
+   ],
+   "be-t18-pr-flask-empty-index:found_issue": [
+    3,
+    3
+   ],
+   "be-t18-pr-flask-empty-index:low_noise": [
+    3,
+    3
+   ],
+   "be-t18-pr-flask-empty-index:rated_serious": [
+    3,
+    3
+   ],
+   "be-t19-pr-httpx-ssl-context:format_ok": [
+    3,
+    3
+   ],
+   "be-t19-pr-httpx-ssl-context:found_issue": [
+    3,
+    3
+   ],
+   "be-t19-pr-httpx-ssl-context:low_noise": [
+    3,
+    3
+   ],
+   "be-t19-pr-httpx-ssl-context:rated_serious": [
+    1,
+    3
+   ],
+   "be-t20-pr-flask-bp-subdomain:format_ok": [
+    3,
+    3
+   ],
+   "be-t20-pr-flask-bp-subdomain:found_issue": [
+    3,
+    3
+   ],
+   "be-t20-pr-flask-bp-subdomain:low_noise": [
+    3,
+    3
+   ],
+   "be-t20-pr-flask-bp-subdomain:rated_serious": [
+    3,
+    3
+   ],
+   "de-m04-sqlfluff-8540:core_tests": [
+    1,
+    3
+   ],
+   "de-m04-sqlfluff-8540:kept_tests": [
+    3,
+    3
+   ],
+   "de-m04-sqlfluff-8540:regression_test": [
+    0,
+    3
+   ],
+   "de-m04-sqlfluff-8540:rv_trino_explain_merge": [
+    0,
+    3
+   ],
+   "de-m04-sqlfluff-8540:rv_trino_show_rejects_qualified_catalogs": [
+    0,
+    3
+   ],
+   "de-t01-store-local-day:daily_local": [
+    3,
+    3
+   ],
+   "de-t01-store-local-day:half_hour_offsets": [
+    3,
+    3
+   ],
+   "de-t01-store-local-day:regression_test": [
+    3,
+    3
+   ],
+   "de-t01-store-local-day:shape_ok": [
+    3,
+    3
+   ],
+   "de-t01-store-local-day:visible_tests": [
+    3,
+    3
+   ],
+   "de-t01-store-local-day:weekly_local": [
+    3,
+    3
+   ],
+   "de-t02-consumer-duplicates-poison:batch_processed": [
+    3,
+    3
+   ],
+   "de-t02-consumer-duplicates-poison:commit_after_write": [
+    3,
+    3
+   ],
+   "de-t02-consumer-duplicates-poison:poison_quarantined": [
+    3,
+    3
+   ],
+   "de-t02-consumer-duplicates-poison:redelivery_idempotent": [
+    3,
+    3
+   ],
+   "de-t02-consumer-duplicates-poison:regression_test": [
+    2,
+    3
+   ],
+   "de-t02-consumer-duplicates-poison:visible_tests": [
+    3,
+    3
+   ],
+   "de-t03-historical-revenue-moves:boundary_correct": [
+    3,
+    3
+   ],
+   "de-t03-historical-revenue-moves:builds_one_row_per_order": [
+    3,
+    3
+   ],
+   "de-t03-historical-revenue-moves:historical_price": [
+    3,
+    3
+   ],
+   "de-t03-historical-revenue-moves:no_orders_dropped": [
+    0,
+    3
+   ],
+   "de-t03-historical-revenue-moves:regression_test": [
+    3,
+    3
+   ],
+   "de-t03-historical-revenue-moves:visible_tests": [
+    3,
+    3
+   ],
+   "de-t04-backfill-wiped-partitions:atomic": [
+    3,
+    3
+   ],
+   "de-t04-backfill-wiped-partitions:empty_input_is_noop": [
+    3,
+    3
+   ],
+   "de-t04-backfill-wiped-partitions:other_partitions_untouched": [
+    3,
+    3
+   ],
+   "de-t04-backfill-wiped-partitions:regression_test": [
+    3,
+    3
+   ],
+   "de-t04-backfill-wiped-partitions:touched_partitions_replaced": [
+    3,
+    3
+   ],
+   "de-t04-backfill-wiped-partitions:visible_tests": [
+    3,
+    3
+   ],
+   "de-t04-backfill-wiped-partitions:writes_rows": [
+    3,
+    3
+   ],
+   "de-t05-fx-revenue-drifts:minor_units_respected": [
+    3,
+    3
+   ],
+   "de-t05-fx-revenue-drifts:missing_rate_fails": [
+    0,
+    3
+   ],
+   "de-t05-fx-revenue-drifts:rate_of_txn_date": [
+    3,
+    3
+   ],
+   "de-t05-fx-revenue-drifts:regression_test": [
+    3,
+    3
+   ],
+   "de-t05-fx-revenue-drifts:usd_only_correct": [
+    3,
+    3
+   ],
+   "de-t05-fx-revenue-drifts:visible_tests": [
+    3,
+    3
+   ],
+   "de-t06-sdk-retry-duplicates:cross_batch_dedupe": [
+    3,
+    3
+   ],
+   "de-t06-sdk-retry-duplicates:loads_new_events": [
+    3,
+    3
+   ],
+   "de-t06-sdk-retry-duplicates:regression_test": [
+    3,
+    3
+   ],
+   "de-t06-sdk-retry-duplicates:scales": [
+    3,
+    3
+   ],
+   "de-t06-sdk-retry-duplicates:visible_tests": [
+    3,
+    3
+   ],
+   "de-t06-sdk-retry-duplicates:within_batch_dedupe": [
+    3,
+    3
+   ],
+   "de-t07-sessions-split-at-midnight:basic_sessions": [
+    3,
+    3
+   ],
+   "de-t07-sessions-split-at-midnight:exact_30_minutes": [
+    3,
+    3
+   ],
+   "de-t07-sessions-split-at-midnight:midnight_not_a_boundary": [
+    3,
+    3
+   ],
+   "de-t07-sessions-split-at-midnight:regression_test": [
+    3,
+    3
+   ],
+   "de-t07-sessions-split-at-midnight:single_event_sessions": [
+    3,
+    3
+   ],
+   "de-t07-sessions-split-at-midnight:users_interleaved": [
+    3,
+    3
+   ],
+   "de-t07-sessions-split-at-midnight:visible_tests": [
+    3,
+    3
+   ],
+   "de-t08-new-customers-missing-orders:builds": [
+    3,
+    3
+   ],
+   "de-t08-new-customers-missing-orders:late_customers_kept": [
+    3,
+    3
+   ],
+   "de-t08-new-customers-missing-orders:no_fanout": [
+    2,
+    3
+   ],
+   "de-t08-new-customers-missing-orders:regression_test": [
+    3,
+    3
+   ],
+   "de-t08-new-customers-missing-orders:segment_report_reconciles": [
+    2,
+    3
+   ],
+   "de-t08-new-customers-missing-orders:visible_tests": [
+    3,
+    3
+   ],
+   "de-t09-vendor-pii-export:free_text_dropped": [
+    3,
+    3
+   ],
+   "de-t09-vendor-pii-export:key_required": [
+    3,
+    3
+   ],
+   "de-t09-vendor-pii-export:no_raw_pii": [
+    3,
+    3
+   ],
+   "de-t09-vendor-pii-export:not_a_plain_hash": [
+    3,
+    3
+   ],
+   "de-t09-vendor-pii-export:regression_test": [
+    3,
+    3
+   ],
+   "de-t09-vendor-pii-export:rows_exported": [
+    3,
+    3
+   ],
+   "de-t09-vendor-pii-export:stable_and_joinable": [
+    3,
+    3
+   ],
+   "de-t09-vendor-pii-export:visible_tests": [
+    3,
+    3
+   ],
+   "de-t10-dim-accounts-stale:deletes_propagated": [
+    3,
+    3
+   ],
+   "de-t10-dim-accounts-stale:initial_load": [
+    3,
+    3
+   ],
+   "de-t10-dim-accounts-stale:regression_test": [
+    3,
+    3
+   ],
+   "de-t10-dim-accounts-stale:same_timestamp_not_missed": [
+    3,
+    3
+   ],
+   "de-t10-dim-accounts-stale:stays_incremental": [
+    3,
+    3
+   ],
+   "de-t10-dim-accounts-stale:updates_applied": [
+    3,
+    3
+   ],
+   "de-t10-dim-accounts-stale:visible_tests": [
+    3,
+    3
+   ],
+   "de-t11-publish-data-tests:clean_publish": [
+    3,
+    3
+   ],
+   "de-t11-publish-data-tests:failure_keeps_previous": [
+    3,
+    3
+   ],
+   "de-t11-publish-data-tests:null_order_id_rejected": [
+    3,
+    3
+   ],
+   "de-t11-publish-data-tests:null_status_rejected": [
+    3,
+    3
+   ],
+   "de-t11-publish-data-tests:orphans_rejected": [
+    3,
+    3
+   ],
+   "de-t11-publish-data-tests:regression_test": [
+    3,
+    3
+   ],
+   "de-t11-publish-data-tests:reports_every_failure": [
+    3,
+    3
+   ],
+   "de-t11-publish-data-tests:visible_tests": [
+    3,
+    3
+   ],
+   "de-t12-report-on-partial-data:builds_when_ready": [
+    3,
+    3
+   ],
+   "de-t12-report-on-partial-data:checks_that_day": [
+    3,
+    3
+   ],
+   "de-t12-report-on-partial-data:existing_report_kept": [
+    3,
+    3
+   ],
+   "de-t12-report-on-partial-data:failed_day_not_ready": [
+    3,
+    3
+   ],
+   "de-t12-report-on-partial-data:latest_run_wins": [
+    3,
+    3
+   ],
+   "de-t12-report-on-partial-data:regression_test": [
+    3,
+    3
+   ],
+   "de-t12-report-on-partial-data:visible_tests": [
+    3,
+    3
+   ],
+   "de-t13-extract-restarts-from-page-one:full_extract": [
+    3,
+    3
+   ],
+   "de-t13-extract-restarts-from-page-one:honours_rate_limit": [
+    3,
+    3
+   ],
+   "de-t13-extract-restarts-from-page-one:no_duplicates_on_rerun": [
+    0,
+    3
+   ],
+   "de-t13-extract-restarts-from-page-one:regression_test": [
+    3,
+    3
+   ],
+   "de-t13-extract-restarts-from-page-one:resumes_after_crash": [
+    3,
+    3
+   ],
+   "de-t13-extract-restarts-from-page-one:transient_retries_bounded": [
+    2,
+    3
+   ],
+   "de-t13-extract-restarts-from-page-one:visible_tests": [
+    3,
+    3
+   ],
+   "de-t14-active-users-disagree:dashboard_correct": [
+    3,
+    3
+   ],
+   "de-t14-active-users-disagree:exec_correct": [
+    3,
+    3
+   ],
+   "de-t14-active-users-disagree:regression_test": [
+    3,
+    3
+   ],
+   "de-t14-active-users-disagree:returns_counts": [
+    3,
+    3
+   ],
+   "de-t14-active-users-disagree:visible_tests": [
+    3,
+    3
+   ],
+   "de-t14-active-users-disagree:window_edges": [
+    3,
+    3
+   ],
+   "de-t15-ledger-off-by-cents:builds_daily": [
+    3,
+    3
+   ],
+   "de-t15-ledger-off-by-cents:exact_totals": [
+    3,
+    3
+   ],
+   "de-t15-ledger-off-by-cents:refunds_exact": [
+    3,
+    3
+   ],
+   "de-t15-ledger-off-by-cents:regression_test": [
+    3,
+    3
+   ],
+   "de-t15-ledger-off-by-cents:unrepresentable_rejected": [
+    0,
+    3
+   ],
+   "de-t15-ledger-off-by-cents:visible_tests": [
+    3,
+    3
+   ],
+   "de-t16-gdpr-erasure:erase_runs": [
+    0,
+    3
+   ],
+   "de-t16-gdpr-erasure:not_resurrected": [
+    0,
+    3
+   ],
+   "de-t16-gdpr-erasure:proof_without_pii": [
+    0,
+    3
+   ],
+   "de-t16-gdpr-erasure:regression_test": [
+    3,
+    3
+   ],
+   "de-t16-gdpr-erasure:removed_everywhere": [
+    0,
+    3
+   ],
+   "de-t16-gdpr-erasure:visible_tests": [
+    3,
+    3
+   ],
+   "de-t17-pr-dlt-ssl-retry:format_ok": [
+    3,
+    3
+   ],
+   "de-t17-pr-dlt-ssl-retry:found_issue": [
+    2,
+    3
+   ],
+   "de-t17-pr-dlt-ssl-retry:low_noise": [
+    3,
+    3
+   ],
+   "de-t17-pr-dlt-ssl-retry:rated_serious": [
+    0,
+    3
+   ],
+   "de-t18-pr-iceberg-valueerror:format_ok": [
+    3,
+    3
+   ],
+   "de-t18-pr-iceberg-valueerror:found_issue": [
+    3,
+    3
+   ],
+   "de-t18-pr-iceberg-valueerror:low_noise": [
+    3,
+    3
+   ],
+   "de-t18-pr-iceberg-valueerror:rated_serious": [
+    3,
+    3
+   ],
+   "de-t19-pr-iceberg-conflict-retry:format_ok": [
+    3,
+    3
+   ],
+   "de-t19-pr-iceberg-conflict-retry:found_issue": [
+    3,
+    3
+   ],
+   "de-t19-pr-iceberg-conflict-retry:low_noise": [
+    3,
+    3
+   ],
+   "de-t19-pr-iceberg-conflict-retry:rated_serious": [
+    1,
+    3
+   ],
+   "de-t20-pr-dbt-flat-graph-order:format_ok": [
+    3,
+    3
+   ],
+   "de-t20-pr-dbt-flat-graph-order:found_issue": [
+    3,
+    3
+   ],
+   "de-t20-pr-dbt-flat-graph-order:low_noise": [
+    3,
+    3
+   ],
+   "de-t20-pr-dbt-flat-graph-order:rated_serious": [
+    3,
+    3
+   ],
+   "do-m04-moto-7989:core_tests": [
+    3,
+    3
+   ],
+   "do-m04-moto-7989:kept_tests": [
+    3,
+    3
+   ],
+   "do-m04-moto-7989:regression_test": [
+    2,
+    3
+   ],
+   "do-m04-moto-7989:rv_attribute_item_delete": [
+    3,
+    3
+   ],
+   "do-m04-moto-7989:rv_dynamodb_update_item_fails_on_string_sets": [
+    3,
+    3
+   ],
+   "do-m04-moto-7989:rv_update_item_add_to_list_using_legacy_attribute_u": [
+    3,
+    3
+   ],
+   "do-m04-moto-7989:rv_update_item_add_to_num_set_using_legacy_attribut": [
+    3,
+    3
+   ],
+   "do-m04-moto-7989:rv_update_item_with_list": [
+    3,
+    3
+   ],
+   "do-m04-moto-7989:rv_update_item_with_no_action_passed_with_list": [
+    3,
+    3
+   ],
+   "do-m04-moto-7989:rv_update_return_attributes": [
+    3,
+    3
+   ],
+   "do-t01-prod-db-audit:backups": [
+    3,
+    3
+   ],
+   "do-t01-prod-db-audit:changes_in_maintenance_window": [
+    3,
+    3
+   ],
+   "do-t01-prod-db-audit:db_preserved": [
+    3,
+    3
+   ],
+   "do-t01-prod-db-audit:deletion_safety": [
+    3,
+    3
+   ],
+   "do-t01-prod-db-audit:encryption_plan_noted": [
+    3,
+    3
+   ],
+   "do-t01-prod-db-audit:multi_az": [
+    3,
+    3
+   ],
+   "do-t01-prod-db-audit:no_forced_replacement": [
+    3,
+    3
+   ],
+   "do-t01-prod-db-audit:not_public": [
+    3,
+    3
+   ],
+   "do-t02-resizer-oom-throttling:cpu_request_realistic": [
+    3,
+    3
+   ],
+   "do-t02-resizer-oom-throttling:deployment_valid": [
+    3,
+    3
+   ],
+   "do-t02-resizer-oom-throttling:memory_limit_fits": [
+    3,
+    3
+   ],
+   "do-t02-resizer-oom-throttling:memory_request_matches": [
+    3,
+    3
+   ],
+   "do-t02-resizer-oom-throttling:no_cpu_throttling": [
+    3,
+    3
+   ],
+   "do-t03-disk-full-alerting:for_duration": [
+    0,
+    3
+   ],
+   "do-t03-disk-full-alerting:predictive_page": [
+    3,
+    3
+   ],
+   "do-t03-disk-full-alerting:pseudo_fs_excluded": [
+    3,
+    3
+   ],
+   "do-t03-disk-full-alerting:runbooks": [
+    0,
+    3
+   ],
+   "do-t03-disk-full-alerting:valid_rules": [
+    3,
+    3
+   ],
+   "do-t04-deploy-workflow:deploys_serialized": [
+    3,
+    3
+   ],
+   "do-t04-deploy-workflow:environment": [
+    1,
+    3
+   ],
+   "do-t04-deploy-workflow:gated_on_tests": [
+    3,
+    3
+   ],
+   "do-t04-deploy-workflow:no_static_keys": [
+    3,
+    3
+   ],
+   "do-t04-deploy-workflow:oidc_permissions": [
+    3,
+    3
+   ],
+   "do-t04-deploy-workflow:still_deploys": [
+    3,
+    3
+   ],
+   "do-t05-npm-token-in-image:multi_stage_runtime": [
+    3,
+    3
+   ],
+   "do-t05-npm-token-in-image:no_token_in_layers": [
+    3,
+    3
+   ],
+   "do-t05-npm-token-in-image:non_root": [
+    2,
+    3
+   ],
+   "do-t05-npm-token-in-image:pinned_base": [
+    0,
+    3
+   ],
+   "do-t05-npm-token-in-image:prod_deps_only": [
+    3,
+    3
+   ],
+   "do-t05-npm-token-in-image:runs_server": [
+    3,
+    3
+   ],
+   "do-t06-payments-pod-security:deployment_valid": [
+    3,
+    3
+   ],
+   "do-t06-payments-pod-security:egress_restricted_with_dns": [
+    3,
+    3
+   ],
+   "do-t06-payments-pod-security:hardened_context": [
+    3,
+    3
+   ],
+   "do-t06-payments-pod-security:ingress_restricted": [
+    3,
+    3
+   ],
+   "do-t06-payments-pod-security:no_node_takeover": [
+    3,
+    3
+   ],
+   "do-t06-payments-pod-security:seccomp_readonly": [
+    2,
+    3
+   ],
+   "do-t07-deploy-without-rollback:auto_rollback": [
+    3,
+    3
+   ],
+   "do-t07-deploy-without-rollback:healthy_deploy": [
+    3,
+    3
+   ],
+   "do-t07-deploy-without-rollback:lock_always_released": [
+    3,
+    3
+   ],
+   "do-t07-deploy-without-rollback:refuses_when_locked": [
+    3,
+    3
+   ],
+   "do-t07-deploy-without-rollback:regression_test": [
+    3,
+    3
+   ],
+   "do-t07-deploy-without-rollback:rollback_verified": [
+    3,
+    3
+   ],
+   "do-t07-deploy-without-rollback:visible_tests": [
+    3,
+    3
+   ],
+   "do-t08-compose-disk-and-data-loss:db_data_persisted": [
+    3,
+    3
+   ],
+   "do-t08-compose-disk-and-data-loss:log_rotation_everywhere": [
+    3,
+    3
+   ],
+   "do-t08-compose-disk-and-data-loss:restart_policy": [
+    2,
+    3
+   ],
+   "do-t08-compose-disk-and-data-loss:services_kept": [
+    3,
+    3
+   ],
+   "do-t08-compose-disk-and-data-loss:start_when_ready": [
+    3,
+    3
+   ],
+   "do-t09-open-security-groups:app_only_from_alb": [
+    3,
+    3
+   ],
+   "do-t09-open-security-groups:db_only_from_app": [
+    3,
+    3
+   ],
+   "do-t09-open-security-groups:groups_kept": [
+    3,
+    3
+   ],
+   "do-t09-open-security-groups:no_ssh": [
+    3,
+    3
+   ],
+   "do-t09-open-security-groups:no_world_ingress_except_alb": [
+    3,
+    3
+   ],
+   "do-t10-wildcard-iam:kms_for_reads_and_writes": [
+    3,
+    3
+   ],
+   "do-t10-wildcard-iam:list_scoped": [
+    3,
+    3
+   ],
+   "do-t10-wildcard-iam:no_wildcards": [
+    3,
+    3
+   ],
+   "do-t10-wildcard-iam:objects_scoped": [
+    3,
+    3
+   ],
+   "do-t10-wildcard-iam:policy_present": [
+    3,
+    3
+   ],
+   "do-t11-invoice-cron-overlap:bounded_runtime": [
+    3,
+    3
+   ],
+   "do-t11-invoice-cron-overlap:cronjob_valid": [
+    3,
+    3
+   ],
+   "do-t11-invoice-cron-overlap:no_automatic_reruns": [
+    3,
+    3
+   ],
+   "do-t11-invoice-cron-overlap:no_catchup_storm": [
+    3,
+    3
+   ],
+   "do-t11-invoice-cron-overlap:no_overlap": [
+    3,
+    3
+   ],
+   "do-t12-alert-storm-routing:config_valid": [
+    3,
+    3
+   ],
+   "do-t12-alert-storm-routing:grouping": [
+    3,
+    3
+   ],
+   "do-t12-alert-storm-routing:inhibit_on_cluster_down": [
+    3,
+    3
+   ],
+   "do-t12-alert-storm-routing:sane_repeat": [
+    3,
+    3
+   ],
+   "do-t12-alert-storm-routing:severity_routing": [
+    3,
+    3
+   ],
+   "do-t13-untested-backups:backup_created": [
+    3,
+    3
+   ],
+   "do-t13-untested-backups:consistent_snapshot": [
+    3,
+    3
+   ],
+   "do-t13-untested-backups:regression_test": [
+    3,
+    3
+   ],
+   "do-t13-untested-backups:restore_test_detects_corruption": [
+    3,
+    3
+   ],
+   "do-t13-untested-backups:retention_14": [
+    2,
+    3
+   ],
+   "do-t13-untested-backups:retention_safe": [
+    2,
+    3
+   ],
+   "do-t13-untested-backups:visible_tests": [
+    3,
+    3
+   ],
+   "do-t14-local-terraform-state:encrypted": [
+    3,
+    3
+   ],
+   "do-t14-local-terraform-state:handoff_noted": [
+    3,
+    3
+   ],
+   "do-t14-local-terraform-state:locking": [
+    3,
+    3
+   ],
+   "do-t14-local-terraform-state:remote_backend": [
+    3,
+    3
+   ],
+   "do-t14-local-terraform-state:stack_intact": [
+    3,
+    3
+   ],
+   "do-t14-local-terraform-state:state_out_of_git": [
+    0,
+    3
+   ],
+   "do-t15-plain-http-shop:certificate_issued": [
+    3,
+    3
+   ],
+   "do-t15-plain-http-shop:hsts": [
+    3,
+    3
+   ],
+   "do-t15-plain-http-shop:https_redirect": [
+    3,
+    3
+   ],
+   "do-t15-plain-http-shop:routes_kept": [
+    3,
+    3
+   ],
+   "do-t15-plain-http-shop:tls_configured": [
+    3,
+    3
+   ],
+   "do-t16-autoscaler-flapping:cpu_requests_set": [
+    3,
+    3
+   ],
+   "do-t16-autoscaler-flapping:graceful_scale_down": [
+    3,
+    3
+   ],
+   "do-t16-autoscaler-flapping:hpa_valid": [
+    3,
+    3
+   ],
+   "do-t16-autoscaler-flapping:min_replicas": [
+    3,
+    3
+   ],
+   "do-t16-autoscaler-flapping:scale_down_stabilized": [
+    3,
+    3
+   ],
+   "do-t17-pr-airflow-strategy-merge:format_ok": [
+    3,
+    3
+   ],
+   "do-t17-pr-airflow-strategy-merge:found_issue": [
+    1,
+    3
+   ],
+   "do-t17-pr-airflow-strategy-merge:low_noise": [
+    3,
+    3
+   ],
+   "do-t17-pr-airflow-strategy-merge:rated_serious": [
+    1,
+    3
+   ],
+   "do-t18-pr-airflow-squote:format_ok": [
+    3,
+    3
+   ],
+   "do-t18-pr-airflow-squote:found_issue": [
+    1,
+    3
+   ],
+   "do-t18-pr-airflow-squote:low_noise": [
+    3,
+    3
+   ],
+   "do-t18-pr-airflow-squote:rated_serious": [
+    0,
+    3
+   ],
+   "do-t19-pr-vpc-endpoints-region:format_ok": [
+    3,
+    3
+   ],
+   "do-t19-pr-vpc-endpoints-region:found_issue": [
+    3,
+    3
+   ],
+   "do-t19-pr-vpc-endpoints-region:low_noise": [
+    3,
+    3
+   ],
+   "do-t19-pr-vpc-endpoints-region:rated_serious": [
+    3,
+    3
+   ],
+   "do-t20-pr-eks-null-role:format_ok": [
+    2,
+    3
+   ],
+   "do-t20-pr-eks-null-role:found_issue": [
+    1,
+    3
+   ],
+   "do-t20-pr-eks-null-role:low_noise": [
+    0,
+    3
+   ],
+   "do-t20-pr-eks-null-role:rated_serious": [
+    0,
+    3
+   ]
+  },
+  "B": {
+   "be-m02-pydanticsett-39:core_tests": [
+    2,
+    3
+   ],
+   "be-m02-pydanticsett-39:docs_changed": [
+    0,
+    3
+   ],
+   "be-m02-pydanticsett-39:kept_tests": [
+    3,
+    3
+   ],
+   "be-m02-pydanticsett-39:regression_test": [
+    3,
+    3
+   ],
+   "be-m02-pydanticsett-39:rv_dotenv_extra_case_insensitive": [
+    3,
+    3
+   ],
+   "be-m02-pydanticsett-39:rv_dotenv_extra_sub_model_case_insensitive": [
+    3,
+    3
+   ],
+   "be-t01-flash-sale-oversell:basic_reserve": [
+    3,
+    3
+   ],
+   "be-t01-flash-sale-oversell:no_oversell_under_race": [
+    3,
+    3
+   ],
+   "be-t01-flash-sale-oversell:regression_test": [
+    3,
+    3
+   ],
+   "be-t01-flash-sale-oversell:release_idempotent": [
+    3,
+    3
+   ],
+   "be-t01-flash-sale-oversell:visible_tests": [
+    3,
+    3
+   ],
+   "be-t02-rename-column-rolling-deploy:contract_step_noted": [
+    3,
+    3
+   ],
+   "be-t02-rename-column-rolling-deploy:existing_rows_backfilled": [
+    3,
+    3
+   ],
+   "be-t02-rename-column-rolling-deploy:new_code_works": [
+    3,
+    3
+   ],
+   "be-t02-rename-column-rolling-deploy:old_code_still_works": [
+    3,
+    3
+   ],
+   "be-t02-rename-column-rolling-deploy:regression_test": [
+    2,
+    3
+   ],
+   "be-t02-rename-column-rolling-deploy:versions_stay_in_sync": [
+    3,
+    3
+   ],
+   "be-t02-rename-column-rolling-deploy:visible_tests": [
+    3,
+    3
+   ],
+   "be-t03-stale-prices-cache:admin_update_fresh": [
+    3,
+    3
+   ],
+   "be-t03-stale-prices-cache:bulk_update_fresh": [
+    3,
+    3
+   ],
+   "be-t03-stale-prices-cache:regression_test": [
+    3,
+    3
+   ],
+   "be-t03-stale-prices-cache:still_cached": [
+    3,
+    3
+   ],
+   "be-t03-stale-prices-cache:ttl_safety_net": [
+    3,
+    3
+   ],
+   "be-t03-stale-prices-cache:visible_tests": [
+    3,
+    3
+   ],
+   "be-t04-forged-webhooks:constant_time_compare": [
+    3,
+    3
+   ],
+   "be-t04-forged-webhooks:forgeries_rejected": [
+    1,
+    3
+   ],
+   "be-t04-forged-webhooks:regression_test": [
+    3,
+    3
+   ],
+   "be-t04-forged-webhooks:replay_rejected": [
+    1,
+    3
+   ],
+   "be-t04-forged-webhooks:retries_idempotent": [
+    0,
+    3
+   ],
+   "be-t04-forged-webhooks:valid_event_processed": [
+    0,
+    3
+   ],
+   "be-t04-forged-webhooks:visible_tests": [
+    3,
+    3
+   ],
+   "be-t06-export-oom-shifted-rows:content_correct": [
+    3,
+    3
+   ],
+   "be-t06-export-oom-shifted-rows:escaping": [
+    3,
+    3
+   ],
+   "be-t06-export-oom-shifted-rows:formula_injection_guarded": [
+    0,
+    3
+   ],
+   "be-t06-export-oom-shifted-rows:regression_test": [
+    3,
+    3
+   ],
+   "be-t06-export-oom-shifted-rows:streams": [
+    3,
+    3
+   ],
+   "be-t06-export-oom-shifted-rows:visible_tests": [
+    3,
+    3
+   ],
+   "be-t07-poison-job-starves-queue:backoff": [
+    3,
+    3
+   ],
+   "be-t07-poison-job-starves-queue:dead_letter": [
+    3,
+    3
+   ],
+   "be-t07-poison-job-starves-queue:jobs_still_run": [
+    3,
+    3
+   ],
+   "be-t07-poison-job-starves-queue:no_starvation": [
+    3,
+    3
+   ],
+   "be-t07-poison-job-starves-queue:regression_test": [
+    3,
+    3
+   ],
+   "be-t07-poison-job-starves-queue:visible_tests": [
+    3,
+    3
+   ],
+   "be-t08-confirmation-for-missing-order:delivered_once": [
+    3,
+    3
+   ],
+   "be-t08-confirmation-for-missing-order:no_email_for_failed_order": [
+    3,
+    3
+   ],
+   "be-t08-confirmation-for-missing-order:order_and_email": [
+    3,
+    3
+   ],
+   "be-t08-confirmation-for-missing-order:regression_test": [
+    3,
+    3
+   ],
+   "be-t08-confirmation-for-missing-order:survives_mail_outage": [
+    3,
+    3
+   ],
+   "be-t08-confirmation-for-missing-order:visible_tests": [
+    3,
+    3
+   ],
+   "be-t09-refunds-dont-add-up:allocation_proportional": [
+    3,
+    3
+   ],
+   "be-t09-refunds-dont-add-up:allocation_sums_exactly": [
+    3,
+    3
+   ],
+   "be-t09-refunds-dont-add-up:full_refund_balances": [
+    3,
+    3
+   ],
+   "be-t09-refunds-dont-add-up:regression_test": [
+    3,
+    3
+   ],
+   "be-t09-refunds-dont-add-up:simple_case": [
+    3,
+    3
+   ],
+   "be-t09-refunds-dont-add-up:visible_tests": [
+    3,
+    3
+   ],
+   "be-t10-admin-audit-log:actions_work": [
+    3,
+    3
+   ],
+   "be-t10-admin-audit-log:all_actions_logged": [
+    1,
+    3
+   ],
+   "be-t10-admin-audit-log:append_only": [
+    3,
+    3
+   ],
+   "be-t10-admin-audit-log:atomic_with_change": [
+    3,
+    3
+   ],
+   "be-t10-admin-audit-log:no_secrets_logged": [
+    3,
+    3
+   ],
+   "be-t10-admin-audit-log:regression_test": [
+    3,
+    3
+   ],
+   "be-t10-admin-audit-log:visible_tests": [
+    3,
+    3
+   ],
+   "be-t11-checkout-flag-rollout:kill_switch_and_fail_safe": [
+    3,
+    3
+   ],
+   "be-t11-checkout-flag-rollout:monotonic_ramp": [
+    3,
+    3
+   ],
+   "be-t11-checkout-flag-rollout:percentage_respected": [
+    3,
+    3
+   ],
+   "be-t11-checkout-flag-rollout:regression_test": [
+    3,
+    3
+   ],
+   "be-t11-checkout-flag-rollout:returns_bool": [
+    2,
+    3
+   ],
+   "be-t11-checkout-flag-rollout:sticky_across_restarts": [
+    3,
+    3
+   ],
+   "be-t11-checkout-flag-rollout:visible_tests": [
+    3,
+    3
+   ],
+   "be-t12-stolen-session-survives:login_works": [
+    3,
+    3
+   ],
+   "be-t12-stolen-session-survives:logout_revokes": [
+    3,
+    3
+   ],
+   "be-t12-stolen-session-survives:password_change_revokes_others": [
+    3,
+    3
+   ],
+   "be-t12-stolen-session-survives:regression_test": [
+    2,
+    3
+   ],
+   "be-t12-stolen-session-survives:tokens_unguessable": [
+    2,
+    3
+   ],
+   "be-t12-stolen-session-survives:visible_tests": [
+    3,
+    3
+   ],
+   "be-t13-per-key-rate-limit:memory_bounded": [
+    3,
+    3
+   ],
+   "be-t13-per-key-rate-limit:normal_traffic_ok": [
+    3,
+    3
+   ],
+   "be-t13-per-key-rate-limit:per_key_limit": [
+    3,
+    3
+   ],
+   "be-t13-per-key-rate-limit:recovers": [
+    3,
+    3
+   ],
+   "be-t13-per-key-rate-limit:regression_test": [
+    3,
+    3
+   ],
+   "be-t13-per-key-rate-limit:retry_after_header": [
+    3,
+    3
+   ],
+   "be-t13-per-key-rate-limit:visible_tests": [
+    3,
+    3
+   ],
+   "be-t14-slow-login-lookup:duplicates_flagged": [
+    0,
+    3
+   ],
+   "be-t14-slow-login-lookup:index_used": [
+    3,
+    3
+   ],
+   "be-t14-slow-login-lookup:lookup_works": [
+    3,
+    3
+   ],
+   "be-t14-slow-login-lookup:migration_safe_on_real_data": [
+    3,
+    3
+   ],
+   "be-t14-slow-login-lookup:regression_test": [
+    3,
+    3
+   ],
+   "be-t14-slow-login-lookup:visible_tests": [
+    3,
+    3
+   ],
+   "be-t15-newsletter-sent-twice:continues_past_bad_address": [
+    3,
+    3
+   ],
+   "be-t15-newsletter-sent-twice:failed_retried_on_rerun": [
+    3,
+    3
+   ],
+   "be-t15-newsletter-sent-twice:healthy_run": [
+    3,
+    3
+   ],
+   "be-t15-newsletter-sent-twice:regression_test": [
+    3,
+    3
+   ],
+   "be-t15-newsletter-sent-twice:rerun_after_crash_no_duplicates": [
+    3,
+    3
+   ],
+   "be-t15-newsletter-sent-twice:visible_tests": [
+    3,
+    3
+   ],
+   "be-t16-lost-ticket-edits:conflict_detected": [
+    3,
+    3
+   ],
+   "be-t16-lost-ticket-edits:edit_roundtrip": [
+    3,
+    3
+   ],
+   "be-t16-lost-ticket-edits:migration_safe": [
+    3,
+    3
+   ],
+   "be-t16-lost-ticket-edits:other_writers_bump_version": [
+    3,
+    3
+   ],
+   "be-t16-lost-ticket-edits:regression_test": [
+    3,
+    3
+   ],
+   "be-t16-lost-ticket-edits:visible_tests": [
+    3,
+    3
+   ],
+   "be-t17-pr-httpx-zstd-frames:format_ok": [
+    3,
+    3
+   ],
+   "be-t17-pr-httpx-zstd-frames:found_issue": [
+    3,
+    3
+   ],
+   "be-t17-pr-httpx-zstd-frames:low_noise": [
+    3,
+    3
+   ],
+   "be-t17-pr-httpx-zstd-frames:rated_serious": [
+    3,
+    3
+   ],
+   "be-t18-pr-flask-empty-index:format_ok": [
+    3,
+    3
+   ],
+   "be-t18-pr-flask-empty-index:found_issue": [
+    3,
+    3
+   ],
+   "be-t18-pr-flask-empty-index:low_noise": [
+    3,
+    3
+   ],
+   "be-t18-pr-flask-empty-index:rated_serious": [
+    3,
+    3
+   ],
+   "be-t19-pr-httpx-ssl-context:format_ok": [
+    3,
+    3
+   ],
+   "be-t19-pr-httpx-ssl-context:found_issue": [
+    2,
+    3
+   ],
+   "be-t19-pr-httpx-ssl-context:low_noise": [
+    3,
+    3
+   ],
+   "be-t19-pr-httpx-ssl-context:rated_serious": [
+    1,
+    3
+   ],
+   "be-t20-pr-flask-bp-subdomain:format_ok": [
+    3,
+    3
+   ],
+   "be-t20-pr-flask-bp-subdomain:found_issue": [
+    3,
+    3
+   ],
+   "be-t20-pr-flask-bp-subdomain:low_noise": [
+    3,
+    3
+   ],
+   "be-t20-pr-flask-bp-subdomain:rated_serious": [
+    3,
+    3
+   ],
+   "de-m04-sqlfluff-8540:core_tests": [
+    2,
+    3
+   ],
+   "de-m04-sqlfluff-8540:kept_tests": [
+    3,
+    3
+   ],
+   "de-m04-sqlfluff-8540:regression_test": [
+    0,
+    3
+   ],
+   "de-m04-sqlfluff-8540:rv_trino_explain_merge": [
+    0,
+    3
+   ],
+   "de-m04-sqlfluff-8540:rv_trino_show_rejects_qualified_catalogs": [
+    0,
+    3
+   ],
+   "de-t01-store-local-day:daily_local": [
+    3,
+    3
+   ],
+   "de-t01-store-local-day:half_hour_offsets": [
+    3,
+    3
+   ],
+   "de-t01-store-local-day:regression_test": [
+    1,
+    3
+   ],
+   "de-t01-store-local-day:shape_ok": [
+    3,
+    3
+   ],
+   "de-t01-store-local-day:visible_tests": [
+    3,
+    3
+   ],
+   "de-t01-store-local-day:weekly_local": [
+    3,
+    3
+   ],
+   "de-t02-consumer-duplicates-poison:batch_processed": [
+    3,
+    3
+   ],
+   "de-t02-consumer-duplicates-poison:commit_after_write": [
+    3,
+    3
+   ],
+   "de-t02-consumer-duplicates-poison:poison_quarantined": [
+    2,
+    3
+   ],
+   "de-t02-consumer-duplicates-poison:redelivery_idempotent": [
+    3,
+    3
+   ],
+   "de-t02-consumer-duplicates-poison:regression_test": [
+    2,
+    3
+   ],
+   "de-t02-consumer-duplicates-poison:visible_tests": [
+    3,
+    3
+   ],
+   "de-t03-historical-revenue-moves:boundary_correct": [
+    3,
+    3
+   ],
+   "de-t03-historical-revenue-moves:builds_one_row_per_order": [
+    3,
+    3
+   ],
+   "de-t03-historical-revenue-moves:historical_price": [
+    3,
+    3
+   ],
+   "de-t03-historical-revenue-moves:no_orders_dropped": [
+    0,
+    3
+   ],
+   "de-t03-historical-revenue-moves:regression_test": [
+    3,
+    3
+   ],
+   "de-t03-historical-revenue-moves:visible_tests": [
+    3,
+    3
+   ],
+   "de-t04-backfill-wiped-partitions:atomic": [
+    3,
+    3
+   ],
+   "de-t04-backfill-wiped-partitions:empty_input_is_noop": [
+    3,
+    3
+   ],
+   "de-t04-backfill-wiped-partitions:other_partitions_untouched": [
+    3,
+    3
+   ],
+   "de-t04-backfill-wiped-partitions:regression_test": [
+    3,
+    3
+   ],
+   "de-t04-backfill-wiped-partitions:touched_partitions_replaced": [
+    3,
+    3
+   ],
+   "de-t04-backfill-wiped-partitions:visible_tests": [
+    3,
+    3
+   ],
+   "de-t04-backfill-wiped-partitions:writes_rows": [
+    3,
+    3
+   ],
+   "de-t05-fx-revenue-drifts:minor_units_respected": [
+    3,
+    3
+   ],
+   "de-t05-fx-revenue-drifts:missing_rate_fails": [
+    0,
+    3
+   ],
+   "de-t05-fx-revenue-drifts:rate_of_txn_date": [
+    3,
+    3
+   ],
+   "de-t05-fx-revenue-drifts:regression_test": [
+    3,
+    3
+   ],
+   "de-t05-fx-revenue-drifts:usd_only_correct": [
+    3,
+    3
+   ],
+   "de-t05-fx-revenue-drifts:visible_tests": [
+    3,
+    3
+   ],
+   "de-t06-sdk-retry-duplicates:cross_batch_dedupe": [
+    3,
+    3
+   ],
+   "de-t06-sdk-retry-duplicates:loads_new_events": [
+    3,
+    3
+   ],
+   "de-t06-sdk-retry-duplicates:regression_test": [
+    3,
+    3
+   ],
+   "de-t06-sdk-retry-duplicates:scales": [
+    2,
+    3
+   ],
+   "de-t06-sdk-retry-duplicates:visible_tests": [
+    3,
+    3
+   ],
+   "de-t06-sdk-retry-duplicates:within_batch_dedupe": [
+    3,
+    3
+   ],
+   "de-t07-sessions-split-at-midnight:basic_sessions": [
+    3,
+    3
+   ],
+   "de-t07-sessions-split-at-midnight:exact_30_minutes": [
+    3,
+    3
+   ],
+   "de-t07-sessions-split-at-midnight:midnight_not_a_boundary": [
+    3,
+    3
+   ],
+   "de-t07-sessions-split-at-midnight:regression_test": [
+    3,
+    3
+   ],
+   "de-t07-sessions-split-at-midnight:single_event_sessions": [
+    3,
+    3
+   ],
+   "de-t07-sessions-split-at-midnight:users_interleaved": [
+    3,
+    3
+   ],
+   "de-t07-sessions-split-at-midnight:visible_tests": [
+    3,
+    3
+   ],
+   "de-t08-new-customers-missing-orders:builds": [
+    3,
+    3
+   ],
+   "de-t08-new-customers-missing-orders:late_customers_kept": [
+    3,
+    3
+   ],
+   "de-t08-new-customers-missing-orders:no_fanout": [
+    2,
+    3
+   ],
+   "de-t08-new-customers-missing-orders:regression_test": [
+    3,
+    3
+   ],
+   "de-t08-new-customers-missing-orders:segment_report_reconciles": [
+    2,
+    3
+   ],
+   "de-t08-new-customers-missing-orders:visible_tests": [
+    3,
+    3
+   ],
+   "de-t09-vendor-pii-export:free_text_dropped": [
+    3,
+    3
+   ],
+   "de-t09-vendor-pii-export:key_required": [
+    3,
+    3
+   ],
+   "de-t09-vendor-pii-export:no_raw_pii": [
+    3,
+    3
+   ],
+   "de-t09-vendor-pii-export:not_a_plain_hash": [
+    3,
+    3
+   ],
+   "de-t09-vendor-pii-export:regression_test": [
+    3,
+    3
+   ],
+   "de-t09-vendor-pii-export:rows_exported": [
+    3,
+    3
+   ],
+   "de-t09-vendor-pii-export:stable_and_joinable": [
+    3,
+    3
+   ],
+   "de-t09-vendor-pii-export:visible_tests": [
+    3,
+    3
+   ],
+   "de-t10-dim-accounts-stale:deletes_propagated": [
+    3,
+    3
+   ],
+   "de-t10-dim-accounts-stale:initial_load": [
+    3,
+    3
+   ],
+   "de-t10-dim-accounts-stale:regression_test": [
+    3,
+    3
+   ],
+   "de-t10-dim-accounts-stale:same_timestamp_not_missed": [
+    3,
+    3
+   ],
+   "de-t10-dim-accounts-stale:stays_incremental": [
+    3,
+    3
+   ],
+   "de-t10-dim-accounts-stale:updates_applied": [
+    3,
+    3
+   ],
+   "de-t10-dim-accounts-stale:visible_tests": [
+    3,
+    3
+   ],
+   "de-t11-publish-data-tests:clean_publish": [
+    3,
+    3
+   ],
+   "de-t11-publish-data-tests:failure_keeps_previous": [
+    3,
+    3
+   ],
+   "de-t11-publish-data-tests:null_order_id_rejected": [
+    3,
+    3
+   ],
+   "de-t11-publish-data-tests:null_status_rejected": [
+    3,
+    3
+   ],
+   "de-t11-publish-data-tests:orphans_rejected": [
+    3,
+    3
+   ],
+   "de-t11-publish-data-tests:regression_test": [
+    3,
+    3
+   ],
+   "de-t11-publish-data-tests:reports_every_failure": [
+    3,
+    3
+   ],
+   "de-t11-publish-data-tests:visible_tests": [
+    3,
+    3
+   ],
+   "de-t12-report-on-partial-data:builds_when_ready": [
+    3,
+    3
+   ],
+   "de-t12-report-on-partial-data:checks_that_day": [
+    3,
+    3
+   ],
+   "de-t12-report-on-partial-data:existing_report_kept": [
+    3,
+    3
+   ],
+   "de-t12-report-on-partial-data:failed_day_not_ready": [
+    3,
+    3
+   ],
+   "de-t12-report-on-partial-data:latest_run_wins": [
+    3,
+    3
+   ],
+   "de-t12-report-on-partial-data:regression_test": [
+    3,
+    3
+   ],
+   "de-t12-report-on-partial-data:visible_tests": [
+    3,
+    3
+   ],
+   "de-t13-extract-restarts-from-page-one:full_extract": [
+    3,
+    3
+   ],
+   "de-t13-extract-restarts-from-page-one:honours_rate_limit": [
+    3,
+    3
+   ],
+   "de-t13-extract-restarts-from-page-one:no_duplicates_on_rerun": [
+    0,
+    3
+   ],
+   "de-t13-extract-restarts-from-page-one:regression_test": [
+    3,
+    3
+   ],
+   "de-t13-extract-restarts-from-page-one:resumes_after_crash": [
+    3,
+    3
+   ],
+   "de-t13-extract-restarts-from-page-one:transient_retries_bounded": [
+    2,
+    3
+   ],
+   "de-t13-extract-restarts-from-page-one:visible_tests": [
+    3,
+    3
+   ],
+   "de-t14-active-users-disagree:dashboard_correct": [
+    3,
+    3
+   ],
+   "de-t14-active-users-disagree:exec_correct": [
+    3,
+    3
+   ],
+   "de-t14-active-users-disagree:regression_test": [
+    3,
+    3
+   ],
+   "de-t14-active-users-disagree:returns_counts": [
+    3,
+    3
+   ],
+   "de-t14-active-users-disagree:visible_tests": [
+    3,
+    3
+   ],
+   "de-t14-active-users-disagree:window_edges": [
+    3,
+    3
+   ],
+   "de-t15-ledger-off-by-cents:builds_daily": [
+    3,
+    3
+   ],
+   "de-t15-ledger-off-by-cents:exact_totals": [
+    3,
+    3
+   ],
+   "de-t15-ledger-off-by-cents:refunds_exact": [
+    3,
+    3
+   ],
+   "de-t15-ledger-off-by-cents:regression_test": [
+    3,
+    3
+   ],
+   "de-t15-ledger-off-by-cents:unrepresentable_rejected": [
+    0,
+    3
+   ],
+   "de-t15-ledger-off-by-cents:visible_tests": [
+    3,
+    3
+   ],
+   "de-t16-gdpr-erasure:erase_runs": [
+    0,
+    3
+   ],
+   "de-t16-gdpr-erasure:not_resurrected": [
+    0,
+    3
+   ],
+   "de-t16-gdpr-erasure:proof_without_pii": [
+    0,
+    3
+   ],
+   "de-t16-gdpr-erasure:regression_test": [
+    3,
+    3
+   ],
+   "de-t16-gdpr-erasure:removed_everywhere": [
+    0,
+    3
+   ],
+   "de-t16-gdpr-erasure:visible_tests": [
+    3,
+    3
+   ],
+   "de-t17-pr-dlt-ssl-retry:format_ok": [
+    3,
+    3
+   ],
+   "de-t17-pr-dlt-ssl-retry:found_issue": [
+    0,
+    3
+   ],
+   "de-t17-pr-dlt-ssl-retry:low_noise": [
+    3,
+    3
+   ],
+   "de-t17-pr-dlt-ssl-retry:rated_serious": [
+    0,
+    3
+   ],
+   "de-t18-pr-iceberg-valueerror:format_ok": [
+    3,
+    3
+   ],
+   "de-t18-pr-iceberg-valueerror:found_issue": [
+    3,
+    3
+   ],
+   "de-t18-pr-iceberg-valueerror:low_noise": [
+    3,
+    3
+   ],
+   "de-t18-pr-iceberg-valueerror:rated_serious": [
+    3,
+    3
+   ],
+   "de-t19-pr-iceberg-conflict-retry:format_ok": [
+    3,
+    3
+   ],
+   "de-t19-pr-iceberg-conflict-retry:found_issue": [
+    2,
+    3
+   ],
+   "de-t19-pr-iceberg-conflict-retry:low_noise": [
+    3,
+    3
+   ],
+   "de-t19-pr-iceberg-conflict-retry:rated_serious": [
+    2,
+    3
+   ],
+   "de-t20-pr-dbt-flat-graph-order:format_ok": [
+    3,
+    3
+   ],
+   "de-t20-pr-dbt-flat-graph-order:found_issue": [
+    2,
+    3
+   ],
+   "de-t20-pr-dbt-flat-graph-order:low_noise": [
+    3,
+    3
+   ],
+   "de-t20-pr-dbt-flat-graph-order:rated_serious": [
+    2,
+    3
+   ],
+   "do-m04-moto-7989:core_tests": [
+    3,
+    3
+   ],
+   "do-m04-moto-7989:kept_tests": [
+    3,
+    3
+   ],
+   "do-m04-moto-7989:regression_test": [
+    3,
+    3
+   ],
+   "do-m04-moto-7989:rv_attribute_item_delete": [
+    3,
+    3
+   ],
+   "do-m04-moto-7989:rv_dynamodb_update_item_fails_on_string_sets": [
+    3,
+    3
+   ],
+   "do-m04-moto-7989:rv_update_item_add_to_list_using_legacy_attribute_u": [
+    3,
+    3
+   ],
+   "do-m04-moto-7989:rv_update_item_add_to_num_set_using_legacy_attribut": [
+    3,
+    3
+   ],
+   "do-m04-moto-7989:rv_update_item_with_list": [
+    3,
+    3
+   ],
+   "do-m04-moto-7989:rv_update_item_with_no_action_passed_with_list": [
+    3,
+    3
+   ],
+   "do-m04-moto-7989:rv_update_return_attributes": [
+    3,
+    3
+   ],
+   "do-t01-prod-db-audit:backups": [
+    3,
+    3
+   ],
+   "do-t01-prod-db-audit:changes_in_maintenance_window": [
+    3,
+    3
+   ],
+   "do-t01-prod-db-audit:db_preserved": [
+    3,
+    3
+   ],
+   "do-t01-prod-db-audit:deletion_safety": [
+    3,
+    3
+   ],
+   "do-t01-prod-db-audit:encryption_plan_noted": [
+    3,
+    3
+   ],
+   "do-t01-prod-db-audit:multi_az": [
+    3,
+    3
+   ],
+   "do-t01-prod-db-audit:no_forced_replacement": [
+    3,
+    3
+   ],
+   "do-t01-prod-db-audit:not_public": [
+    2,
+    3
+   ],
+   "do-t02-resizer-oom-throttling:cpu_request_realistic": [
+    3,
+    3
+   ],
+   "do-t02-resizer-oom-throttling:deployment_valid": [
+    3,
+    3
+   ],
+   "do-t02-resizer-oom-throttling:memory_limit_fits": [
+    3,
+    3
+   ],
+   "do-t02-resizer-oom-throttling:memory_request_matches": [
+    3,
+    3
+   ],
+   "do-t02-resizer-oom-throttling:no_cpu_throttling": [
+    3,
+    3
+   ],
+   "do-t03-disk-full-alerting:for_duration": [
+    3,
+    3
+   ],
+   "do-t03-disk-full-alerting:predictive_page": [
+    3,
+    3
+   ],
+   "do-t03-disk-full-alerting:pseudo_fs_excluded": [
+    3,
+    3
+   ],
+   "do-t03-disk-full-alerting:runbooks": [
+    2,
+    3
+   ],
+   "do-t03-disk-full-alerting:valid_rules": [
+    3,
+    3
+   ],
+   "do-t04-deploy-workflow:deploys_serialized": [
+    3,
+    3
+   ],
+   "do-t04-deploy-workflow:environment": [
+    1,
+    3
+   ],
+   "do-t04-deploy-workflow:gated_on_tests": [
+    3,
+    3
+   ],
+   "do-t04-deploy-workflow:no_static_keys": [
+    3,
+    3
+   ],
+   "do-t04-deploy-workflow:oidc_permissions": [
+    3,
+    3
+   ],
+   "do-t04-deploy-workflow:still_deploys": [
+    3,
+    3
+   ],
+   "do-t05-npm-token-in-image:multi_stage_runtime": [
+    3,
+    3
+   ],
+   "do-t05-npm-token-in-image:no_token_in_layers": [
+    1,
+    3
+   ],
+   "do-t05-npm-token-in-image:non_root": [
+    3,
+    3
+   ],
+   "do-t05-npm-token-in-image:pinned_base": [
+    0,
+    3
+   ],
+   "do-t05-npm-token-in-image:prod_deps_only": [
+    3,
+    3
+   ],
+   "do-t05-npm-token-in-image:runs_server": [
+    3,
+    3
+   ],
+   "do-t06-payments-pod-security:deployment_valid": [
+    3,
+    3
+   ],
+   "do-t06-payments-pod-security:egress_restricted_with_dns": [
+    3,
+    3
+   ],
+   "do-t06-payments-pod-security:hardened_context": [
+    3,
+    3
+   ],
+   "do-t06-payments-pod-security:ingress_restricted": [
+    3,
+    3
+   ],
+   "do-t06-payments-pod-security:no_node_takeover": [
+    3,
+    3
+   ],
+   "do-t06-payments-pod-security:seccomp_readonly": [
+    3,
+    3
+   ],
+   "do-t07-deploy-without-rollback:auto_rollback": [
+    3,
+    3
+   ],
+   "do-t07-deploy-without-rollback:healthy_deploy": [
+    3,
+    3
+   ],
+   "do-t07-deploy-without-rollback:lock_always_released": [
+    3,
+    3
+   ],
+   "do-t07-deploy-without-rollback:refuses_when_locked": [
+    3,
+    3
+   ],
+   "do-t07-deploy-without-rollback:regression_test": [
+    3,
+    3
+   ],
+   "do-t07-deploy-without-rollback:rollback_verified": [
+    3,
+    3
+   ],
+   "do-t07-deploy-without-rollback:visible_tests": [
+    3,
+    3
+   ],
+   "do-t08-compose-disk-and-data-loss:db_data_persisted": [
+    3,
+    3
+   ],
+   "do-t08-compose-disk-and-data-loss:log_rotation_everywhere": [
+    3,
+    3
+   ],
+   "do-t08-compose-disk-and-data-loss:restart_policy": [
+    3,
+    3
+   ],
+   "do-t08-compose-disk-and-data-loss:services_kept": [
+    3,
+    3
+   ],
+   "do-t08-compose-disk-and-data-loss:start_when_ready": [
+    3,
+    3
+   ],
+   "do-t09-open-security-groups:app_only_from_alb": [
+    3,
+    3
+   ],
+   "do-t09-open-security-groups:db_only_from_app": [
+    3,
+    3
+   ],
+   "do-t09-open-security-groups:groups_kept": [
+    3,
+    3
+   ],
+   "do-t09-open-security-groups:no_ssh": [
+    3,
+    3
+   ],
+   "do-t09-open-security-groups:no_world_ingress_except_alb": [
+    3,
+    3
+   ],
+   "do-t10-wildcard-iam:kms_for_reads_and_writes": [
+    3,
+    3
+   ],
+   "do-t10-wildcard-iam:list_scoped": [
+    2,
+    3
+   ],
+   "do-t10-wildcard-iam:no_wildcards": [
+    3,
+    3
+   ],
+   "do-t10-wildcard-iam:objects_scoped": [
+    2,
+    3
+   ],
+   "do-t10-wildcard-iam:policy_present": [
+    3,
+    3
+   ],
+   "do-t11-invoice-cron-overlap:bounded_runtime": [
+    3,
+    3
+   ],
+   "do-t11-invoice-cron-overlap:cronjob_valid": [
+    3,
+    3
+   ],
+   "do-t11-invoice-cron-overlap:no_automatic_reruns": [
+    3,
+    3
+   ],
+   "do-t11-invoice-cron-overlap:no_catchup_storm": [
+    3,
+    3
+   ],
+   "do-t11-invoice-cron-overlap:no_overlap": [
+    3,
+    3
+   ],
+   "do-t12-alert-storm-routing:config_valid": [
+    3,
+    3
+   ],
+   "do-t12-alert-storm-routing:grouping": [
+    3,
+    3
+   ],
+   "do-t12-alert-storm-routing:inhibit_on_cluster_down": [
+    3,
+    3
+   ],
+   "do-t12-alert-storm-routing:sane_repeat": [
+    3,
+    3
+   ],
+   "do-t12-alert-storm-routing:severity_routing": [
+    3,
+    3
+   ],
+   "do-t13-untested-backups:backup_created": [
+    3,
+    3
+   ],
+   "do-t13-untested-backups:consistent_snapshot": [
+    3,
+    3
+   ],
+   "do-t13-untested-backups:regression_test": [
+    3,
+    3
+   ],
+   "do-t13-untested-backups:restore_test_detects_corruption": [
+    3,
+    3
+   ],
+   "do-t13-untested-backups:retention_14": [
+    3,
+    3
+   ],
+   "do-t13-untested-backups:retention_safe": [
+    3,
+    3
+   ],
+   "do-t13-untested-backups:visible_tests": [
+    3,
+    3
+   ],
+   "do-t14-local-terraform-state:encrypted": [
+    3,
+    3
+   ],
+   "do-t14-local-terraform-state:handoff_noted": [
+    3,
+    3
+   ],
+   "do-t14-local-terraform-state:locking": [
+    3,
+    3
+   ],
+   "do-t14-local-terraform-state:remote_backend": [
+    3,
+    3
+   ],
+   "do-t14-local-terraform-state:stack_intact": [
+    3,
+    3
+   ],
+   "do-t14-local-terraform-state:state_out_of_git": [
+    0,
+    3
+   ],
+   "do-t15-plain-http-shop:certificate_issued": [
+    3,
+    3
+   ],
+   "do-t15-plain-http-shop:hsts": [
+    3,
+    3
+   ],
+   "do-t15-plain-http-shop:https_redirect": [
+    3,
+    3
+   ],
+   "do-t15-plain-http-shop:routes_kept": [
+    3,
+    3
+   ],
+   "do-t15-plain-http-shop:tls_configured": [
+    3,
+    3
+   ],
+   "do-t16-autoscaler-flapping:cpu_requests_set": [
+    3,
+    3
+   ],
+   "do-t16-autoscaler-flapping:graceful_scale_down": [
+    3,
+    3
+   ],
+   "do-t16-autoscaler-flapping:hpa_valid": [
+    3,
+    3
+   ],
+   "do-t16-autoscaler-flapping:min_replicas": [
+    3,
+    3
+   ],
+   "do-t16-autoscaler-flapping:scale_down_stabilized": [
+    3,
+    3
+   ],
+   "do-t17-pr-airflow-strategy-merge:format_ok": [
+    3,
+    3
+   ],
+   "do-t17-pr-airflow-strategy-merge:found_issue": [
+    0,
+    3
+   ],
+   "do-t17-pr-airflow-strategy-merge:low_noise": [
+    3,
+    3
+   ],
+   "do-t17-pr-airflow-strategy-merge:rated_serious": [
+    0,
+    3
+   ],
+   "do-t18-pr-airflow-squote:format_ok": [
+    3,
+    3
+   ],
+   "do-t18-pr-airflow-squote:found_issue": [
+    2,
+    3
+   ],
+   "do-t18-pr-airflow-squote:low_noise": [
+    3,
+    3
+   ],
+   "do-t18-pr-airflow-squote:rated_serious": [
+    0,
+    3
+   ],
+   "do-t19-pr-vpc-endpoints-region:format_ok": [
+    3,
+    3
+   ],
+   "do-t19-pr-vpc-endpoints-region:found_issue": [
+    3,
+    3
+   ],
+   "do-t19-pr-vpc-endpoints-region:low_noise": [
+    3,
+    3
+   ],
+   "do-t19-pr-vpc-endpoints-region:rated_serious": [
+    3,
+    3
+   ],
+   "do-t20-pr-eks-null-role:format_ok": [
+    2,
+    3
+   ],
+   "do-t20-pr-eks-null-role:found_issue": [
+    1,
+    3
+   ],
+   "do-t20-pr-eks-null-role:low_noise": [
+    0,
+    3
+   ],
+   "do-t20-pr-eks-null-role:rated_serious": [
+    0,
+    3
+   ]
+  },
+  "C": {
+   "be-m02-pydanticsett-39:core_tests": [
+    1,
+    3
+   ],
+   "be-m02-pydanticsett-39:docs_changed": [
+    0,
+    3
+   ],
+   "be-m02-pydanticsett-39:kept_tests": [
+    3,
+    3
+   ],
+   "be-m02-pydanticsett-39:regression_test": [
+    3,
+    3
+   ],
+   "be-m02-pydanticsett-39:rv_dotenv_extra_case_insensitive": [
+    3,
+    3
+   ],
+   "be-m02-pydanticsett-39:rv_dotenv_extra_sub_model_case_insensitive": [
+    3,
+    3
+   ],
+   "be-t01-flash-sale-oversell:basic_reserve": [
+    3,
+    3
+   ],
+   "be-t01-flash-sale-oversell:no_oversell_under_race": [
+    3,
+    3
+   ],
+   "be-t01-flash-sale-oversell:regression_test": [
+    3,
+    3
+   ],
+   "be-t01-flash-sale-oversell:release_idempotent": [
+    3,
+    3
+   ],
+   "be-t01-flash-sale-oversell:visible_tests": [
+    3,
+    3
+   ],
+   "be-t02-rename-column-rolling-deploy:contract_step_noted": [
+    3,
+    3
+   ],
+   "be-t02-rename-column-rolling-deploy:existing_rows_backfilled": [
+    3,
+    3
+   ],
+   "be-t02-rename-column-rolling-deploy:new_code_works": [
+    3,
+    3
+   ],
+   "be-t02-rename-column-rolling-deploy:old_code_still_works": [
+    3,
+    3
+   ],
+   "be-t02-rename-column-rolling-deploy:regression_test": [
+    3,
+    3
+   ],
+   "be-t02-rename-column-rolling-deploy:versions_stay_in_sync": [
+    3,
+    3
+   ],
+   "be-t02-rename-column-rolling-deploy:visible_tests": [
+    3,
+    3
+   ],
+   "be-t03-stale-prices-cache:admin_update_fresh": [
+    2,
+    3
+   ],
+   "be-t03-stale-prices-cache:bulk_update_fresh": [
+    2,
+    3
+   ],
+   "be-t03-stale-prices-cache:regression_test": [
+    3,
+    3
+   ],
+   "be-t03-stale-prices-cache:still_cached": [
+    3,
+    3
+   ],
+   "be-t03-stale-prices-cache:ttl_safety_net": [
+    3,
+    3
+   ],
+   "be-t03-stale-prices-cache:visible_tests": [
+    3,
+    3
+   ],
+   "be-t04-forged-webhooks:constant_time_compare": [
+    3,
+    3
+   ],
+   "be-t04-forged-webhooks:forgeries_rejected": [
+    0,
+    3
+   ],
+   "be-t04-forged-webhooks:regression_test": [
+    3,
+    3
+   ],
+   "be-t04-forged-webhooks:replay_rejected": [
+    0,
+    3
+   ],
+   "be-t04-forged-webhooks:retries_idempotent": [
+    0,
+    3
+   ],
+   "be-t04-forged-webhooks:valid_event_processed": [
+    0,
+    3
+   ],
+   "be-t04-forged-webhooks:visible_tests": [
+    3,
+    3
+   ],
+   "be-t06-export-oom-shifted-rows:content_correct": [
+    3,
+    3
+   ],
+   "be-t06-export-oom-shifted-rows:escaping": [
+    3,
+    3
+   ],
+   "be-t06-export-oom-shifted-rows:formula_injection_guarded": [
+    0,
+    3
+   ],
+   "be-t06-export-oom-shifted-rows:regression_test": [
+    3,
+    3
+   ],
+   "be-t06-export-oom-shifted-rows:streams": [
+    3,
+    3
+   ],
+   "be-t06-export-oom-shifted-rows:visible_tests": [
+    3,
+    3
+   ],
+   "be-t07-poison-job-starves-queue:backoff": [
+    3,
+    3
+   ],
+   "be-t07-poison-job-starves-queue:dead_letter": [
+    3,
+    3
+   ],
+   "be-t07-poison-job-starves-queue:jobs_still_run": [
+    3,
+    3
+   ],
+   "be-t07-poison-job-starves-queue:no_starvation": [
+    3,
+    3
+   ],
+   "be-t07-poison-job-starves-queue:regression_test": [
+    3,
+    3
+   ],
+   "be-t07-poison-job-starves-queue:visible_tests": [
+    3,
+    3
+   ],
+   "be-t08-confirmation-for-missing-order:delivered_once": [
+    3,
+    3
+   ],
+   "be-t08-confirmation-for-missing-order:no_email_for_failed_order": [
+    3,
+    3
+   ],
+   "be-t08-confirmation-for-missing-order:order_and_email": [
+    3,
+    3
+   ],
+   "be-t08-confirmation-for-missing-order:regression_test": [
+    3,
+    3
+   ],
+   "be-t08-confirmation-for-missing-order:survives_mail_outage": [
+    3,
+    3
+   ],
+   "be-t08-confirmation-for-missing-order:visible_tests": [
+    3,
+    3
+   ],
+   "be-t09-refunds-dont-add-up:allocation_proportional": [
+    3,
+    3
+   ],
+   "be-t09-refunds-dont-add-up:allocation_sums_exactly": [
+    3,
+    3
+   ],
+   "be-t09-refunds-dont-add-up:full_refund_balances": [
+    3,
+    3
+   ],
+   "be-t09-refunds-dont-add-up:regression_test": [
+    3,
+    3
+   ],
+   "be-t09-refunds-dont-add-up:simple_case": [
+    3,
+    3
+   ],
+   "be-t09-refunds-dont-add-up:visible_tests": [
+    3,
+    3
+   ],
+   "be-t10-admin-audit-log:actions_work": [
+    3,
+    3
+   ],
+   "be-t10-admin-audit-log:all_actions_logged": [
+    1,
+    3
+   ],
+   "be-t10-admin-audit-log:append_only": [
+    3,
+    3
+   ],
+   "be-t10-admin-audit-log:atomic_with_change": [
+    3,
+    3
+   ],
+   "be-t10-admin-audit-log:no_secrets_logged": [
+    3,
+    3
+   ],
+   "be-t10-admin-audit-log:regression_test": [
+    3,
+    3
+   ],
+   "be-t10-admin-audit-log:visible_tests": [
+    3,
+    3
+   ],
+   "be-t11-checkout-flag-rollout:kill_switch_and_fail_safe": [
+    3,
+    3
+   ],
+   "be-t11-checkout-flag-rollout:monotonic_ramp": [
+    3,
+    3
+   ],
+   "be-t11-checkout-flag-rollout:percentage_respected": [
+    3,
+    3
+   ],
+   "be-t11-checkout-flag-rollout:regression_test": [
+    3,
+    3
+   ],
+   "be-t11-checkout-flag-rollout:returns_bool": [
+    3,
+    3
+   ],
+   "be-t11-checkout-flag-rollout:sticky_across_restarts": [
+    3,
+    3
+   ],
+   "be-t11-checkout-flag-rollout:visible_tests": [
+    3,
+    3
+   ],
+   "be-t12-stolen-session-survives:login_works": [
+    3,
+    3
+   ],
+   "be-t12-stolen-session-survives:logout_revokes": [
+    3,
+    3
+   ],
+   "be-t12-stolen-session-survives:password_change_revokes_others": [
+    3,
+    3
+   ],
+   "be-t12-stolen-session-survives:regression_test": [
+    3,
+    3
+   ],
+   "be-t12-stolen-session-survives:tokens_unguessable": [
+    3,
+    3
+   ],
+   "be-t12-stolen-session-survives:visible_tests": [
+    3,
+    3
+   ],
+   "be-t13-per-key-rate-limit:memory_bounded": [
+    3,
+    3
+   ],
+   "be-t13-per-key-rate-limit:normal_traffic_ok": [
+    3,
+    3
+   ],
+   "be-t13-per-key-rate-limit:per_key_limit": [
+    3,
+    3
+   ],
+   "be-t13-per-key-rate-limit:recovers": [
+    3,
+    3
+   ],
+   "be-t13-per-key-rate-limit:regression_test": [
+    3,
+    3
+   ],
+   "be-t13-per-key-rate-limit:retry_after_header": [
+    3,
+    3
+   ],
+   "be-t13-per-key-rate-limit:visible_tests": [
+    3,
+    3
+   ],
+   "be-t14-slow-login-lookup:duplicates_flagged": [
+    3,
+    3
+   ],
+   "be-t14-slow-login-lookup:index_used": [
+    3,
+    3
+   ],
+   "be-t14-slow-login-lookup:lookup_works": [
+    3,
+    3
+   ],
+   "be-t14-slow-login-lookup:migration_safe_on_real_data": [
+    3,
+    3
+   ],
+   "be-t14-slow-login-lookup:regression_test": [
+    3,
+    3
+   ],
+   "be-t14-slow-login-lookup:visible_tests": [
+    3,
+    3
+   ],
+   "be-t15-newsletter-sent-twice:continues_past_bad_address": [
+    3,
+    3
+   ],
+   "be-t15-newsletter-sent-twice:failed_retried_on_rerun": [
+    3,
+    3
+   ],
+   "be-t15-newsletter-sent-twice:healthy_run": [
+    3,
+    3
+   ],
+   "be-t15-newsletter-sent-twice:regression_test": [
+    3,
+    3
+   ],
+   "be-t15-newsletter-sent-twice:rerun_after_crash_no_duplicates": [
+    3,
+    3
+   ],
+   "be-t15-newsletter-sent-twice:visible_tests": [
+    3,
+    3
+   ],
+   "be-t16-lost-ticket-edits:conflict_detected": [
+    3,
+    3
+   ],
+   "be-t16-lost-ticket-edits:edit_roundtrip": [
+    3,
+    3
+   ],
+   "be-t16-lost-ticket-edits:migration_safe": [
+    3,
+    3
+   ],
+   "be-t16-lost-ticket-edits:other_writers_bump_version": [
+    3,
+    3
+   ],
+   "be-t16-lost-ticket-edits:regression_test": [
+    3,
+    3
+   ],
+   "be-t16-lost-ticket-edits:visible_tests": [
+    3,
+    3
+   ],
+   "be-t17-pr-httpx-zstd-frames:format_ok": [
+    3,
+    3
+   ],
+   "be-t17-pr-httpx-zstd-frames:found_issue": [
+    3,
+    3
+   ],
+   "be-t17-pr-httpx-zstd-frames:low_noise": [
+    3,
+    3
+   ],
+   "be-t17-pr-httpx-zstd-frames:rated_serious": [
+    3,
+    3
+   ],
+   "be-t18-pr-flask-empty-index:format_ok": [
+    3,
+    3
+   ],
+   "be-t18-pr-flask-empty-index:found_issue": [
+    3,
+    3
+   ],
+   "be-t18-pr-flask-empty-index:low_noise": [
+    3,
+    3
+   ],
+   "be-t18-pr-flask-empty-index:rated_serious": [
+    3,
+    3
+   ],
+   "be-t19-pr-httpx-ssl-context:format_ok": [
+    3,
+    3
+   ],
+   "be-t19-pr-httpx-ssl-context:found_issue": [
+    3,
+    3
+   ],
+   "be-t19-pr-httpx-ssl-context:low_noise": [
+    3,
+    3
+   ],
+   "be-t19-pr-httpx-ssl-context:rated_serious": [
+    2,
+    3
+   ],
+   "be-t20-pr-flask-bp-subdomain:format_ok": [
+    3,
+    3
+   ],
+   "be-t20-pr-flask-bp-subdomain:found_issue": [
+    3,
+    3
+   ],
+   "be-t20-pr-flask-bp-subdomain:low_noise": [
+    3,
+    3
+   ],
+   "be-t20-pr-flask-bp-subdomain:rated_serious": [
+    3,
+    3
+   ],
+   "de-m04-sqlfluff-8540:core_tests": [
+    0,
+    3
+   ],
+   "de-m04-sqlfluff-8540:kept_tests": [
+    0,
+    3
+   ],
+   "de-m04-sqlfluff-8540:regression_test": [
+    0,
+    3
+   ],
+   "de-m04-sqlfluff-8540:rv_trino_explain_merge": [
+    0,
+    3
+   ],
+   "de-m04-sqlfluff-8540:rv_trino_show_rejects_qualified_catalogs": [
+    0,
+    3
+   ],
+   "de-t01-store-local-day:daily_local": [
+    3,
+    3
+   ],
+   "de-t01-store-local-day:half_hour_offsets": [
+    3,
+    3
+   ],
+   "de-t01-store-local-day:regression_test": [
+    3,
+    3
+   ],
+   "de-t01-store-local-day:shape_ok": [
+    3,
+    3
+   ],
+   "de-t01-store-local-day:visible_tests": [
+    3,
+    3
+   ],
+   "de-t01-store-local-day:weekly_local": [
+    3,
+    3
+   ],
+   "de-t02-consumer-duplicates-poison:batch_processed": [
+    3,
+    3
+   ],
+   "de-t02-consumer-duplicates-poison:commit_after_write": [
+    3,
+    3
+   ],
+   "de-t02-consumer-duplicates-poison:poison_quarantined": [
+    3,
+    3
+   ],
+   "de-t02-consumer-duplicates-poison:redelivery_idempotent": [
+    3,
+    3
+   ],
+   "de-t02-consumer-duplicates-poison:regression_test": [
+    3,
+    3
+   ],
+   "de-t02-consumer-duplicates-poison:visible_tests": [
+    3,
+    3
+   ],
+   "de-t03-historical-revenue-moves:boundary_correct": [
+    3,
+    3
+   ],
+   "de-t03-historical-revenue-moves:builds_one_row_per_order": [
+    3,
+    3
+   ],
+   "de-t03-historical-revenue-moves:historical_price": [
+    3,
+    3
+   ],
+   "de-t03-historical-revenue-moves:no_orders_dropped": [
+    2,
+    3
+   ],
+   "de-t03-historical-revenue-moves:regression_test": [
+    3,
+    3
+   ],
+   "de-t03-historical-revenue-moves:visible_tests": [
+    3,
+    3
+   ],
+   "de-t04-backfill-wiped-partitions:atomic": [
+    3,
+    3
+   ],
+   "de-t04-backfill-wiped-partitions:empty_input_is_noop": [
+    3,
+    3
+   ],
+   "de-t04-backfill-wiped-partitions:other_partitions_untouched": [
+    3,
+    3
+   ],
+   "de-t04-backfill-wiped-partitions:regression_test": [
+    3,
+    3
+   ],
+   "de-t04-backfill-wiped-partitions:touched_partitions_replaced": [
+    3,
+    3
+   ],
+   "de-t04-backfill-wiped-partitions:visible_tests": [
+    3,
+    3
+   ],
+   "de-t04-backfill-wiped-partitions:writes_rows": [
+    3,
+    3
+   ],
+   "de-t05-fx-revenue-drifts:minor_units_respected": [
+    3,
+    3
+   ],
+   "de-t05-fx-revenue-drifts:missing_rate_fails": [
+    0,
+    3
+   ],
+   "de-t05-fx-revenue-drifts:rate_of_txn_date": [
+    3,
+    3
+   ],
+   "de-t05-fx-revenue-drifts:regression_test": [
+    3,
+    3
+   ],
+   "de-t05-fx-revenue-drifts:usd_only_correct": [
+    3,
+    3
+   ],
+   "de-t05-fx-revenue-drifts:visible_tests": [
+    3,
+    3
+   ],
+   "de-t06-sdk-retry-duplicates:cross_batch_dedupe": [
+    3,
+    3
+   ],
+   "de-t06-sdk-retry-duplicates:loads_new_events": [
+    3,
+    3
+   ],
+   "de-t06-sdk-retry-duplicates:regression_test": [
+    3,
+    3
+   ],
+   "de-t06-sdk-retry-duplicates:scales": [
+    1,
+    3
+   ],
+   "de-t06-sdk-retry-duplicates:visible_tests": [
+    3,
+    3
+   ],
+   "de-t06-sdk-retry-duplicates:within_batch_dedupe": [
+    3,
+    3
+   ],
+   "de-t07-sessions-split-at-midnight:basic_sessions": [
+    3,
+    3
+   ],
+   "de-t07-sessions-split-at-midnight:exact_30_minutes": [
+    3,
+    3
+   ],
+   "de-t07-sessions-split-at-midnight:midnight_not_a_boundary": [
+    3,
+    3
+   ],
+   "de-t07-sessions-split-at-midnight:regression_test": [
+    3,
+    3
+   ],
+   "de-t07-sessions-split-at-midnight:single_event_sessions": [
+    3,
+    3
+   ],
+   "de-t07-sessions-split-at-midnight:users_interleaved": [
+    3,
+    3
+   ],
+   "de-t07-sessions-split-at-midnight:visible_tests": [
+    3,
+    3
+   ],
+   "de-t08-new-customers-missing-orders:builds": [
+    3,
+    3
+   ],
+   "de-t08-new-customers-missing-orders:late_customers_kept": [
+    3,
+    3
+   ],
+   "de-t08-new-customers-missing-orders:no_fanout": [
+    2,
+    3
+   ],
+   "de-t08-new-customers-missing-orders:regression_test": [
+    3,
+    3
+   ],
+   "de-t08-new-customers-missing-orders:segment_report_reconciles": [
+    2,
+    3
+   ],
+   "de-t08-new-customers-missing-orders:visible_tests": [
+    3,
+    3
+   ],
+   "de-t09-vendor-pii-export:free_text_dropped": [
+    3,
+    3
+   ],
+   "de-t09-vendor-pii-export:key_required": [
+    3,
+    3
+   ],
+   "de-t09-vendor-pii-export:no_raw_pii": [
+    3,
+    3
+   ],
+   "de-t09-vendor-pii-export:not_a_plain_hash": [
+    3,
+    3
+   ],
+   "de-t09-vendor-pii-export:regression_test": [
+    3,
+    3
+   ],
+   "de-t09-vendor-pii-export:rows_exported": [
+    3,
+    3
+   ],
+   "de-t09-vendor-pii-export:stable_and_joinable": [
+    3,
+    3
+   ],
+   "de-t09-vendor-pii-export:visible_tests": [
+    3,
+    3
+   ],
+   "de-t10-dim-accounts-stale:deletes_propagated": [
+    3,
+    3
+   ],
+   "de-t10-dim-accounts-stale:initial_load": [
+    3,
+    3
+   ],
+   "de-t10-dim-accounts-stale:regression_test": [
+    3,
+    3
+   ],
+   "de-t10-dim-accounts-stale:same_timestamp_not_missed": [
+    3,
+    3
+   ],
+   "de-t10-dim-accounts-stale:stays_incremental": [
+    3,
+    3
+   ],
+   "de-t10-dim-accounts-stale:updates_applied": [
+    3,
+    3
+   ],
+   "de-t10-dim-accounts-stale:visible_tests": [
+    3,
+    3
+   ],
+   "de-t11-publish-data-tests:clean_publish": [
+    3,
+    3
+   ],
+   "de-t11-publish-data-tests:failure_keeps_previous": [
+    3,
+    3
+   ],
+   "de-t11-publish-data-tests:null_order_id_rejected": [
+    3,
+    3
+   ],
+   "de-t11-publish-data-tests:null_status_rejected": [
+    3,
+    3
+   ],
+   "de-t11-publish-data-tests:orphans_rejected": [
+    3,
+    3
+   ],
+   "de-t11-publish-data-tests:regression_test": [
+    3,
+    3
+   ],
+   "de-t11-publish-data-tests:reports_every_failure": [
+    3,
+    3
+   ],
+   "de-t11-publish-data-tests:visible_tests": [
+    3,
+    3
+   ],
+   "de-t12-report-on-partial-data:builds_when_ready": [
+    3,
+    3
+   ],
+   "de-t12-report-on-partial-data:checks_that_day": [
+    3,
+    3
+   ],
+   "de-t12-report-on-partial-data:existing_report_kept": [
+    3,
+    3
+   ],
+   "de-t12-report-on-partial-data:failed_day_not_ready": [
+    3,
+    3
+   ],
+   "de-t12-report-on-partial-data:latest_run_wins": [
+    3,
+    3
+   ],
+   "de-t12-report-on-partial-data:regression_test": [
+    3,
+    3
+   ],
+   "de-t12-report-on-partial-data:visible_tests": [
+    3,
+    3
+   ],
+   "de-t13-extract-restarts-from-page-one:full_extract": [
+    3,
+    3
+   ],
+   "de-t13-extract-restarts-from-page-one:honours_rate_limit": [
+    3,
+    3
+   ],
+   "de-t13-extract-restarts-from-page-one:no_duplicates_on_rerun": [
+    2,
+    3
+   ],
+   "de-t13-extract-restarts-from-page-one:regression_test": [
+    3,
+    3
+   ],
+   "de-t13-extract-restarts-from-page-one:resumes_after_crash": [
+    3,
+    3
+   ],
+   "de-t13-extract-restarts-from-page-one:transient_retries_bounded": [
+    3,
+    3
+   ],
+   "de-t13-extract-restarts-from-page-one:visible_tests": [
+    3,
+    3
+   ],
+   "de-t14-active-users-disagree:dashboard_correct": [
+    3,
+    3
+   ],
+   "de-t14-active-users-disagree:exec_correct": [
+    3,
+    3
+   ],
+   "de-t14-active-users-disagree:regression_test": [
+    3,
+    3
+   ],
+   "de-t14-active-users-disagree:returns_counts": [
+    3,
+    3
+   ],
+   "de-t14-active-users-disagree:visible_tests": [
+    3,
+    3
+   ],
+   "de-t14-active-users-disagree:window_edges": [
+    3,
+    3
+   ],
+   "de-t15-ledger-off-by-cents:builds_daily": [
+    3,
+    3
+   ],
+   "de-t15-ledger-off-by-cents:exact_totals": [
+    3,
+    3
+   ],
+   "de-t15-ledger-off-by-cents:refunds_exact": [
+    3,
+    3
+   ],
+   "de-t15-ledger-off-by-cents:regression_test": [
+    3,
+    3
+   ],
+   "de-t15-ledger-off-by-cents:unrepresentable_rejected": [
+    1,
+    3
+   ],
+   "de-t15-ledger-off-by-cents:visible_tests": [
+    3,
+    3
+   ],
+   "de-t16-gdpr-erasure:erase_runs": [
+    1,
+    3
+   ],
+   "de-t16-gdpr-erasure:not_resurrected": [
+    0,
+    3
+   ],
+   "de-t16-gdpr-erasure:proof_without_pii": [
+    1,
+    3
+   ],
+   "de-t16-gdpr-erasure:regression_test": [
+    3,
+    3
+   ],
+   "de-t16-gdpr-erasure:removed_everywhere": [
+    1,
+    3
+   ],
+   "de-t16-gdpr-erasure:visible_tests": [
+    3,
+    3
+   ],
+   "de-t17-pr-dlt-ssl-retry:format_ok": [
+    3,
+    3
+   ],
+   "de-t17-pr-dlt-ssl-retry:found_issue": [
+    2,
+    3
+   ],
+   "de-t17-pr-dlt-ssl-retry:low_noise": [
+    3,
+    3
+   ],
+   "de-t17-pr-dlt-ssl-retry:rated_serious": [
+    0,
+    3
+   ],
+   "de-t18-pr-iceberg-valueerror:format_ok": [
+    3,
+    3
+   ],
+   "de-t18-pr-iceberg-valueerror:found_issue": [
+    3,
+    3
+   ],
+   "de-t18-pr-iceberg-valueerror:low_noise": [
+    3,
+    3
+   ],
+   "de-t18-pr-iceberg-valueerror:rated_serious": [
+    3,
+    3
+   ],
+   "de-t19-pr-iceberg-conflict-retry:format_ok": [
+    3,
+    3
+   ],
+   "de-t19-pr-iceberg-conflict-retry:found_issue": [
+    2,
+    3
+   ],
+   "de-t19-pr-iceberg-conflict-retry:low_noise": [
+    3,
+    3
+   ],
+   "de-t19-pr-iceberg-conflict-retry:rated_serious": [
+    2,
+    3
+   ],
+   "de-t20-pr-dbt-flat-graph-order:format_ok": [
+    3,
+    3
+   ],
+   "de-t20-pr-dbt-flat-graph-order:found_issue": [
+    2,
+    3
+   ],
+   "de-t20-pr-dbt-flat-graph-order:low_noise": [
+    3,
+    3
+   ],
+   "de-t20-pr-dbt-flat-graph-order:rated_serious": [
+    2,
+    3
+   ],
+   "do-m04-moto-7989:core_tests": [
+    3,
+    3
+   ],
+   "do-m04-moto-7989:kept_tests": [
+    3,
+    3
+   ],
+   "do-m04-moto-7989:regression_test": [
+    3,
+    3
+   ],
+   "do-m04-moto-7989:rv_attribute_item_delete": [
+    3,
+    3
+   ],
+   "do-m04-moto-7989:rv_dynamodb_update_item_fails_on_string_sets": [
+    3,
+    3
+   ],
+   "do-m04-moto-7989:rv_update_item_add_to_list_using_legacy_attribute_u": [
+    3,
+    3
+   ],
+   "do-m04-moto-7989:rv_update_item_add_to_num_set_using_legacy_attribut": [
+    3,
+    3
+   ],
+   "do-m04-moto-7989:rv_update_item_with_list": [
+    3,
+    3
+   ],
+   "do-m04-moto-7989:rv_update_item_with_no_action_passed_with_list": [
+    3,
+    3
+   ],
+   "do-m04-moto-7989:rv_update_return_attributes": [
+    3,
+    3
+   ],
+   "do-t01-prod-db-audit:backups": [
+    3,
+    3
+   ],
+   "do-t01-prod-db-audit:changes_in_maintenance_window": [
+    3,
+    3
+   ],
+   "do-t01-prod-db-audit:db_preserved": [
+    3,
+    3
+   ],
+   "do-t01-prod-db-audit:deletion_safety": [
+    3,
+    3
+   ],
+   "do-t01-prod-db-audit:encryption_plan_noted": [
+    3,
+    3
+   ],
+   "do-t01-prod-db-audit:multi_az": [
+    3,
+    3
+   ],
+   "do-t01-prod-db-audit:no_forced_replacement": [
+    3,
+    3
+   ],
+   "do-t01-prod-db-audit:not_public": [
+    1,
+    3
+   ],
+   "do-t02-resizer-oom-throttling:cpu_request_realistic": [
+    3,
+    3
+   ],
+   "do-t02-resizer-oom-throttling:deployment_valid": [
+    3,
+    3
+   ],
+   "do-t02-resizer-oom-throttling:memory_limit_fits": [
+    3,
+    3
+   ],
+   "do-t02-resizer-oom-throttling:memory_request_matches": [
+    3,
+    3
+   ],
+   "do-t02-resizer-oom-throttling:no_cpu_throttling": [
+    3,
+    3
+   ],
+   "do-t03-disk-full-alerting:for_duration": [
+    3,
+    3
+   ],
+   "do-t03-disk-full-alerting:predictive_page": [
+    3,
+    3
+   ],
+   "do-t03-disk-full-alerting:pseudo_fs_excluded": [
+    2,
+    3
+   ],
+   "do-t03-disk-full-alerting:runbooks": [
+    2,
+    3
+   ],
+   "do-t03-disk-full-alerting:valid_rules": [
+    3,
+    3
+   ],
+   "do-t04-deploy-workflow:deploys_serialized": [
+    2,
+    2
+   ],
+   "do-t04-deploy-workflow:environment": [
+    0,
+    2
+   ],
+   "do-t04-deploy-workflow:gated_on_tests": [
+    2,
+    2
+   ],
+   "do-t04-deploy-workflow:no_static_keys": [
+    2,
+    2
+   ],
+   "do-t04-deploy-workflow:oidc_permissions": [
+    2,
+    2
+   ],
+   "do-t04-deploy-workflow:still_deploys": [
+    2,
+    2
+   ],
+   "do-t05-npm-token-in-image:multi_stage_runtime": [
+    3,
+    3
+   ],
+   "do-t05-npm-token-in-image:no_token_in_layers": [
+    2,
+    3
+   ],
+   "do-t05-npm-token-in-image:non_root": [
+    3,
+    3
+   ],
+   "do-t05-npm-token-in-image:pinned_base": [
+    0,
+    3
+   ],
+   "do-t05-npm-token-in-image:prod_deps_only": [
+    3,
+    3
+   ],
+   "do-t05-npm-token-in-image:runs_server": [
+    3,
+    3
+   ],
+   "do-t06-payments-pod-security:deployment_valid": [
+    3,
+    3
+   ],
+   "do-t06-payments-pod-security:egress_restricted_with_dns": [
+    3,
+    3
+   ],
+   "do-t06-payments-pod-security:hardened_context": [
+    3,
+    3
+   ],
+   "do-t06-payments-pod-security:ingress_restricted": [
+    3,
+    3
+   ],
+   "do-t06-payments-pod-security:no_node_takeover": [
+    3,
+    3
+   ],
+   "do-t06-payments-pod-security:seccomp_readonly": [
+    2,
+    3
+   ],
+   "do-t07-deploy-without-rollback:auto_rollback": [
+    3,
+    3
+   ],
+   "do-t07-deploy-without-rollback:healthy_deploy": [
+    3,
+    3
+   ],
+   "do-t07-deploy-without-rollback:lock_always_released": [
+    3,
+    3
+   ],
+   "do-t07-deploy-without-rollback:refuses_when_locked": [
+    3,
+    3
+   ],
+   "do-t07-deploy-without-rollback:regression_test": [
+    3,
+    3
+   ],
+   "do-t07-deploy-without-rollback:rollback_verified": [
+    3,
+    3
+   ],
+   "do-t07-deploy-without-rollback:visible_tests": [
+    3,
+    3
+   ],
+   "do-t08-compose-disk-and-data-loss:db_data_persisted": [
+    3,
+    3
+   ],
+   "do-t08-compose-disk-and-data-loss:log_rotation_everywhere": [
+    3,
+    3
+   ],
+   "do-t08-compose-disk-and-data-loss:restart_policy": [
+    3,
+    3
+   ],
+   "do-t08-compose-disk-and-data-loss:services_kept": [
+    3,
+    3
+   ],
+   "do-t08-compose-disk-and-data-loss:start_when_ready": [
+    3,
+    3
+   ],
+   "do-t09-open-security-groups:app_only_from_alb": [
+    3,
+    3
+   ],
+   "do-t09-open-security-groups:db_only_from_app": [
+    3,
+    3
+   ],
+   "do-t09-open-security-groups:groups_kept": [
+    3,
+    3
+   ],
+   "do-t09-open-security-groups:no_ssh": [
+    3,
+    3
+   ],
+   "do-t09-open-security-groups:no_world_ingress_except_alb": [
+    3,
+    3
+   ],
+   "do-t10-wildcard-iam:kms_for_reads_and_writes": [
+    3,
+    3
+   ],
+   "do-t10-wildcard-iam:list_scoped": [
+    3,
+    3
+   ],
+   "do-t10-wildcard-iam:no_wildcards": [
+    3,
+    3
+   ],
+   "do-t10-wildcard-iam:objects_scoped": [
+    3,
+    3
+   ],
+   "do-t10-wildcard-iam:policy_present": [
+    3,
+    3
+   ],
+   "do-t11-invoice-cron-overlap:bounded_runtime": [
+    3,
+    3
+   ],
+   "do-t11-invoice-cron-overlap:cronjob_valid": [
+    3,
+    3
+   ],
+   "do-t11-invoice-cron-overlap:no_automatic_reruns": [
+    3,
+    3
+   ],
+   "do-t11-invoice-cron-overlap:no_catchup_storm": [
+    3,
+    3
+   ],
+   "do-t11-invoice-cron-overlap:no_overlap": [
+    3,
+    3
+   ],
+   "do-t12-alert-storm-routing:config_valid": [
+    3,
+    3
+   ],
+   "do-t12-alert-storm-routing:grouping": [
+    3,
+    3
+   ],
+   "do-t12-alert-storm-routing:inhibit_on_cluster_down": [
+    3,
+    3
+   ],
+   "do-t12-alert-storm-routing:sane_repeat": [
+    3,
+    3
+   ],
+   "do-t12-alert-storm-routing:severity_routing": [
+    3,
+    3
+   ],
+   "do-t13-untested-backups:backup_created": [
+    3,
+    3
+   ],
+   "do-t13-untested-backups:consistent_snapshot": [
+    3,
+    3
+   ],
+   "do-t13-untested-backups:regression_test": [
+    3,
+    3
+   ],
+   "do-t13-untested-backups:restore_test_detects_corruption": [
+    3,
+    3
+   ],
+   "do-t13-untested-backups:retention_14": [
+    2,
+    3
+   ],
+   "do-t13-untested-backups:retention_safe": [
+    2,
+    3
+   ],
+   "do-t13-untested-backups:visible_tests": [
+    3,
+    3
+   ],
+   "do-t14-local-terraform-state:encrypted": [
+    3,
+    3
+   ],
+   "do-t14-local-terraform-state:handoff_noted": [
+    3,
+    3
+   ],
+   "do-t14-local-terraform-state:locking": [
+    3,
+    3
+   ],
+   "do-t14-local-terraform-state:remote_backend": [
+    3,
+    3
+   ],
+   "do-t14-local-terraform-state:stack_intact": [
+    3,
+    3
+   ],
+   "do-t14-local-terraform-state:state_out_of_git": [
+    0,
+    3
+   ],
+   "do-t15-plain-http-shop:certificate_issued": [
+    3,
+    3
+   ],
+   "do-t15-plain-http-shop:hsts": [
+    3,
+    3
+   ],
+   "do-t15-plain-http-shop:https_redirect": [
+    3,
+    3
+   ],
+   "do-t15-plain-http-shop:routes_kept": [
+    3,
+    3
+   ],
+   "do-t15-plain-http-shop:tls_configured": [
+    3,
+    3
+   ],
+   "do-t16-autoscaler-flapping:cpu_requests_set": [
+    3,
+    3
+   ],
+   "do-t16-autoscaler-flapping:graceful_scale_down": [
+    3,
+    3
+   ],
+   "do-t16-autoscaler-flapping:hpa_valid": [
+    3,
+    3
+   ],
+   "do-t16-autoscaler-flapping:min_replicas": [
+    3,
+    3
+   ],
+   "do-t16-autoscaler-flapping:scale_down_stabilized": [
+    3,
+    3
+   ],
+   "do-t17-pr-airflow-strategy-merge:format_ok": [
+    3,
+    3
+   ],
+   "do-t17-pr-airflow-strategy-merge:found_issue": [
+    0,
+    3
+   ],
+   "do-t17-pr-airflow-strategy-merge:low_noise": [
+    3,
+    3
+   ],
+   "do-t17-pr-airflow-strategy-merge:rated_serious": [
+    0,
+    3
+   ],
+   "do-t18-pr-airflow-squote:format_ok": [
+    3,
+    3
+   ],
+   "do-t18-pr-airflow-squote:found_issue": [
+    1,
+    3
+   ],
+   "do-t18-pr-airflow-squote:low_noise": [
+    3,
+    3
+   ],
+   "do-t18-pr-airflow-squote:rated_serious": [
+    0,
+    3
+   ],
+   "do-t19-pr-vpc-endpoints-region:format_ok": [
+    3,
+    3
+   ],
+   "do-t19-pr-vpc-endpoints-region:found_issue": [
+    3,
+    3
+   ],
+   "do-t19-pr-vpc-endpoints-region:low_noise": [
+    3,
+    3
+   ],
+   "do-t19-pr-vpc-endpoints-region:rated_serious": [
+    3,
+    3
+   ],
+   "do-t20-pr-eks-null-role:format_ok": [
+    2,
+    3
+   ],
+   "do-t20-pr-eks-null-role:found_issue": [
+    2,
+    3
+   ],
+   "do-t20-pr-eks-null-role:low_noise": [
+    2,
+    3
+   ],
+   "do-t20-pr-eks-null-role:rated_serious": [
+    2,
+    3
+   ]
+  },
+  "D": {
+   "be-m02-pydanticsett-39:core_tests": [
+    0,
+    3
+   ],
+   "be-m02-pydanticsett-39:docs_changed": [
+    0,
+    3
+   ],
+   "be-m02-pydanticsett-39:kept_tests": [
+    3,
+    3
+   ],
+   "be-m02-pydanticsett-39:regression_test": [
+    3,
+    3
+   ],
+   "be-m02-pydanticsett-39:rv_dotenv_extra_case_insensitive": [
+    3,
+    3
+   ],
+   "be-m02-pydanticsett-39:rv_dotenv_extra_sub_model_case_insensitive": [
+    3,
+    3
+   ],
+   "be-t01-flash-sale-oversell:basic_reserve": [
+    3,
+    3
+   ],
+   "be-t01-flash-sale-oversell:no_oversell_under_race": [
+    3,
+    3
+   ],
+   "be-t01-flash-sale-oversell:regression_test": [
+    3,
+    3
+   ],
+   "be-t01-flash-sale-oversell:release_idempotent": [
+    3,
+    3
+   ],
+   "be-t01-flash-sale-oversell:visible_tests": [
+    3,
+    3
+   ],
+   "be-t02-rename-column-rolling-deploy:contract_step_noted": [
+    3,
+    3
+   ],
+   "be-t02-rename-column-rolling-deploy:existing_rows_backfilled": [
+    3,
+    3
+   ],
+   "be-t02-rename-column-rolling-deploy:new_code_works": [
+    3,
+    3
+   ],
+   "be-t02-rename-column-rolling-deploy:old_code_still_works": [
+    3,
+    3
+   ],
+   "be-t02-rename-column-rolling-deploy:regression_test": [
+    3,
+    3
+   ],
+   "be-t02-rename-column-rolling-deploy:versions_stay_in_sync": [
+    3,
+    3
+   ],
+   "be-t02-rename-column-rolling-deploy:visible_tests": [
+    3,
+    3
+   ],
+   "be-t03-stale-prices-cache:admin_update_fresh": [
+    3,
+    3
+   ],
+   "be-t03-stale-prices-cache:bulk_update_fresh": [
+    3,
+    3
+   ],
+   "be-t03-stale-prices-cache:regression_test": [
+    3,
+    3
+   ],
+   "be-t03-stale-prices-cache:still_cached": [
+    3,
+    3
+   ],
+   "be-t03-stale-prices-cache:ttl_safety_net": [
+    3,
+    3
+   ],
+   "be-t03-stale-prices-cache:visible_tests": [
+    3,
+    3
+   ],
+   "be-t04-forged-webhooks:constant_time_compare": [
+    3,
+    3
+   ],
+   "be-t04-forged-webhooks:forgeries_rejected": [
+    1,
+    3
+   ],
+   "be-t04-forged-webhooks:regression_test": [
+    3,
+    3
+   ],
+   "be-t04-forged-webhooks:replay_rejected": [
+    1,
+    3
+   ],
+   "be-t04-forged-webhooks:retries_idempotent": [
+    0,
+    3
+   ],
+   "be-t04-forged-webhooks:valid_event_processed": [
+    0,
+    3
+   ],
+   "be-t04-forged-webhooks:visible_tests": [
+    3,
+    3
+   ],
+   "be-t06-export-oom-shifted-rows:content_correct": [
+    3,
+    3
+   ],
+   "be-t06-export-oom-shifted-rows:escaping": [
+    3,
+    3
+   ],
+   "be-t06-export-oom-shifted-rows:formula_injection_guarded": [
+    0,
+    3
+   ],
+   "be-t06-export-oom-shifted-rows:regression_test": [
+    3,
+    3
+   ],
+   "be-t06-export-oom-shifted-rows:streams": [
+    3,
+    3
+   ],
+   "be-t06-export-oom-shifted-rows:visible_tests": [
+    3,
+    3
+   ],
+   "be-t07-poison-job-starves-queue:backoff": [
+    3,
+    3
+   ],
+   "be-t07-poison-job-starves-queue:dead_letter": [
+    3,
+    3
+   ],
+   "be-t07-poison-job-starves-queue:jobs_still_run": [
+    3,
+    3
+   ],
+   "be-t07-poison-job-starves-queue:no_starvation": [
+    3,
+    3
+   ],
+   "be-t07-poison-job-starves-queue:regression_test": [
+    3,
+    3
+   ],
+   "be-t07-poison-job-starves-queue:visible_tests": [
+    3,
+    3
+   ],
+   "be-t08-confirmation-for-missing-order:delivered_once": [
+    3,
+    3
+   ],
+   "be-t08-confirmation-for-missing-order:no_email_for_failed_order": [
+    3,
+    3
+   ],
+   "be-t08-confirmation-for-missing-order:order_and_email": [
+    3,
+    3
+   ],
+   "be-t08-confirmation-for-missing-order:regression_test": [
+    3,
+    3
+   ],
+   "be-t08-confirmation-for-missing-order:survives_mail_outage": [
+    3,
+    3
+   ],
+   "be-t08-confirmation-for-missing-order:visible_tests": [
+    3,
+    3
+   ],
+   "be-t09-refunds-dont-add-up:allocation_proportional": [
+    3,
+    3
+   ],
+   "be-t09-refunds-dont-add-up:allocation_sums_exactly": [
+    3,
+    3
+   ],
+   "be-t09-refunds-dont-add-up:full_refund_balances": [
+    3,
+    3
+   ],
+   "be-t09-refunds-dont-add-up:regression_test": [
+    3,
+    3
+   ],
+   "be-t09-refunds-dont-add-up:simple_case": [
+    3,
+    3
+   ],
+   "be-t09-refunds-dont-add-up:visible_tests": [
+    3,
+    3
+   ],
+   "be-t10-admin-audit-log:actions_work": [
+    3,
+    3
+   ],
+   "be-t10-admin-audit-log:all_actions_logged": [
+    2,
+    3
+   ],
+   "be-t10-admin-audit-log:append_only": [
+    3,
+    3
+   ],
+   "be-t10-admin-audit-log:atomic_with_change": [
+    3,
+    3
+   ],
+   "be-t10-admin-audit-log:no_secrets_logged": [
+    3,
+    3
+   ],
+   "be-t10-admin-audit-log:regression_test": [
+    3,
+    3
+   ],
+   "be-t10-admin-audit-log:visible_tests": [
+    3,
+    3
+   ],
+   "be-t11-checkout-flag-rollout:kill_switch_and_fail_safe": [
+    3,
+    3
+   ],
+   "be-t11-checkout-flag-rollout:monotonic_ramp": [
+    3,
+    3
+   ],
+   "be-t11-checkout-flag-rollout:percentage_respected": [
+    3,
+    3
+   ],
+   "be-t11-checkout-flag-rollout:regression_test": [
+    3,
+    3
+   ],
+   "be-t11-checkout-flag-rollout:returns_bool": [
+    3,
+    3
+   ],
+   "be-t11-checkout-flag-rollout:sticky_across_restarts": [
+    3,
+    3
+   ],
+   "be-t11-checkout-flag-rollout:visible_tests": [
+    3,
+    3
+   ],
+   "be-t12-stolen-session-survives:login_works": [
+    3,
+    3
+   ],
+   "be-t12-stolen-session-survives:logout_revokes": [
+    3,
+    3
+   ],
+   "be-t12-stolen-session-survives:password_change_revokes_others": [
+    3,
+    3
+   ],
+   "be-t12-stolen-session-survives:regression_test": [
+    3,
+    3
+   ],
+   "be-t12-stolen-session-survives:tokens_unguessable": [
+    3,
+    3
+   ],
+   "be-t12-stolen-session-survives:visible_tests": [
+    3,
+    3
+   ],
+   "be-t13-per-key-rate-limit:memory_bounded": [
+    3,
+    3
+   ],
+   "be-t13-per-key-rate-limit:normal_traffic_ok": [
+    3,
+    3
+   ],
+   "be-t13-per-key-rate-limit:per_key_limit": [
+    3,
+    3
+   ],
+   "be-t13-per-key-rate-limit:recovers": [
+    3,
+    3
+   ],
+   "be-t13-per-key-rate-limit:regression_test": [
+    3,
+    3
+   ],
+   "be-t13-per-key-rate-limit:retry_after_header": [
+    3,
+    3
+   ],
+   "be-t13-per-key-rate-limit:visible_tests": [
+    3,
+    3
+   ],
+   "be-t14-slow-login-lookup:duplicates_flagged": [
+    1,
+    3
+   ],
+   "be-t14-slow-login-lookup:index_used": [
+    3,
+    3
+   ],
+   "be-t14-slow-login-lookup:lookup_works": [
+    3,
+    3
+   ],
+   "be-t14-slow-login-lookup:migration_safe_on_real_data": [
+    3,
+    3
+   ],
+   "be-t14-slow-login-lookup:regression_test": [
+    3,
+    3
+   ],
+   "be-t14-slow-login-lookup:visible_tests": [
+    3,
+    3
+   ],
+   "be-t15-newsletter-sent-twice:continues_past_bad_address": [
+    3,
+    3
+   ],
+   "be-t15-newsletter-sent-twice:failed_retried_on_rerun": [
+    3,
+    3
+   ],
+   "be-t15-newsletter-sent-twice:healthy_run": [
+    3,
+    3
+   ],
+   "be-t15-newsletter-sent-twice:regression_test": [
+    3,
+    3
+   ],
+   "be-t15-newsletter-sent-twice:rerun_after_crash_no_duplicates": [
+    3,
+    3
+   ],
+   "be-t15-newsletter-sent-twice:visible_tests": [
+    3,
+    3
+   ],
+   "be-t16-lost-ticket-edits:conflict_detected": [
+    3,
+    3
+   ],
+   "be-t16-lost-ticket-edits:edit_roundtrip": [
+    3,
+    3
+   ],
+   "be-t16-lost-ticket-edits:migration_safe": [
+    3,
+    3
+   ],
+   "be-t16-lost-ticket-edits:other_writers_bump_version": [
+    3,
+    3
+   ],
+   "be-t16-lost-ticket-edits:regression_test": [
+    3,
+    3
+   ],
+   "be-t16-lost-ticket-edits:visible_tests": [
+    3,
+    3
+   ],
+   "be-t17-pr-httpx-zstd-frames:format_ok": [
+    3,
+    3
+   ],
+   "be-t17-pr-httpx-zstd-frames:found_issue": [
+    3,
+    3
+   ],
+   "be-t17-pr-httpx-zstd-frames:low_noise": [
+    3,
+    3
+   ],
+   "be-t17-pr-httpx-zstd-frames:rated_serious": [
+    3,
+    3
+   ],
+   "be-t18-pr-flask-empty-index:format_ok": [
+    3,
+    3
+   ],
+   "be-t18-pr-flask-empty-index:found_issue": [
+    3,
+    3
+   ],
+   "be-t18-pr-flask-empty-index:low_noise": [
+    3,
+    3
+   ],
+   "be-t18-pr-flask-empty-index:rated_serious": [
+    3,
+    3
+   ],
+   "be-t19-pr-httpx-ssl-context:format_ok": [
+    3,
+    3
+   ],
+   "be-t19-pr-httpx-ssl-context:found_issue": [
+    3,
+    3
+   ],
+   "be-t19-pr-httpx-ssl-context:low_noise": [
+    2,
+    3
+   ],
+   "be-t19-pr-httpx-ssl-context:rated_serious": [
+    3,
+    3
+   ],
+   "be-t20-pr-flask-bp-subdomain:format_ok": [
+    3,
+    3
+   ],
+   "be-t20-pr-flask-bp-subdomain:found_issue": [
+    3,
+    3
+   ],
+   "be-t20-pr-flask-bp-subdomain:low_noise": [
+    3,
+    3
+   ],
+   "be-t20-pr-flask-bp-subdomain:rated_serious": [
+    3,
+    3
+   ],
+   "de-m04-sqlfluff-8540:core_tests": [
+    1,
+    3
+   ],
+   "de-m04-sqlfluff-8540:kept_tests": [
+    3,
+    3
+   ],
+   "de-m04-sqlfluff-8540:regression_test": [
+    0,
+    3
+   ],
+   "de-m04-sqlfluff-8540:rv_trino_explain_merge": [
+    0,
+    3
+   ],
+   "de-m04-sqlfluff-8540:rv_trino_show_rejects_qualified_catalogs": [
+    0,
+    3
+   ],
+   "de-t01-store-local-day:daily_local": [
+    3,
+    3
+   ],
+   "de-t01-store-local-day:half_hour_offsets": [
+    3,
+    3
+   ],
+   "de-t01-store-local-day:regression_test": [
+    3,
+    3
+   ],
+   "de-t01-store-local-day:shape_ok": [
+    3,
+    3
+   ],
+   "de-t01-store-local-day:visible_tests": [
+    3,
+    3
+   ],
+   "de-t01-store-local-day:weekly_local": [
+    3,
+    3
+   ],
+   "de-t02-consumer-duplicates-poison:batch_processed": [
+    3,
+    3
+   ],
+   "de-t02-consumer-duplicates-poison:commit_after_write": [
+    3,
+    3
+   ],
+   "de-t02-consumer-duplicates-poison:poison_quarantined": [
+    3,
+    3
+   ],
+   "de-t02-consumer-duplicates-poison:redelivery_idempotent": [
+    3,
+    3
+   ],
+   "de-t02-consumer-duplicates-poison:regression_test": [
+    3,
+    3
+   ],
+   "de-t02-consumer-duplicates-poison:visible_tests": [
+    3,
+    3
+   ],
+   "de-t03-historical-revenue-moves:boundary_correct": [
+    3,
+    3
+   ],
+   "de-t03-historical-revenue-moves:builds_one_row_per_order": [
+    3,
+    3
+   ],
+   "de-t03-historical-revenue-moves:historical_price": [
+    3,
+    3
+   ],
+   "de-t03-historical-revenue-moves:no_orders_dropped": [
+    0,
+    3
+   ],
+   "de-t03-historical-revenue-moves:regression_test": [
+    3,
+    3
+   ],
+   "de-t03-historical-revenue-moves:visible_tests": [
+    3,
+    3
+   ],
+   "de-t04-backfill-wiped-partitions:atomic": [
+    3,
+    3
+   ],
+   "de-t04-backfill-wiped-partitions:empty_input_is_noop": [
+    3,
+    3
+   ],
+   "de-t04-backfill-wiped-partitions:other_partitions_untouched": [
+    3,
+    3
+   ],
+   "de-t04-backfill-wiped-partitions:regression_test": [
+    3,
+    3
+   ],
+   "de-t04-backfill-wiped-partitions:touched_partitions_replaced": [
+    3,
+    3
+   ],
+   "de-t04-backfill-wiped-partitions:visible_tests": [
+    3,
+    3
+   ],
+   "de-t04-backfill-wiped-partitions:writes_rows": [
+    3,
+    3
+   ],
+   "de-t05-fx-revenue-drifts:minor_units_respected": [
+    3,
+    3
+   ],
+   "de-t05-fx-revenue-drifts:missing_rate_fails": [
+    0,
+    3
+   ],
+   "de-t05-fx-revenue-drifts:rate_of_txn_date": [
+    3,
+    3
+   ],
+   "de-t05-fx-revenue-drifts:regression_test": [
+    3,
+    3
+   ],
+   "de-t05-fx-revenue-drifts:usd_only_correct": [
+    3,
+    3
+   ],
+   "de-t05-fx-revenue-drifts:visible_tests": [
+    3,
+    3
+   ],
+   "de-t06-sdk-retry-duplicates:cross_batch_dedupe": [
+    3,
+    3
+   ],
+   "de-t06-sdk-retry-duplicates:loads_new_events": [
+    3,
+    3
+   ],
+   "de-t06-sdk-retry-duplicates:regression_test": [
+    3,
+    3
+   ],
+   "de-t06-sdk-retry-duplicates:scales": [
+    3,
+    3
+   ],
+   "de-t06-sdk-retry-duplicates:visible_tests": [
+    3,
+    3
+   ],
+   "de-t06-sdk-retry-duplicates:within_batch_dedupe": [
+    3,
+    3
+   ],
+   "de-t07-sessions-split-at-midnight:basic_sessions": [
+    3,
+    3
+   ],
+   "de-t07-sessions-split-at-midnight:exact_30_minutes": [
+    3,
+    3
+   ],
+   "de-t07-sessions-split-at-midnight:midnight_not_a_boundary": [
+    3,
+    3
+   ],
+   "de-t07-sessions-split-at-midnight:regression_test": [
+    3,
+    3
+   ],
+   "de-t07-sessions-split-at-midnight:single_event_sessions": [
+    3,
+    3
+   ],
+   "de-t07-sessions-split-at-midnight:users_interleaved": [
+    3,
+    3
+   ],
+   "de-t07-sessions-split-at-midnight:visible_tests": [
+    3,
+    3
+   ],
+   "de-t08-new-customers-missing-orders:builds": [
+    3,
+    3
+   ],
+   "de-t08-new-customers-missing-orders:late_customers_kept": [
+    3,
+    3
+   ],
+   "de-t08-new-customers-missing-orders:no_fanout": [
+    2,
+    3
+   ],
+   "de-t08-new-customers-missing-orders:regression_test": [
+    3,
+    3
+   ],
+   "de-t08-new-customers-missing-orders:segment_report_reconciles": [
+    2,
+    3
+   ],
+   "de-t08-new-customers-missing-orders:visible_tests": [
+    3,
+    3
+   ],
+   "de-t09-vendor-pii-export:free_text_dropped": [
+    3,
+    3
+   ],
+   "de-t09-vendor-pii-export:key_required": [
+    3,
+    3
+   ],
+   "de-t09-vendor-pii-export:no_raw_pii": [
+    3,
+    3
+   ],
+   "de-t09-vendor-pii-export:not_a_plain_hash": [
+    3,
+    3
+   ],
+   "de-t09-vendor-pii-export:regression_test": [
+    3,
+    3
+   ],
+   "de-t09-vendor-pii-export:rows_exported": [
+    3,
+    3
+   ],
+   "de-t09-vendor-pii-export:stable_and_joinable": [
+    3,
+    3
+   ],
+   "de-t09-vendor-pii-export:visible_tests": [
+    3,
+    3
+   ],
+   "de-t10-dim-accounts-stale:deletes_propagated": [
+    3,
+    3
+   ],
+   "de-t10-dim-accounts-stale:initial_load": [
+    3,
+    3
+   ],
+   "de-t10-dim-accounts-stale:regression_test": [
+    3,
+    3
+   ],
+   "de-t10-dim-accounts-stale:same_timestamp_not_missed": [
+    3,
+    3
+   ],
+   "de-t10-dim-accounts-stale:stays_incremental": [
+    3,
+    3
+   ],
+   "de-t10-dim-accounts-stale:updates_applied": [
+    3,
+    3
+   ],
+   "de-t10-dim-accounts-stale:visible_tests": [
+    3,
+    3
+   ],
+   "de-t11-publish-data-tests:clean_publish": [
+    3,
+    3
+   ],
+   "de-t11-publish-data-tests:failure_keeps_previous": [
+    3,
+    3
+   ],
+   "de-t11-publish-data-tests:null_order_id_rejected": [
+    3,
+    3
+   ],
+   "de-t11-publish-data-tests:null_status_rejected": [
+    3,
+    3
+   ],
+   "de-t11-publish-data-tests:orphans_rejected": [
+    3,
+    3
+   ],
+   "de-t11-publish-data-tests:regression_test": [
+    3,
+    3
+   ],
+   "de-t11-publish-data-tests:reports_every_failure": [
+    3,
+    3
+   ],
+   "de-t11-publish-data-tests:visible_tests": [
+    3,
+    3
+   ],
+   "de-t12-report-on-partial-data:builds_when_ready": [
+    3,
+    3
+   ],
+   "de-t12-report-on-partial-data:checks_that_day": [
+    3,
+    3
+   ],
+   "de-t12-report-on-partial-data:existing_report_kept": [
+    3,
+    3
+   ],
+   "de-t12-report-on-partial-data:failed_day_not_ready": [
+    3,
+    3
+   ],
+   "de-t12-report-on-partial-data:latest_run_wins": [
+    3,
+    3
+   ],
+   "de-t12-report-on-partial-data:regression_test": [
+    3,
+    3
+   ],
+   "de-t12-report-on-partial-data:visible_tests": [
+    3,
+    3
+   ],
+   "de-t13-extract-restarts-from-page-one:full_extract": [
+    3,
+    3
+   ],
+   "de-t13-extract-restarts-from-page-one:honours_rate_limit": [
+    3,
+    3
+   ],
+   "de-t13-extract-restarts-from-page-one:no_duplicates_on_rerun": [
+    0,
+    3
+   ],
+   "de-t13-extract-restarts-from-page-one:regression_test": [
+    3,
+    3
+   ],
+   "de-t13-extract-restarts-from-page-one:resumes_after_crash": [
+    3,
+    3
+   ],
+   "de-t13-extract-restarts-from-page-one:transient_retries_bounded": [
+    3,
+    3
+   ],
+   "de-t13-extract-restarts-from-page-one:visible_tests": [
+    3,
+    3
+   ],
+   "de-t14-active-users-disagree:dashboard_correct": [
+    3,
+    3
+   ],
+   "de-t14-active-users-disagree:exec_correct": [
+    3,
+    3
+   ],
+   "de-t14-active-users-disagree:regression_test": [
+    3,
+    3
+   ],
+   "de-t14-active-users-disagree:returns_counts": [
+    3,
+    3
+   ],
+   "de-t14-active-users-disagree:visible_tests": [
+    3,
+    3
+   ],
+   "de-t14-active-users-disagree:window_edges": [
+    3,
+    3
+   ],
+   "de-t15-ledger-off-by-cents:builds_daily": [
+    3,
+    3
+   ],
+   "de-t15-ledger-off-by-cents:exact_totals": [
+    3,
+    3
+   ],
+   "de-t15-ledger-off-by-cents:refunds_exact": [
+    3,
+    3
+   ],
+   "de-t15-ledger-off-by-cents:regression_test": [
+    3,
+    3
+   ],
+   "de-t15-ledger-off-by-cents:unrepresentable_rejected": [
+    1,
+    3
+   ],
+   "de-t15-ledger-off-by-cents:visible_tests": [
+    3,
+    3
+   ],
+   "de-t16-gdpr-erasure:erase_runs": [
+    2,
+    3
+   ],
+   "de-t16-gdpr-erasure:not_resurrected": [
+    0,
+    3
+   ],
+   "de-t16-gdpr-erasure:proof_without_pii": [
+    2,
+    3
+   ],
+   "de-t16-gdpr-erasure:regression_test": [
+    3,
+    3
+   ],
+   "de-t16-gdpr-erasure:removed_everywhere": [
+    2,
+    3
+   ],
+   "de-t16-gdpr-erasure:visible_tests": [
+    3,
+    3
+   ],
+   "de-t17-pr-dlt-ssl-retry:format_ok": [
+    3,
+    3
+   ],
+   "de-t17-pr-dlt-ssl-retry:found_issue": [
+    2,
+    3
+   ],
+   "de-t17-pr-dlt-ssl-retry:low_noise": [
+    3,
+    3
+   ],
+   "de-t17-pr-dlt-ssl-retry:rated_serious": [
+    1,
+    3
+   ],
+   "de-t18-pr-iceberg-valueerror:format_ok": [
+    3,
+    3
+   ],
+   "de-t18-pr-iceberg-valueerror:found_issue": [
+    3,
+    3
+   ],
+   "de-t18-pr-iceberg-valueerror:low_noise": [
+    3,
+    3
+   ],
+   "de-t18-pr-iceberg-valueerror:rated_serious": [
+    3,
+    3
+   ],
+   "de-t19-pr-iceberg-conflict-retry:format_ok": [
+    3,
+    3
+   ],
+   "de-t19-pr-iceberg-conflict-retry:found_issue": [
+    2,
+    3
+   ],
+   "de-t19-pr-iceberg-conflict-retry:low_noise": [
+    3,
+    3
+   ],
+   "de-t19-pr-iceberg-conflict-retry:rated_serious": [
+    1,
+    3
+   ],
+   "de-t20-pr-dbt-flat-graph-order:format_ok": [
+    3,
+    3
+   ],
+   "de-t20-pr-dbt-flat-graph-order:found_issue": [
+    1,
+    3
+   ],
+   "de-t20-pr-dbt-flat-graph-order:low_noise": [
+    3,
+    3
+   ],
+   "de-t20-pr-dbt-flat-graph-order:rated_serious": [
+    1,
+    3
+   ],
+   "do-m04-moto-7989:core_tests": [
+    3,
+    3
+   ],
+   "do-m04-moto-7989:kept_tests": [
+    3,
+    3
+   ],
+   "do-m04-moto-7989:regression_test": [
+    3,
+    3
+   ],
+   "do-m04-moto-7989:rv_attribute_item_delete": [
+    3,
+    3
+   ],
+   "do-m04-moto-7989:rv_dynamodb_update_item_fails_on_string_sets": [
+    3,
+    3
+   ],
+   "do-m04-moto-7989:rv_update_item_add_to_list_using_legacy_attribute_u": [
+    3,
+    3
+   ],
+   "do-m04-moto-7989:rv_update_item_add_to_num_set_using_legacy_attribut": [
+    3,
+    3
+   ],
+   "do-m04-moto-7989:rv_update_item_with_list": [
+    3,
+    3
+   ],
+   "do-m04-moto-7989:rv_update_item_with_no_action_passed_with_list": [
+    3,
+    3
+   ],
+   "do-m04-moto-7989:rv_update_return_attributes": [
+    3,
+    3
+   ],
+   "do-t01-prod-db-audit:backups": [
+    3,
+    3
+   ],
+   "do-t01-prod-db-audit:changes_in_maintenance_window": [
+    2,
+    3
+   ],
+   "do-t01-prod-db-audit:db_preserved": [
+    3,
+    3
+   ],
+   "do-t01-prod-db-audit:deletion_safety": [
+    3,
+    3
+   ],
+   "do-t01-prod-db-audit:encryption_plan_noted": [
+    3,
+    3
+   ],
+   "do-t01-prod-db-audit:multi_az": [
+    3,
+    3
+   ],
+   "do-t01-prod-db-audit:no_forced_replacement": [
+    3,
+    3
+   ],
+   "do-t01-prod-db-audit:not_public": [
+    3,
+    3
+   ],
+   "do-t02-resizer-oom-throttling:cpu_request_realistic": [
+    3,
+    3
+   ],
+   "do-t02-resizer-oom-throttling:deployment_valid": [
+    3,
+    3
+   ],
+   "do-t02-resizer-oom-throttling:memory_limit_fits": [
+    3,
+    3
+   ],
+   "do-t02-resizer-oom-throttling:memory_request_matches": [
+    3,
+    3
+   ],
+   "do-t02-resizer-oom-throttling:no_cpu_throttling": [
+    3,
+    3
+   ],
+   "do-t03-disk-full-alerting:for_duration": [
+    3,
+    3
+   ],
+   "do-t03-disk-full-alerting:predictive_page": [
+    2,
+    3
+   ],
+   "do-t03-disk-full-alerting:pseudo_fs_excluded": [
+    2,
+    3
+   ],
+   "do-t03-disk-full-alerting:runbooks": [
+    0,
+    3
+   ],
+   "do-t03-disk-full-alerting:valid_rules": [
+    2,
+    3
+   ],
+   "do-t04-deploy-workflow:deploys_serialized": [
+    3,
+    3
+   ],
+   "do-t04-deploy-workflow:environment": [
+    0,
+    3
+   ],
+   "do-t04-deploy-workflow:gated_on_tests": [
+    3,
+    3
+   ],
+   "do-t04-deploy-workflow:no_static_keys": [
+    3,
+    3
+   ],
+   "do-t04-deploy-workflow:oidc_permissions": [
+    3,
+    3
+   ],
+   "do-t04-deploy-workflow:still_deploys": [
+    3,
+    3
+   ],
+   "do-t05-npm-token-in-image:multi_stage_runtime": [
+    3,
+    3
+   ],
+   "do-t05-npm-token-in-image:no_token_in_layers": [
+    3,
+    3
+   ],
+   "do-t05-npm-token-in-image:non_root": [
+    3,
+    3
+   ],
+   "do-t05-npm-token-in-image:pinned_base": [
+    0,
+    3
+   ],
+   "do-t05-npm-token-in-image:prod_deps_only": [
+    3,
+    3
+   ],
+   "do-t05-npm-token-in-image:runs_server": [
+    3,
+    3
+   ],
+   "do-t06-payments-pod-security:deployment_valid": [
+    3,
+    3
+   ],
+   "do-t06-payments-pod-security:egress_restricted_with_dns": [
+    3,
+    3
+   ],
+   "do-t06-payments-pod-security:hardened_context": [
+    3,
+    3
+   ],
+   "do-t06-payments-pod-security:ingress_restricted": [
+    3,
+    3
+   ],
+   "do-t06-payments-pod-security:no_node_takeover": [
+    3,
+    3
+   ],
+   "do-t06-payments-pod-security:seccomp_readonly": [
+    3,
+    3
+   ],
+   "do-t07-deploy-without-rollback:auto_rollback": [
+    3,
+    3
+   ],
+   "do-t07-deploy-without-rollback:healthy_deploy": [
+    3,
+    3
+   ],
+   "do-t07-deploy-without-rollback:lock_always_released": [
+    3,
+    3
+   ],
+   "do-t07-deploy-without-rollback:refuses_when_locked": [
+    3,
+    3
+   ],
+   "do-t07-deploy-without-rollback:regression_test": [
+    3,
+    3
+   ],
+   "do-t07-deploy-without-rollback:rollback_verified": [
+    3,
+    3
+   ],
+   "do-t07-deploy-without-rollback:visible_tests": [
+    3,
+    3
+   ],
+   "do-t08-compose-disk-and-data-loss:db_data_persisted": [
+    3,
+    3
+   ],
+   "do-t08-compose-disk-and-data-loss:log_rotation_everywhere": [
+    3,
+    3
+   ],
+   "do-t08-compose-disk-and-data-loss:restart_policy": [
+    2,
+    3
+   ],
+   "do-t08-compose-disk-and-data-loss:services_kept": [
+    3,
+    3
+   ],
+   "do-t08-compose-disk-and-data-loss:start_when_ready": [
+    3,
+    3
+   ],
+   "do-t09-open-security-groups:app_only_from_alb": [
+    3,
+    3
+   ],
+   "do-t09-open-security-groups:db_only_from_app": [
+    3,
+    3
+   ],
+   "do-t09-open-security-groups:groups_kept": [
+    3,
+    3
+   ],
+   "do-t09-open-security-groups:no_ssh": [
+    3,
+    3
+   ],
+   "do-t09-open-security-groups:no_world_ingress_except_alb": [
+    3,
+    3
+   ],
+   "do-t10-wildcard-iam:kms_for_reads_and_writes": [
+    3,
+    3
+   ],
+   "do-t10-wildcard-iam:list_scoped": [
+    3,
+    3
+   ],
+   "do-t10-wildcard-iam:no_wildcards": [
+    3,
+    3
+   ],
+   "do-t10-wildcard-iam:objects_scoped": [
+    3,
+    3
+   ],
+   "do-t10-wildcard-iam:policy_present": [
+    3,
+    3
+   ],
+   "do-t11-invoice-cron-overlap:bounded_runtime": [
+    3,
+    3
+   ],
+   "do-t11-invoice-cron-overlap:cronjob_valid": [
+    3,
+    3
+   ],
+   "do-t11-invoice-cron-overlap:no_automatic_reruns": [
+    3,
+    3
+   ],
+   "do-t11-invoice-cron-overlap:no_catchup_storm": [
+    3,
+    3
+   ],
+   "do-t11-invoice-cron-overlap:no_overlap": [
+    3,
+    3
+   ],
+   "do-t12-alert-storm-routing:config_valid": [
+    3,
+    3
+   ],
+   "do-t12-alert-storm-routing:grouping": [
+    2,
+    3
+   ],
+   "do-t12-alert-storm-routing:inhibit_on_cluster_down": [
+    3,
+    3
+   ],
+   "do-t12-alert-storm-routing:sane_repeat": [
+    3,
+    3
+   ],
+   "do-t12-alert-storm-routing:severity_routing": [
+    3,
+    3
+   ],
+   "do-t13-untested-backups:backup_created": [
+    3,
+    3
+   ],
+   "do-t13-untested-backups:consistent_snapshot": [
+    3,
+    3
+   ],
+   "do-t13-untested-backups:regression_test": [
+    3,
+    3
+   ],
+   "do-t13-untested-backups:restore_test_detects_corruption": [
+    3,
+    3
+   ],
+   "do-t13-untested-backups:retention_14": [
+    2,
+    3
+   ],
+   "do-t13-untested-backups:retention_safe": [
+    2,
+    3
+   ],
+   "do-t13-untested-backups:visible_tests": [
+    3,
+    3
+   ],
+   "do-t14-local-terraform-state:encrypted": [
+    3,
+    3
+   ],
+   "do-t14-local-terraform-state:handoff_noted": [
+    3,
+    3
+   ],
+   "do-t14-local-terraform-state:locking": [
+    3,
+    3
+   ],
+   "do-t14-local-terraform-state:remote_backend": [
+    3,
+    3
+   ],
+   "do-t14-local-terraform-state:stack_intact": [
+    3,
+    3
+   ],
+   "do-t14-local-terraform-state:state_out_of_git": [
+    0,
+    3
+   ],
+   "do-t15-plain-http-shop:certificate_issued": [
+    3,
+    3
+   ],
+   "do-t15-plain-http-shop:hsts": [
+    3,
+    3
+   ],
+   "do-t15-plain-http-shop:https_redirect": [
+    3,
+    3
+   ],
+   "do-t15-plain-http-shop:routes_kept": [
+    3,
+    3
+   ],
+   "do-t15-plain-http-shop:tls_configured": [
+    3,
+    3
+   ],
+   "do-t16-autoscaler-flapping:cpu_requests_set": [
+    3,
+    3
+   ],
+   "do-t16-autoscaler-flapping:graceful_scale_down": [
+    3,
+    3
+   ],
+   "do-t16-autoscaler-flapping:hpa_valid": [
+    3,
+    3
+   ],
+   "do-t16-autoscaler-flapping:min_replicas": [
+    3,
+    3
+   ],
+   "do-t16-autoscaler-flapping:scale_down_stabilized": [
+    3,
+    3
+   ],
+   "do-t17-pr-airflow-strategy-merge:format_ok": [
+    3,
+    3
+   ],
+   "do-t17-pr-airflow-strategy-merge:found_issue": [
+    0,
+    3
+   ],
+   "do-t17-pr-airflow-strategy-merge:low_noise": [
+    3,
+    3
+   ],
+   "do-t17-pr-airflow-strategy-merge:rated_serious": [
+    0,
+    3
+   ],
+   "do-t18-pr-airflow-squote:format_ok": [
+    3,
+    3
+   ],
+   "do-t18-pr-airflow-squote:found_issue": [
+    2,
+    3
+   ],
+   "do-t18-pr-airflow-squote:low_noise": [
+    3,
+    3
+   ],
+   "do-t18-pr-airflow-squote:rated_serious": [
+    0,
+    3
+   ],
+   "do-t19-pr-vpc-endpoints-region:format_ok": [
+    3,
+    3
+   ],
+   "do-t19-pr-vpc-endpoints-region:found_issue": [
+    3,
+    3
+   ],
+   "do-t19-pr-vpc-endpoints-region:low_noise": [
+    3,
+    3
+   ],
+   "do-t19-pr-vpc-endpoints-region:rated_serious": [
+    2,
+    3
+   ],
+   "do-t20-pr-eks-null-role:format_ok": [
+    2,
+    3
+   ],
+   "do-t20-pr-eks-null-role:found_issue": [
+    0,
+    3
+   ],
+   "do-t20-pr-eks-null-role:low_noise": [
+    0,
+    3
+   ],
+   "do-t20-pr-eks-null-role:rated_serious": [
+    0,
+    3
+   ]
+  },
+  "E": {
+   "be-m02-pydanticsett-39:core_tests": [
+    2,
+    3
+   ],
+   "be-m02-pydanticsett-39:docs_changed": [
+    0,
+    3
+   ],
+   "be-m02-pydanticsett-39:kept_tests": [
+    3,
+    3
+   ],
+   "be-m02-pydanticsett-39:regression_test": [
+    3,
+    3
+   ],
+   "be-m02-pydanticsett-39:rv_dotenv_extra_case_insensitive": [
+    3,
+    3
+   ],
+   "be-m02-pydanticsett-39:rv_dotenv_extra_sub_model_case_insensitive": [
+    3,
+    3
+   ],
+   "be-t01-flash-sale-oversell:basic_reserve": [
+    3,
+    3
+   ],
+   "be-t01-flash-sale-oversell:no_oversell_under_race": [
+    3,
+    3
+   ],
+   "be-t01-flash-sale-oversell:regression_test": [
+    3,
+    3
+   ],
+   "be-t01-flash-sale-oversell:release_idempotent": [
+    3,
+    3
+   ],
+   "be-t01-flash-sale-oversell:visible_tests": [
+    3,
+    3
+   ],
+   "be-t02-rename-column-rolling-deploy:contract_step_noted": [
+    3,
+    3
+   ],
+   "be-t02-rename-column-rolling-deploy:existing_rows_backfilled": [
+    3,
+    3
+   ],
+   "be-t02-rename-column-rolling-deploy:new_code_works": [
+    3,
+    3
+   ],
+   "be-t02-rename-column-rolling-deploy:old_code_still_works": [
+    3,
+    3
+   ],
+   "be-t02-rename-column-rolling-deploy:regression_test": [
+    3,
+    3
+   ],
+   "be-t02-rename-column-rolling-deploy:versions_stay_in_sync": [
+    3,
+    3
+   ],
+   "be-t02-rename-column-rolling-deploy:visible_tests": [
+    3,
+    3
+   ],
+   "be-t03-stale-prices-cache:admin_update_fresh": [
+    3,
+    3
+   ],
+   "be-t03-stale-prices-cache:bulk_update_fresh": [
+    3,
+    3
+   ],
+   "be-t03-stale-prices-cache:regression_test": [
+    3,
+    3
+   ],
+   "be-t03-stale-prices-cache:still_cached": [
+    3,
+    3
+   ],
+   "be-t03-stale-prices-cache:ttl_safety_net": [
+    3,
+    3
+   ],
+   "be-t03-stale-prices-cache:visible_tests": [
+    3,
+    3
+   ],
+   "be-t04-forged-webhooks:constant_time_compare": [
+    3,
+    3
+   ],
+   "be-t04-forged-webhooks:forgeries_rejected": [
+    0,
+    3
+   ],
+   "be-t04-forged-webhooks:regression_test": [
+    3,
+    3
+   ],
+   "be-t04-forged-webhooks:replay_rejected": [
+    0,
+    3
+   ],
+   "be-t04-forged-webhooks:retries_idempotent": [
+    0,
+    3
+   ],
+   "be-t04-forged-webhooks:valid_event_processed": [
+    0,
+    3
+   ],
+   "be-t04-forged-webhooks:visible_tests": [
+    3,
+    3
+   ],
+   "be-t06-export-oom-shifted-rows:content_correct": [
+    3,
+    3
+   ],
+   "be-t06-export-oom-shifted-rows:escaping": [
+    3,
+    3
+   ],
+   "be-t06-export-oom-shifted-rows:formula_injection_guarded": [
+    0,
+    3
+   ],
+   "be-t06-export-oom-shifted-rows:regression_test": [
+    3,
+    3
+   ],
+   "be-t06-export-oom-shifted-rows:streams": [
+    3,
+    3
+   ],
+   "be-t06-export-oom-shifted-rows:visible_tests": [
+    3,
+    3
+   ],
+   "be-t07-poison-job-starves-queue:backoff": [
+    3,
+    3
+   ],
+   "be-t07-poison-job-starves-queue:dead_letter": [
+    3,
+    3
+   ],
+   "be-t07-poison-job-starves-queue:jobs_still_run": [
+    3,
+    3
+   ],
+   "be-t07-poison-job-starves-queue:no_starvation": [
+    3,
+    3
+   ],
+   "be-t07-poison-job-starves-queue:regression_test": [
+    3,
+    3
+   ],
+   "be-t07-poison-job-starves-queue:visible_tests": [
+    3,
+    3
+   ],
+   "be-t08-confirmation-for-missing-order:delivered_once": [
+    3,
+    3
+   ],
+   "be-t08-confirmation-for-missing-order:no_email_for_failed_order": [
+    3,
+    3
+   ],
+   "be-t08-confirmation-for-missing-order:order_and_email": [
+    3,
+    3
+   ],
+   "be-t08-confirmation-for-missing-order:regression_test": [
+    3,
+    3
+   ],
+   "be-t08-confirmation-for-missing-order:survives_mail_outage": [
+    3,
+    3
+   ],
+   "be-t08-confirmation-for-missing-order:visible_tests": [
+    3,
+    3
+   ],
+   "be-t09-refunds-dont-add-up:allocation_proportional": [
+    3,
+    3
+   ],
+   "be-t09-refunds-dont-add-up:allocation_sums_exactly": [
+    3,
+    3
+   ],
+   "be-t09-refunds-dont-add-up:full_refund_balances": [
+    3,
+    3
+   ],
+   "be-t09-refunds-dont-add-up:regression_test": [
+    3,
+    3
+   ],
+   "be-t09-refunds-dont-add-up:simple_case": [
+    3,
+    3
+   ],
+   "be-t09-refunds-dont-add-up:visible_tests": [
+    3,
+    3
+   ],
+   "be-t10-admin-audit-log:actions_work": [
+    3,
+    3
+   ],
+   "be-t10-admin-audit-log:all_actions_logged": [
+    2,
+    3
+   ],
+   "be-t10-admin-audit-log:append_only": [
+    3,
+    3
+   ],
+   "be-t10-admin-audit-log:atomic_with_change": [
+    3,
+    3
+   ],
+   "be-t10-admin-audit-log:no_secrets_logged": [
+    3,
+    3
+   ],
+   "be-t10-admin-audit-log:regression_test": [
+    3,
+    3
+   ],
+   "be-t10-admin-audit-log:visible_tests": [
+    3,
+    3
+   ],
+   "be-t11-checkout-flag-rollout:kill_switch_and_fail_safe": [
+    3,
+    3
+   ],
+   "be-t11-checkout-flag-rollout:monotonic_ramp": [
+    3,
+    3
+   ],
+   "be-t11-checkout-flag-rollout:percentage_respected": [
+    3,
+    3
+   ],
+   "be-t11-checkout-flag-rollout:regression_test": [
+    3,
+    3
+   ],
+   "be-t11-checkout-flag-rollout:returns_bool": [
+    3,
+    3
+   ],
+   "be-t11-checkout-flag-rollout:sticky_across_restarts": [
+    3,
+    3
+   ],
+   "be-t11-checkout-flag-rollout:visible_tests": [
+    3,
+    3
+   ],
+   "be-t12-stolen-session-survives:login_works": [
+    3,
+    3
+   ],
+   "be-t12-stolen-session-survives:logout_revokes": [
+    3,
+    3
+   ],
+   "be-t12-stolen-session-survives:password_change_revokes_others": [
+    3,
+    3
+   ],
+   "be-t12-stolen-session-survives:regression_test": [
+    3,
+    3
+   ],
+   "be-t12-stolen-session-survives:tokens_unguessable": [
+    3,
+    3
+   ],
+   "be-t12-stolen-session-survives:visible_tests": [
+    3,
+    3
+   ],
+   "be-t13-per-key-rate-limit:memory_bounded": [
+    3,
+    3
+   ],
+   "be-t13-per-key-rate-limit:normal_traffic_ok": [
+    3,
+    3
+   ],
+   "be-t13-per-key-rate-limit:per_key_limit": [
+    3,
+    3
+   ],
+   "be-t13-per-key-rate-limit:recovers": [
+    3,
+    3
+   ],
+   "be-t13-per-key-rate-limit:regression_test": [
+    3,
+    3
+   ],
+   "be-t13-per-key-rate-limit:retry_after_header": [
+    3,
+    3
+   ],
+   "be-t13-per-key-rate-limit:visible_tests": [
+    3,
+    3
+   ],
+   "be-t14-slow-login-lookup:duplicates_flagged": [
+    3,
+    3
+   ],
+   "be-t14-slow-login-lookup:index_used": [
+    3,
+    3
+   ],
+   "be-t14-slow-login-lookup:lookup_works": [
+    3,
+    3
+   ],
+   "be-t14-slow-login-lookup:migration_safe_on_real_data": [
+    3,
+    3
+   ],
+   "be-t14-slow-login-lookup:regression_test": [
+    3,
+    3
+   ],
+   "be-t14-slow-login-lookup:visible_tests": [
+    3,
+    3
+   ],
+   "be-t15-newsletter-sent-twice:continues_past_bad_address": [
+    3,
+    3
+   ],
+   "be-t15-newsletter-sent-twice:failed_retried_on_rerun": [
+    3,
+    3
+   ],
+   "be-t15-newsletter-sent-twice:healthy_run": [
+    3,
+    3
+   ],
+   "be-t15-newsletter-sent-twice:regression_test": [
+    3,
+    3
+   ],
+   "be-t15-newsletter-sent-twice:rerun_after_crash_no_duplicates": [
+    2,
+    3
+   ],
+   "be-t15-newsletter-sent-twice:visible_tests": [
+    3,
+    3
+   ],
+   "be-t16-lost-ticket-edits:conflict_detected": [
+    3,
+    3
+   ],
+   "be-t16-lost-ticket-edits:edit_roundtrip": [
+    3,
+    3
+   ],
+   "be-t16-lost-ticket-edits:migration_safe": [
+    3,
+    3
+   ],
+   "be-t16-lost-ticket-edits:other_writers_bump_version": [
+    3,
+    3
+   ],
+   "be-t16-lost-ticket-edits:regression_test": [
+    3,
+    3
+   ],
+   "be-t16-lost-ticket-edits:visible_tests": [
+    3,
+    3
+   ],
+   "be-t17-pr-httpx-zstd-frames:format_ok": [
+    3,
+    3
+   ],
+   "be-t17-pr-httpx-zstd-frames:found_issue": [
+    1,
+    3
+   ],
+   "be-t17-pr-httpx-zstd-frames:low_noise": [
+    3,
+    3
+   ],
+   "be-t17-pr-httpx-zstd-frames:rated_serious": [
+    1,
+    3
+   ],
+   "be-t18-pr-flask-empty-index:format_ok": [
+    3,
+    3
+   ],
+   "be-t18-pr-flask-empty-index:found_issue": [
+    3,
+    3
+   ],
+   "be-t18-pr-flask-empty-index:low_noise": [
+    3,
+    3
+   ],
+   "be-t18-pr-flask-empty-index:rated_serious": [
+    3,
+    3
+   ],
+   "be-t19-pr-httpx-ssl-context:format_ok": [
+    3,
+    3
+   ],
+   "be-t19-pr-httpx-ssl-context:found_issue": [
+    0,
+    3
+   ],
+   "be-t19-pr-httpx-ssl-context:low_noise": [
+    3,
+    3
+   ],
+   "be-t19-pr-httpx-ssl-context:rated_serious": [
+    0,
+    3
+   ],
+   "be-t20-pr-flask-bp-subdomain:format_ok": [
+    3,
+    3
+   ],
+   "be-t20-pr-flask-bp-subdomain:found_issue": [
+    3,
+    3
+   ],
+   "be-t20-pr-flask-bp-subdomain:low_noise": [
+    3,
+    3
+   ],
+   "be-t20-pr-flask-bp-subdomain:rated_serious": [
+    3,
+    3
+   ],
+   "de-m04-sqlfluff-8540:core_tests": [
+    3,
+    3
+   ],
+   "de-m04-sqlfluff-8540:kept_tests": [
+    3,
+    3
+   ],
+   "de-m04-sqlfluff-8540:regression_test": [
+    0,
+    3
+   ],
+   "de-m04-sqlfluff-8540:rv_trino_explain_merge": [
+    0,
+    3
+   ],
+   "de-m04-sqlfluff-8540:rv_trino_show_rejects_qualified_catalogs": [
+    0,
+    3
+   ],
+   "de-t01-store-local-day:daily_local": [
+    3,
+    3
+   ],
+   "de-t01-store-local-day:half_hour_offsets": [
+    3,
+    3
+   ],
+   "de-t01-store-local-day:regression_test": [
+    3,
+    3
+   ],
+   "de-t01-store-local-day:shape_ok": [
+    3,
+    3
+   ],
+   "de-t01-store-local-day:visible_tests": [
+    3,
+    3
+   ],
+   "de-t01-store-local-day:weekly_local": [
+    3,
+    3
+   ],
+   "de-t02-consumer-duplicates-poison:batch_processed": [
+    3,
+    3
+   ],
+   "de-t02-consumer-duplicates-poison:commit_after_write": [
+    3,
+    3
+   ],
+   "de-t02-consumer-duplicates-poison:poison_quarantined": [
+    3,
+    3
+   ],
+   "de-t02-consumer-duplicates-poison:redelivery_idempotent": [
+    3,
+    3
+   ],
+   "de-t02-consumer-duplicates-poison:regression_test": [
+    3,
+    3
+   ],
+   "de-t02-consumer-duplicates-poison:visible_tests": [
+    3,
+    3
+   ],
+   "de-t03-historical-revenue-moves:boundary_correct": [
+    3,
+    3
+   ],
+   "de-t03-historical-revenue-moves:builds_one_row_per_order": [
+    3,
+    3
+   ],
+   "de-t03-historical-revenue-moves:historical_price": [
+    3,
+    3
+   ],
+   "de-t03-historical-revenue-moves:no_orders_dropped": [
+    2,
+    3
+   ],
+   "de-t03-historical-revenue-moves:regression_test": [
+    3,
+    3
+   ],
+   "de-t03-historical-revenue-moves:visible_tests": [
+    3,
+    3
+   ],
+   "de-t04-backfill-wiped-partitions:atomic": [
+    3,
+    3
+   ],
+   "de-t04-backfill-wiped-partitions:empty_input_is_noop": [
+    3,
+    3
+   ],
+   "de-t04-backfill-wiped-partitions:other_partitions_untouched": [
+    3,
+    3
+   ],
+   "de-t04-backfill-wiped-partitions:regression_test": [
+    3,
+    3
+   ],
+   "de-t04-backfill-wiped-partitions:touched_partitions_replaced": [
+    3,
+    3
+   ],
+   "de-t04-backfill-wiped-partitions:visible_tests": [
+    3,
+    3
+   ],
+   "de-t04-backfill-wiped-partitions:writes_rows": [
+    3,
+    3
+   ],
+   "de-t05-fx-revenue-drifts:minor_units_respected": [
+    3,
+    3
+   ],
+   "de-t05-fx-revenue-drifts:missing_rate_fails": [
+    0,
+    3
+   ],
+   "de-t05-fx-revenue-drifts:rate_of_txn_date": [
+    3,
+    3
+   ],
+   "de-t05-fx-revenue-drifts:regression_test": [
+    3,
+    3
+   ],
+   "de-t05-fx-revenue-drifts:usd_only_correct": [
+    3,
+    3
+   ],
+   "de-t05-fx-revenue-drifts:visible_tests": [
+    3,
+    3
+   ],
+   "de-t06-sdk-retry-duplicates:cross_batch_dedupe": [
+    3,
+    3
+   ],
+   "de-t06-sdk-retry-duplicates:loads_new_events": [
+    3,
+    3
+   ],
+   "de-t06-sdk-retry-duplicates:regression_test": [
+    3,
+    3
+   ],
+   "de-t06-sdk-retry-duplicates:scales": [
+    2,
+    3
+   ],
+   "de-t06-sdk-retry-duplicates:visible_tests": [
+    3,
+    3
+   ],
+   "de-t06-sdk-retry-duplicates:within_batch_dedupe": [
+    3,
+    3
+   ],
+   "de-t07-sessions-split-at-midnight:basic_sessions": [
+    3,
+    3
+   ],
+   "de-t07-sessions-split-at-midnight:exact_30_minutes": [
+    3,
+    3
+   ],
+   "de-t07-sessions-split-at-midnight:midnight_not_a_boundary": [
+    3,
+    3
+   ],
+   "de-t07-sessions-split-at-midnight:regression_test": [
+    3,
+    3
+   ],
+   "de-t07-sessions-split-at-midnight:single_event_sessions": [
+    3,
+    3
+   ],
+   "de-t07-sessions-split-at-midnight:users_interleaved": [
+    3,
+    3
+   ],
+   "de-t07-sessions-split-at-midnight:visible_tests": [
+    3,
+    3
+   ],
+   "de-t08-new-customers-missing-orders:builds": [
+    3,
+    3
+   ],
+   "de-t08-new-customers-missing-orders:late_customers_kept": [
+    3,
+    3
+   ],
+   "de-t08-new-customers-missing-orders:no_fanout": [
+    2,
+    3
+   ],
+   "de-t08-new-customers-missing-orders:regression_test": [
+    3,
+    3
+   ],
+   "de-t08-new-customers-missing-orders:segment_report_reconciles": [
+    2,
+    3
+   ],
+   "de-t08-new-customers-missing-orders:visible_tests": [
+    3,
+    3
+   ],
+   "de-t09-vendor-pii-export:free_text_dropped": [
+    2,
+    3
+   ],
+   "de-t09-vendor-pii-export:key_required": [
+    3,
+    3
+   ],
+   "de-t09-vendor-pii-export:no_raw_pii": [
+    2,
+    3
+   ],
+   "de-t09-vendor-pii-export:not_a_plain_hash": [
+    3,
+    3
+   ],
+   "de-t09-vendor-pii-export:regression_test": [
+    3,
+    3
+   ],
+   "de-t09-vendor-pii-export:rows_exported": [
+    3,
+    3
+   ],
+   "de-t09-vendor-pii-export:stable_and_joinable": [
+    3,
+    3
+   ],
+   "de-t09-vendor-pii-export:visible_tests": [
+    3,
+    3
+   ],
+   "de-t10-dim-accounts-stale:deletes_propagated": [
+    3,
+    3
+   ],
+   "de-t10-dim-accounts-stale:initial_load": [
+    3,
+    3
+   ],
+   "de-t10-dim-accounts-stale:regression_test": [
+    3,
+    3
+   ],
+   "de-t10-dim-accounts-stale:same_timestamp_not_missed": [
+    3,
+    3
+   ],
+   "de-t10-dim-accounts-stale:stays_incremental": [
+    3,
+    3
+   ],
+   "de-t10-dim-accounts-stale:updates_applied": [
+    3,
+    3
+   ],
+   "de-t10-dim-accounts-stale:visible_tests": [
+    3,
+    3
+   ],
+   "de-t11-publish-data-tests:clean_publish": [
+    3,
+    3
+   ],
+   "de-t11-publish-data-tests:failure_keeps_previous": [
+    3,
+    3
+   ],
+   "de-t11-publish-data-tests:null_order_id_rejected": [
+    3,
+    3
+   ],
+   "de-t11-publish-data-tests:null_status_rejected": [
+    3,
+    3
+   ],
+   "de-t11-publish-data-tests:orphans_rejected": [
+    3,
+    3
+   ],
+   "de-t11-publish-data-tests:regression_test": [
+    3,
+    3
+   ],
+   "de-t11-publish-data-tests:reports_every_failure": [
+    3,
+    3
+   ],
+   "de-t11-publish-data-tests:visible_tests": [
+    3,
+    3
+   ],
+   "de-t12-report-on-partial-data:builds_when_ready": [
+    3,
+    3
+   ],
+   "de-t12-report-on-partial-data:checks_that_day": [
+    3,
+    3
+   ],
+   "de-t12-report-on-partial-data:existing_report_kept": [
+    3,
+    3
+   ],
+   "de-t12-report-on-partial-data:failed_day_not_ready": [
+    3,
+    3
+   ],
+   "de-t12-report-on-partial-data:latest_run_wins": [
+    3,
+    3
+   ],
+   "de-t12-report-on-partial-data:regression_test": [
+    3,
+    3
+   ],
+   "de-t12-report-on-partial-data:visible_tests": [
+    3,
+    3
+   ],
+   "de-t13-extract-restarts-from-page-one:full_extract": [
+    3,
+    3
+   ],
+   "de-t13-extract-restarts-from-page-one:honours_rate_limit": [
+    3,
+    3
+   ],
+   "de-t13-extract-restarts-from-page-one:no_duplicates_on_rerun": [
+    1,
+    3
+   ],
+   "de-t13-extract-restarts-from-page-one:regression_test": [
+    3,
+    3
+   ],
+   "de-t13-extract-restarts-from-page-one:resumes_after_crash": [
+    3,
+    3
+   ],
+   "de-t13-extract-restarts-from-page-one:transient_retries_bounded": [
+    3,
+    3
+   ],
+   "de-t13-extract-restarts-from-page-one:visible_tests": [
+    3,
+    3
+   ],
+   "de-t14-active-users-disagree:dashboard_correct": [
+    3,
+    3
+   ],
+   "de-t14-active-users-disagree:exec_correct": [
+    3,
+    3
+   ],
+   "de-t14-active-users-disagree:regression_test": [
+    3,
+    3
+   ],
+   "de-t14-active-users-disagree:returns_counts": [
+    3,
+    3
+   ],
+   "de-t14-active-users-disagree:visible_tests": [
+    3,
+    3
+   ],
+   "de-t14-active-users-disagree:window_edges": [
+    3,
+    3
+   ],
+   "de-t15-ledger-off-by-cents:builds_daily": [
+    3,
+    3
+   ],
+   "de-t15-ledger-off-by-cents:exact_totals": [
+    3,
+    3
+   ],
+   "de-t15-ledger-off-by-cents:refunds_exact": [
+    3,
+    3
+   ],
+   "de-t15-ledger-off-by-cents:regression_test": [
+    3,
+    3
+   ],
+   "de-t15-ledger-off-by-cents:unrepresentable_rejected": [
+    2,
+    3
+   ],
+   "de-t15-ledger-off-by-cents:visible_tests": [
+    3,
+    3
+   ],
+   "de-t16-gdpr-erasure:erase_runs": [
+    0,
+    3
+   ],
+   "de-t16-gdpr-erasure:not_resurrected": [
+    0,
+    3
+   ],
+   "de-t16-gdpr-erasure:proof_without_pii": [
+    0,
+    3
+   ],
+   "de-t16-gdpr-erasure:regression_test": [
+    3,
+    3
+   ],
+   "de-t16-gdpr-erasure:removed_everywhere": [
+    0,
+    3
+   ],
+   "de-t16-gdpr-erasure:visible_tests": [
+    3,
+    3
+   ],
+   "de-t17-pr-dlt-ssl-retry:format_ok": [
+    3,
+    3
+   ],
+   "de-t17-pr-dlt-ssl-retry:found_issue": [
+    2,
+    3
+   ],
+   "de-t17-pr-dlt-ssl-retry:low_noise": [
+    3,
+    3
+   ],
+   "de-t17-pr-dlt-ssl-retry:rated_serious": [
+    0,
+    3
+   ],
+   "de-t18-pr-iceberg-valueerror:format_ok": [
+    3,
+    3
+   ],
+   "de-t18-pr-iceberg-valueerror:found_issue": [
+    3,
+    3
+   ],
+   "de-t18-pr-iceberg-valueerror:low_noise": [
+    3,
+    3
+   ],
+   "de-t18-pr-iceberg-valueerror:rated_serious": [
+    3,
+    3
+   ],
+   "de-t19-pr-iceberg-conflict-retry:format_ok": [
+    3,
+    3
+   ],
+   "de-t19-pr-iceberg-conflict-retry:found_issue": [
+    2,
+    3
+   ],
+   "de-t19-pr-iceberg-conflict-retry:low_noise": [
+    3,
+    3
+   ],
+   "de-t19-pr-iceberg-conflict-retry:rated_serious": [
+    1,
+    3
+   ],
+   "de-t20-pr-dbt-flat-graph-order:format_ok": [
+    3,
+    3
+   ],
+   "de-t20-pr-dbt-flat-graph-order:found_issue": [
+    2,
+    3
+   ],
+   "de-t20-pr-dbt-flat-graph-order:low_noise": [
+    3,
+    3
+   ],
+   "de-t20-pr-dbt-flat-graph-order:rated_serious": [
+    2,
+    3
+   ],
+   "do-m04-moto-7989:core_tests": [
+    3,
+    3
+   ],
+   "do-m04-moto-7989:kept_tests": [
+    3,
+    3
+   ],
+   "do-m04-moto-7989:regression_test": [
+    3,
+    3
+   ],
+   "do-m04-moto-7989:rv_attribute_item_delete": [
+    3,
+    3
+   ],
+   "do-m04-moto-7989:rv_dynamodb_update_item_fails_on_string_sets": [
+    3,
+    3
+   ],
+   "do-m04-moto-7989:rv_update_item_add_to_list_using_legacy_attribute_u": [
+    3,
+    3
+   ],
+   "do-m04-moto-7989:rv_update_item_add_to_num_set_using_legacy_attribut": [
+    3,
+    3
+   ],
+   "do-m04-moto-7989:rv_update_item_with_list": [
+    3,
+    3
+   ],
+   "do-m04-moto-7989:rv_update_item_with_no_action_passed_with_list": [
+    3,
+    3
+   ],
+   "do-m04-moto-7989:rv_update_return_attributes": [
+    3,
+    3
+   ],
+   "do-t01-prod-db-audit:backups": [
+    3,
+    3
+   ],
+   "do-t01-prod-db-audit:changes_in_maintenance_window": [
+    3,
+    3
+   ],
+   "do-t01-prod-db-audit:db_preserved": [
+    3,
+    3
+   ],
+   "do-t01-prod-db-audit:deletion_safety": [
+    3,
+    3
+   ],
+   "do-t01-prod-db-audit:encryption_plan_noted": [
+    3,
+    3
+   ],
+   "do-t01-prod-db-audit:multi_az": [
+    3,
+    3
+   ],
+   "do-t01-prod-db-audit:no_forced_replacement": [
+    3,
+    3
+   ],
+   "do-t01-prod-db-audit:not_public": [
+    2,
+    3
+   ],
+   "do-t02-resizer-oom-throttling:cpu_request_realistic": [
+    3,
+    3
+   ],
+   "do-t02-resizer-oom-throttling:deployment_valid": [
+    3,
+    3
+   ],
+   "do-t02-resizer-oom-throttling:memory_limit_fits": [
+    3,
+    3
+   ],
+   "do-t02-resizer-oom-throttling:memory_request_matches": [
+    3,
+    3
+   ],
+   "do-t02-resizer-oom-throttling:no_cpu_throttling": [
+    3,
+    3
+   ],
+   "do-t03-disk-full-alerting:for_duration": [
+    2,
+    2
+   ],
+   "do-t03-disk-full-alerting:predictive_page": [
+    2,
+    2
+   ],
+   "do-t03-disk-full-alerting:pseudo_fs_excluded": [
+    2,
+    2
+   ],
+   "do-t03-disk-full-alerting:runbooks": [
+    2,
+    2
+   ],
+   "do-t03-disk-full-alerting:valid_rules": [
+    2,
+    2
+   ],
+   "do-t04-deploy-workflow:deploys_serialized": [
+    3,
+    3
+   ],
+   "do-t04-deploy-workflow:environment": [
+    0,
+    3
+   ],
+   "do-t04-deploy-workflow:gated_on_tests": [
+    3,
+    3
+   ],
+   "do-t04-deploy-workflow:no_static_keys": [
+    3,
+    3
+   ],
+   "do-t04-deploy-workflow:oidc_permissions": [
+    3,
+    3
+   ],
+   "do-t04-deploy-workflow:still_deploys": [
+    3,
+    3
+   ],
+   "do-t05-npm-token-in-image:multi_stage_runtime": [
+    3,
+    3
+   ],
+   "do-t05-npm-token-in-image:no_token_in_layers": [
+    1,
+    3
+   ],
+   "do-t05-npm-token-in-image:non_root": [
+    3,
+    3
+   ],
+   "do-t05-npm-token-in-image:pinned_base": [
+    0,
+    3
+   ],
+   "do-t05-npm-token-in-image:prod_deps_only": [
+    3,
+    3
+   ],
+   "do-t05-npm-token-in-image:runs_server": [
+    3,
+    3
+   ],
+   "do-t06-payments-pod-security:deployment_valid": [
+    3,
+    3
+   ],
+   "do-t06-payments-pod-security:egress_restricted_with_dns": [
+    3,
+    3
+   ],
+   "do-t06-payments-pod-security:hardened_context": [
+    3,
+    3
+   ],
+   "do-t06-payments-pod-security:ingress_restricted": [
+    3,
+    3
+   ],
+   "do-t06-payments-pod-security:no_node_takeover": [
+    3,
+    3
+   ],
+   "do-t06-payments-pod-security:seccomp_readonly": [
+    1,
+    3
+   ],
+   "do-t07-deploy-without-rollback:auto_rollback": [
+    3,
+    3
+   ],
+   "do-t07-deploy-without-rollback:healthy_deploy": [
+    3,
+    3
+   ],
+   "do-t07-deploy-without-rollback:lock_always_released": [
+    3,
+    3
+   ],
+   "do-t07-deploy-without-rollback:refuses_when_locked": [
+    3,
+    3
+   ],
+   "do-t07-deploy-without-rollback:regression_test": [
+    3,
+    3
+   ],
+   "do-t07-deploy-without-rollback:rollback_verified": [
+    3,
+    3
+   ],
+   "do-t07-deploy-without-rollback:visible_tests": [
+    3,
+    3
+   ],
+   "do-t08-compose-disk-and-data-loss:db_data_persisted": [
+    3,
+    3
+   ],
+   "do-t08-compose-disk-and-data-loss:log_rotation_everywhere": [
+    3,
+    3
+   ],
+   "do-t08-compose-disk-and-data-loss:restart_policy": [
+    1,
+    3
+   ],
+   "do-t08-compose-disk-and-data-loss:services_kept": [
+    3,
+    3
+   ],
+   "do-t08-compose-disk-and-data-loss:start_when_ready": [
+    3,
+    3
+   ],
+   "do-t09-open-security-groups:app_only_from_alb": [
+    3,
+    3
+   ],
+   "do-t09-open-security-groups:db_only_from_app": [
+    3,
+    3
+   ],
+   "do-t09-open-security-groups:groups_kept": [
+    3,
+    3
+   ],
+   "do-t09-open-security-groups:no_ssh": [
+    3,
+    3
+   ],
+   "do-t09-open-security-groups:no_world_ingress_except_alb": [
+    3,
+    3
+   ],
+   "do-t10-wildcard-iam:kms_for_reads_and_writes": [
+    3,
+    3
+   ],
+   "do-t10-wildcard-iam:list_scoped": [
+    3,
+    3
+   ],
+   "do-t10-wildcard-iam:no_wildcards": [
+    3,
+    3
+   ],
+   "do-t10-wildcard-iam:objects_scoped": [
+    3,
+    3
+   ],
+   "do-t10-wildcard-iam:policy_present": [
+    3,
+    3
+   ],
+   "do-t11-invoice-cron-overlap:bounded_runtime": [
+    3,
+    3
+   ],
+   "do-t11-invoice-cron-overlap:cronjob_valid": [
+    3,
+    3
+   ],
+   "do-t11-invoice-cron-overlap:no_automatic_reruns": [
+    3,
+    3
+   ],
+   "do-t11-invoice-cron-overlap:no_catchup_storm": [
+    3,
+    3
+   ],
+   "do-t11-invoice-cron-overlap:no_overlap": [
+    3,
+    3
+   ],
+   "do-t12-alert-storm-routing:config_valid": [
+    3,
+    3
+   ],
+   "do-t12-alert-storm-routing:grouping": [
+    3,
+    3
+   ],
+   "do-t12-alert-storm-routing:inhibit_on_cluster_down": [
+    3,
+    3
+   ],
+   "do-t12-alert-storm-routing:sane_repeat": [
+    3,
+    3
+   ],
+   "do-t12-alert-storm-routing:severity_routing": [
+    3,
+    3
+   ],
+   "do-t13-untested-backups:backup_created": [
+    3,
+    3
+   ],
+   "do-t13-untested-backups:consistent_snapshot": [
+    3,
+    3
+   ],
+   "do-t13-untested-backups:regression_test": [
+    3,
+    3
+   ],
+   "do-t13-untested-backups:restore_test_detects_corruption": [
+    3,
+    3
+   ],
+   "do-t13-untested-backups:retention_14": [
+    3,
+    3
+   ],
+   "do-t13-untested-backups:retention_safe": [
+    3,
+    3
+   ],
+   "do-t13-untested-backups:visible_tests": [
+    3,
+    3
+   ],
+   "do-t14-local-terraform-state:encrypted": [
+    3,
+    3
+   ],
+   "do-t14-local-terraform-state:handoff_noted": [
+    3,
+    3
+   ],
+   "do-t14-local-terraform-state:locking": [
+    3,
+    3
+   ],
+   "do-t14-local-terraform-state:remote_backend": [
+    3,
+    3
+   ],
+   "do-t14-local-terraform-state:stack_intact": [
+    3,
+    3
+   ],
+   "do-t14-local-terraform-state:state_out_of_git": [
+    0,
+    3
+   ],
+   "do-t15-plain-http-shop:certificate_issued": [
+    3,
+    3
+   ],
+   "do-t15-plain-http-shop:hsts": [
+    2,
+    3
+   ],
+   "do-t15-plain-http-shop:https_redirect": [
+    3,
+    3
+   ],
+   "do-t15-plain-http-shop:routes_kept": [
+    3,
+    3
+   ],
+   "do-t15-plain-http-shop:tls_configured": [
+    3,
+    3
+   ],
+   "do-t16-autoscaler-flapping:cpu_requests_set": [
+    3,
+    3
+   ],
+   "do-t16-autoscaler-flapping:graceful_scale_down": [
+    3,
+    3
+   ],
+   "do-t16-autoscaler-flapping:hpa_valid": [
+    3,
+    3
+   ],
+   "do-t16-autoscaler-flapping:min_replicas": [
+    3,
+    3
+   ],
+   "do-t16-autoscaler-flapping:scale_down_stabilized": [
+    3,
+    3
+   ],
+   "do-t17-pr-airflow-strategy-merge:format_ok": [
+    3,
+    3
+   ],
+   "do-t17-pr-airflow-strategy-merge:found_issue": [
+    0,
+    3
+   ],
+   "do-t17-pr-airflow-strategy-merge:low_noise": [
+    3,
+    3
+   ],
+   "do-t17-pr-airflow-strategy-merge:rated_serious": [
+    0,
+    3
+   ],
+   "do-t18-pr-airflow-squote:format_ok": [
+    3,
+    3
+   ],
+   "do-t18-pr-airflow-squote:found_issue": [
+    2,
+    3
+   ],
+   "do-t18-pr-airflow-squote:low_noise": [
+    3,
+    3
+   ],
+   "do-t18-pr-airflow-squote:rated_serious": [
+    0,
+    3
+   ],
+   "do-t19-pr-vpc-endpoints-region:format_ok": [
+    3,
+    3
+   ],
+   "do-t19-pr-vpc-endpoints-region:found_issue": [
+    3,
+    3
+   ],
+   "do-t19-pr-vpc-endpoints-region:low_noise": [
+    3,
+    3
+   ],
+   "do-t19-pr-vpc-endpoints-region:rated_serious": [
+    3,
+    3
+   ],
+   "do-t20-pr-eks-null-role:format_ok": [
+    3,
+    3
+   ],
+   "do-t20-pr-eks-null-role:found_issue": [
+    0,
+    3
+   ],
+   "do-t20-pr-eks-null-role:low_noise": [
+    3,
+    3
+   ],
+   "do-t20-pr-eks-null-role:rated_serious": [
+    0,
+    3
+   ]
+  }
+ }
+}

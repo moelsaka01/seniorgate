@@ -1,0 +1,4 @@
+{"key": "de-m04-sqlfluff-8540|C|claude_code|haiku|r0", "error": "timeout after 2400s", "at": "2026-11-28T08:23:56.473766+00:00", "kind": "executor"}
+{"key": "de-m04-sqlfluff-8540|C|claude_code|haiku|r0", "error": "timeout after 2400s", "at": "2026-11-28T10:23:11.191755+00:00", "kind": "executor"}
+{"key": "de-m04-sqlfluff-8540|C|claude_code|haiku|r1", "error": "timeout after 2400s", "at": "2026-11-28T11:04:54.969588+00:00", "kind": "executor"}
+{"key": "de-m04-sqlfluff-8540|C|claude_code|haiku|r2", "error": "timeout after 2400s", "at": "2026-11-28T20:15:37.044827+00:00", "kind": "executor"}

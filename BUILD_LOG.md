@@ -407,3 +407,36 @@ Each entry is in time order (UTC). Times are approximate, except agent-run start
   - It is a check only: the agent's command, environment and sandbox are unchanged.
   - The orchestrator stops everything on any venv-check failure, before or after a run.
   - The fingerprint compares site-packages entry names, not file contents.
+- No pre-run or post-run venv check failed after the restore. The Haiku run finished with 944 of 945 planned runs recorded; the missing one is A be-m02 r1, excluded by the read guard.
+
+### Post-run trace audit and Deviation 10 (2026-11-29)
+- **Dry run** of `tools/trace_audit.py` as committed in `fc820d3`: 17 of 944 rows flagged (A 3, B 3, C 4, D 3, E 4). All were flagged on check 1b, relative `..` climbs out of `<sb_id>/box`:
+  - 15 are be-t05 path-traversal payload strings, in every run of every condition;
+  - C do-t04 r1 ran `../venv/Scripts/python`, a venv the agent built in `box/venv`;
+  - E do-t03 r1 ran `ls ../checks`, a folder the agent made in `box/checks`. The audit's `cd` tracking had assumed a persistent `cd …/box`.
+- **Every flagged path resolves inside the run's own `C:/sbx/sb_<id>`.** Checks 1a and 2 flagged nothing.
+- **User decision: PREREG Deviation 10** (`f4a3bec`, committed before any condition comparison). The boundary is now the run's own `sb_<id>` folder, the in-run guard's boundary.
+  - The entry states that the boundary was set after seeing the flags.
+  - `tools/trace_reach_check.py` (new, report only, self-tested on a synthetic trace with every kind of breach) found 0 recorded runs referring to the repository, the shared `C:/sbx` root, the mined-task cache, system temp or another sandbox.
+  - The flags are listed in `bench/results/deviation10_audit_flags.json`.
+  - `analyze_test.py --exclude-keys` was added for the sensitivity analysis and tested on synthetic data only before the commit.
+- **Applied audit: 0 invalid, 0 re-runs.** 3 rows have no trace (the Deviation 9 zero rows).
+
+### Registered analysis, Haiku (2026-11-29) → RESULTS.md
+- `python tools/analyze_test.py --model haiku`, plus `--exclude-task de-m04-sqlfluff-8540` (Deviation 9) and `--exclude-keys bench/results/deviation10_audit_flags.json` (Deviation 10).
+- **Senior rate:**
+  - C − A +3.1 pp [+0.2, +6.4] (Wilcoxon p 0.072, d_z 0.25);
+  - C − B +3.3 [+0.7, +6.3];
+  - C − D +1.4 [−1.0, +4.5];
+  - C − E +2.3 [−0.2, +5.3].
+- **Goals:** G1, G2 and G3 are met in the main analysis. **G1 is not met** in the Deviation 10 sensitivity analysis (+2.6 [−0.2, +5.8]), because be-t05 drops out there.
+- **Functional rate:** no gain (C − A −0.1 pp; +0.9 pp with de-m04 excluded).
+- **Cost:** C/A 1.67× mean, 1.78× median, over the 1.5× line.
+- **Dev → test:** C − A +9.1 → +3.1 pp.
+- The full write-up is in RESULTS.md. The README now carries the test numbers and limitations, with the dev numbers labelled as tuning.
+
+### Sonnet 5.5 secondary (A and C, 3 runs)
+- Weekly usage was 47% after the Haiku analysis, under the 50% threshold, so the run was started (2026-11-29, 12 shards, 8 workers). The 90% (5-hour) and 60% (weekly) stops apply.
+- **Deviation 9 is not applied to Sonnet.** The orchestrator, which is not part of the harness, stops everything if any Sonnet key times out twice, for a decision.
+- `--model sonnet` resolved to `claude-sonnet-5-5` (checked in the recorded rows' `model_usage`).
+- **Usage per run:** about 0.75 points of the 5-hour window and about 0.1 points of weekly usage. The full 378 runs need roughly 36 weekly points, so the run cannot finish under the 60% weekly stop this week.

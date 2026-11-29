@@ -1,0 +1,1 @@
+{"key": "be-m02-pydanticsett-39|C|claude_code|haiku|r0", "error": "read guard: tool calls outside the sandbox: ['Bash: mined-task cache', 'Bash: shared temp or sandbox root']", "at": "2026-11-28T10:07:25.114709+00:00", "kind": "read_guard"}

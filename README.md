@@ -1,6 +1,6 @@
 # SeniorGate + SeniorBench
 
-> **Draft.** No results are reported here yet. The pre-registered confirmatory run on the frozen test split (Phase 3) hasn't happened. Until it has, this README makes no claim that SeniorGate improves anything.
+> **Confirmatory result (Haiku 5.5, 63 held-out tasks):** SeniorGate met +3.1 pp more senior criteria than no skill, 95% CI [+0.2, +6.4]. That is significant on the registered bootstrap, but **marginal**: the Wilcoxon p is 0.072, and the CI crosses zero in a disclosed sensitivity analysis. There was **no functional gain**, and it cost **1.7–1.8× more** per run. Full report: [RESULTS.md](RESULTS.md).
 
 **SeniorGate** is an open-source skill pack for coding agents. It is a set of **checks and gates**, not a persona: a short working procedure (core), one module per engineering role, and mechanical checks that run before the agent may call the work done.
 
@@ -46,20 +46,40 @@ The adapters for Codex and Gemini/Antigravity are generated but **not yet tested
 
 | Item | State |
 |---|---|
-| Pre-registration | [PREREG.md](PREREG.md), Deviations 1–8 |
-| Test split | 63 tasks, frozen (`bench/SPLITS.lock.json`, sha256 `925e4aff…`). Not opened, run or tuned on in Phase 2 |
+| Pre-registration | [PREREG.md](PREREG.md), Deviations 1–10 |
+| Test split | 63 tasks, frozen (`bench/SPLITS.lock.json`, sha256 `925e4aff…`). Not opened, run or tuned on before Phase 3 |
 | Dev split | 30 tasks. All skill tuning happened here (3 iterations, logged in [BUILD_LOG.md](BUILD_LOG.md)). Dev numbers are tuning data, not results |
 | Version under test | SeniorGate 0.3.1 (git tag `seniorgate-v0.3.1`) |
 | Conditions | A no skill · B best competitor (pinned) · C SeniorGate · D persona only · E SeniorGate without gates (`conditions/`) |
-| Confirmatory results | **Not run yet** (Phase 3) |
+| Confirmatory results | Haiku 5.5 (primary): done, [RESULTS.md](RESULTS.md). Sonnet 5.5 (secondary, A and C): see RESULTS.md |
 
-## Limitations (known before the confirmatory run)
+## Results (test split, confirmatory; Haiku 5.5, 3 runs × 63 tasks × 5 conditions)
+
+| C (SeniorGate) minus… | Senior rate Δ | 95% CI | Wilcoxon p | Registered goal |
+|---|---|---|---|---|
+| A, no skill | +3.1 pp | [+0.2, +6.4] | 0.072 | G1 (CI lower bound > 0): **met, marginal**. Not met with the 17 runs of Deviation 10 excluded ([−0.2, +5.8]) |
+| B, best competitor | +3.3 pp | [+0.7, +6.3] | 0.014 | G2 (≥ 0): met |
+| D, persona only | +1.4 pp | [−1.0, +4.5] | 0.478 | G3 (> 0): met on the point estimate. CI includes 0, tasks won/lost 10/10 |
+| E, SeniorGate without gates | +2.3 pp | [−0.2, +5.3] | 0.161 | exploratory |
+
+- **Senior rates:** A 0.849, B 0.846, C 0.880, D 0.866, E 0.856.
+- **Functional rate (secondary):** C 0.960 against A 0.962. C's three zero-scored timeouts are included; without that task the difference is +0.9 pp [−0.1, +2.4].
+- **Fixtures:** C equals the one-sentence persona D (0.922 each). C's edge over D comes only from the 12 real-PR reviews.
+- **Cost:** C costs 1.67× A per run on the mean and 1.78× on the median, with 2× the turns. That is over PLAN's 1.5× line.
+- **Timeouts:** on one large repository (de-m04, sqlfluff), C hit the 40-minute limit in every attempt and is scored 0 there (Deviation 9).
+- **Dev vs test:** on the dev split (**tuning data**, where the skills were iterated) C − A was +9.1 pp. On held-out test tasks it is +3.1 pp.
+
+## Limitations
 
 - **The skill author saw the test criterion names.** PREREG lists the names of every test task's criteria (Deviation 7), and the author of the SeniorGate skills read PREREG before writing them. No test task, grader or trace was opened.
   - Mitigation: every checklist item and gate rule must trace to a dev task, a standard cited in RESEARCH §2, or the Phase 2 brief (PREREG Deviation 8a).
   - Residual risk: that knowledge may still have shaped what was written. Treat a C-over-A gain with that in mind.
 - **Agents run on the same machine as the benchmark.** File-tool deny rules, a per-run private temp folder and a post-run audit of every tool call guard against reading the graders or other runs. An audited breach invalidates the run (re-run once, then excluded), and invalid counts are reported per condition (Deviation 8a). This is a guard, not an OS-level sandbox.
-- **Haiku 5.5 is the primary model, and the tasks have little headroom** (dev condition A already meets most senior criteria). Results may be inconclusive.
+- **Little headroom.** Condition A already scores 0.849 on the test split, and 40 of 63 tasks tie between A and C.
+- **The G1 verdict depends on one task.** be-t05 (path traversal) is a task where C scores 1.00 and A 0.67. The trace audit as first written flagged all of its runs; the flags were attack strings, not file access. The audit boundary was then moved, after seeing those flags, to match the in-run guard (Deviation 10). With those 17 runs excluded, G1 is not met.
+- **Few real-world tasks.** Only 15 of the 63 are real repositories (3 mined PRs, 12 PR reviews). On those, C − A is +1.4 and +1.9 pp, with wide CIs.
+- **Slow on large repositories.** On the largest repository, C never finished within the time limit (above). E, which has no gates, was also slow there. A gate fix is for a later version, with its own dev check.
+- **One harness.** All results are from Claude Code with Claude models.
 - **Adapters for Codex and Gemini/Antigravity aren't tested end to end yet.**
 
 ## Run the harness

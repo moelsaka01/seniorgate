@@ -1,0 +1,1 @@
+{"key": "de-m04-sqlfluff-8540|A|claude_code|haiku|r2", "error": "the shared repository virtualenv changed during the run (rebuild it; not recorded)", "at": "2026-11-28T20:57:56.097654+00:00", "kind": "executor"}

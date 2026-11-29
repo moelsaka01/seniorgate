@@ -1,0 +1,2 @@
+{"key": "be-m02-pydanticsett-39|A|claude_code|haiku|r1", "error": "read guard: tool calls outside the sandbox: ['Bash: shared temp or sandbox root']", "at": "2026-11-28T20:28:23.657390+00:00", "kind": "read_guard"}
+{"key": "be-m02-pydanticsett-39|A|claude_code|haiku|r1", "error": "read guard: tool calls outside the sandbox: ['Bash: shared temp or sandbox root']", "at": "2026-11-28T20:44:42.525336+00:00", "kind": "read_guard"}

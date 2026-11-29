@@ -1,0 +1,1 @@
+{"key": "de-t13-extract-restarts-from-page-one|E|claude_code|haiku|r0", "error": "read guard: tool calls outside the sandbox: ['Bash: shared temp or sandbox root']", "at": "2026-11-28T08:42:49.486158+00:00", "kind": "read_guard"}
