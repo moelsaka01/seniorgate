@@ -440,8 +440,11 @@ Each entry is in time order (UTC). Times are approximate, except agent-run start
 - **Deviation 9 is not applied to Sonnet.** The orchestrator, which is not part of the harness, stops everything if any Sonnet key times out twice, for a decision.
 - `--model sonnet` resolved to `claude-sonnet-5-5` (checked in the recorded rows' `model_usage`).
 - **Usage per run:** about 0.75 points of the 5-hour window and about 0.1 points of weekly usage. The full 378 runs need roughly 36 weekly points, so the run cannot finish under the 60% weekly stop this week.
-- **Stopped for usage pacing** (2026-11-29). STOP was written at 63% of the 5-hour window, and the batches in progress finished, ending at 74%. 126 of 378 runs are recorded (A 62, C 64), with 0 failures, 0 read-guard hits and 0 timeouts.
-- **Weekly usage is 53%.** The measured rate is about 0.06 weekly points per run, so the remaining 252 runs need about 15 points, over the 60% stop. **Sonnet is recorded as pending.**
+- **Pass 1, stopped for usage pacing** (2026-11-29). STOP was written at 63% of the 5-hour window, and the batches in progress finished, ending at 74%. 134 runs were recorded. The closing commit `8483967` said 126: that count was taken before the last batches finished (its data files hold all 134).
+- **Pass 2** (user: use the window up to 90%; 2 workers). STOP at 81%, ending at 88% of the 5-hour window; 151 runs.
+- **Pass 3** (user: resume to the 60% weekly stop; after the 13:10 UTC reset, 4 workers to keep the post-STOP tail small). STOP at 57% weekly, ending at 58% weekly and 27% of the 5-hour window; **204 of 378 runs** (A 112, C 92; 52 tasks per condition).
+- All 204: 0 failures, 0 read-guard hits, 0 timeouts, 0 grader errors, 0 runs out of turns; all resolved to `claude-sonnet-5-5`.
+- **Weekly usage is 58%.** The measured rate is about 0.057 weekly points per run, so the remaining 174 runs need about 10 points, over the 60% stop. **Sonnet is recorded as pending** until after the weekly reset (2026-12-02 20:00 UTC). About 2 weekly points were left unused, as margin for the post-STOP tail.
 - No Sonnet comparison has been computed. It resumes with the same command, then gets the trace audit and the registered analysis.
 - Note for pacing: the STOP file is only read between runner calls, and each call runs up to one shard pass, about 9 runs. With 8 workers, roughly 20–25 Sonnet runs finish after STOP.
 

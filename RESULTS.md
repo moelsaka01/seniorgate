@@ -256,10 +256,13 @@ No per-role C − A interval excludes zero. On backend, the persona-only conditi
 
 ## Secondary model: Sonnet 5.5 (A and C, 3 runs): **pending**
 
-- **Status: 126 of 378 runs recorded** (A 62, C 64). Started 2026-11-29 after the Haiku analysis, at 47% weekly usage, under the 50% threshold.
-- The run was stopped cleanly for usage pacing. STOP was written at 63% of the 5-hour window, to leave headroom for the batches still in progress, and the stop ended at 74%.
-- **Weekly usage was 53%.** Sonnet uses about 0.5–0.6 points of the 5-hour window and about 0.06 points of weekly usage per run. The remaining 252 runs need about 15 weekly points, more than the 7 left under the 60% weekly stop. So the run can't be completed this week.
+- **Status: 204 of 378 runs recorded** (A 112, C 92), on 52 of the 63 tasks in each condition. Started 2026-11-29 after the Haiku analysis, at 47% weekly usage, under the 50% threshold.
+- The run was paced in three passes. Each pass was stopped cleanly by a STOP file, written early so the batches still in progress had headroom:
+  - **Pass 1** (8 workers): STOP at 63% of the 5-hour window, ending at 74%; 134 runs recorded. The first version of this section said 126 because it was counted before the last batches finished.
+  - **Pass 2** (2 workers, same window, user limit raised to 90%): STOP at 81%, ending at 88%; 151 runs.
+  - **Pass 3** (4 workers, after the 13:10 UTC reset, to the 60% weekly stop): STOP at 57% weekly, ending at 58% weekly (27% of the 5-hour window); 204 runs.
+- **Weekly usage is 58%.** Sonnet uses about 0.5–0.6 points of the 5-hour window and about 0.057 weekly points per run, so the remaining 174 runs need about 10 weekly points. The run can't be completed before the weekly reset (2026-12-02 20:00 UTC).
 - **No Sonnet comparison has been computed or looked at** (PREREG §8, no optional stopping). `tools/analyze_test.py` refuses incomplete data.
 - The runner is resumable: the recorded rows are kept and only missing keys are run. After the trace audit, this section is replaced by the full registered analysis.
-- **So far:** 0 infrastructure failures, 0 in-run read-guard hits and 0 timeouts. `--model sonnet` resolved to `claude-sonnet-5-5`.
+- **So far (204 runs):** 0 infrastructure failures, 0 in-run read-guard hits, 0 timeouts, 0 grader errors and 0 runs out of turns. `--model sonnet` resolved to `claude-sonnet-5-5`.
 - **Deviation 9 is not applied to Sonnet.** A timed-out key is re-run under §8. If a key times out twice, the run stops for a decision.
