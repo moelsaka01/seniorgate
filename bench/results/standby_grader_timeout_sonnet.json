@@ -1,0 +1,10 @@
+{
+ "note": "Sonnet B run whose grading was cut off by a machine standby (grader timeout at wall-clock; agent run had finished 37 s before standby). Recorded by the harness as a row scored 0. Used only for a disclosed check, not the registered analysis.",
+ "flags": [
+  {
+   "key": "do-m04-moto-7989|B|claude_code|sonnet|r1",
+   "results_file": "bench/results/B_test_sonnet_s4.jsonl",
+   "reason": "grader timeout during Modern Standby 2026-11-30 15:37:33Z-17:36:42Z"
+  }
+ ]
+}

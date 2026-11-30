@@ -484,10 +484,31 @@ Each entry is in time order (UTC). Times are approximate, except agent-run start
   - C's edge is mostly the PR reviews: +6.5 [+1.9, +11.1], with D 0.759 there, below A's 0.815.
   - Cost C/D: 1.33×.
   - Full write-up in RESULTS.md.
-- **B and E on Sonnet: pending,** after the weekly reset (2026-12-02 20:00 UTC).
+- **B on Sonnet: run next (below). E on Sonnet: pending,** after the weekly reset (2026-12-02 20:00 UTC).
+
+### Sonnet 5.5 condition B (registered; 3 runs, 63 tasks)
+- **User decision (2026-11-30):** run B now on a budget of at most 15 weekly points. STOP at 93% weekly, and by 85% of each 5-hour window, with 95% as the ceiling. Then the audit and the registered C vs B analysis. E waits for next week.
+- **Pass 1** (4 workers; started at 73% of the 5-hour window and 81% weekly). STOP at 81%; the window ended at 87%. 31 rows.
+- **Pass 2** (8 workers, after the reset). The timer fired about 2 hours late because the machine had slept, and weekly usage had risen to 85% from use outside this run.
+  - **15:37–17:36 UTC: Modern Standby, network disconnected. 17:37–20:02 UTC: sleep.** This is from the Windows System log (Kernel-Power 506/507/42/107/1); the power-source change logged on wake suggests the lid was closed or the charger unplugged.
+  - 7 in-flight attempts hit the 1200 s wall-clock timeout. They were logged in the failures files, not recorded, and all re-run later.
+  - Two runners stopped on the free-disk check (6.2 GB < 15 GB); free space was 17.9 GB after wake. The orchestrator wrote STOP and the remaining batches finished after wake. 120 rows.
+- **Pass 3** (8 workers, after the 20:20 UTC reset). STOP at 93% weekly, as instructed, with 183 rows; the in-flight batches finished all of them.
+  - **189 of 189** recorded, all `claude-sonnet-5-5`. All 7 timed-out keys were recorded on re-run, and no key timed out twice.
+  - Usage: 93% weekly (12 of the 15-point budget), 30% of the 5-hour window. A keep-awake hold was requested; it cannot stop a lid-close or a manual sleep.
+- **Trace audit:** 0 invalid. Reach check: 0. The first-committed audit (`fc820d3`) flags no B run.
+- **Standby artefact in a recorded row.** No recorded row's agent run spans a standby window.
+  - But do-m04 B r1 (moto, a mined task) finished its agent run at 15:36:56 UTC, and its grading was cut off by the standby at 15:37:33. The grader's wall-clock timeout fired ("grader timeout"), all criteria were recorded False, and the harness stored the row scoring 0.
+  - The 7 other B rows that ended in the minute before standby have no grader error.
+  - The row is kept in the registered analysis. A disclosed check drops it with the same tool (`--exclude-keys bench/results/standby_grader_timeout_sonnet.json`; output renamed to `analysis_test_sonnet_excl_standby_grader_timeout.json`, and the Dev. 10 file was regenerated afterwards and checked byte-identical).
+- **Registered analysis** (`--conditions A,B,C,D`, plus `--exclude-keys`). Every C − A and C − D figure is identical to before.
+  - **C − B senior rate: +8.9 pp [+5.7, +12.4]**, p = 6.9 × 10⁻⁶, d_z = 0.65. Without the standby row: +8.4 [+5.4, +11.8]. Dev. 10 sensitivity: +8.5 [+5.3, +11.9].
+  - Functional rate: +1.6 [0.0, +4.2].
+  - B scores 0.817 (A 0.827). The competitor skills were invoked in 5 of 189 runs, and B wrote the regression test in 50% of runs, like A.
+  - Full write-up in RESULTS.md.
 
 ### Phase 3 status
-- Haiku: complete, audited and analysed (RESULTS.md). Sonnet A, C and D: complete, audited and analysed (RESULTS.md). Sonnet B and E: pending, after the weekly reset.
+- Haiku: complete, audited and analysed (RESULTS.md). Sonnet A, B, C and D: complete, audited and analysed (RESULTS.md). Sonnet E: pending, after the weekly reset.
 - No skill, harness or grader change in Phase 3, apart from the user-approved pre-run venv check (`d96e445`, a check only) and the audit boundary (Deviation 10, tool code only).
 - `freeze verify` passed at the end (closing commit). Nothing is pushed.
 - Leftover sandboxes from the timed-out Haiku runs remain in `C:\sbx` (5 folders). They hold partial workspaces only and are not used by any run.

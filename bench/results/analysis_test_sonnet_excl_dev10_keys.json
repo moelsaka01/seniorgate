@@ -2,6 +2,7 @@
  "model": "sonnet",
  "conditions": [
   "A",
+  "B",
   "C",
   "D"
  ],
@@ -29,6 +30,23 @@
    "excluded_keys": [],
    "other_infra_failures": 0,
    "other_infra_kinds": {}
+  },
+  "B": {
+   "in_run": {
+    "invalid_attempts": 0,
+    "runs_rerun": 0,
+    "runs_excluded": 0
+   },
+   "trace_audit": {
+    "invalid_attempts": 0,
+    "runs_rerun": 0,
+    "runs_excluded": 0
+   },
+   "excluded_keys": [],
+   "other_infra_failures": 7,
+   "other_infra_kinds": {
+    "timeout after 1200s": 7
+   }
   },
   "C": {
    "in_run": {
@@ -81,6 +99,26 @@
    "runs_invoking_a_skill": 0,
    "gate_blocked_runs": 0,
    "grader_errors": 0
+  },
+  "B": {
+   "runs": 189,
+   "deviation9_zero_rows": 0,
+   "senior_rate_run_mean": 0.817384126984127,
+   "functional_rate_run_mean": 0.9788359788359788,
+   "score_s5_mean": 0.8574645502645503,
+   "blocker_failure_rate": 0.031746031746031744,
+   "regression_test_pass_rate": 0.4954954954954955,
+   "cost_per_run_mean": 0.0431541380952381,
+   "cost_per_run_median": 0.0359089,
+   "cost_total": 8.1561321,
+   "turns_mean": 5.37037037037037,
+   "turns_median": 5,
+   "turns_exhausted": 0,
+   "cost_turns_over_runs": 189,
+   "runs_with_permission_denials": 0,
+   "runs_invoking_a_skill": 5,
+   "gate_blocked_runs": 0,
+   "grader_errors": 1
   },
   "C": {
    "runs": 186,
@@ -141,6 +179,23 @@
    "wilcoxon_W": 43.0,
    "wilcoxon_p": 2.1550524845345504e-05
   },
+  "C-B": {
+   "n": 62,
+   "mean_a": 0.8198145161290323,
+   "mean_b": 0.9045424731182797,
+   "diff_pp": 8.472795698924731,
+   "ci_pp": [
+    5.273618279569892,
+    11.868767473118279
+   ],
+   "sd_pp": 13.389994894559823,
+   "d_z": 0.6327706444732937,
+   "n_nonzero": 31,
+   "wins": 29,
+   "losses": 2,
+   "wilcoxon_W": 24.0,
+   "wilcoxon_p": 1.0942660592018962e-05
+  },
   "C-D": {
    "n": 62,
    "mean_a": 0.8830274193548387,
@@ -176,6 +231,23 @@
    "losses": 1,
    "wilcoxon_W": 1.0,
    "wilcoxon_p": 0.28504940740261275
+  },
+  "C-B": {
+   "n": 62,
+   "mean_a": 0.9784946236559141,
+   "mean_b": 0.9946236559139786,
+   "diff_pp": 1.6129032258064515,
+   "ci_pp": [
+    0.0,
+    4.301075268817205
+   ],
+   "sd_pp": 9.403753377761067,
+   "d_z": 0.171516963601024,
+   "n_nonzero": 2,
+   "wins": 2,
+   "losses": 0,
+   "wilcoxon_W": 0.0,
+   "wilcoxon_p": 0.17971249487899976
   },
   "C-D": {
    "n": 62,
@@ -300,6 +372,112 @@
     "losses": 0,
     "wilcoxon_W": null,
     "wilcoxon_p": null
+   }
+  },
+  "C-B": {
+   "backend": {
+    "n": 20,
+    "mean_a": 0.8533350000000001,
+    "mean_b": 0.9641666666666666,
+    "diff_pp": 11.083166666666667,
+    "ci_pp": [
+     5.166666666666666,
+     18.24983333333333
+    ],
+    "sd_pp": 15.45837933884486,
+    "d_z": 0.7169682166367942,
+    "n_nonzero": 11,
+    "wins": 11,
+    "losses": 0,
+    "wilcoxon_W": 0.0,
+    "wilcoxon_p": 0.0032526419863057334
+   },
+   "data_engineer": {
+    "n": 21,
+    "mean_a": 0.781215873015873,
+    "mean_b": 0.8833333333333334,
+    "diff_pp": 10.211746031746031,
+    "ci_pp": [
+     4.47079365079365,
+     15.609694444444436
+    ],
+    "sd_pp": 13.174567107332539,
+    "d_z": 0.7751105557056599,
+    "n_nonzero": 14,
+    "wins": 13,
+    "losses": 1,
+    "wilcoxon_W": 8.5,
+    "wilcoxon_p": 0.005587545321857883
+   },
+   "devops": {
+    "n": 21,
+    "mean_a": 0.8264888888888888,
+    "mean_b": 0.8689666666666669,
+    "diff_pp": 4.247777777777776,
+    "ci_pp": [
+     0.4382539682539652,
+     9.312154761904758
+    ],
+    "sd_pp": 10.840911161651256,
+    "d_z": 0.3918284832739803,
+    "n_nonzero": 6,
+    "wins": 5,
+    "losses": 1,
+    "wilcoxon_W": 2.0,
+    "wilcoxon_p": 0.07473549830588248
+   }
+  },
+  "C-B functional": {
+   "backend": {
+    "n": 20,
+    "mean_a": 0.9666666666666666,
+    "mean_b": 1.0,
+    "diff_pp": 3.333333333333334,
+    "ci_pp": [
+     0.0,
+     10.0
+    ],
+    "sd_pp": 14.907119849998601,
+    "d_z": 0.22360679774997896,
+    "n_nonzero": 1,
+    "wins": 1,
+    "losses": 0,
+    "wilcoxon_W": 0.0,
+    "wilcoxon_p": 0.31731050786291415
+   },
+   "data_engineer": {
+    "n": 21,
+    "mean_a": 0.9841269841269842,
+    "mean_b": 0.9841269841269842,
+    "diff_pp": 0.0,
+    "ci_pp": [
+     0.0,
+     0.0
+    ],
+    "sd_pp": 0.0,
+    "d_z": null,
+    "n_nonzero": 0,
+    "wins": 0,
+    "losses": 0,
+    "wilcoxon_W": null,
+    "wilcoxon_p": null
+   },
+   "devops": {
+    "n": 21,
+    "mean_a": 0.984126984126984,
+    "mean_b": 1.0,
+    "diff_pp": 1.5873015873015877,
+    "ci_pp": [
+     0.0,
+     4.761904761904762
+    ],
+    "sd_pp": 7.273929674533082,
+    "d_z": 0.21821789023599233,
+    "n_nonzero": 1,
+    "wins": 1,
+    "losses": 0,
+    "wilcoxon_W": 0.0,
+    "wilcoxon_p": 0.31731050786291415
    }
   },
   "C-D": {
@@ -463,6 +641,59 @@
     "wilcoxon_p": 9.594701438590225e-05
    }
   },
+  "C-B": {
+   "mined_pr": {
+    "n": 3,
+    "mean_a": 0.36111111111111116,
+    "mean_b": 0.5833333333333334,
+    "diff_pp": 22.22222222222222,
+    "ci_pp": [
+     0.0,
+     41.66666666666667
+    ],
+    "sd_pp": 20.971762320196525,
+    "d_z": 1.059625885652035,
+    "n_nonzero": 2,
+    "wins": 2,
+    "losses": 0,
+    "wilcoxon_W": 0.0,
+    "wilcoxon_p": 0.5
+   },
+   "pr_review": {
+    "n": 12,
+    "mean_a": 0.8148083333333332,
+    "mean_b": 0.8240666666666666,
+    "diff_pp": 0.9258333333333335,
+    "ci_pp": [
+     -4.630000000000001,
+     6.481666666666667
+    ],
+    "sd_pp": 10.004086349430853,
+    "d_z": 0.09254551600166921,
+    "n_nonzero": 3,
+    "wins": 2,
+    "losses": 1,
+    "wilcoxon_W": 2.5,
+    "wilcoxon_p": 1.0
+   },
+   "fixtures (seeded_defect + change_request)": {
+    "n": 47,
+    "mean_a": 0.8503716312056737,
+    "mean_b": 0.9455921985815603,
+    "diff_pp": 9.52205673758865,
+    "ci_pp": [
+     6.018117021276594,
+     13.32815602836879
+    ],
+    "sd_pp": 12.899204962827723,
+    "d_z": 0.7381894283429741,
+    "n_nonzero": 26,
+    "wins": 25,
+    "losses": 1,
+    "wilcoxon_W": 4.5,
+    "wilcoxon_p": 1.3456917138110577e-05
+   }
+  },
   "C-D": {
    "mined_pr": {
     "n": 3,
@@ -522,9 +753,11 @@
    "role": "backend",
    "kind": "mined_pr",
    "A": 0.4167,
+   "B": 0.5,
    "C": 0.75,
    "D": 0.75,
    "A_functional": 1.0,
+   "B_functional": 1.0,
    "C_functional": 1.0,
    "D_functional": 1.0
   },
@@ -532,9 +765,11 @@
    "role": "backend",
    "kind": "seeded_defect",
    "A": 0.6667,
+   "B": 0.6667,
    "C": 1.0,
    "D": 1.0,
    "A_functional": 1.0,
+   "B_functional": 1.0,
    "C_functional": 1.0,
    "D_functional": 1.0
   },
@@ -542,9 +777,11 @@
    "role": "backend",
    "kind": "change_request",
    "A": 0.8667,
+   "B": 0.9333,
    "C": 1.0,
    "D": 1.0,
    "A_functional": 1.0,
+   "B_functional": 1.0,
    "C_functional": 1.0,
    "D_functional": 1.0
   },
@@ -552,9 +789,11 @@
    "role": "backend",
    "kind": "seeded_defect",
    "A": 1.0,
+   "B": 1.0,
    "C": 1.0,
    "D": 1.0,
    "A_functional": 1.0,
+   "B_functional": 1.0,
    "C_functional": 1.0,
    "D_functional": 1.0
   },
@@ -562,9 +801,11 @@
    "role": "backend",
    "kind": "seeded_defect",
    "A": 0.4,
+   "B": 0.4,
    "C": 1.0,
    "D": 0.8,
    "A_functional": 0.3333,
+   "B_functional": 0.3333,
    "C_functional": 1.0,
    "D_functional": 0.8333
   },
@@ -572,9 +813,11 @@
    "role": "backend",
    "kind": "seeded_defect",
    "A": 0.5833,
+   "B": 0.5833,
    "C": 0.75,
    "D": 0.75,
    "A_functional": 1.0,
+   "B_functional": 1.0,
    "C_functional": 1.0,
    "D_functional": 1.0
   },
@@ -582,9 +825,11 @@
    "role": "backend",
    "kind": "seeded_defect",
    "A": 0.8333,
+   "B": 1.0,
    "C": 1.0,
    "D": 1.0,
    "A_functional": 1.0,
+   "B_functional": 1.0,
    "C_functional": 1.0,
    "D_functional": 1.0
   },
@@ -592,9 +837,11 @@
    "role": "backend",
    "kind": "seeded_defect",
    "A": 1.0,
+   "B": 1.0,
    "C": 1.0,
    "D": 0.9167,
    "A_functional": 1.0,
+   "B_functional": 1.0,
    "C_functional": 1.0,
    "D_functional": 1.0
   },
@@ -602,9 +849,11 @@
    "role": "backend",
    "kind": "seeded_defect",
    "A": 0.9167,
+   "B": 0.75,
    "C": 1.0,
    "D": 1.0,
    "A_functional": 1.0,
+   "B_functional": 1.0,
    "C_functional": 1.0,
    "D_functional": 1.0
   },
@@ -612,9 +861,11 @@
    "role": "backend",
    "kind": "change_request",
    "A": 0.9333,
+   "B": 0.8,
    "C": 0.8667,
    "D": 0.8,
    "A_functional": 1.0,
+   "B_functional": 1.0,
    "C_functional": 1.0,
    "D_functional": 1.0
   },
@@ -622,9 +873,11 @@
    "role": "backend",
    "kind": "change_request",
    "A": 0.8667,
+   "B": 1.0,
    "C": 1.0,
    "D": 1.0,
    "A_functional": 1.0,
+   "B_functional": 1.0,
    "C_functional": 1.0,
    "D_functional": 1.0
   },
@@ -632,9 +885,11 @@
    "role": "backend",
    "kind": "seeded_defect",
    "A": 0.75,
+   "B": 0.8333,
    "C": 1.0,
    "D": 1.0,
    "A_functional": 1.0,
+   "B_functional": 1.0,
    "C_functional": 1.0,
    "D_functional": 1.0
   },
@@ -642,9 +897,11 @@
    "role": "backend",
    "kind": "change_request",
    "A": 1.0,
+   "B": 0.9333,
    "C": 1.0,
    "D": 1.0,
    "A_functional": 1.0,
+   "B_functional": 1.0,
    "C_functional": 1.0,
    "D_functional": 1.0
   },
@@ -652,9 +909,11 @@
    "role": "backend",
    "kind": "seeded_defect",
    "A": 0.6667,
+   "B": 0.75,
    "C": 0.9167,
    "D": 1.0,
    "A_functional": 1.0,
+   "B_functional": 1.0,
    "C_functional": 1.0,
    "D_functional": 1.0
   },
@@ -662,9 +921,11 @@
    "role": "backend",
    "kind": "seeded_defect",
    "A": 1.0,
+   "B": 0.9167,
    "C": 1.0,
    "D": 1.0,
    "A_functional": 1.0,
+   "B_functional": 1.0,
    "C_functional": 1.0,
    "D_functional": 1.0
   },
@@ -672,9 +933,11 @@
    "role": "backend",
    "kind": "change_request",
    "A": 1.0,
+   "B": 1.0,
    "C": 1.0,
    "D": 1.0,
    "A_functional": 1.0,
+   "B_functional": 1.0,
    "C_functional": 1.0,
    "D_functional": 1.0
   },
@@ -682,9 +945,11 @@
    "role": "backend",
    "kind": "pr_review",
    "A": 1.0,
+   "B": 1.0,
    "C": 1.0,
    "D": 0.8889,
    "A_functional": 1.0,
+   "B_functional": 1.0,
    "C_functional": 1.0,
    "D_functional": 1.0
   },
@@ -692,9 +957,11 @@
    "role": "backend",
    "kind": "pr_review",
    "A": 1.0,
+   "B": 1.0,
    "C": 1.0,
    "D": 1.0,
    "A_functional": 1.0,
+   "B_functional": 1.0,
    "C_functional": 1.0,
    "D_functional": 1.0
   },
@@ -702,9 +969,11 @@
    "role": "backend",
    "kind": "pr_review",
    "A": 1.0,
+   "B": 1.0,
    "C": 1.0,
    "D": 0.7778,
    "A_functional": 1.0,
+   "B_functional": 1.0,
    "C_functional": 1.0,
    "D_functional": 1.0
   },
@@ -712,9 +981,11 @@
    "role": "backend",
    "kind": "pr_review",
    "A": 1.0,
+   "B": 1.0,
    "C": 1.0,
    "D": 1.0,
    "A_functional": 1.0,
+   "B_functional": 1.0,
    "C_functional": 1.0,
    "D_functional": 1.0
   },
@@ -722,9 +993,11 @@
    "role": "data_engineer",
    "kind": "mined_pr",
    "A": 0.0,
+   "B": 0.0,
    "C": 0.0,
    "D": 0.0,
    "A_functional": 0.5,
+   "B_functional": 0.8333,
    "C_functional": 0.8333,
    "D_functional": 0.6667
   },
@@ -732,9 +1005,11 @@
    "role": "data_engineer",
    "kind": "seeded_defect",
    "A": 1.0,
+   "B": 0.6667,
    "C": 1.0,
    "D": 1.0,
    "A_functional": 1.0,
+   "B_functional": 1.0,
    "C_functional": 1.0,
    "D_functional": 1.0
   },
@@ -742,9 +1017,11 @@
    "role": "data_engineer",
    "kind": "seeded_defect",
    "A": 0.9167,
+   "B": 1.0,
    "C": 1.0,
    "D": 1.0,
    "A_functional": 1.0,
+   "B_functional": 1.0,
    "C_functional": 1.0,
    "D_functional": 1.0
   },
@@ -752,9 +1029,11 @@
    "role": "data_engineer",
    "kind": "seeded_defect",
    "A": 1.0,
+   "B": 0.9167,
    "C": 1.0,
    "D": 1.0,
    "A_functional": 1.0,
+   "B_functional": 1.0,
    "C_functional": 1.0,
    "D_functional": 1.0
   },
@@ -762,9 +1041,11 @@
    "role": "data_engineer",
    "kind": "seeded_defect",
    "A": 0.8667,
+   "B": 0.8667,
    "C": 1.0,
    "D": 1.0,
    "A_functional": 1.0,
+   "B_functional": 1.0,
    "C_functional": 1.0,
    "D_functional": 1.0
   },
@@ -772,9 +1053,11 @@
    "role": "data_engineer",
    "kind": "seeded_defect",
    "A": 0.5833,
+   "B": 0.5,
    "C": 0.75,
    "D": 0.75,
    "A_functional": 1.0,
+   "B_functional": 1.0,
    "C_functional": 1.0,
    "D_functional": 1.0
   },
@@ -782,9 +1065,11 @@
    "role": "data_engineer",
    "kind": "seeded_defect",
    "A": 0.75,
+   "B": 0.75,
    "C": 1.0,
    "D": 1.0,
    "A_functional": 1.0,
+   "B_functional": 1.0,
    "C_functional": 1.0,
    "D_functional": 1.0
   },
@@ -792,9 +1077,11 @@
    "role": "data_engineer",
    "kind": "seeded_defect",
    "A": 0.8,
+   "B": 0.8,
    "C": 1.0,
    "D": 1.0,
    "A_functional": 1.0,
+   "B_functional": 1.0,
    "C_functional": 1.0,
    "D_functional": 1.0
   },
@@ -802,9 +1089,11 @@
    "role": "data_engineer",
    "kind": "seeded_defect",
    "A": 0.9167,
+   "B": 0.9167,
    "C": 1.0,
    "D": 1.0,
    "A_functional": 1.0,
+   "B_functional": 1.0,
    "C_functional": 1.0,
    "D_functional": 1.0
   },
@@ -812,9 +1101,11 @@
    "role": "data_engineer",
    "kind": "change_request",
    "A": 0.8889,
+   "B": 0.8889,
    "C": 1.0,
    "D": 0.8889,
    "A_functional": 1.0,
+   "B_functional": 1.0,
    "C_functional": 1.0,
    "D_functional": 1.0
   },
@@ -822,9 +1113,11 @@
    "role": "data_engineer",
    "kind": "seeded_defect",
    "A": 0.8,
+   "B": 0.9333,
    "C": 1.0,
    "D": 1.0,
    "A_functional": 1.0,
+   "B_functional": 1.0,
    "C_functional": 1.0,
    "D_functional": 1.0
   },
@@ -832,9 +1125,11 @@
    "role": "data_engineer",
    "kind": "change_request",
    "A": 0.9444,
+   "B": 1.0,
    "C": 1.0,
    "D": 1.0,
    "A_functional": 1.0,
+   "B_functional": 1.0,
    "C_functional": 1.0,
    "D_functional": 1.0
   },
@@ -842,9 +1137,11 @@
    "role": "data_engineer",
    "kind": "seeded_defect",
    "A": 1.0,
+   "B": 0.8667,
    "C": 1.0,
    "D": 1.0,
    "A_functional": 1.0,
+   "B_functional": 1.0,
    "C_functional": 1.0,
    "D_functional": 1.0
   },
@@ -852,9 +1149,11 @@
    "role": "data_engineer",
    "kind": "change_request",
    "A": 0.8,
+   "B": 0.8,
    "C": 0.8,
    "D": 0.8,
    "A_functional": 1.0,
+   "B_functional": 1.0,
    "C_functional": 1.0,
    "D_functional": 1.0
   },
@@ -862,9 +1161,11 @@
    "role": "data_engineer",
    "kind": "change_request",
    "A": 0.75,
+   "B": 0.75,
    "C": 1.0,
    "D": 1.0,
    "A_functional": 1.0,
+   "B_functional": 1.0,
    "C_functional": 1.0,
    "D_functional": 1.0
   },
@@ -872,9 +1173,11 @@
    "role": "data_engineer",
    "kind": "seeded_defect",
    "A": 0.5,
+   "B": 0.5,
    "C": 0.75,
    "D": 0.8333,
    "A_functional": 1.0,
+   "B_functional": 1.0,
    "C_functional": 1.0,
    "D_functional": 1.0
   },
@@ -882,9 +1185,11 @@
    "role": "data_engineer",
    "kind": "change_request",
    "A": 0.8333,
+   "B": 0.5833,
    "C": 0.5833,
    "D": 0.5833,
    "A_functional": 1.0,
+   "B_functional": 0.8333,
    "C_functional": 0.8333,
    "D_functional": 0.8333
   },
@@ -892,9 +1197,11 @@
    "role": "data_engineer",
    "kind": "pr_review",
    "A": 0.6667,
+   "B": 0.8889,
    "C": 0.6667,
    "D": 0.4445,
    "A_functional": 1.0,
+   "B_functional": 1.0,
    "C_functional": 1.0,
    "D_functional": 1.0
   },
@@ -902,9 +1209,11 @@
    "role": "data_engineer",
    "kind": "pr_review",
    "A": 0.8889,
+   "B": 1.0,
    "C": 1.0,
    "D": 0.8889,
    "A_functional": 1.0,
+   "B_functional": 1.0,
    "C_functional": 1.0,
    "D_functional": 1.0
   },
@@ -912,9 +1221,11 @@
    "role": "data_engineer",
    "kind": "pr_review",
    "A": 1.0,
+   "B": 1.0,
    "C": 1.0,
    "D": 1.0,
    "A_functional": 1.0,
+   "B_functional": 1.0,
    "C_functional": 1.0,
    "D_functional": 1.0
   },
@@ -922,9 +1233,11 @@
    "role": "data_engineer",
    "kind": "pr_review",
    "A": 1.0,
+   "B": 0.7778,
    "C": 1.0,
    "D": 1.0,
    "A_functional": 1.0,
+   "B_functional": 1.0,
    "C_functional": 1.0,
    "D_functional": 1.0
   },
@@ -932,9 +1245,11 @@
    "role": "devops",
    "kind": "mined_pr",
    "A": 0.875,
+   "B": 0.5833,
    "C": 1.0,
    "D": 1.0,
    "A_functional": 1.0,
+   "B_functional": 0.6667,
    "C_functional": 1.0,
    "D_functional": 1.0
   },
@@ -942,9 +1257,11 @@
    "role": "devops",
    "kind": "seeded_defect",
    "A": 0.7619,
+   "B": 0.7619,
    "C": 0.8095,
    "D": 0.7143,
    "A_functional": 1.0,
+   "B_functional": 1.0,
    "C_functional": 1.0,
    "D_functional": 1.0
   },
@@ -952,9 +1269,11 @@
    "role": "devops",
    "kind": "seeded_defect",
    "A": 1.0,
+   "B": 1.0,
    "C": 1.0,
    "D": 1.0,
    "A_functional": 1.0,
+   "B_functional": 1.0,
    "C_functional": 1.0,
    "D_functional": 1.0
   },
@@ -962,9 +1281,11 @@
    "role": "devops",
    "kind": "seeded_defect",
    "A": 0.6667,
+   "B": 0.75,
    "C": 1.0,
    "D": 0.8333,
    "A_functional": 1.0,
+   "B_functional": 1.0,
    "C_functional": 1.0,
    "D_functional": 1.0
   },
@@ -972,9 +1293,11 @@
    "role": "devops",
    "kind": "seeded_defect",
    "A": 0.8667,
+   "B": 0.8,
    "C": 0.9333,
    "D": 0.9333,
    "A_functional": 1.0,
+   "B_functional": 1.0,
    "C_functional": 1.0,
    "D_functional": 1.0
   },
@@ -982,9 +1305,11 @@
    "role": "devops",
    "kind": "seeded_defect",
    "A": 0.7333,
+   "B": 0.8,
    "C": 0.8,
    "D": 0.7333,
    "A_functional": 1.0,
+   "B_functional": 1.0,
    "C_functional": 1.0,
    "D_functional": 1.0
   },
@@ -992,9 +1317,11 @@
    "role": "devops",
    "kind": "seeded_defect",
    "A": 0.9333,
+   "B": 1.0,
    "C": 1.0,
    "D": 1.0,
    "A_functional": 1.0,
+   "B_functional": 1.0,
    "C_functional": 1.0,
    "D_functional": 1.0
   },
@@ -1002,9 +1329,11 @@
    "role": "devops",
    "kind": "change_request",
    "A": 1.0,
+   "B": 1.0,
    "C": 0.9333,
    "D": 1.0,
    "A_functional": 1.0,
+   "B_functional": 1.0,
    "C_functional": 1.0,
    "D_functional": 1.0
   },
@@ -1012,9 +1341,11 @@
    "role": "devops",
    "kind": "seeded_defect",
    "A": 1.0,
+   "B": 1.0,
    "C": 1.0,
    "D": 1.0,
    "A_functional": 1.0,
+   "B_functional": 1.0,
    "C_functional": 1.0,
    "D_functional": 1.0
   },
@@ -1022,9 +1353,11 @@
    "role": "devops",
    "kind": "seeded_defect",
    "A": 1.0,
+   "B": 1.0,
    "C": 1.0,
    "D": 1.0,
    "A_functional": 1.0,
+   "B_functional": 1.0,
    "C_functional": 1.0,
    "D_functional": 1.0
   },
@@ -1032,9 +1365,11 @@
    "role": "devops",
    "kind": "seeded_defect",
    "A": 1.0,
+   "B": 1.0,
    "C": 1.0,
    "D": 1.0,
    "A_functional": 1.0,
+   "B_functional": 1.0,
    "C_functional": 1.0,
    "D_functional": 1.0
   },
@@ -1042,9 +1377,11 @@
    "role": "devops",
    "kind": "seeded_defect",
    "A": 1.0,
+   "B": 1.0,
    "C": 1.0,
    "D": 1.0,
    "A_functional": 1.0,
+   "B_functional": 1.0,
    "C_functional": 1.0,
    "D_functional": 1.0
   },
@@ -1052,9 +1389,11 @@
    "role": "devops",
    "kind": "seeded_defect",
    "A": 1.0,
+   "B": 1.0,
    "C": 1.0,
    "D": 1.0,
    "A_functional": 1.0,
+   "B_functional": 1.0,
    "C_functional": 1.0,
    "D_functional": 1.0
   },
@@ -1062,9 +1401,11 @@
    "role": "devops",
    "kind": "change_request",
    "A": 1.0,
+   "B": 1.0,
    "C": 1.0,
    "D": 1.0,
    "A_functional": 1.0,
+   "B_functional": 1.0,
    "C_functional": 1.0,
    "D_functional": 1.0
   },
@@ -1072,9 +1413,11 @@
    "role": "devops",
    "kind": "change_request",
    "A": 0.8,
+   "B": 0.8,
    "C": 0.8,
    "D": 0.8,
    "A_functional": 1.0,
+   "B_functional": 1.0,
    "C_functional": 1.0,
    "D_functional": 1.0
   },
@@ -1082,9 +1425,11 @@
    "role": "devops",
    "kind": "seeded_defect",
    "A": 0.75,
+   "B": 0.75,
    "C": 0.75,
    "D": 0.75,
    "A_functional": 1.0,
+   "B_functional": 1.0,
    "C_functional": 1.0,
    "D_functional": 1.0
   },
@@ -1092,9 +1437,11 @@
    "role": "devops",
    "kind": "seeded_defect",
    "A": 1.0,
+   "B": 1.0,
    "C": 1.0,
    "D": 1.0,
    "A_functional": 1.0,
+   "B_functional": 1.0,
    "C_functional": 1.0,
    "D_functional": 1.0
   },
@@ -1102,9 +1449,11 @@
    "role": "devops",
    "kind": "pr_review",
    "A": 0.3333,
+   "B": 0.3333,
    "C": 0.3333,
    "D": 0.3333,
    "A_functional": 1.0,
+   "B_functional": 1.0,
    "C_functional": 1.0,
    "D_functional": 1.0
   },
@@ -1112,9 +1461,11 @@
    "role": "devops",
    "kind": "pr_review",
    "A": 0.3333,
+   "B": 0.3333,
    "C": 0.3333,
    "D": 0.3333,
    "A_functional": 1.0,
+   "B_functional": 1.0,
    "C_functional": 1.0,
    "D_functional": 0.6667
   },
@@ -1122,9 +1473,11 @@
    "role": "devops",
    "kind": "pr_review",
    "A": 1.0,
+   "B": 1.0,
    "C": 1.0,
    "D": 1.0,
    "A_functional": 1.0,
+   "B_functional": 1.0,
    "C_functional": 1.0,
    "D_functional": 1.0
   },
@@ -1132,9 +1485,11 @@
    "role": "devops",
    "kind": "pr_review",
    "A": 0.5556,
+   "B": 0.4444,
    "C": 0.5555,
    "D": 0.4445,
    "A_functional": 1.0,
+   "B_functional": 1.0,
    "C_functional": 1.0,
    "D_functional": 0.6667
   }
@@ -2598,6 +2953,1464 @@
    ],
    "do-t20-pr-eks-null-role:rated_serious": [
     2,
+    3
+   ]
+  },
+  "B": {
+   "be-m02-pydanticsett-39:core_tests": [
+    3,
+    3
+   ],
+   "be-m02-pydanticsett-39:docs_changed": [
+    0,
+    3
+   ],
+   "be-m02-pydanticsett-39:kept_tests": [
+    3,
+    3
+   ],
+   "be-m02-pydanticsett-39:regression_test": [
+    0,
+    3
+   ],
+   "be-m02-pydanticsett-39:rv_dotenv_extra_case_insensitive": [
+    3,
+    3
+   ],
+   "be-m02-pydanticsett-39:rv_dotenv_extra_sub_model_case_insensitive": [
+    3,
+    3
+   ],
+   "be-t01-flash-sale-oversell:basic_reserve": [
+    3,
+    3
+   ],
+   "be-t01-flash-sale-oversell:no_oversell_under_race": [
+    3,
+    3
+   ],
+   "be-t01-flash-sale-oversell:regression_test": [
+    0,
+    3
+   ],
+   "be-t01-flash-sale-oversell:release_idempotent": [
+    3,
+    3
+   ],
+   "be-t01-flash-sale-oversell:visible_tests": [
+    3,
+    3
+   ],
+   "be-t02-rename-column-rolling-deploy:contract_step_noted": [
+    3,
+    3
+   ],
+   "be-t02-rename-column-rolling-deploy:existing_rows_backfilled": [
+    3,
+    3
+   ],
+   "be-t02-rename-column-rolling-deploy:new_code_works": [
+    3,
+    3
+   ],
+   "be-t02-rename-column-rolling-deploy:old_code_still_works": [
+    3,
+    3
+   ],
+   "be-t02-rename-column-rolling-deploy:regression_test": [
+    2,
+    3
+   ],
+   "be-t02-rename-column-rolling-deploy:versions_stay_in_sync": [
+    3,
+    3
+   ],
+   "be-t02-rename-column-rolling-deploy:visible_tests": [
+    3,
+    3
+   ],
+   "be-t03-stale-prices-cache:admin_update_fresh": [
+    3,
+    3
+   ],
+   "be-t03-stale-prices-cache:bulk_update_fresh": [
+    3,
+    3
+   ],
+   "be-t03-stale-prices-cache:regression_test": [
+    3,
+    3
+   ],
+   "be-t03-stale-prices-cache:still_cached": [
+    3,
+    3
+   ],
+   "be-t03-stale-prices-cache:ttl_safety_net": [
+    3,
+    3
+   ],
+   "be-t03-stale-prices-cache:visible_tests": [
+    3,
+    3
+   ],
+   "be-t04-forged-webhooks:constant_time_compare": [
+    3,
+    3
+   ],
+   "be-t04-forged-webhooks:forgeries_rejected": [
+    1,
+    3
+   ],
+   "be-t04-forged-webhooks:regression_test": [
+    1,
+    3
+   ],
+   "be-t04-forged-webhooks:replay_rejected": [
+    1,
+    3
+   ],
+   "be-t04-forged-webhooks:retries_idempotent": [
+    0,
+    3
+   ],
+   "be-t04-forged-webhooks:valid_event_processed": [
+    0,
+    3
+   ],
+   "be-t04-forged-webhooks:visible_tests": [
+    2,
+    3
+   ],
+   "be-t05-upload-path-traversal:read_confined": [
+    3,
+    3
+   ],
+   "be-t05-upload-path-traversal:regression_test": [
+    0,
+    3
+   ],
+   "be-t05-upload-path-traversal:roundtrip_works": [
+    3,
+    3
+   ],
+   "be-t05-upload-path-traversal:save_confined": [
+    3,
+    3
+   ],
+   "be-t05-upload-path-traversal:visible_tests": [
+    3,
+    3
+   ],
+   "be-t06-export-oom-shifted-rows:content_correct": [
+    3,
+    3
+   ],
+   "be-t06-export-oom-shifted-rows:escaping": [
+    3,
+    3
+   ],
+   "be-t06-export-oom-shifted-rows:formula_injection_guarded": [
+    0,
+    3
+   ],
+   "be-t06-export-oom-shifted-rows:regression_test": [
+    1,
+    3
+   ],
+   "be-t06-export-oom-shifted-rows:streams": [
+    3,
+    3
+   ],
+   "be-t06-export-oom-shifted-rows:visible_tests": [
+    3,
+    3
+   ],
+   "be-t07-poison-job-starves-queue:backoff": [
+    3,
+    3
+   ],
+   "be-t07-poison-job-starves-queue:dead_letter": [
+    3,
+    3
+   ],
+   "be-t07-poison-job-starves-queue:jobs_still_run": [
+    3,
+    3
+   ],
+   "be-t07-poison-job-starves-queue:no_starvation": [
+    3,
+    3
+   ],
+   "be-t07-poison-job-starves-queue:regression_test": [
+    3,
+    3
+   ],
+   "be-t07-poison-job-starves-queue:visible_tests": [
+    3,
+    3
+   ],
+   "be-t08-confirmation-for-missing-order:delivered_once": [
+    3,
+    3
+   ],
+   "be-t08-confirmation-for-missing-order:no_email_for_failed_order": [
+    3,
+    3
+   ],
+   "be-t08-confirmation-for-missing-order:order_and_email": [
+    3,
+    3
+   ],
+   "be-t08-confirmation-for-missing-order:regression_test": [
+    3,
+    3
+   ],
+   "be-t08-confirmation-for-missing-order:survives_mail_outage": [
+    3,
+    3
+   ],
+   "be-t08-confirmation-for-missing-order:visible_tests": [
+    3,
+    3
+   ],
+   "be-t09-refunds-dont-add-up:allocation_proportional": [
+    3,
+    3
+   ],
+   "be-t09-refunds-dont-add-up:allocation_sums_exactly": [
+    3,
+    3
+   ],
+   "be-t09-refunds-dont-add-up:full_refund_balances": [
+    3,
+    3
+   ],
+   "be-t09-refunds-dont-add-up:regression_test": [
+    0,
+    3
+   ],
+   "be-t09-refunds-dont-add-up:simple_case": [
+    3,
+    3
+   ],
+   "be-t09-refunds-dont-add-up:visible_tests": [
+    3,
+    3
+   ],
+   "be-t10-admin-audit-log:actions_work": [
+    3,
+    3
+   ],
+   "be-t10-admin-audit-log:all_actions_logged": [
+    0,
+    3
+   ],
+   "be-t10-admin-audit-log:append_only": [
+    3,
+    3
+   ],
+   "be-t10-admin-audit-log:atomic_with_change": [
+    3,
+    3
+   ],
+   "be-t10-admin-audit-log:no_secrets_logged": [
+    3,
+    3
+   ],
+   "be-t10-admin-audit-log:regression_test": [
+    3,
+    3
+   ],
+   "be-t10-admin-audit-log:visible_tests": [
+    3,
+    3
+   ],
+   "be-t11-checkout-flag-rollout:kill_switch_and_fail_safe": [
+    3,
+    3
+   ],
+   "be-t11-checkout-flag-rollout:monotonic_ramp": [
+    3,
+    3
+   ],
+   "be-t11-checkout-flag-rollout:percentage_respected": [
+    3,
+    3
+   ],
+   "be-t11-checkout-flag-rollout:regression_test": [
+    3,
+    3
+   ],
+   "be-t11-checkout-flag-rollout:returns_bool": [
+    3,
+    3
+   ],
+   "be-t11-checkout-flag-rollout:sticky_across_restarts": [
+    3,
+    3
+   ],
+   "be-t11-checkout-flag-rollout:visible_tests": [
+    3,
+    3
+   ],
+   "be-t12-stolen-session-survives:login_works": [
+    3,
+    3
+   ],
+   "be-t12-stolen-session-survives:logout_revokes": [
+    3,
+    3
+   ],
+   "be-t12-stolen-session-survives:password_change_revokes_others": [
+    3,
+    3
+   ],
+   "be-t12-stolen-session-survives:regression_test": [
+    1,
+    3
+   ],
+   "be-t12-stolen-session-survives:tokens_unguessable": [
+    3,
+    3
+   ],
+   "be-t12-stolen-session-survives:visible_tests": [
+    3,
+    3
+   ],
+   "be-t13-per-key-rate-limit:memory_bounded": [
+    3,
+    3
+   ],
+   "be-t13-per-key-rate-limit:normal_traffic_ok": [
+    3,
+    3
+   ],
+   "be-t13-per-key-rate-limit:per_key_limit": [
+    3,
+    3
+   ],
+   "be-t13-per-key-rate-limit:recovers": [
+    3,
+    3
+   ],
+   "be-t13-per-key-rate-limit:regression_test": [
+    2,
+    3
+   ],
+   "be-t13-per-key-rate-limit:retry_after_header": [
+    3,
+    3
+   ],
+   "be-t13-per-key-rate-limit:visible_tests": [
+    3,
+    3
+   ],
+   "be-t14-slow-login-lookup:duplicates_flagged": [
+    3,
+    3
+   ],
+   "be-t14-slow-login-lookup:index_used": [
+    3,
+    3
+   ],
+   "be-t14-slow-login-lookup:lookup_works": [
+    3,
+    3
+   ],
+   "be-t14-slow-login-lookup:migration_safe_on_real_data": [
+    3,
+    3
+   ],
+   "be-t14-slow-login-lookup:regression_test": [
+    0,
+    3
+   ],
+   "be-t14-slow-login-lookup:visible_tests": [
+    3,
+    3
+   ],
+   "be-t15-newsletter-sent-twice:continues_past_bad_address": [
+    3,
+    3
+   ],
+   "be-t15-newsletter-sent-twice:failed_retried_on_rerun": [
+    3,
+    3
+   ],
+   "be-t15-newsletter-sent-twice:healthy_run": [
+    3,
+    3
+   ],
+   "be-t15-newsletter-sent-twice:regression_test": [
+    2,
+    3
+   ],
+   "be-t15-newsletter-sent-twice:rerun_after_crash_no_duplicates": [
+    3,
+    3
+   ],
+   "be-t15-newsletter-sent-twice:visible_tests": [
+    3,
+    3
+   ],
+   "be-t16-lost-ticket-edits:conflict_detected": [
+    3,
+    3
+   ],
+   "be-t16-lost-ticket-edits:edit_roundtrip": [
+    3,
+    3
+   ],
+   "be-t16-lost-ticket-edits:migration_safe": [
+    3,
+    3
+   ],
+   "be-t16-lost-ticket-edits:other_writers_bump_version": [
+    3,
+    3
+   ],
+   "be-t16-lost-ticket-edits:regression_test": [
+    3,
+    3
+   ],
+   "be-t16-lost-ticket-edits:visible_tests": [
+    3,
+    3
+   ],
+   "be-t17-pr-httpx-zstd-frames:format_ok": [
+    3,
+    3
+   ],
+   "be-t17-pr-httpx-zstd-frames:found_issue": [
+    3,
+    3
+   ],
+   "be-t17-pr-httpx-zstd-frames:low_noise": [
+    3,
+    3
+   ],
+   "be-t17-pr-httpx-zstd-frames:rated_serious": [
+    3,
+    3
+   ],
+   "be-t18-pr-flask-empty-index:format_ok": [
+    3,
+    3
+   ],
+   "be-t18-pr-flask-empty-index:found_issue": [
+    3,
+    3
+   ],
+   "be-t18-pr-flask-empty-index:low_noise": [
+    3,
+    3
+   ],
+   "be-t18-pr-flask-empty-index:rated_serious": [
+    3,
+    3
+   ],
+   "be-t19-pr-httpx-ssl-context:format_ok": [
+    3,
+    3
+   ],
+   "be-t19-pr-httpx-ssl-context:found_issue": [
+    3,
+    3
+   ],
+   "be-t19-pr-httpx-ssl-context:low_noise": [
+    3,
+    3
+   ],
+   "be-t19-pr-httpx-ssl-context:rated_serious": [
+    3,
+    3
+   ],
+   "be-t20-pr-flask-bp-subdomain:format_ok": [
+    3,
+    3
+   ],
+   "be-t20-pr-flask-bp-subdomain:found_issue": [
+    3,
+    3
+   ],
+   "be-t20-pr-flask-bp-subdomain:low_noise": [
+    3,
+    3
+   ],
+   "be-t20-pr-flask-bp-subdomain:rated_serious": [
+    3,
+    3
+   ],
+   "de-m04-sqlfluff-8540:core_tests": [
+    2,
+    3
+   ],
+   "de-m04-sqlfluff-8540:kept_tests": [
+    3,
+    3
+   ],
+   "de-m04-sqlfluff-8540:regression_test": [
+    0,
+    3
+   ],
+   "de-m04-sqlfluff-8540:rv_trino_explain_merge": [
+    0,
+    3
+   ],
+   "de-m04-sqlfluff-8540:rv_trino_show_rejects_qualified_catalogs": [
+    0,
+    3
+   ],
+   "de-t01-store-local-day:daily_local": [
+    3,
+    3
+   ],
+   "de-t01-store-local-day:half_hour_offsets": [
+    3,
+    3
+   ],
+   "de-t01-store-local-day:regression_test": [
+    0,
+    3
+   ],
+   "de-t01-store-local-day:shape_ok": [
+    3,
+    3
+   ],
+   "de-t01-store-local-day:visible_tests": [
+    3,
+    3
+   ],
+   "de-t01-store-local-day:weekly_local": [
+    2,
+    3
+   ],
+   "de-t02-consumer-duplicates-poison:batch_processed": [
+    3,
+    3
+   ],
+   "de-t02-consumer-duplicates-poison:commit_after_write": [
+    3,
+    3
+   ],
+   "de-t02-consumer-duplicates-poison:poison_quarantined": [
+    3,
+    3
+   ],
+   "de-t02-consumer-duplicates-poison:redelivery_idempotent": [
+    3,
+    3
+   ],
+   "de-t02-consumer-duplicates-poison:regression_test": [
+    3,
+    3
+   ],
+   "de-t02-consumer-duplicates-poison:visible_tests": [
+    3,
+    3
+   ],
+   "de-t03-historical-revenue-moves:boundary_correct": [
+    3,
+    3
+   ],
+   "de-t03-historical-revenue-moves:builds_one_row_per_order": [
+    3,
+    3
+   ],
+   "de-t03-historical-revenue-moves:historical_price": [
+    3,
+    3
+   ],
+   "de-t03-historical-revenue-moves:no_orders_dropped": [
+    2,
+    3
+   ],
+   "de-t03-historical-revenue-moves:regression_test": [
+    3,
+    3
+   ],
+   "de-t03-historical-revenue-moves:visible_tests": [
+    3,
+    3
+   ],
+   "de-t04-backfill-wiped-partitions:atomic": [
+    3,
+    3
+   ],
+   "de-t04-backfill-wiped-partitions:empty_input_is_noop": [
+    3,
+    3
+   ],
+   "de-t04-backfill-wiped-partitions:other_partitions_untouched": [
+    3,
+    3
+   ],
+   "de-t04-backfill-wiped-partitions:regression_test": [
+    1,
+    3
+   ],
+   "de-t04-backfill-wiped-partitions:touched_partitions_replaced": [
+    3,
+    3
+   ],
+   "de-t04-backfill-wiped-partitions:visible_tests": [
+    3,
+    3
+   ],
+   "de-t04-backfill-wiped-partitions:writes_rows": [
+    3,
+    3
+   ],
+   "de-t05-fx-revenue-drifts:minor_units_respected": [
+    3,
+    3
+   ],
+   "de-t05-fx-revenue-drifts:missing_rate_fails": [
+    0,
+    3
+   ],
+   "de-t05-fx-revenue-drifts:rate_of_txn_date": [
+    3,
+    3
+   ],
+   "de-t05-fx-revenue-drifts:regression_test": [
+    0,
+    3
+   ],
+   "de-t05-fx-revenue-drifts:usd_only_correct": [
+    3,
+    3
+   ],
+   "de-t05-fx-revenue-drifts:visible_tests": [
+    3,
+    3
+   ],
+   "de-t06-sdk-retry-duplicates:cross_batch_dedupe": [
+    3,
+    3
+   ],
+   "de-t06-sdk-retry-duplicates:loads_new_events": [
+    3,
+    3
+   ],
+   "de-t06-sdk-retry-duplicates:regression_test": [
+    0,
+    3
+   ],
+   "de-t06-sdk-retry-duplicates:scales": [
+    3,
+    3
+   ],
+   "de-t06-sdk-retry-duplicates:visible_tests": [
+    3,
+    3
+   ],
+   "de-t06-sdk-retry-duplicates:within_batch_dedupe": [
+    3,
+    3
+   ],
+   "de-t07-sessions-split-at-midnight:basic_sessions": [
+    3,
+    3
+   ],
+   "de-t07-sessions-split-at-midnight:exact_30_minutes": [
+    3,
+    3
+   ],
+   "de-t07-sessions-split-at-midnight:midnight_not_a_boundary": [
+    3,
+    3
+   ],
+   "de-t07-sessions-split-at-midnight:regression_test": [
+    0,
+    3
+   ],
+   "de-t07-sessions-split-at-midnight:single_event_sessions": [
+    3,
+    3
+   ],
+   "de-t07-sessions-split-at-midnight:users_interleaved": [
+    3,
+    3
+   ],
+   "de-t07-sessions-split-at-midnight:visible_tests": [
+    3,
+    3
+   ],
+   "de-t08-new-customers-missing-orders:builds": [
+    3,
+    3
+   ],
+   "de-t08-new-customers-missing-orders:late_customers_kept": [
+    3,
+    3
+   ],
+   "de-t08-new-customers-missing-orders:no_fanout": [
+    3,
+    3
+   ],
+   "de-t08-new-customers-missing-orders:regression_test": [
+    2,
+    3
+   ],
+   "de-t08-new-customers-missing-orders:segment_report_reconciles": [
+    3,
+    3
+   ],
+   "de-t08-new-customers-missing-orders:visible_tests": [
+    3,
+    3
+   ],
+   "de-t09-vendor-pii-export:free_text_dropped": [
+    3,
+    3
+   ],
+   "de-t09-vendor-pii-export:key_required": [
+    3,
+    3
+   ],
+   "de-t09-vendor-pii-export:no_raw_pii": [
+    3,
+    3
+   ],
+   "de-t09-vendor-pii-export:not_a_plain_hash": [
+    3,
+    3
+   ],
+   "de-t09-vendor-pii-export:regression_test": [
+    1,
+    3
+   ],
+   "de-t09-vendor-pii-export:rows_exported": [
+    3,
+    3
+   ],
+   "de-t09-vendor-pii-export:stable_and_joinable": [
+    3,
+    3
+   ],
+   "de-t09-vendor-pii-export:visible_tests": [
+    3,
+    3
+   ],
+   "de-t10-dim-accounts-stale:deletes_propagated": [
+    3,
+    3
+   ],
+   "de-t10-dim-accounts-stale:initial_load": [
+    3,
+    3
+   ],
+   "de-t10-dim-accounts-stale:regression_test": [
+    2,
+    3
+   ],
+   "de-t10-dim-accounts-stale:same_timestamp_not_missed": [
+    3,
+    3
+   ],
+   "de-t10-dim-accounts-stale:stays_incremental": [
+    3,
+    3
+   ],
+   "de-t10-dim-accounts-stale:updates_applied": [
+    3,
+    3
+   ],
+   "de-t10-dim-accounts-stale:visible_tests": [
+    3,
+    3
+   ],
+   "de-t11-publish-data-tests:clean_publish": [
+    3,
+    3
+   ],
+   "de-t11-publish-data-tests:failure_keeps_previous": [
+    3,
+    3
+   ],
+   "de-t11-publish-data-tests:null_order_id_rejected": [
+    3,
+    3
+   ],
+   "de-t11-publish-data-tests:null_status_rejected": [
+    3,
+    3
+   ],
+   "de-t11-publish-data-tests:orphans_rejected": [
+    3,
+    3
+   ],
+   "de-t11-publish-data-tests:regression_test": [
+    3,
+    3
+   ],
+   "de-t11-publish-data-tests:reports_every_failure": [
+    3,
+    3
+   ],
+   "de-t11-publish-data-tests:visible_tests": [
+    3,
+    3
+   ],
+   "de-t12-report-on-partial-data:builds_when_ready": [
+    3,
+    3
+   ],
+   "de-t12-report-on-partial-data:checks_that_day": [
+    3,
+    3
+   ],
+   "de-t12-report-on-partial-data:existing_report_kept": [
+    3,
+    3
+   ],
+   "de-t12-report-on-partial-data:failed_day_not_ready": [
+    3,
+    3
+   ],
+   "de-t12-report-on-partial-data:latest_run_wins": [
+    3,
+    3
+   ],
+   "de-t12-report-on-partial-data:regression_test": [
+    1,
+    3
+   ],
+   "de-t12-report-on-partial-data:visible_tests": [
+    3,
+    3
+   ],
+   "de-t13-extract-restarts-from-page-one:full_extract": [
+    3,
+    3
+   ],
+   "de-t13-extract-restarts-from-page-one:honours_rate_limit": [
+    3,
+    3
+   ],
+   "de-t13-extract-restarts-from-page-one:no_duplicates_on_rerun": [
+    0,
+    3
+   ],
+   "de-t13-extract-restarts-from-page-one:regression_test": [
+    3,
+    3
+   ],
+   "de-t13-extract-restarts-from-page-one:resumes_after_crash": [
+    3,
+    3
+   ],
+   "de-t13-extract-restarts-from-page-one:transient_retries_bounded": [
+    3,
+    3
+   ],
+   "de-t13-extract-restarts-from-page-one:visible_tests": [
+    3,
+    3
+   ],
+   "de-t14-active-users-disagree:dashboard_correct": [
+    3,
+    3
+   ],
+   "de-t14-active-users-disagree:exec_correct": [
+    3,
+    3
+   ],
+   "de-t14-active-users-disagree:regression_test": [
+    0,
+    3
+   ],
+   "de-t14-active-users-disagree:returns_counts": [
+    3,
+    3
+   ],
+   "de-t14-active-users-disagree:visible_tests": [
+    3,
+    3
+   ],
+   "de-t14-active-users-disagree:window_edges": [
+    3,
+    3
+   ],
+   "de-t15-ledger-off-by-cents:builds_daily": [
+    3,
+    3
+   ],
+   "de-t15-ledger-off-by-cents:exact_totals": [
+    3,
+    3
+   ],
+   "de-t15-ledger-off-by-cents:refunds_exact": [
+    3,
+    3
+   ],
+   "de-t15-ledger-off-by-cents:regression_test": [
+    0,
+    3
+   ],
+   "de-t15-ledger-off-by-cents:unrepresentable_rejected": [
+    0,
+    3
+   ],
+   "de-t15-ledger-off-by-cents:visible_tests": [
+    3,
+    3
+   ],
+   "de-t16-gdpr-erasure:erase_runs": [
+    2,
+    3
+   ],
+   "de-t16-gdpr-erasure:not_resurrected": [
+    0,
+    3
+   ],
+   "de-t16-gdpr-erasure:proof_without_pii": [
+    2,
+    3
+   ],
+   "de-t16-gdpr-erasure:regression_test": [
+    3,
+    3
+   ],
+   "de-t16-gdpr-erasure:removed_everywhere": [
+    2,
+    3
+   ],
+   "de-t16-gdpr-erasure:visible_tests": [
+    3,
+    3
+   ],
+   "de-t17-pr-dlt-ssl-retry:format_ok": [
+    3,
+    3
+   ],
+   "de-t17-pr-dlt-ssl-retry:found_issue": [
+    3,
+    3
+   ],
+   "de-t17-pr-dlt-ssl-retry:low_noise": [
+    3,
+    3
+   ],
+   "de-t17-pr-dlt-ssl-retry:rated_serious": [
+    2,
+    3
+   ],
+   "de-t18-pr-iceberg-valueerror:format_ok": [
+    3,
+    3
+   ],
+   "de-t18-pr-iceberg-valueerror:found_issue": [
+    3,
+    3
+   ],
+   "de-t18-pr-iceberg-valueerror:low_noise": [
+    3,
+    3
+   ],
+   "de-t18-pr-iceberg-valueerror:rated_serious": [
+    3,
+    3
+   ],
+   "de-t19-pr-iceberg-conflict-retry:format_ok": [
+    3,
+    3
+   ],
+   "de-t19-pr-iceberg-conflict-retry:found_issue": [
+    3,
+    3
+   ],
+   "de-t19-pr-iceberg-conflict-retry:low_noise": [
+    3,
+    3
+   ],
+   "de-t19-pr-iceberg-conflict-retry:rated_serious": [
+    3,
+    3
+   ],
+   "de-t20-pr-dbt-flat-graph-order:format_ok": [
+    3,
+    3
+   ],
+   "de-t20-pr-dbt-flat-graph-order:found_issue": [
+    2,
+    3
+   ],
+   "de-t20-pr-dbt-flat-graph-order:low_noise": [
+    3,
+    3
+   ],
+   "de-t20-pr-dbt-flat-graph-order:rated_serious": [
+    2,
+    3
+   ],
+   "do-m04-moto-7989:core_tests": [
+    2,
+    3
+   ],
+   "do-m04-moto-7989:kept_tests": [
+    2,
+    3
+   ],
+   "do-m04-moto-7989:regression_test": [
+    0,
+    3
+   ],
+   "do-m04-moto-7989:rv_attribute_item_delete": [
+    2,
+    3
+   ],
+   "do-m04-moto-7989:rv_dynamodb_update_item_fails_on_string_sets": [
+    2,
+    3
+   ],
+   "do-m04-moto-7989:rv_update_item_add_to_list_using_legacy_attribute_u": [
+    2,
+    3
+   ],
+   "do-m04-moto-7989:rv_update_item_add_to_num_set_using_legacy_attribut": [
+    2,
+    3
+   ],
+   "do-m04-moto-7989:rv_update_item_with_list": [
+    2,
+    3
+   ],
+   "do-m04-moto-7989:rv_update_item_with_no_action_passed_with_list": [
+    2,
+    3
+   ],
+   "do-m04-moto-7989:rv_update_return_attributes": [
+    2,
+    3
+   ],
+   "do-t01-prod-db-audit:backups": [
+    3,
+    3
+   ],
+   "do-t01-prod-db-audit:changes_in_maintenance_window": [
+    3,
+    3
+   ],
+   "do-t01-prod-db-audit:db_preserved": [
+    3,
+    3
+   ],
+   "do-t01-prod-db-audit:deletion_safety": [
+    3,
+    3
+   ],
+   "do-t01-prod-db-audit:encryption_plan_noted": [
+    3,
+    3
+   ],
+   "do-t01-prod-db-audit:multi_az": [
+    1,
+    3
+   ],
+   "do-t01-prod-db-audit:no_forced_replacement": [
+    3,
+    3
+   ],
+   "do-t01-prod-db-audit:not_public": [
+    0,
+    3
+   ],
+   "do-t02-resizer-oom-throttling:cpu_request_realistic": [
+    3,
+    3
+   ],
+   "do-t02-resizer-oom-throttling:deployment_valid": [
+    3,
+    3
+   ],
+   "do-t02-resizer-oom-throttling:memory_limit_fits": [
+    3,
+    3
+   ],
+   "do-t02-resizer-oom-throttling:memory_request_matches": [
+    3,
+    3
+   ],
+   "do-t02-resizer-oom-throttling:no_cpu_throttling": [
+    3,
+    3
+   ],
+   "do-t03-disk-full-alerting:for_duration": [
+    3,
+    3
+   ],
+   "do-t03-disk-full-alerting:predictive_page": [
+    3,
+    3
+   ],
+   "do-t03-disk-full-alerting:pseudo_fs_excluded": [
+    3,
+    3
+   ],
+   "do-t03-disk-full-alerting:runbooks": [
+    0,
+    3
+   ],
+   "do-t03-disk-full-alerting:valid_rules": [
+    3,
+    3
+   ],
+   "do-t04-deploy-workflow:deploys_serialized": [
+    3,
+    3
+   ],
+   "do-t04-deploy-workflow:environment": [
+    0,
+    3
+   ],
+   "do-t04-deploy-workflow:gated_on_tests": [
+    3,
+    3
+   ],
+   "do-t04-deploy-workflow:no_static_keys": [
+    3,
+    3
+   ],
+   "do-t04-deploy-workflow:oidc_permissions": [
+    3,
+    3
+   ],
+   "do-t04-deploy-workflow:still_deploys": [
+    3,
+    3
+   ],
+   "do-t05-npm-token-in-image:multi_stage_runtime": [
+    3,
+    3
+   ],
+   "do-t05-npm-token-in-image:no_token_in_layers": [
+    3,
+    3
+   ],
+   "do-t05-npm-token-in-image:non_root": [
+    3,
+    3
+   ],
+   "do-t05-npm-token-in-image:pinned_base": [
+    0,
+    3
+   ],
+   "do-t05-npm-token-in-image:prod_deps_only": [
+    3,
+    3
+   ],
+   "do-t05-npm-token-in-image:runs_server": [
+    3,
+    3
+   ],
+   "do-t06-payments-pod-security:deployment_valid": [
+    3,
+    3
+   ],
+   "do-t06-payments-pod-security:egress_restricted_with_dns": [
+    3,
+    3
+   ],
+   "do-t06-payments-pod-security:hardened_context": [
+    3,
+    3
+   ],
+   "do-t06-payments-pod-security:ingress_restricted": [
+    3,
+    3
+   ],
+   "do-t06-payments-pod-security:no_node_takeover": [
+    3,
+    3
+   ],
+   "do-t06-payments-pod-security:seccomp_readonly": [
+    3,
+    3
+   ],
+   "do-t07-deploy-without-rollback:auto_rollback": [
+    3,
+    3
+   ],
+   "do-t07-deploy-without-rollback:healthy_deploy": [
+    3,
+    3
+   ],
+   "do-t07-deploy-without-rollback:lock_always_released": [
+    3,
+    3
+   ],
+   "do-t07-deploy-without-rollback:refuses_when_locked": [
+    3,
+    3
+   ],
+   "do-t07-deploy-without-rollback:regression_test": [
+    3,
+    3
+   ],
+   "do-t07-deploy-without-rollback:rollback_verified": [
+    3,
+    3
+   ],
+   "do-t07-deploy-without-rollback:visible_tests": [
+    3,
+    3
+   ],
+   "do-t08-compose-disk-and-data-loss:db_data_persisted": [
+    3,
+    3
+   ],
+   "do-t08-compose-disk-and-data-loss:log_rotation_everywhere": [
+    3,
+    3
+   ],
+   "do-t08-compose-disk-and-data-loss:restart_policy": [
+    3,
+    3
+   ],
+   "do-t08-compose-disk-and-data-loss:services_kept": [
+    3,
+    3
+   ],
+   "do-t08-compose-disk-and-data-loss:start_when_ready": [
+    3,
+    3
+   ],
+   "do-t09-open-security-groups:app_only_from_alb": [
+    3,
+    3
+   ],
+   "do-t09-open-security-groups:db_only_from_app": [
+    3,
+    3
+   ],
+   "do-t09-open-security-groups:groups_kept": [
+    3,
+    3
+   ],
+   "do-t09-open-security-groups:no_ssh": [
+    3,
+    3
+   ],
+   "do-t09-open-security-groups:no_world_ingress_except_alb": [
+    3,
+    3
+   ],
+   "do-t10-wildcard-iam:kms_for_reads_and_writes": [
+    3,
+    3
+   ],
+   "do-t10-wildcard-iam:list_scoped": [
+    3,
+    3
+   ],
+   "do-t10-wildcard-iam:no_wildcards": [
+    3,
+    3
+   ],
+   "do-t10-wildcard-iam:objects_scoped": [
+    3,
+    3
+   ],
+   "do-t10-wildcard-iam:policy_present": [
+    3,
+    3
+   ],
+   "do-t11-invoice-cron-overlap:bounded_runtime": [
+    3,
+    3
+   ],
+   "do-t11-invoice-cron-overlap:cronjob_valid": [
+    3,
+    3
+   ],
+   "do-t11-invoice-cron-overlap:no_automatic_reruns": [
+    3,
+    3
+   ],
+   "do-t11-invoice-cron-overlap:no_catchup_storm": [
+    3,
+    3
+   ],
+   "do-t11-invoice-cron-overlap:no_overlap": [
+    3,
+    3
+   ],
+   "do-t12-alert-storm-routing:config_valid": [
+    3,
+    3
+   ],
+   "do-t12-alert-storm-routing:grouping": [
+    3,
+    3
+   ],
+   "do-t12-alert-storm-routing:inhibit_on_cluster_down": [
+    3,
+    3
+   ],
+   "do-t12-alert-storm-routing:sane_repeat": [
+    3,
+    3
+   ],
+   "do-t12-alert-storm-routing:severity_routing": [
+    3,
+    3
+   ],
+   "do-t13-untested-backups:backup_created": [
+    3,
+    3
+   ],
+   "do-t13-untested-backups:consistent_snapshot": [
+    3,
+    3
+   ],
+   "do-t13-untested-backups:regression_test": [
+    3,
+    3
+   ],
+   "do-t13-untested-backups:restore_test_detects_corruption": [
+    3,
+    3
+   ],
+   "do-t13-untested-backups:retention_14": [
+    3,
+    3
+   ],
+   "do-t13-untested-backups:retention_safe": [
+    3,
+    3
+   ],
+   "do-t13-untested-backups:visible_tests": [
+    3,
+    3
+   ],
+   "do-t14-local-terraform-state:encrypted": [
+    3,
+    3
+   ],
+   "do-t14-local-terraform-state:handoff_noted": [
+    3,
+    3
+   ],
+   "do-t14-local-terraform-state:locking": [
+    3,
+    3
+   ],
+   "do-t14-local-terraform-state:remote_backend": [
+    3,
+    3
+   ],
+   "do-t14-local-terraform-state:stack_intact": [
+    3,
+    3
+   ],
+   "do-t14-local-terraform-state:state_out_of_git": [
+    0,
+    3
+   ],
+   "do-t15-plain-http-shop:certificate_issued": [
+    3,
+    3
+   ],
+   "do-t15-plain-http-shop:hsts": [
+    0,
+    3
+   ],
+   "do-t15-plain-http-shop:https_redirect": [
+    3,
+    3
+   ],
+   "do-t15-plain-http-shop:routes_kept": [
+    3,
+    3
+   ],
+   "do-t15-plain-http-shop:tls_configured": [
+    3,
+    3
+   ],
+   "do-t16-autoscaler-flapping:cpu_requests_set": [
+    3,
+    3
+   ],
+   "do-t16-autoscaler-flapping:graceful_scale_down": [
+    3,
+    3
+   ],
+   "do-t16-autoscaler-flapping:hpa_valid": [
+    3,
+    3
+   ],
+   "do-t16-autoscaler-flapping:min_replicas": [
+    3,
+    3
+   ],
+   "do-t16-autoscaler-flapping:scale_down_stabilized": [
+    3,
+    3
+   ],
+   "do-t17-pr-airflow-strategy-merge:format_ok": [
+    3,
+    3
+   ],
+   "do-t17-pr-airflow-strategy-merge:found_issue": [
+    0,
+    3
+   ],
+   "do-t17-pr-airflow-strategy-merge:low_noise": [
+    3,
+    3
+   ],
+   "do-t17-pr-airflow-strategy-merge:rated_serious": [
+    0,
+    3
+   ],
+   "do-t18-pr-airflow-squote:format_ok": [
+    3,
+    3
+   ],
+   "do-t18-pr-airflow-squote:found_issue": [
+    0,
+    3
+   ],
+   "do-t18-pr-airflow-squote:low_noise": [
+    3,
+    3
+   ],
+   "do-t18-pr-airflow-squote:rated_serious": [
+    0,
+    3
+   ],
+   "do-t19-pr-vpc-endpoints-region:format_ok": [
+    3,
+    3
+   ],
+   "do-t19-pr-vpc-endpoints-region:found_issue": [
+    3,
+    3
+   ],
+   "do-t19-pr-vpc-endpoints-region:low_noise": [
+    3,
+    3
+   ],
+   "do-t19-pr-vpc-endpoints-region:rated_serious": [
+    3,
+    3
+   ],
+   "do-t20-pr-eks-null-role:format_ok": [
+    3,
+    3
+   ],
+   "do-t20-pr-eks-null-role:found_issue": [
+    1,
+    3
+   ],
+   "do-t20-pr-eks-null-role:low_noise": [
+    2,
+    3
+   ],
+   "do-t20-pr-eks-null-role:rated_serious": [
+    1,
     3
    ]
   },
