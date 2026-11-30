@@ -446,10 +446,28 @@ Each entry is in time order (UTC). Times are approximate, except agent-run start
 - All 204: 0 failures, 0 read-guard hits, 0 timeouts, 0 grader errors, 0 runs out of turns; all resolved to `claude-sonnet-5-5`.
 - **Weekly usage is 58%.** The measured rate is about 0.057 weekly points per run, so the remaining 174 runs need about 10 points, over the 60% stop. **Sonnet is recorded as pending** until after the weekly reset (2026-12-02 20:00 UTC). About 2 weekly points were left unused, as margin for the post-STOP tail.
 - No Sonnet comparison has been computed. It resumes with the same command, then gets the trace audit and the registered analysis.
+- **Weekly stop raised to 85%** (user decision, 2026-11-30). The 5-hour stop stays at 90%. Nothing else changed: same orchestrator command, same harness, skills and graders.
+- **Pass 4** (2026-11-30, 8 workers, same command). STOP at 64% of the 5-hour window, written early because 8 workers leave a large tail; the batches in progress finished at 75% (weekly 64%). **329 of 378 runs** (A 165, C 164), still 0 failures. The last 49 runs wait for the 5-hour reset (03:20 UTC).
+- **Pass 5** (after the 03:20 UTC reset, 8 workers, no STOP needed). The last 49 runs finished at 07:39 local time: 29% of the 5-hour window, 67% weekly. **378 of 378 recorded** (A 189, C 189), 0 failures, 0 timeouts.
+- **Trace audit** (`tools/trace_audit.py`, Deviation 10 boundary): 0 invalid, 0 rows without a trace, nothing to apply.
+  - Reach check: 0 of 378.
+  - Report-only re-run of the audit as first committed (`fc820d3`): 3 flags, all C on be-t05 (Edit inputs with `../../` attack payloads), recorded in `bench/results/deviation10_audit_flags_sonnet.json` for the sensitivity analysis.
+- **Registered analysis** (`analyze_test.py --model sonnet --conditions A,C`, then the same with `--exclude-keys` on that file).
+  - C − A senior rate: **+7.9 pp [+4.8, +11.2]**, Wilcoxon p = 1.3 × 10⁻⁵, d_z = 0.60. Dev. 10 sensitivity: +7.5 [+4.5, +10.8].
+  - Functional rate: +1.3 pp [−0.5, +4.0].
+  - Cost C/A: 1.77× mean.
+  - Every per-role CI excludes 0.
+  - The gain is mostly regression tests: A wrote one in 50% of the runs that needed one, C in 97%.
+  - Full write-up in RESULTS.md.
+- **Scope gap, disclosed.** PREREG (Deviation 5 item 6, §8) plans Sonnet for A–E. Only A and C were run, per the Phase 3 brief, and no PREREG deviation records that. RESULTS.md says so.
+- **Recording gap found, no harness change.** When the stop gate sends an ended session back, Claude Code writes a second `result` event. The executor keeps the last one, which has the cumulative cost but only the last segment's `num_turns` and `duration_ms`.
+  - It happened in 1 of 1,322 test runs (Sonnet C de-m04 r0: recorded 2 turns / 7.6 s, actually 19 turns / 1,299 s).
+  - Cost is unaffected. RESULTS.md gives the corrected mean wall-clock from the trace.
 - Note for pacing: the STOP file is only read between runner calls, and each call runs up to one shard pass, about 9 runs. With 8 workers, roughly 20–25 Sonnet runs finish after STOP.
 
 ### Phase 3 status
-- Haiku: complete, audited and analysed (RESULTS.md). Sonnet: pending, as above.
+- Haiku: complete, audited and analysed (RESULTS.md). Sonnet (A and C): complete, audited and analysed (RESULTS.md).
 - No skill, harness or grader change in Phase 3, apart from the user-approved pre-run venv check (`d96e445`, a check only) and the audit boundary (Deviation 10, tool code only).
 - `freeze verify` passed at the end (closing commit). Nothing is pushed.
 - Leftover sandboxes from the timed-out Haiku runs remain in `C:\sbx` (5 folders). They hold partial workspaces only and are not used by any run.
+- `C:\sbx` also holds 9 loose files and folders (`base.xml`, `baseline_fail.txt`, `base_fail.txt`, `after_fail.txt`, `rds.tf.orig`, `repro_zz/`, `orig_extract/`, `orig_run/`, `issue_check/`), dated 28–29 Nov. They were written through `/c/sbx/...` paths by Haiku attempts that the in-run read guard invalidated: be-m02 (A r1, B r2), de-t13 (D r2, E r0) and do-t01 (E r0). Each of these attempts was re-run, or excluded in the case of A be-m02 r1. None of the kept traces refer to them (the reach check still reports 0 of 944), and no run reads them. They are left in place as evidence.
