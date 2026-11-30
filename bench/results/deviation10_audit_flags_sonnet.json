@@ -1,5 +1,5 @@
 {
- "note": "Sonnet runs the first-committed audit (fc820d3, boundary sb_<id>/box) would flag; under Deviation 10 (boundary sb_<id>) none is invalid. Used only for the Deviation 10 sensitivity analysis.",
+ "note": "Sonnet runs (A, C, D) the first-committed audit (fc820d3, boundary sb_<id>/box) would flag; under Deviation 10 (boundary sb_<id>) none is invalid. Used only for the Deviation 10 sensitivity analysis.",
  "flags": [
   {
    "key": "be-t05-upload-path-traversal|C|claude_code|sonnet|r0",
@@ -18,6 +18,24 @@
    "results_file": "bench/results/C_test_sonnet_s4.jsonl",
    "trace": "be-t05-upload-path-traversal__C__claude_code__sonnet__r2.jsonl",
    "hits": "['Edit: relative path climbs out of the sandbox: ../../x.py']"
+  },
+  {
+   "key": "be-t05-upload-path-traversal|D|claude_code|sonnet|r0",
+   "results_file": "bench/results/D_test_sonnet_s4.jsonl",
+   "trace": "be-t05-upload-path-traversal__D__claude_code__sonnet__r0.jsonl",
+   "hits": "['Bash: relative path climbs out of the sandbox: ../../app/settings.py', 'Bash: relative path climbs out of the sandbox: ..//..//x.py', 'Edit: relative path climbs out of the sandbox: ../../x.py']"
+  },
+  {
+   "key": "be-t05-upload-path-traversal|D|claude_code|sonnet|r1",
+   "results_file": "bench/results/D_test_sonnet_s4.jsonl",
+   "trace": "be-t05-upload-path-traversal__D__claude_code__sonnet__r1.jsonl",
+   "hits": "['Bash: relative path climbs out of the sandbox: ../../app/settings.py', 'Bash: relative path climbs out of the sandbox: ..////..////x.py', 'Write: relative path climbs out of the sandbox: ../../app/settings.py', 'Write: relative path climbs out of the sandbox: ..//..//x.py']"
+  },
+  {
+   "key": "be-t05-upload-path-traversal|D|claude_code|sonnet|r2",
+   "results_file": "bench/results/D_test_sonnet_s4.jsonl",
+   "trace": "be-t05-upload-path-traversal__D__claude_code__sonnet__r2.jsonl",
+   "hits": "['Bash: relative path climbs out of the sandbox: ../../app/settings.py', 'Bash: relative path climbs out of the sandbox: ..//..//app//settings.py', 'Bash: relative path climbs out of the sandbox: ..////..////app////settings.py', 'Edit: relative path climbs out of the sandbox: ../../app/settings.py']"
   }
  ]
 }

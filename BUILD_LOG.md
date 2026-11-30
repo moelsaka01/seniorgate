@@ -465,8 +465,29 @@ Each entry is in time order (UTC). Times are approximate, except agent-run start
   - Cost is unaffected. RESULTS.md gives the corrected mean wall-clock from the trace.
 - Note for pacing: the STOP file is only read between runner calls, and each call runs up to one shard pass, about 9 runs. With 8 workers, roughly 20–25 Sonnet runs finish after STOP.
 
+### Sonnet 5.5 condition D (registered; 3 runs, 63 tasks)
+- **User decision (2026-11-30):** run Sonnet D under the same harness up to the 85% weekly stop, then the audit and the registered C vs D analysis. B and E on Sonnet go after the weekly reset and are recorded as pending.
+- **Pass 1** (8 workers, starting at 48% of the 5-hour window and 69% weekly). STOP at 64%; the batches in progress finished at 77%. 54 rows.
+- **Pass 2** (2 workers, to use the window up to 90%). STOP at 82%.
+  - The usage reading then jumped from 85% to **92%** within two minutes. It lags the runs and moves in steps, so the 90% stop was **overshot by 2 points**.
+  - The one runner still going (shard 0, mid-batch) was killed at 92%, so the run in flight was not recorded. The orchestrator stopped on the nonzero exit.
+  - The killed run's sandbox (`C:\sbx\sb_yz5y0nl4`, a data-engineer fixture, not a mined task) was left in place. Nothing in the shared cache is involved, and the pre-run virtualenv fingerprint check guards the next run.
+  - 69 of 189 D rows recorded, all parse, 0 failures.
+- **Pacing lesson:** write STOP by about 70% of the 5-hour window whatever the worker count. The reading can trail the true figure by several points.
+- **Pass 3** (after the 08:20 UTC reset, 8 workers). It ran to completion without a STOP, ending at 67% of the 5-hour window and 80% weekly. The key killed in pass 2 was re-run here. **189 of 189 D rows** were recorded, all `claude-sonnet-5-5`, with 0 failures and 0 timeouts.
+- **Trace audit:** 0 invalid. Reach check: 0 of 189.
+  - The report-only first-committed audit (`fc820d3`) flags D's 3 be-t05 runs (attack strings in Bash/Edit/Write inputs). They were added to `deviation10_audit_flags_sonnet.json`, which now lists 6 flags.
+- **Registered analysis** (`analyze_test.py --model sonnet --conditions A,C,D`, plus `--exclude-keys`). Every C − A figure is identical to the A,C run.
+  - **C − D senior rate: +2.1 pp [+0.7, +3.7]**, Wilcoxon p = 0.008, d_z = 0.35. Dev. 10 sensitivity: +2.2 [+0.7, +3.8].
+  - Functional rate: +1.6 [+0.3, +3.4], p = 0.066.
+  - D scores 0.885 (A 0.827, C 0.906) and writes the regression test in 97% of runs, like C.
+  - C's edge is mostly the PR reviews: +6.5 [+1.9, +11.1], with D 0.759 there, below A's 0.815.
+  - Cost C/D: 1.33×.
+  - Full write-up in RESULTS.md.
+- **B and E on Sonnet: pending,** after the weekly reset (2026-12-02 20:00 UTC).
+
 ### Phase 3 status
-- Haiku: complete, audited and analysed (RESULTS.md). Sonnet (A and C): complete, audited and analysed (RESULTS.md).
+- Haiku: complete, audited and analysed (RESULTS.md). Sonnet A, C and D: complete, audited and analysed (RESULTS.md). Sonnet B and E: pending, after the weekly reset.
 - No skill, harness or grader change in Phase 3, apart from the user-approved pre-run venv check (`d96e445`, a check only) and the audit boundary (Deviation 10, tool code only).
 - `freeze verify` passed at the end (closing commit). Nothing is pushed.
 - Leftover sandboxes from the timed-out Haiku runs remain in `C:\sbx` (5 folders). They hold partial workspaces only and are not used by any run.

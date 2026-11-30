@@ -51,7 +51,7 @@ The adapters for Codex and Gemini/Antigravity are generated but **not yet tested
 | Dev split | 30 tasks. All skill tuning happened here (3 iterations, logged in [BUILD_LOG.md](BUILD_LOG.md)). Dev numbers are tuning data, not results |
 | Version under test | SeniorGate 0.3.1 (git tag `seniorgate-v0.3.1`) |
 | Conditions | A no skill · B best competitor (pinned) · C SeniorGate · D persona only · E SeniorGate without gates (`conditions/`) |
-| Confirmatory results | Haiku 5.5 (primary): done, [RESULTS.md](RESULTS.md). Sonnet 5.5 (secondary, A and C only): done, 378 runs, [RESULTS.md](RESULTS.md) |
+| Confirmatory results | Haiku 5.5 (primary): done, [RESULTS.md](RESULTS.md). Sonnet 5.5 (secondary): A, C and D done (567 runs), [RESULTS.md](RESULTS.md). B and E pending, after the weekly usage reset |
 
 ## Results (test split, confirmatory; Haiku 5.5, 3 runs × 63 tasks × 5 conditions)
 
@@ -69,12 +69,15 @@ The adapters for Codex and Gemini/Antigravity are generated but **not yet tested
 - **Timeouts:** on one large repository (de-m04, sqlfluff), C hit the 40-minute limit in every attempt and is scored 0 there (Deviation 9).
 - **Dev vs test:** on the dev split (**tuning data**, where the skills were iterated) C − A was +9.1 pp. On held-out test tasks it is +3.1 pp.
 
-**Sonnet 5.5 (secondary; A and C only; does not gate):**
+**Sonnet 5.5 (secondary; A, C and D so far, B and E pending; does not gate):**
 - **C − A is +7.9 pp, 95% CI [+4.8, +11.2], Wilcoxon p = 1.3 × 10⁻⁵, d_z = 0.60** (A 0.827, C 0.906). With the Deviation 10 runs excluded it is +7.5 pp [+4.5, +10.8].
 - **It comes mostly from regression tests.** Without the skill, Sonnet wrote the regression test in 50% of the runs that called for one; with SeniorGate, 97%. Haiku's A already wrote one in 91%, which is why its gain is smaller.
 - **Functional rate:** +1.3 pp [−0.5, +4.0], both near ceiling.
 - **Cost:** C/A 1.77× mean, 1.87× median.
-- **No B, D or E runs on Sonnet,** although PREREG planned all five conditions. So Sonnet can't say whether a plain persona would do as well, as it did on Haiku's fixtures.
+- **C − D (persona only): +2.1 pp [+0.7, +3.7], p = 0.008.**
+  - The one-sentence persona D scores 0.885 and writes the regression test as often as C (97%), so it gets about three quarters of C's gain over A.
+  - C's remaining edge is mostly on the 12 PR reviews (+6.5 pp), where the persona does worse than no skill.
+- **B and E on Sonnet are pending** (PREREG plans all five conditions).
 
 ## Limitations
 
