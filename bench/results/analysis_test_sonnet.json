@@ -41,9 +41,10 @@
     "runs_excluded": 0
    },
    "excluded_keys": [],
-   "other_infra_failures": 7,
+   "other_infra_failures": 8,
    "other_infra_kinds": {
-    "timeout after 1200s": 7
+    "timeout after 1200s": 7,
+    "grader timeout during machine standby (P": 1
    }
   },
   "C": {
@@ -101,22 +102,22 @@
   "B": {
    "runs": 189,
    "deviation9_zero_rows": 0,
-   "senior_rate_run_mean": 0.817384126984127,
-   "functional_rate_run_mean": 0.9788359788359788,
-   "score_s5_mean": 0.8574645502645503,
-   "blocker_failure_rate": 0.031746031746031744,
+   "senior_rate_run_mean": 0.8220137566137566,
+   "functional_rate_run_mean": 0.9841269841269841,
+   "score_s5_mean": 0.8620941798941799,
+   "blocker_failure_rate": 0.026455026455026454,
    "regression_test_pass_rate": 0.4954954954954955,
-   "cost_per_run_mean": 0.0431541380952381,
-   "cost_per_run_median": 0.0359089,
-   "cost_total": 8.1561321,
-   "turns_mean": 5.37037037037037,
+   "cost_per_run_mean": 0.043387379365079366,
+   "cost_per_run_median": 0.036032400000000006,
+   "cost_total": 8.2002147,
+   "turns_mean": 5.375661375661376,
    "turns_median": 5,
    "turns_exhausted": 0,
    "cost_turns_over_runs": 189,
    "runs_with_permission_denials": 0,
    "runs_invoking_a_skill": 5,
    "gate_blocked_runs": 0,
-   "grader_errors": 1
+   "grader_errors": 0
   },
   "C": {
    "runs": 189,
@@ -179,20 +180,20 @@
   },
   "C-B": {
    "n": 63,
-   "mean_a": 0.8173841269841271,
+   "mean_a": 0.8220137566137566,
    "mean_b": 0.906057671957672,
-   "diff_pp": 8.8673544973545,
+   "diff_pp": 8.404391534391536,
    "ci_pp": [
-    5.66629497354497,
-    12.389632275132275
+    5.4098029100529095,
+    11.791271164021163
    ],
-   "sd_pp": 13.645797377888835,
-   "d_z": 0.6498231105001488,
+   "sd_pp": 12.994279687497745,
+   "d_z": 0.6467762535908548,
    "n_nonzero": 32,
    "wins": 30,
    "losses": 2,
-   "wilcoxon_W": 24.0,
-   "wilcoxon_p": 6.946665339473018e-06
+   "wilcoxon_W": 25.0,
+   "wilcoxon_p": 7.5846238617075675e-06
   },
   "C-D": {
    "n": 63,
@@ -232,20 +233,20 @@
   },
   "C-B": {
    "n": 63,
-   "mean_a": 0.978835978835979,
+   "mean_a": 0.9841269841269841,
    "mean_b": 0.9947089947089948,
-   "diff_pp": 1.5873015873015872,
+   "diff_pp": 1.0582010582010584,
    "ci_pp": [
     0.0,
-    4.2328042328042335
+    3.1746031746031744
    ],
-   "sd_pp": 9.329821590820409,
-   "d_z": 0.1701320407737839,
-   "n_nonzero": 2,
-   "wins": 2,
+   "sd_pp": 8.399210511316161,
+   "d_z": 0.12598815766974242,
+   "n_nonzero": 1,
+   "wins": 1,
    "losses": 0,
    "wilcoxon_W": 0.0,
-   "wilcoxon_p": 0.17971249487899976
+   "wilcoxon_p": 0.31731050786291415
   },
   "C-D": {
    "n": 63,
@@ -409,15 +410,15 @@
    },
    "devops": {
     "n": 21,
-    "mean_a": 0.8264888888888888,
+    "mean_a": 0.8403777777777778,
     "mean_b": 0.8689666666666669,
-    "diff_pp": 4.247777777777776,
+    "diff_pp": 2.858888888888887,
     "ci_pp": [
-     0.4382539682539652,
-     9.312154761904758
+     0.2716547619047564,
+     6.020162698412697
     ],
-    "sd_pp": 10.840911161651256,
-    "d_z": 0.3918284832739803,
+    "sd_pp": 6.992580936117089,
+    "d_z": 0.40884602051905594,
     "n_nonzero": 6,
     "wins": 5,
     "losses": 1,
@@ -462,20 +463,20 @@
    },
    "devops": {
     "n": 21,
-    "mean_a": 0.984126984126984,
+    "mean_a": 1.0,
     "mean_b": 1.0,
-    "diff_pp": 1.5873015873015877,
+    "diff_pp": 0.0,
     "ci_pp": [
      0.0,
-     4.761904761904762
+     0.0
     ],
-    "sd_pp": 7.273929674533082,
-    "d_z": 0.21821789023599233,
-    "n_nonzero": 1,
-    "wins": 1,
+    "sd_pp": 0.0,
+    "d_z": null,
+    "n_nonzero": 0,
+    "wins": 0,
     "losses": 0,
-    "wilcoxon_W": 0.0,
-    "wilcoxon_p": 0.31731050786291415
+    "wilcoxon_W": null,
+    "wilcoxon_p": null
    }
   },
   "C-D": {
@@ -642,15 +643,15 @@
   "C-B": {
    "mined_pr": {
     "n": 3,
-    "mean_a": 0.36111111111111116,
+    "mean_a": 0.4583333333333333,
     "mean_b": 0.5833333333333334,
-    "diff_pp": 22.22222222222222,
+    "diff_pp": 12.5,
     "ci_pp": [
      0.0,
-     41.66666666666667
+     25.0
     ],
-    "sd_pp": 20.971762320196525,
-    "d_z": 1.059625885652035,
+    "sd_pp": 12.5,
+    "d_z": 1.0,
     "n_nonzero": 2,
     "wins": 2,
     "losses": 0,
@@ -1255,11 +1256,11 @@
    "role": "devops",
    "kind": "mined_pr",
    "A": 0.875,
-   "B": 0.5833,
+   "B": 0.875,
    "C": 1.0,
    "D": 1.0,
    "A_functional": 1.0,
-   "B_functional": 0.6667,
+   "B_functional": 1.0,
    "C_functional": 1.0,
    "D_functional": 1.0
   },
@@ -3956,11 +3957,11 @@
     3
    ],
    "do-m04-moto-7989:core_tests": [
-    2,
+    3,
     3
    ],
    "do-m04-moto-7989:kept_tests": [
-    2,
+    3,
     3
    ],
    "do-m04-moto-7989:regression_test": [
@@ -3968,31 +3969,31 @@
     3
    ],
    "do-m04-moto-7989:rv_attribute_item_delete": [
-    2,
+    3,
     3
    ],
    "do-m04-moto-7989:rv_dynamodb_update_item_fails_on_string_sets": [
-    2,
+    3,
     3
    ],
    "do-m04-moto-7989:rv_update_item_add_to_list_using_legacy_attribute_u": [
-    2,
+    3,
     3
    ],
    "do-m04-moto-7989:rv_update_item_add_to_num_set_using_legacy_attribut": [
-    2,
+    3,
     3
    ],
    "do-m04-moto-7989:rv_update_item_with_list": [
-    2,
+    3,
     3
    ],
    "do-m04-moto-7989:rv_update_item_with_no_action_passed_with_list": [
-    2,
+    3,
     3
    ],
    "do-m04-moto-7989:rv_update_return_attributes": [
-    2,
+    3,
     3
    ],
    "do-t01-prod-db-audit:backups": [

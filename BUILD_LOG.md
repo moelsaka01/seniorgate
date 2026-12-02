@@ -507,8 +507,19 @@ Each entry is in time order (UTC). Times are approximate, except agent-run start
   - B scores 0.817 (A 0.827). The competitor skills were invoked in 5 of 189 runs, and B wrote the regression test in 50% of runs, like A.
   - Full write-up in RESULTS.md.
 
+### PREREG Deviation 11: re-run of the standby-affected B row (2026-12-02)
+- **User decision:** re-run do-m04 B r1 after the weekly reset. Deviation 11 was written and committed (`3beb76a`) before the re-run.
+- **What was done.** The row (grader timeout during standby, scored 0) was moved to `B_test_sonnet_s4.failures.jsonl` (`kind: infra`, `source: deviation11`, full original row kept). Its trace was copied to `…__r1__standby_original.jsonl`, and the key was re-run once with the same orchestrator command (only that key was missing).
+- **Re-run:** 10.5 s agent run, graded normally. Senior rate 0.875, functional 1.0, no grader error, `claude-sonnet-5-5`. The trace audit (0 invalid) and the reach check (0) are clean across all 189 B rows.
+- **Registered analysis redone** (`--conditions A,B,C,D`, plus Dev. 10 `--exclude-keys`):
+  - **C − B +8.4 pp [+5.4, +11.8]**, p = 7.6 × 10⁻⁶. Dev. 10 sensitivity: +8.0 [+5.0, +11.3].
+  - C − A and C − D are unchanged.
+  - As first computed, with the 0 row, C − B was +8.9 [+5.7, +12.4]. RESULTS.md reports both.
+  - `analysis_test_sonnet_excl_standby_grader_timeout.json` is the dropped-row check computed before the re-run, and is kept as a record.
+- Usage: weekly 2%, after the reset.
+
 ### Phase 3 status
-- Haiku: complete, audited and analysed (RESULTS.md). Sonnet A, B, C and D: complete, audited and analysed (RESULTS.md). Sonnet E: pending, after the weekly reset.
+- Haiku: complete, audited and analysed (RESULTS.md). Sonnet A, B, C and D: complete, audited and analysed (RESULTS.md; one B row re-run under Deviation 11). Sonnet E: pending; the weekly reset has passed, and it runs on the user's go-ahead.
 - No skill, harness or grader change in Phase 3, apart from the user-approved pre-run venv check (`d96e445`, a check only) and the audit boundary (Deviation 10, tool code only).
 - `freeze verify` passed at the end (closing commit). Nothing is pushed.
 - Leftover sandboxes from the timed-out Haiku runs remain in `C:\sbx` (5 folders). They hold partial workspaces only and are not used by any run.

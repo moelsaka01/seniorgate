@@ -46,7 +46,7 @@ The adapters for Codex and Gemini/Antigravity are generated but **not yet tested
 
 | Item | State |
 |---|---|
-| Pre-registration | [PREREG.md](PREREG.md), Deviations 1–10 |
+| Pre-registration | [PREREG.md](PREREG.md), Deviations 1–11 |
 | Test split | 63 tasks, frozen (`bench/SPLITS.lock.json`, sha256 `925e4aff…`). Not opened, run or tuned on before Phase 3 |
 | Dev split | 30 tasks. All skill tuning happened here (3 iterations, logged in [BUILD_LOG.md](BUILD_LOG.md)). Dev numbers are tuning data, not results |
 | Version under test | SeniorGate 0.3.1 (git tag `seniorgate-v0.3.1`) |
@@ -77,7 +77,7 @@ The adapters for Codex and Gemini/Antigravity are generated but **not yet tested
 - **C − D (persona only): +2.1 pp [+0.7, +3.7], p = 0.008.**
   - The one-sentence persona D scores 0.885 and writes the regression test as often as C (97%), so it gets about three quarters of C's gain over A.
   - C's remaining edge is mostly on the 12 PR reviews (+6.5 pp), where the persona does worse than no skill.
-- **C − B (best competitor skill): +8.9 pp [+5.7, +12.4].** The competitor skills were invoked in only 5 of 189 runs, and B scores like A (0.817). Dropping one B row whose grading was cut off by a machine standby gives +8.4 [+5.4, +11.8].
+- **C − B (best competitor skill): +8.4 pp [+5.4, +11.8].** The competitor skills were invoked in only 5 of 189 runs, and B scores like A (0.822). One B row whose grading was cut off by a machine standby was re-run under Deviation 11; with the original 0 row it was +8.9.
 - **E on Sonnet is pending** (PREREG plans all five conditions).
 
 ## Limitations

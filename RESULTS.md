@@ -1,6 +1,6 @@
 # SeniorBench Phase 3: confirmatory results
 
-The pre-registered test-split run of SeniorGate 0.3.1 ([PREREG.md](PREREG.md), Deviations 1–10). The test split is 63 tasks: 21 per role, 3 mined PRs, 12 real-PR reviews and 48 fixtures. There are five conditions (A no skill, B best competitor, C SeniorGate, D persona only, E SeniorGate without gates) and 3 fresh runs per task per condition. The primary model is Haiku 5.5. Sonnet 5.5 is the secondary model, run so far for A, B, C and D, with E pending (see its section at the end). The harness is Claude Code CLI 2.1.322, pinned.
+The pre-registered test-split run of SeniorGate 0.3.1 ([PREREG.md](PREREG.md), Deviations 1–11). The test split is 63 tasks: 21 per role, 3 mined PRs, 12 real-PR reviews and 48 fixtures. There are five conditions (A no skill, B best competitor, C SeniorGate, D persona only, E SeniorGate without gates) and 3 fresh runs per task per condition. The primary model is Haiku 5.5. Sonnet 5.5 is the secondary model, run so far for A, B, C and D, with E pending (see its section at the end). The harness is Claude Code CLI 2.1.322, pinned.
 
 Every number here comes from `tools/analyze_test.py` (committed before any test run, extended only by Deviations 9 and 10, each committed before any comparison was computed). The source files are `bench/results/analysis_test_haiku*.json` and `bench/results/analysis_test_sonnet*.json`. Everything registered is reported, whatever it shows.
 
@@ -12,7 +12,7 @@ Every number here comes from `tools/analyze_test.py` (committed before any test 
 - **E (exploratory):** C − E = +2.3 pp [−0.2, +5.3]. Almost all of it is on PR reviews (+11.1 pp). On fixtures, where the gates actually fire, the gates add +0.3 pp.
 - **No functional gain.** On the functional rate (secondary), C is 0.960 against A's 0.962 (−0.1 pp). That figure includes C's three Deviation 9 zero rows on de-m04. With de-m04 excluded it is +0.9 pp [−0.1, +2.4], still not significant.
 - **C costs 1.67× A per run on the mean, and 1.78× on the median.** It takes 1.9× the turns and 1.95× the median tokens. That is above the 1.5× threshold in PLAN §3 item 8, which calls for a written justification in the release notes.
-- **Sonnet 5.5 (secondary; A, B, C and D so far, E pending): C − A = +7.9 pp [+4.8, +11.2]; C − B = +8.9 pp [+5.7, +12.4]; C − D = +2.1 pp [+0.7, +3.7], p = 0.008.**
+- **Sonnet 5.5 (secondary; A, B, C and D so far, E pending): C − A = +7.9 pp [+4.8, +11.2]; C − B = +8.4 pp [+5.4, +11.8]; C − D = +2.1 pp [+0.7, +3.7], p = 0.008.**
   - C − A comes mostly from writing the regression test that Sonnet without a skill skips half the time.
   - The best competitor skill B is almost never invoked and scores like A.
   - The one-sentence persona D also writes the regression test, and gets about three quarters of C's gain. C's remaining edge is mostly on PR reviews.
@@ -261,7 +261,7 @@ No per-role C − A interval excludes zero. On backend, the persona-only conditi
 
 ## Secondary model: Sonnet 5.5 (A, B, C and D so far; 3 runs each, 63 tasks)
 
-PREREG Deviation 5 item 1: a pre-registered **secondary** analysis, reported in full whatever it shows. H1–H3, the goals and the ship rule apply to Haiku only, so the Sonnet result does not gate anything. Source: `bench/results/analysis_test_sonnet*.json`, produced by the same `tools/analyze_test.py` with `--model sonnet --conditions A,B,C,D`. Adding B and D left every earlier figure unchanged.
+PREREG Deviation 5 item 1: a pre-registered **secondary** analysis, reported in full whatever it shows. H1–H3, the goals and the ship rule apply to Haiku only, so the Sonnet result does not gate anything. Source: `bench/results/analysis_test_sonnet*.json`, produced by the same `tools/analyze_test.py` with `--model sonnet --conditions A,B,C,D`. Adding B and D left every earlier figure unchanged. One B row was re-run under PREREG Deviation 11 (see C − B).
 
 **Scope: E is still pending.**
 - PREREG Deviation 5 item 6 and §8 plan Sonnet runs for all five conditions (A–E). The Phase 3 brief ran A and C first, then D and B followed on 2026-11-30, at the user's request.
@@ -309,42 +309,41 @@ PREREG Deviation 5 item 1: a pre-registered **secondary** analysis, reported in 
   - On de-m04, D took 165–665 s and scored 0.00, as every condition did.
 
 ### C − B (SeniorGate against the best competitor skill; the G2 comparison, which does not gate on Sonnet)
-- **C beats B by +8.9 pp on the senior rate, 95% CI [+5.7, +12.4], Wilcoxon p = 6.9 × 10⁻⁶, d_z = 0.65.** C is better on 30 tasks and worse on 2, with 31 tied. On Haiku this comparison was +3.3 [+0.7, +6.3], p = 0.014.
+- **C beats B by +8.4 pp on the senior rate, 95% CI [+5.4, +11.8], Wilcoxon p = 7.6 × 10⁻⁶, d_z = 0.65.** C is better on 30 tasks and worse on 2, with 31 tied. On Haiku this comparison was +3.3 [+0.7, +6.3], p = 0.014.
 - **B is no better than no skill on Sonnet.**
-  - B scores 0.817, against A's 0.827. It wrote the regression test in 50% of the runs that needed one, the same as A.
+  - B scores 0.822, against A's 0.827. It wrote the regression test in 50% of the runs that needed one, the same as A.
   - The competitor skills were invoked in only 5 of 189 runs: senior-data-engineer 4 times, senior-backend once. On Haiku they were invoked in none.
   - So B ran almost entirely as A, with the competitor skill installed but unused.
-- **One recorded B row is a standby artefact (do-m04 B r1).**
-  - Its agent run had finished, and the machine went into standby during grading. The moto grader hit its wall-clock timeout, so all criteria were recorded as failed and the harness stored the row scoring 0.
-  - The registered figure above includes it. **Dropping that one row** (same tool, `--exclude-keys bench/results/standby_grader_timeout_sonnet.json`) gives **C − B +8.4 pp [+5.4, +11.8]**, p = 7.6 × 10⁻⁶. C − A and C − D are unchanged.
-  - On do-m04 the row drops B's task mean from 0.875 to 0.583. See Validity.
-- **Functional rate:** C − B = +1.6 pp [0.0, +4.2], p = 0.18. That is +1.1 [0.0, +3.2] without the standby row.
+- **One B row was re-run under PREREG Deviation 11** (decided after the first C − B figure had been computed and reported).
+  - do-m04 B r1 finished its agent run, and the machine then went into standby during grading. The moto grader hit its wall-clock timeout, so the harness first recorded the row with all criteria failed and a score of 0.
+  - Deviation 11 treats that as an infrastructure failure under §8. The row was moved to the failures file, the key was re-run once with the unchanged harness, and the re-run scored 0.875, the same as B's other two runs on that task.
+  - **As first computed** (with the 0 row), C − B was +8.9 [+5.7, +12.4]. Dropping the row gave +8.4 [+5.4, +11.8], and the re-run gives the same.
+- **Functional rate:** C − B = +1.1 pp [0.0, +3.2], p = 0.32. 1 task differs.
 - **By kind:**
   - fixtures +10.0 [+6.5, +13.9];
   - real-PR reviews +0.9 [−4.6, +6.5] (B and A both 0.815 there);
-  - mined PRs +22.2 [0.0, +41.7], which is +12.5 on do-m04 without the standby row.
-- **Dev. 10 sensitivity:** +8.5 [+5.3, +11.9]. The first-committed audit flags no B run, and be-t05 drops out because of C's and D's flags.
-- **Cost:** B costs about the same as A ($0.0432 mean, $0.0359 median, 5.4 turns). C/B is 1.74× mean and 1.85× median.
+  - mined PRs +12.5 [0.0, +25.0].
+- **Dev. 10 sensitivity:** +8.0 [+5.0, +11.3]. The first-committed audit flags no B run, and be-t05 drops out because of C's and D's flags.
+- **Cost:** B costs about the same as A ($0.0434 mean, $0.0360 median, 5.4 turns). C/B is 1.73× mean and 1.84× median.
 
 | C − B | C | B | Δ (pp) | 95% CI (pp) | d_z | Wilcoxon p | tasks C better / worse / tied |
 |---|---|---|---|---|---|---|---|
-| Senior rate | 0.906 | 0.817 | **+8.9** | [+5.7, +12.4] | +0.65 | 6.9 × 10⁻⁶ | 30 / 2 / 31 |
-| Senior rate, standby row dropped (disclosed check) | 0.906 | 0.822 | +8.4 | [+5.4, +11.8] | +0.65 | 7.6 × 10⁻⁶ | 30 / 2 / 31 |
-| Senior rate, Dev. 10 sensitivity (62 tasks) | 0.905 | 0.820 | +8.5 | [+5.3, +11.9] | +0.63 | 1.1 × 10⁻⁵ | 29 / 2 / 31 |
-| Functional rate | 0.995 | 0.979 | +1.6 | [0.0, +4.2] | +0.17 | 0.180 | 2 / 0 / 61 |
+| Senior rate | 0.906 | 0.822 | **+8.4** | [+5.4, +11.8] | +0.65 | 7.6 × 10⁻⁶ | 30 / 2 / 31 |
+| Senior rate, Dev. 10 sensitivity (62 tasks) | 0.905 | 0.825 | +8.0 | [+5.0, +11.3] | +0.63 | 1.2 × 10⁻⁵ | 29 / 2 / 31 |
+| Senior rate as first computed, before Deviation 11 (standby row scored 0) | 0.906 | 0.817 | +8.9 | [+5.7, +12.4] | +0.65 | 6.9 × 10⁻⁶ | 30 / 2 / 31 |
+| Functional rate | 0.995 | 0.984 | +1.1 | [0.0, +3.2] | +0.13 | 0.317 | 1 / 0 / 62 |
 
 | C − B by role (n = 21) | C | B | Δ (pp) | 95% CI (pp) | d_z | Wilcoxon p | functional Δ (pp) |
 |---|---|---|---|---|---|---|---|
 | Backend | 0.966 | 0.844 | +12.1 | [+6.1, +19.1] | +0.77 | 0.002 | +3.2 [0.0, +9.5] |
 | Data engineer | 0.883 | 0.781 | +10.2 | [+4.5, +15.6] | +0.78 | 0.006 | 0.0 |
-| DevOps | 0.869 | 0.827 | +4.2 | [+0.4, +9.3] | +0.39 | 0.075 | +1.6 [0.0, +4.8] |
+| DevOps | 0.869 | 0.840 | +2.9 | [+0.3, +6.0] | +0.41 | 0.075 | 0.0 |
 
 - **Per task.**
-  - Largest gains: be-t04 +60; do-m04 +42 (+12.5 without the standby row); de-t01, be-t05, be-t01 +33 each; and 7 tasks at +25.
+  - Largest gains: be-t04 +60; de-t01, be-t05, be-t01 +33 each; and 7 tasks at +25.
   - Losses: de-t17 (a PR review) −22 and do-t07 −7.
-- **B's run health.** 189 of 189 rows were recorded, all `claude-sonnet-5-5`. There were 0 guard hits, 0 trace-audit invalids, and the reach check found 0.
+- **B's run health.** 189 of 189 rows were recorded, all `claude-sonnet-5-5`, with 0 guard hits and 0 grader errors after the re-run. The trace audit found 0 invalid, re-run included, and the reach check found 0.
   - 7 attempts timed out while the machine was in standby. All of them were re-run and recorded; no key timed out twice.
-  - 1 grader error: the standby row above.
 
 ### Senior rate (task mean over 3 runs; paired over 63 tasks)
 
@@ -391,9 +390,9 @@ Every per-role interval excludes zero, unlike Haiku's. DevOps gains least, as on
 | A | $0.0424 | $0.0355 | 5.4 (5) | 38k | 34 s |
 | C | $0.0752 | $0.0664 | 10.4 (10) | 73k | 69 s |
 | D | $0.0564 | $0.0498 | 9.6 (9) | 50k | 62 s |
-| B | $0.0432 | $0.0359 | 5.4 (5) | 38k | 40 s |
+| B | $0.0434 | $0.0360 | 5.4 (5) | 38k | 40 s |
 
-- Costs are the CLI's list prices (`cost_usd_list`). Total: A $8.01, B $8.16, C $14.21, D $10.66.
+- Costs are the CLI's list prices (`cost_usd_list`). Total: A $8.01, B $8.20, C $14.21, D $10.66.
 - **C/A ratios:** 1.77× mean cost, 1.87× median cost, 2.0× median turns, 1.93× median tokens.
 - **In absolute terms,** a Sonnet run costs about 8× a Haiku run under both A and C. Haiku C ($0.0087) is far cheaper than Sonnet A ($0.0424) and scores higher (0.880 against 0.827).
 - **Recorded turns and wall-clock miss part of one run.** When a session ends and the stop gate sends it back, Claude Code writes a second result event. The executor records the last one: its cost is cumulative, so cost is right, but its turns and duration cover only the final segment.
@@ -441,7 +440,7 @@ Every per-role interval excludes zero, unlike Haiku's. DevOps gains least, as on
     - One runner also stopped on its free-disk check, which reported 6.2 GB against a 15 GB minimum. Free space was back at 17.9 GB after wake.
     - Checked against the standby windows, no recorded row's agent run spans one.
     - 8 B rows finished their agent runs in the minute before standby. Only one of them, the do-m04 moto row above, shows a grader error. The others graded normally: the graders are deterministic, and the fixture graders take seconds.
-    - The do-m04 row stays in the registered analysis, with the dropped-row check reported next to it.
+    - That row was re-run under PREREG Deviation 11 (2026-12-02, after the weekly reset), and the re-run is in the analysis. The original row is kept in the failures file.
   - Nothing about the harness changed between passes. No comparison involving a condition was computed before all of its 189 rows were in.
 
 ### Haiku and Sonnet side by side (descriptive; no cross-model test was registered)
@@ -453,8 +452,8 @@ Every per-role interval excludes zero, unlike Haiku's. DevOps gains least, as on
 | C − A [95% CI], Wilcoxon p | +3.1 [+0.2, +6.4], 0.072 | +7.9 [+4.8, +11.2], 1.3 × 10⁻⁵ |
 | Dev. 10 sensitivity | +2.6 [−0.2, +5.8] | +7.5 [+4.5, +10.8] |
 | Functional C − A | −0.1 [−2.9, +2.0] | +1.3 [−0.5, +4.0] |
-| C − B [95% CI], Wilcoxon p | +3.3 [+0.7, +6.3], 0.014 | +8.9 [+5.7, +12.4], 6.9 × 10⁻⁶ (+8.4 without the standby row) |
-| B senior rate, skill invoked | 0.846, 0 of 189 runs | 0.817, 5 of 189 runs |
+| C − B [95% CI], Wilcoxon p | +3.3 [+0.7, +6.3], 0.014 | +8.4 [+5.4, +11.8], 7.6 × 10⁻⁶ |
+| B senior rate, skill invoked | 0.846, 0 of 189 runs | 0.822, 5 of 189 runs |
 | C − D [95% CI], Wilcoxon p | +1.4 [−1.0, +4.5], 0.48 | +2.1 [+0.7, +3.7], 0.008 |
 | C − D on real-PR reviews | +7.4 | +6.5 |
 | C − D on fixtures | +0.0 | +1.2 |
