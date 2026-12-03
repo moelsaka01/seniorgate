@@ -63,6 +63,7 @@ def main(argv=None):
                     help="PREREG Deviation 3/4 screening: condition A, hand-written test candidates only, before the "
                          "freeze; results must go to a git-ignored results/screen_*.jsonl and are never reported")
     ap.add_argument("--include-pr", action="store_true", help="screen the real-PR test tasks too (Deviation 5)")
+    ap.add_argument("--kinds", default="", help="comma list of task kinds to run (default: all), e.g. pr_review")
     ap.add_argument("--shard", default="0/1", help="i/N: run only tasks whose crc32(id) %% N == i (parallel workers; "
                                                    "give each worker its own results file)")
     a = ap.parse_args(argv)
@@ -121,6 +122,8 @@ def main(argv=None):
     pending = [(run_idx, task_dir, spec) for run_idx in range(a.runs) for task_dir, spec in tasks]
     while pending:
         run_idx, task_dir, spec = pending.pop(0)
+        if a.kinds and spec.get("kind") not in a.kinds.split(","):
+            continue
         if a.task and spec["id"] != a.task:
             continue
         key = f"{spec['id']}|{a.condition}|{a.executor}|{a.model}|r{run_idx}"

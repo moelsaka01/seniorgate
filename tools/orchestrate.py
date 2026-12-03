@@ -26,6 +26,7 @@ def main():
     ap.add_argument("--batch", type=int, default=6)
     ap.add_argument("--roles", default="backend,data_engineer,devops")
     ap.add_argument("--task-filter", default=None, help="only this task id (testing)")
+    ap.add_argument("--kinds", default="", help="task kinds (default all)")
     a = ap.parse_args()
     confirm = {"test": ["--confirm-test-run"], "fresh": ["--confirm-fresh-run"], "dev": []}[a.split]
     shards = list(range(a.workers))
@@ -37,6 +38,8 @@ def main():
         c = [sys.executable, "-m", "seniorbench.runner", "--split", a.split, "--condition", cond, "--model", a.model,
              "--runs", str(a.runs), "--roles", a.roles, "--shard", f"{i}/{a.workers}", "--limit", str(a.batch),
              "--results", f"results/{cond}_{a.tag}_{a.model}_s{i}.jsonl"] + confirm
+        if a.kinds:
+            c += ["--kinds", a.kinds]
         if a.task_filter:
             c += ["--task", a.task_filter]
         return c

@@ -550,3 +550,9 @@ Each entry is in time order (UTC). Times are approximate, except agent-run start
 - **Next:** finish the fresh set (target about 40; report the real number), `freeze_fresh write`, append the hash to PREREG's Lock record and commit BEFORE any tuning; dev re-run of A and C-0.3.1 (Haiku, 3 runs, new harness) vs the 8a2 figures (A 0.867, C 0.958); build condition F (v0.4 skill, `tools/build_conditions.py` needs an F target); tune <= 5 iterations on old splits only (Sonnet); fresh evaluation A, D, C, F on Sonnet then Haiku, 3 runs; `tools/analyze_fresh.py`; trace audit; RESULTS v0.4 section; README; push `v0.4` branch (public repo, so only after results are written go to master).
 - Usage pacing: STOP by 85% of the 5-hour window and 85% weekly (hard max 95%).
 - Note for the next session: the shell tool eats backslash escapes inside heredocs (`\n`, `\b`, `\0`); write Python files with the Write/Edit tools.
+
+### v0.4 step: dev re-run of A and C-0.3.1 under the new harness (2026-12-03)
+- Haiku 5.5, 3 runs, 30 dev tasks, 4 parallel shards (`tools/orchestrate.py`, files `bench/results/{A,C}_v04dev_haiku_s*.jsonl`). C is built from tag `seniorgate-v0.3.1`, unchanged.
+- **Result: nothing shifted.** Senior rate A 0.866 (8a2: 0.867), C 0.960 (8a2: 0.958), C minus A +9.5 pp (8a2: +9.1 pp). Per role C minus A: backend +4.5, data engineer +8.7, devops +15.2 pp (8a2: +7.6, +4.8, +15.0). Cost per run A $0.0059, C $0.0096. Trace audit: 180 rows, 0 invalid, 0 without a trace.
+- Interruptions: (1) a run killed hard left a deny entry on a bash slot folder, so the next batch could not create its /tmp junction (exit 1); the harness now clears the slot's deny entries before each run. (2) the disk guard (15 GB free) stopped the last C row; the drive was 98% full for unrelated reasons, the user freed space and the row was run. No rows were discarded.
+
