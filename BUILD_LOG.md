@@ -338,6 +338,7 @@ Each entry is in time order (UTC). Times are approximate, except agent-run start
   - traces are kept per results file.
 - **Probes:** Read, Grep and Glob on `C:\SeniorGate` are refused. A sees zero skills with `Skill` present, and invoking a built-in skill is refused. The audit flags the repository, the cache, other sandboxes and shared temp paths, while passing the run's own sandbox and the virtualenvs. A stub test of the runner showed re-run once, then exclusion on resume.
 - **First attempt superseded.** One A run (be-d01) wrote scratch files to a folder it made in the system temp directory, because its sandbox lived there. That led to the private-TEMP addendum. The 14 rows are kept as `AC8a_dev_haiku_SUPERSEDED_shared_temp.jsonl`.
+- **Set-aside partial runs (committed 2026-12-03 for disclosure).** 11 files in `bench/results/` with the suffix `.superseded` hold 17 rows from early Deviation 8a dev-split Haiku attempts on 2026-11-27, 09:24–09:28 UTC: `A8a_dev_haiku_s0..s3` (9 rows plus 1 failure row), `C8a_dev_haiku_s0..s3` (5 rows) and the two smoke runs `smoke_8a_A` and `smoke_8a_C` (1 row each). They were stopped after a few tasks and replaced by the `A8a2` / `C8a2` pair below. They are not used in any analysis, and the dev reference (A 0.867, C 0.958) comes only from the 8a2 files. They were left untracked until now; the log does not record a separate reason for each file beyond being superseded by 8a2.
 - **Final dev pair (Haiku 5.5, 3 runs, 30 tasks; `A8a2_dev_haiku_s*`, `C8a2_dev_haiku_s*`):**
 
   | | A | C (0.3.1) | C − A |

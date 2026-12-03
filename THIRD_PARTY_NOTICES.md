@@ -8,7 +8,7 @@ SeniorGate's own content is MIT-licensed ([LICENSE](LICENSE)). This repository a
 
 ## Benchmark tasks built from real repositories
 
-Task workspaces, hidden tests and reference files under `bench/tasks/` (live test and dev tasks) and `bench/tasks_retired/` (retired tasks, kept for the record) are excerpts of the upstream projects below, taken from the pull request named in each task's `task.json` (`source`). They are redistributed under each project's licence. Copyright remains with the original authors. Where a task has a `workspace/NOTICE.md`, it names the pull request and commit. `bench/tasks_retired/` also contains build output that carries its own bundled third-party licence files (for example under `pipenv/vendor/`); those files are left in place.
+Task workspaces, hidden tests and reference files under `bench/tasks/` (live test and dev tasks) and `bench/tasks_retired/` (retired tasks, kept for the record) are excerpts of the upstream projects below, taken from the pull request named in each task's `task.json` (`source`). They are redistributed under each project's licence. Copyright remains with the original authors. Where a task has a `workspace/NOTICE.md`, it names the pull request and commit. The pipenv build output that used to sit in `bench/tasks_retired/` (with pipenv's own vendored packages) was removed; see `bench/tasks_retired/README.md`.
 
 | Upstream | Licence | Tasks (pull request) |
 |---|---|---|
@@ -29,7 +29,21 @@ Task workspaces, hidden tests and reference files under `bench/tasks/` (live tes
 | [terraform-aws-modules/terraform-aws-vpc](https://github.com/terraform-aws-modules/terraform-aws-vpc) | Apache-2.0 | `do-d10-pr-vpc-firewall-subnets` (#672), `do-t19-pr-vpc-endpoints-region` (#1225) |
 | [tobymao/sqlglot](https://github.com/tobymao/sqlglot) | MIT | `de-m01-sqlglot-7984` (#7984) (retired), `de-m02-sqlglot-5804` (#5804) (retired), `de-m07-sqlglot-3996` (#3996) (retired) |
 
-Licence texts: each upstream's licence is at the root of its repository (links in `NOTICE.md`). For the BSD-3-Clause and MIT upstreams, the copyright line and permission notice are the upstream's own, and are in the upstream `LICENSE` file at the pinned commit. The upstream's own name is not used to endorse SeniorGate.
+Licence texts, fetched from each upstream at the commit shown (the pull request's parent commit, or the commit named in the task's `NOTICE.md`), are in `third_party/licenses/`. The Apache-2.0 upstreams all use the standard text in `third_party/licenses/Apache-2.0.txt`; the BSD-3-Clause and MIT upstreams each have their own copyright line:
+
+| Upstream | Licence | File | Commit |
+|---|---|---|---|
+| encode/httpx | BSD-3-Clause | [third_party/licenses/encode__httpx.LICENSE.txt](third_party/licenses/encode__httpx.LICENSE.txt) | `ff7190eda0ab308f1d884b228e17b32e6fdac756` |
+| sqlalchemy/sqlalchemy | MIT | [third_party/licenses/sqlalchemy__sqlalchemy.LICENSE.txt](third_party/licenses/sqlalchemy__sqlalchemy.LICENSE.txt) | `3cc7f8f9bae3c588bbf8d2443e69343c6889bc2a` |
+| pydantic/pydantic-settings | MIT | [third_party/licenses/pydantic__pydantic-settings.LICENSE.txt](third_party/licenses/pydantic__pydantic-settings.LICENSE.txt) | `0ff45eac3257e40565697d42e6d72f36aac947dc` |
+| pallets/flask | BSD-3-Clause | [third_party/licenses/pallets__flask.LICENSE.txt](third_party/licenses/pallets__flask.LICENSE.txt) | `4165dbcb0bd16c22737fc7fd29f1a601549f9992` |
+| sqlfluff/sqlfluff | MIT | [third_party/licenses/sqlfluff__sqlfluff.LICENSE.txt](third_party/licenses/sqlfluff__sqlfluff.LICENSE.txt) | `b52246da522e94686e02b335116f6f87ecdb21ae` |
+| pallets-eco/flask-sqlalchemy | BSD-3-Clause | [third_party/licenses/pallets-eco__flask-sqlalchemy.LICENSE.txt](third_party/licenses/pallets-eco__flask-sqlalchemy.LICENSE.txt) | `d90f7d55b3608f86532b7a9fb0e161c1cb2ac9fe` |
+| tobymao/sqlglot | MIT | [third_party/licenses/tobymao__sqlglot.LICENSE.txt](third_party/licenses/tobymao__sqlglot.LICENSE.txt) | `7a0a9abc516fd3280382f26b89adfc1547c10098` |
+| fsspec/filesystem_spec | BSD-3-Clause | [third_party/licenses/fsspec__filesystem_spec.LICENSE.txt](third_party/licenses/fsspec__filesystem_spec.LICENSE.txt) | `8c9bdede3e6ebb2f2c16373b0b50d4e8151ceaf9` |
+| pypa/pipenv | MIT | [third_party/licenses/pypa__pipenv.LICENSE.txt](third_party/licenses/pypa__pipenv.LICENSE.txt) | `e7ea4012b25075d09c37748928d44ec7201b89ae` |
+
+The upstream's own name is not used to endorse SeniorGate.
 
 ## Changes to upstream material
 

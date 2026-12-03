@@ -1,5 +1,0 @@
-benchmarks
-docker
-examples
-news
-pipenv
