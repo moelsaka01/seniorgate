@@ -1,0 +1,1 @@
+{"path": "pkg/scalers/loki_scaler.go", "line": 123, "pattern": "(path|endpoint|/loki/api/v1/query|already|backward|break|existing users|concat|suffix|HasSuffix)"}

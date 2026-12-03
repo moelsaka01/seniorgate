@@ -1,0 +1,1 @@
+- [major] src/Illuminate/Foundation/Console/EnvironmentEncryptCommand.php:158 — the manual strpos('=') line parsing breaks multi-line values, quoted values, escapes and variable references; parse the file with Dotenv::parse instead

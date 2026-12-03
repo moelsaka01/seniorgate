@@ -1,0 +1,1 @@
+- [major] kernel/kernel-api/src/main/java/io/delta/kernel/statistics/DataFileStatistics.java:238 — min/max Literal values are written as file statistics without checking that the literal matches the column data type, which can write incorrect stats

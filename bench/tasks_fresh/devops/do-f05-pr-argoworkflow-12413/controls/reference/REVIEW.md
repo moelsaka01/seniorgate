@@ -1,0 +1,1 @@
+- [major] workflow/controller/controller.go:537 — returning on this error path forgets the key through the deferred calls, so a rate-limited or failed workflow is never requeued (changed semantics)

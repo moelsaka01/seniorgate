@@ -1,0 +1,1 @@
+{"path": "cpp/src/arrow/compute/kernels/scalar_cast_string.cc", "line": 321, "pattern": "(offset|slice|buffer|validity|bitmap|length|SliceBuffer)"}

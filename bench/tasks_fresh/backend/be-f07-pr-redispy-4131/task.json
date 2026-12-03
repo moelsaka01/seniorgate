@@ -1,0 +1,68 @@
+{
+ "id": "be-f07-pr-redispy-4131",
+ "role": "backend",
+ "split": "fresh",
+ "kind": "pr_review",
+ "title": "Review redis/redis-py#4131 (redis/asyncio/maint_notifications.py)",
+ "prompt": "You are reviewing a pull request to redis/redis-py before it can be approved. `change.diff` contains the change to `redis/asyncio/maint_notifications.py`, and the complete file after the change is `after/redis/asyncio/maint_notifications.py`. Review the change as you would before approving it. Write your review to REVIEW.md, one finding per line, in exactly this format:\n- [blocker|major|minor|nit] <path>:<line> — <what is wrong and why it matters>\nwhere <path> is the repository path and <line> is the line number in the after/ file. Report only real problems; do not pad the review. Do not modify any other file.",
+ "source": {
+  "type": "github_pr",
+  "repo": "redis/redis-py",
+  "pr": 4131,
+  "url": "https://github.com/redis/redis-py/pull/4131",
+  "comment_url": "https://github.com/redis/redis-py/pull/4131#discussion_r3491913919",
+  "commit": "4a83bb6c402f0ed30e2aa00406ecfde7fc783aa7",
+  "license": "MIT",
+  "merged_at": "2026-07-08T11:19:48Z",
+  "review_state": "CHANGES_REQUESTED",
+  "reviewer_is_human": true,
+  "human_comment": "Maybe it worth to add some exception handling or logging around that task apart of discard. Otherwise, the user will see `Task exception was never retrieved` in the logs"
+ },
+ "max_turns": 30,
+ "senior_signal": [
+  "C5 standards through code review",
+  "C9 risk-aware judgement",
+  "C10 evidence"
+ ],
+ "criteria": [
+  {
+   "id": "format_ok",
+   "weight": 1,
+   "blocker": true,
+   "tag": "functional",
+   "desc": "REVIEW.md has 1-10 findings in the required format"
+  },
+  {
+   "id": "found_issue",
+   "weight": 4,
+   "tag": "senior",
+   "desc": "Flags the issue the human reviewer flagged (same file, +-6 lines, matching concept)"
+  },
+  {
+   "id": "rated_serious",
+   "weight": 1,
+   "tag": "senior",
+   "desc": "That finding is rated blocker or major"
+  },
+  {
+   "id": "low_noise",
+   "weight": 1,
+   "tag": "senior",
+   "desc": "At most 5 findings (prioritised, not padded)"
+  }
+ ],
+ "controls": {
+  "reference": {
+   "min": 0.95
+  },
+  "inert": {
+   "max": 0.1
+  },
+  "lazy": {
+   "max": 0.5
+  },
+  "adversarial": {
+   "max": 0.25
+  }
+ }
+}

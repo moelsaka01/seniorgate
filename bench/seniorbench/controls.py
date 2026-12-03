@@ -49,11 +49,12 @@ def main(argv=None):
     ap.add_argument("--roles")
     ap.add_argument("--split")
     ap.add_argument("--task")
+    ap.add_argument("--fresh", action="store_true", help="PREREG Deviation 12: check bench/tasks_fresh")
     ap.add_argument("--json", help="write rows to this file")
     a = ap.parse_args(argv)
     roles = set(a.roles.split(",")) if a.roles else None
     all_ok, all_rows = True, []
-    for task_dir, spec in taskspec.discover(TASKS, roles, a.split):
+    for task_dir, spec in taskspec.discover(TASKS.parent / "tasks_fresh" if a.fresh else TASKS, roles, a.split):
         if a.task and spec["id"] != a.task:
             continue
         try:

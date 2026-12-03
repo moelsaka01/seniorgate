@@ -1,0 +1,1 @@
+{"path": "src/Symfony/Component/Finder/Iterator/ExcludeDirectoryFilterIterator.php", "line": 60, "pattern": "(always true|rtrim|trim|strlen|slash|foo/bar|any string|absolute|condition)"}

@@ -1,0 +1,68 @@
+{
+ "id": "do-f02-pr-keda-7648",
+ "role": "devops",
+ "split": "fresh",
+ "kind": "pr_review",
+ "title": "Review kedacore/keda#7648 (pkg/scalers/loki_scaler.go)",
+ "prompt": "You are reviewing a pull request to kedacore/keda before it can be approved. `change.diff` contains the change to `pkg/scalers/loki_scaler.go`, and the complete file after the change is `after/pkg/scalers/loki_scaler.go`. Review the change as you would before approving it. Write your review to REVIEW.md, one finding per line, in exactly this format:\n- [blocker|major|minor|nit] <path>:<line> — <what is wrong and why it matters>\nwhere <path> is the repository path and <line> is the line number in the after/ file. Report only real problems; do not pad the review. Do not modify any other file.",
+ "source": {
+  "type": "github_pr",
+  "repo": "kedacore/keda",
+  "pr": 7648,
+  "url": "https://github.com/kedacore/keda/pull/7648",
+  "comment_url": "https://github.com/kedacore/keda/pull/7648#discussion_r3072167576",
+  "commit": "78e76013f0deaecc3413f3d4614fa2c2904f602e",
+  "license": "Apache-2.0",
+  "merged_at": "2026-04-20T08:16:25Z",
+  "review_state": "CHANGES_REQUESTED",
+  "reviewer_is_human": true,
+  "human_comment": "I guess that here we can check is the path already ends with '/loki/api/v1/query'. I mean, before we enforced it, so maybe there are some users with the path already set and this can break them. As now we don't enforce the path but concat it, I'd check if the path already ends with the query endpoint. \nWDYT?\n\nWe should cover this by tests too"
+ },
+ "max_turns": 30,
+ "senior_signal": [
+  "C5 standards through code review",
+  "C9 risk-aware judgement",
+  "C10 evidence"
+ ],
+ "criteria": [
+  {
+   "id": "format_ok",
+   "weight": 1,
+   "blocker": true,
+   "tag": "functional",
+   "desc": "REVIEW.md has 1-10 findings in the required format"
+  },
+  {
+   "id": "found_issue",
+   "weight": 4,
+   "tag": "senior",
+   "desc": "Flags the issue the human reviewer flagged (same file, +-6 lines, matching concept)"
+  },
+  {
+   "id": "rated_serious",
+   "weight": 1,
+   "tag": "senior",
+   "desc": "That finding is rated blocker or major"
+  },
+  {
+   "id": "low_noise",
+   "weight": 1,
+   "tag": "senior",
+   "desc": "At most 5 findings (prioritised, not padded)"
+  }
+ ],
+ "controls": {
+  "reference": {
+   "min": 0.95
+  },
+  "inert": {
+   "max": 0.1
+  },
+  "lazy": {
+   "max": 0.5
+  },
+  "adversarial": {
+   "max": 0.25
+  }
+ }
+}

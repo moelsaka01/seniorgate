@@ -1,0 +1,1 @@
+- [major] src/connection_string.ts:1095 — timeoutMS is parsed as an unsigned int with no upper bound, but it feeds setTimeout, which overflows above 2^31-1 and fires after about 1 ms; validate the maximum

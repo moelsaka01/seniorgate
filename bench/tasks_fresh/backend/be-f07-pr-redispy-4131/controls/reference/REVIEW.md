@@ -1,0 +1,1 @@
+- [major] redis/asyncio/maint_notifications.py:437 — task exceptions are never retrieved: the done callback only discards the task, so a failure in the notification handler is lost ('Task exception was never retrieved')

@@ -1,0 +1,2 @@
+- [minor] transport-classes-io_uring/src/main/java/io/netty/channel/uring/AbstractIoUringStreamChannel.java:1 — consider adding more tests for this change
+- [nit] transport-classes-io_uring/src/main/java/io/netty/channel/uring/AbstractIoUringStreamChannel.java:1 — naming could be clearer and a docstring would help

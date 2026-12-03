@@ -1,0 +1,1 @@
+- [major] sdks/python/apache_beam/runners/interactive/recording_manager.py:842 — the future's completion result is never checked, so a failed background task is silently ignored

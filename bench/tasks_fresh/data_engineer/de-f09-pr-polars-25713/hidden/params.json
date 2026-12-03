@@ -1,0 +1,1 @@
+{"path": "py-polars/src/polars/functions/lit.py", "line": 86, "pattern": "(is_object|DataType|dtype|attribute|AttributeError|isinstance|not (yet )?(a )?(proper|valid))"}

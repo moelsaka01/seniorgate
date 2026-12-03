@@ -1,0 +1,190 @@
+spring-projects/spring-security 18482 candidate 
+spring-projects/spring-security 18473 candidate 
+spring-projects/spring-security 17790 candidate 
+spring-projects/spring-security 16984 reject no inline comment in the change-requesting review
+spring-projects/spring-security 16996 candidate 
+spring-projects/spring-security 16834 candidate 
+spring-projects/spring-security 15853 reject no inline comment in the change-requesting review
+spring-projects/spring-security 16564 candidate 
+spring-projects/spring-security 16232 candidate 
+spring-projects/spring-security 16348 reject no inline comment in the change-requesting review
+spring-projects/spring-security 15842 candidate 
+spring-projects/spring-security 15492 candidate 
+spring-projects/spring-security 15407 candidate 
+spring-projects/spring-security 14890 candidate 
+spring-projects/spring-security 14712 candidate 
+apache/tomcat 1153 reject no inline comment in the change-requesting review
+apache/tomcat 1154 candidate 
+apache/tomcat 1109 candidate 
+apache/tomcat 1107 candidate 
+apache/tomcat 1098 reject no inline comment in the change-requesting review
+apache/tomcat 1101 candidate 
+apache/tomcat 1044 candidate 
+apache/tomcat 1008 candidate 
+netty/netty 18325 candidate 
+netty/netty 18228 reject no inline comment in the change-requesting review
+netty/netty 18289 reject no inline comment in the change-requesting review
+netty/netty 17348 reject no inline comment in the change-requesting review
+netty/netty 18071 candidate 
+netty/netty 17764 candidate 
+netty/netty 17340 candidate 
+netty/netty 17238 candidate 
+netty/netty 17364 candidate 
+netty/netty 17663 candidate 
+netty/netty 17832 reject no commits after the review
+netty/netty 17691 candidate 
+netty/netty 17475 reject no inline comment in the change-requesting review
+netty/netty 17728 reject no inline comment in the change-requesting review
+netty/netty 17623 candidate 
+netty/netty 17177 reject no inline comment in the change-requesting review
+netty/netty 17400 candidate 
+netty/netty 17297 candidate 
+netty/netty 17055 candidate 
+netty/netty 16949 candidate 
+netty/netty 16837 candidate 
+netty/netty 16762 candidate 
+netty/netty 16207 candidate 
+netty/netty 16548 candidate 
+netty/netty 16826 reject no inline comment in the change-requesting review
+netty/netty 15842 candidate 
+netty/netty 15941 candidate 
+netty/netty 16056 candidate 
+netty/netty 16971 candidate 
+netty/netty 16979 candidate 
+netty/netty 16959 candidate 
+netty/netty 16939 reject no commits after the review
+netty/netty 16951 candidate 
+netty/netty 16950 candidate 
+netty/netty 16723 candidate 
+netty/netty 16905 candidate 
+netty/netty 16808 reject no inline comment in the change-requesting review
+netty/netty 16523 reject no inline comment in the change-requesting review
+netty/netty 16764 candidate 
+netty/netty 16711 candidate 
+jackc/pgx 2724 reject no inline comment in the change-requesting review
+jackc/pgx 1992 candidate 
+rails/rails 59464 candidate 
+rails/rails 58807 candidate 
+rails/rails 58751 candidate 
+rails/rails 53403 candidate 
+rails/rails 58109 candidate 
+rails/rails 58217 reject no inline comment in the change-requesting review
+rails/rails 58326 candidate 
+rails/rails 57888 candidate 
+rails/rails 52278 candidate 
+rails/rails 52871 reject no inline comment in the change-requesting review
+rails/rails 57345 candidate 
+rails/rails 57129 reject no inline comment in the change-requesting review
+rails/rails 57288 candidate 
+rails/rails 55865 candidate 
+rails/rails 56837 reject no inline comment in the change-requesting review
+rails/rails 56739 candidate 
+rails/rails 56558 reject no inline comment in the change-requesting review
+rails/rails 56012 reject no inline comment in the change-requesting review
+rails/rails 56252 candidate 
+rails/rails 56236 candidate 
+rails/rails 50557 candidate 
+rails/rails 52297 candidate 
+rails/rails 50273 candidate 
+rails/rails 52746 reject no inline comment in the change-requesting review
+rails/rails 55497 candidate 
+rails/rails 49369 candidate 
+rails/rails 51382 candidate 
+rails/rails 54461 candidate 
+rails/rails 54126 candidate 
+rails/rails 54143 reject no inline comment in the change-requesting review
+rails/rails 53139 candidate 
+rails/rails 53743 reject no inline comment in the change-requesting review
+rails/rails 51464 candidate 
+rails/rails 53218 reject no commits after the review
+rails/rails 52047 candidate 
+rails/rails 52770 candidate 
+rails/rails 50361 candidate 
+rails/rails 52194 candidate 
+rails/rails 52354 candidate 
+rails/rails 52656 candidate 
+laravel/framework 61077 candidate 
+laravel/framework 58107 candidate 
+laravel/framework 60894 reject no inline comment in the change-requesting review
+laravel/framework 60617 candidate 
+laravel/framework 60412 candidate 
+laravel/framework 59865 reject no inline comment in the change-requesting review
+laravel/framework 58766 reject no inline comment in the change-requesting review
+laravel/framework 55954 candidate 
+laravel/framework 59051 candidate 
+laravel/framework 59131 reject no inline comment in the change-requesting review
+laravel/framework 58526 reject no inline comment in the change-requesting review
+laravel/framework 58262 candidate 
+laravel/framework 57713 reject no inline comment in the change-requesting review
+laravel/framework 56713 candidate 
+laravel/framework 56430 reject no inline comment in the change-requesting review
+laravel/framework 56306 candidate 
+laravel/framework 56029 candidate 
+laravel/framework 55659 reject no inline comment in the change-requesting review
+laravel/framework 55660 reject no inline comment in the change-requesting review
+laravel/framework 55641 reject no inline comment in the change-requesting review
+laravel/framework 55649 reject no inline comment in the change-requesting review
+laravel/framework 55015 reject no inline comment in the change-requesting review
+laravel/framework 54924 reject no commits after the review
+laravel/framework 54644 candidate 
+laravel/framework 54132 reject no inline comment in the change-requesting review
+laravel/framework 53749 candidate 
+laravel/framework 54074 reject no inline comment in the change-requesting review
+laravel/framework 53596 reject no commits after the review
+laravel/framework 53025 reject no commits after the review
+laravel/framework 51347 reject no inline comment in the change-requesting review
+laravel/framework 50888 reject no inline comment in the change-requesting review
+laravel/framework 50826 candidate 
+laravel/framework 48864 reject no inline comment in the change-requesting review
+laravel/framework 49527 candidate 
+symfony/symfony 59290 candidate 
+symfony/symfony 63804 candidate 
+symfony/symfony 67973 candidate 
+symfony/symfony 48013 reject no inline comment in the change-requesting review
+symfony/symfony 67400 candidate 
+symfony/symfony 67394 candidate 
+symfony/symfony 67395 candidate 
+symfony/symfony 63918 candidate 
+symfony/symfony 64946 reject no inline comment in the change-requesting review
+symfony/symfony 63705 reject no inline comment in the change-requesting review
+symfony/symfony 66182 reject no inline comment in the change-requesting review
+symfony/symfony 65144 reject no inline comment in the change-requesting review
+symfony/symfony 66690 candidate 
+symfony/symfony 66842 candidate 
+symfony/symfony 63781 candidate 
+symfony/symfony 64052 candidate 
+symfony/symfony 66136 reject no inline comment in the change-requesting review
+symfony/symfony 65928 candidate 
+symfony/symfony 65826 reject no inline comment in the change-requesting review
+symfony/symfony 65794 reject no inline comment in the change-requesting review
+symfony/symfony 65393 reject no inline comment in the change-requesting review
+symfony/symfony 65600 reject no inline comment in the change-requesting review
+symfony/symfony 54752 candidate 
+symfony/symfony 63650 reject no inline comment in the change-requesting review
+symfony/symfony 64874 reject no inline comment in the change-requesting review
+symfony/symfony 64876 candidate 
+symfony/symfony 65155 reject no inline comment in the change-requesting review
+symfony/symfony 65074 reject no inline comment in the change-requesting review
+symfony/symfony 64071 reject no inline comment in the change-requesting review
+symfony/symfony 58604 candidate 
+symfony/symfony 59985 candidate 
+symfony/symfony 59246 candidate 
+symfony/symfony 61786 reject no inline comment in the change-requesting review
+symfony/symfony 62371 candidate 
+symfony/symfony 65263 candidate 
+symfony/symfony 65038 candidate 
+symfony/symfony 54439 candidate 
+symfony/symfony 64881 candidate 
+symfony/symfony 64887 reject no inline comment in the change-requesting review
+symfony/symfony 65154 reject no inline comment in the change-requesting review
+dotnet/aspnetcore 59613 reject no inline comment in the change-requesting review
+elastic/elasticsearch-py 2602 reject no inline comment in the change-requesting review
+nats-io/nats-server 8791 candidate 
+nats-io/nats-server 8623 reject no inline comment in the change-requesting review
+nats-io/nats-server 8071 candidate 
+nats-io/nats-server 5115 candidate 
+valkey-io/valkey 3138 reject no inline comment in the change-requesting review
+valkey-io/valkey 3301 reject no inline comment in the change-requesting review
+valkey-io/valkey 3187 candidate 
+valkey-io/valkey 2472 reject no inline comment in the change-requesting review
+valkey-io/valkey 524 candidate 

@@ -1,0 +1,1 @@
+{"path": "kernel/kernel-api/src/main/java/io/delta/kernel/statistics/DataFileStatistics.java", "line": 238, "pattern": "(type|literal|data ?type|incorrect|stat|validat|mismatch)"}

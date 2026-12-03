@@ -1,0 +1,1 @@
+- [major] py-polars/src/polars/functions/lit.py:86 — dtype is not yet known to be a DataType here, so calling dtype.is_object() can raise AttributeError

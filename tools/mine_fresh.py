@@ -144,8 +144,74 @@ MORE_BACKEND = {"backend": [
     "nats-io/nats-server", "rabbitmq/rabbitmq-server", "minio/minio-py", "boto/boto3", "aws/aws-sdk-pandas",
     "RedisLabs/redisraft", "valkey-io/valkey", "apache/kafka-clients", "ThreeMammals/Ocelot", "kataras/iris"]}
 
+MORE_DEVOPS = {"devops": [
+    "kubernetes/kubernetes", "kubernetes/minikube", "kubernetes-sigs/kind", "kubernetes-sigs/kubebuilder",
+    "kubernetes-sigs/external-dns", "kubernetes-sigs/karpenter", "kubernetes-sigs/cluster-api-provider-aws",
+    "kubernetes-sigs/metrics-server", "kubernetes/ingress-nginx", "kubernetes-sigs/gateway-api",
+    "moby/moby", "docker/cli", "docker/buildx", "containerd/containerd", "opencontainers/runc", "cilium/cilium",
+    "projectcalico/calico", "coredns/coredns", "etcd-io/etcd", "hashicorp/consul", "hashicorp/packer",
+    "gruntwork-io/terragrunt", "gruntwork-io/terratest", "terraform-linters/tflint", "aquasecurity/tfsec",
+    "bridgecrewio/checkov", "pulumi/pulumi", "crossplane/crossplane", "external-secrets/external-secrets",
+    "jetstack/cert-manager", "grafana/grafana-operator", "prometheus/alertmanager", "prometheus-operator/prometheus-operator",
+    "thanos-io/thanos", "grafana/mimir", "grafana/tempo", "open-telemetry/opentelemetry-collector",
+    "jenkinsci/jenkins", "actions/runner", "actions/checkout", "tektoncd/pipeline", "argoproj/argo-rollouts",
+    "argoproj-labs/argocd-vault-plugin", "vmware-tanzu/velero", "rancher/rancher", "k3s-io/k3s", "longhorn/longhorn",
+    "rook/rook", "kyverno/kyverno", "open-policy-agent/gatekeeper", "falcosecurity/falco", "sigstore/cosign",
+    "aws/karpenter-provider-aws", "aws-ia/terraform-aws-eks-blueprints", "cloudposse/terraform-aws-s3-bucket",
+    "terraform-google-modules/terraform-google-kubernetes-engine", "Azure/terraform-azurerm-aks",
+    "terraform-aws-modules/terraform-aws-ec2-instance", "terraform-aws-modules/terraform-aws-cloudfront",
+    "terraform-aws-modules/terraform-aws-dynamodb-table", "terraform-aws-modules/terraform-aws-sqs"]}
+
+def search_pages(repos_by_role, out_name, pages=(2, 3)):
+    import time
+    with (MINING / out_name).open("w", encoding="utf-8") as f:
+        for role, repos in repos_by_role.items():
+            for repo in repos:
+                lic = (json.loads(gh(f"repos/{repo}")).get("license") or {}).get("spdx_id")
+                for pg in pages:
+                    q = f"repo:{repo}+is:pr+is:merged+review:changes_requested+merged:>={SINCE}"
+                    try:
+                        items = json.loads(gh(f"search/issues?q={q}&per_page=40&sort=updated&page={pg}")).get("items", [])
+                    except RuntimeError as e:
+                        print("ERR", repo, pg, e); time.sleep(10); continue
+                    print(repo, pg, len(items))
+                    for it in items:
+                        f.write(json.dumps({"role": role, "repo": repo, "license": lic, "pr": it["number"],
+                                            "title": it["title"], "author": it["user"]["login"]}) + chr(10))
+                    time.sleep(2.5)
+
+
+PAGE2 = {"backend": ["rails/rails", "laravel/framework", "symfony/symfony", "spring-projects/spring-boot",
+                     "spring-projects/spring-security", "netty/netty", "apache/tomcat"],
+         "data_engineer": ["apache/arrow", "apache/beam", "apache/kafka", "trinodb/trino", "apache/flink",
+                           "apache/hudi", "pola-rs/polars", "duckdb/duckdb", "delta-io/delta"],
+         "devops": ["kubernetes/kubernetes", "kubernetes/minikube", "argoproj/argo-cd"]}
+
+MORE3 = {"backend": ["quarkusio/quarkus", "keycloak/keycloak", "micronaut-projects/micronaut-core", "ktorio/ktor",
+                     "apache/dubbo", "apache/camel", "gofiber/fiber", "caddyserver/caddy", "ent/ent", "pallets/werkzeug",
+                     "scrapy/scrapy", "benoitc/gunicorn", "encode/uvicorn", "square/retrofit", "apache/httpcomponents-client",
+                     "vitessio/vitess", "pingcap/tidb", "tikv/tikv", "apache/pulsar", "apache/cassandra"],
+         "data_engineer": ["apache/iceberg", "apache/paimon", "apache/druid", "apache/pinot", "apache/doris", "apache/hive",
+                           "ClickHouse/ClickHouse", "questdb/questdb", "risingwavelabs/risingwave", "apache/nifi",
+                           "apache/seatunnel", "mlflow/mlflow", "ray-project/ray", "apache/spark", "apache/airflow-client-python",
+                           "StarRocks/starrocks", "apache/dolphinscheduler", "apache/calcite", "apache/avro", "apache/parquet-java"],
+         "devops": ["open-telemetry/opentelemetry-collector-contrib", "open-telemetry/opentelemetry-java",
+                    "open-telemetry/opentelemetry-python", "open-telemetry/opentelemetry-go", "elastic/beats",
+                    "kubernetes-sigs/kustomize", "prometheus/client_golang", "prometheus/node_exporter",
+                    "kubernetes-sigs/cluster-api", "kubernetes-sigs/controller-runtime", "kubernetes/client-go",
+                    "kubernetes/autoscaler", "kubernetes-sigs/cloud-provider-aws", "kubernetes-sigs/aws-load-balancer-controller",
+                    "kubernetes-sigs/secrets-store-csi-driver", "jaegertracing/jaeger", "fluent/fluent-bit",
+                    "linkerd/linkerd2", "openebs/openebs", "ansible/ansible-lint", "hashicorp/terraform-provider-google",
+                    "kubernetes-sigs/descheduler", "kubernetes-sigs/kueue", "knative/serving", "dapr/dapr", "nginx/nginx"]}
+
 if __name__ == "__main__":
-    if sys.argv[1] == "search2":
+    if sys.argv[1] == "search5":
+        search_pages(MORE3, "fresh_prs_e.jsonl", pages=(1,))
+    elif sys.argv[1] == "search4":
+        search_pages(PAGE2, "fresh_prs_d.jsonl")
+    elif sys.argv[1] == "search3":
+        search(out_name="fresh_prs_c.jsonl", extra=MORE_DEVOPS, only_role="devops")
+    elif sys.argv[1] == "search2":
         search(out_name="fresh_prs_b.jsonl", extra=MORE_BACKEND, only_role="backend")
     else:
         {"search": search, "inspect": inspect}[sys.argv[1]]()

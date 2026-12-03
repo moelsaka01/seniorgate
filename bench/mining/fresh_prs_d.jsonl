@@ -1,0 +1,283 @@
+{"role": "backend", "repo": "rails/rails", "license": "MIT", "pr": 52639, "title": "Update the description of when SQLite might make sense as the configured database [ci skip]", "author": "fractaledmind"}
+{"role": "backend", "repo": "rails/rails", "license": "MIT", "pr": 50371, "title": "Ensure SQLite transaction default to IMMEDIATE mode", "author": "fractaledmind"}
+{"role": "backend", "repo": "rails/rails", "license": "MIT", "pr": 52298, "title": "Raise specific exception when a connection is not defined", "author": "hharen"}
+{"role": "backend", "repo": "rails/rails", "license": "MIT", "pr": 51735, "title": "Introduce `compressor` option to `ActiveRecord::Encryption::Encryptor`", "author": "heka1024"}
+{"role": "backend", "repo": "rails/rails", "license": "MIT", "pr": 52231, "title": "Add `bin/rake stats` deprecation changelog", "author": "JuanVqz"}
+{"role": "backend", "repo": "rails/rails", "license": "MIT", "pr": 52083, "title": "[ci-skip] Update the upgrade guides for Rails 7.1 regarding the breaking change of the location of secret_key_base in development/test environments", "author": "feliperaul"}
+{"role": "backend", "repo": "rails/rails", "license": "MIT", "pr": 52103, "title": "Fix typo in `global_executor_concurrency` error message", "author": "Suban05"}
+{"role": "backend", "repo": "rails/rails", "license": "MIT", "pr": 50785, "title": "Add note about `params` hash in Action Controller Overview [ci skip] ", "author": "JunichiIto"}
+{"role": "backend", "repo": "rails/rails", "license": "MIT", "pr": 51959, "title": "Relax the prism test parser conditions", "author": "Earlopain"}
+{"role": "backend", "repo": "rails/rails", "license": "MIT", "pr": 50828, "title": "Add examples for form helper tags [ci skip]", "author": "akhilgkrishnan"}
+{"role": "backend", "repo": "rails/rails", "license": "MIT", "pr": 50826, "title": "[docs] Add more examples to `#in_order_of` [ci-skip]", "author": "thdaraujo"}
+{"role": "backend", "repo": "rails/rails", "license": "MIT", "pr": 51478, "title": "Raise named exception in `AbstractMysqlAdapter` when DB reports an invalid version", "author": "kmcphillips"}
+{"role": "backend", "repo": "rails/rails", "license": "MIT", "pr": 51239, "title": "More complicated tag helper example", "author": "jherdman"}
+{"role": "backend", "repo": "rails/rails", "license": "MIT", "pr": 51191, "title": "Set `action_mailer.default_url_options` values in `development` and `test`", "author": "stevepolitodesign"}
+{"role": "backend", "repo": "rails/rails", "license": "MIT", "pr": 51112, "title": "`Rails::Generators::GeneratedAttribute#to_s`", "author": "dorianmariecom"}
+{"role": "backend", "repo": "rails/rails", "license": "MIT", "pr": 51016, "title": "Document that lock_version column is integer", "author": "javierav"}
+{"role": "backend", "repo": "rails/rails", "license": "MIT", "pr": 51007, "title": "Deprecate config.active_record.warn_on_records_fetched_greater_than", "author": "hundredwatt"}
+{"role": "backend", "repo": "rails/rails", "license": "MIT", "pr": 49655, "title": "Fix `update_all/delete_all` on CPK model relation with join subquery", "author": "nvasilevski"}
+{"role": "backend", "repo": "rails/rails", "license": "MIT", "pr": 51049, "title": "[DOCS] Warn against uniqueness validator when create_or_find_by is used [ci-skip]", "author": "sobstel"}
+{"role": "backend", "repo": "rails/rails", "license": "MIT", "pr": 50915, "title": "Fix teardown callbacks", "author": "ttstarck"}
+{"role": "backend", "repo": "rails/rails", "license": "MIT", "pr": 50860, "title": "Add \".[key]\" to the abstract namespaces [ci skip]", "author": "yykamei"}
+{"role": "backend", "repo": "rails/rails", "license": "MIT", "pr": 50896, "title": "Improve ActionView::Helpers::UrlHelper button_to explanation [ci-skip]", "author": "yin0110"}
+{"role": "backend", "repo": "rails/rails", "license": "MIT", "pr": 50851, "title": "Update Guides: AR querying english text to match code behavior [ci-skip]", "author": "notapatch"}
+{"role": "backend", "repo": "rails/rails", "license": "MIT", "pr": 50810, "title": "Add example to parts documentation [ci-skip]", "author": "m-nakamura145"}
+{"role": "backend", "repo": "rails/rails", "license": "MIT", "pr": 50644, "title": "Do not generate pidfile in production environments", "author": "hschne"}
+{"role": "backend", "repo": "rails/rails", "license": "MIT", "pr": 50339, "title": "Document developer-facing change to `config.action_dispatch.show_exceptions` default", "author": "seanpdoyle"}
+{"role": "backend", "repo": "rails/rails", "license": "MIT", "pr": 50541, "title": "Document edge cases for find", "author": "bparanj"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 64873, "title": "[Translation] Make `CrowdinProvider::read()` fetch every locale when passed none", "author": "MatTheCat"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 64904, "title": "[ErrorHandler] Fix fatal error without args triggering an error when calling `getTraceFromString`", "author": "timacdonald"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 64883, "title": "[Notifier] Add the WhatsApp bridge", "author": "recchia"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 65032, "title": "[JsonStreamer] Fix escaping, float precision and error reporting when writing JSON", "author": "ousamabenyounes"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 49161, "title": "[FrameworkBundle] Report unused `.env` variables in `debug:container --env-vars`", "author": "mw3e21a"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 64966, "title": "[AssetMapper] Avoid re-expanding bare importmap entries", "author": "ousamabenyounes"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 63698, "title": "[RemoteEvent] Allow repeating `#[AsRemoteEventConsumer]`", "author": "ostrolucky"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 46320, "title": "[Security] Allow disabling redirect on logout", "author": "jvasseur"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 64602, "title": "[Form][Validator] Review Hungarian translations", "author": "antalaron"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 60298, "title": "[Messenger][Amqp] delayed quorum queues", "author": "miquel-angel"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 60334, "title": "[Twig] Add daisyUI form layout", "author": "Oviglo"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 61251, "title": "[Validator] Add Japanese translation for Twig template validator", "author": "takashiraki"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 63585, "title": "[Security] Deprecate erase_credentials config, container parameter and AuthenticatorManager constructor argument", "author": "guillaumeVDP"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 63441, "title": "[HttpClient] Default CachingHttpClient's $maxTtl to 86400s to prevent eternal cache items", "author": "Lctrs"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 63506, "title": "[DependencyInjection] Fix `TypeError` when using a custom container base class with typed `$parameterBag`", "author": "nicolas-grekas"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 63032, "title": "[HttpKernel] Dispatch events named after controller attributes", "author": "nicolas-grekas"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 54324, "title": "[Form] Fix merging POST params and files when collection entries have mismatched indices", "author": "priyadi"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 62681, "title": "[FrameworkBundle] Make `ConfigDebugCommand` use its container to resolve env vars", "author": "MatTheCat"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 44291, "title": "[Messenger][AmazonSqs] Add test for default queue_name when not set in DSN path or options", "author": "aderiyenko"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 61462, "title": "[Messenger] Add `ListableReceiverInterface` support to `RedisReceiver`", "author": "mudassaralichouhan"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 49388, "title": "[CssSelector] Add `:has()` support", "author": "franckranaivo"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 58789, "title": "[WebProfilerBundle] add debugbar on `StreamedResponse`", "author": "damienfern"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 47969, "title": "[Filesystem] rename `Filesystem::mirror()` option `copy_on_windows` to `follow_symlinks`", "author": "maxbeckers"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 57365, "title": "[Validator] Add `Xml` constraint", "author": "sfmok"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 57653, "title": "[FrameworkBundle] Allow default action in HtmlSanitizer configuration", "author": "Neirda24"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 62434, "title": "[HttpKernel] deprecate the `Extension` class", "author": "xabbuh"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 62868, "title": " PHP CS Fixer: re-apply php_unit_attributes", "author": "keradus"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 62572, "title": "[Messenger] Use clock in `DelayStamp` and `RedeliveryStamp` instead of native time classes and methods", "author": "bluemmb"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 62501, "title": "[Validator] verify spanish translations with state needs-review-translation", "author": "fperxas"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 62559, "title": "[FrameworkBundle] Deprecate setting `collect_serializer_data`", "author": "mtarld"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 60212, "title": "[Form] Add `FormFlow` for multistep forms management", "author": "yceruto"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 62036, "title": "[HttpKernel] Fix StreamedResponse with chunks support in HttpKernelBrowser", "author": "wuchen90"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 61431, "title": "[Intl] Add methods to filter currencies more precisely", "author": "Crovitche-1623"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 61914, "title": "[Workflow] Extract code from the data collector to a dedicated class", "author": "lyrixx"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 62135, "title": "[Config] Deprecate config builder generators", "author": "nicolas-grekas"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 62067, "title": "[MonologBridge] Improve error in logstash handler when the HttpClient component is not installed", "author": "GromNaN"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 62043, "title": "[Security] Allow multiple OIDC discovery endpoints", "author": "ruudk"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 60660, "title": "[Security] Add security:oidc-token:generate command", "author": "Jean-Beru"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 61252, "title": "[FrameworkBundle] Add support for union types on `#[AsEventListener]`", "author": "Fan2Shrek"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 61837, "title": "[Form] Add new `active_at`, `not_active_at` and `legal_tender` options to `CurrencyType`", "author": "Crovitche-1623"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 61871, "title": "[Validator] Improve and complete Japanese translations", "author": "GK-302"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 61778, "title": "[Notifier] Add support for building SmsEvent by dlr_code and RemoteEvent for other LOX24 webhook event types", "author": "alebedev80"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 58070, "title": "[VarDumper] Select HtmlDumper only if `Accept` header contains \"html\"", "author": "alexandre-daubois"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 61034, "title": "[Security][SecurityBundle] Dump role hierarchy as mermaid chart", "author": "damienfern"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 61582, "title": "[DoctrineBridge] Use a single table in isSameDatabaseChecker", "author": "GromNaN"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 61567, "title": "[Validator] Update Romanian translations", "author": "romeopopescu"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 61078, "title": "[Console] Add getter for the original command \"code\" object", "author": "weitzman"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 61480, "title": "[TypeInfo] Add extra type alias support", "author": "mtarld"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 61315, "title": "[Mailer] Add compatibility for Mailtrap's sandbox", "author": "KiloSierraCharlie"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 61173, "title": "[HttpFoundation][HttpKernel][WebProfilerBundle] Add support for the `QUERY` HTTP method", "author": "alexandre-daubois"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 58547, "title": "[HtmlSanitizer] Fix `force_attributes` not replacing existing attribute in initial data", "author": "tgalopin"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 60371, "title": "[SecurityBundle] register alias for argument for password hasher", "author": "lyrixx"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 60741, "title": "[Scheduler] Fix `#[AsCronTask]` not passing arguments to command", "author": "jan-pintr"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 61215, "title": "[DependencyInjection] Update `ResolveClassPass` to check class existence", "author": "GaryPEGEOT"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 61146, "title": "[ObjectMapper] initialize lazy objects", "author": "soyuka"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 61011, "title": "[Security] Remove deprecated `RememberMeToken::getSecret()`", "author": "ktherage"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 60928, "title": "[SecurityBundle] Remove deprecated `hide_user_not_found` option", "author": "OskarStark"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 60952, "title": "[Form] Remove BC layer from `ResizeFormListener`", "author": "OskarStark"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 61016, "title": "Update sponsors for Symfony 7.3", "author": "mttsch"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 60480, "title": "[VarDumper] Add support for adding more default casters to `AbstractCloner::addDefaultCasters()`", "author": "lyrixx"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 60503, "title": "[Runtime] Automatically use FrankenPHP runner when its worker mode is detected", "author": "alexandre-daubois"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 59886, "title": "[TwigBridge] Fix `ModuleNode` call in `TwigNodeProvider`", "author": "alexandre-daubois"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 60762, "title": "Improve-callable-typing", "author": "jack-worman"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 60681, "title": "[JsonPath] Better handling of unicode chars in expressions", "author": "alexandre-daubois"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 60679, "title": "Improve typing for process callback", "author": "jack-worman"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 59340, "title": "[Console] Add support for invokable commands and input attributes", "author": "yceruto"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 60422, "title": "[Validator] Add tests for `MacAddress`", "author": "tcoch"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 60570, "title": "[Dotenv] improve documentation for dotenv component", "author": "crydotsnake"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 60303, "title": "[Validator] use deprecation catching error handler only when parsing Twig templates", "author": "xabbuh"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 58805, "title": "[TwigBridge][Validator] Add the Twig constraint and its validator", "author": "sfmok"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 53425, "title": "[Translation] Allow default parameters", "author": "Jean-Beru"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 59655, "title": "[JsonPath] Add the component", "author": "alexandre-daubois"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 59999, "title": "[FrameworkBundle] fix compatibility with DependencyInjection < 7.3", "author": "xabbuh"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 59464, "title": "[AssetMapper] Add `--dry-run` option on `importmap:require` command", "author": "chadyred"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 59274, "title": "[Validator] Allow Unique constraint validation on all elements", "author": "Jean-Beru"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 59570, "title": "[Notifier][Smsbox] Add webhook support", "author": "alanzarli"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 59805, "title": "[Security] Improve DX of recent additions", "author": "nicolas-grekas"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 57686, "title": "[Config] Allow using an enum FQCN with `EnumNode`", "author": "alexandre-daubois"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 59810, "title": "[DependencyInjection] Defer check for circular references instead of skipping them", "author": "biozshock"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 59150, "title": "[Security] Allow using a callable with `#[IsGranted]`", "author": "alexandre-daubois"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 16558, "title": "Use stream error for maxContentLength exceeded in InboundHttp2ToHttpAdapter", "author": "daguimu"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 16280, "title": "Fix HttpObjectAggregator leaving connection stuck after 413 with AUTO\u2026", "author": "samlandfried"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 16306, "title": "Remove reference counting from size classed chunks", "author": "franz1981"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 16343, "title": "Fix HTTP/2 push frame test", "author": "chrisvest"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 16234, "title": "Allocate one large segment and slice for each MsgHdrMemory", "author": "dreamlike-ocean"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 16210, "title": "Move default compression options into static variable in HttpContentCompressor", "author": "doom369"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 16209, "title": "remove duplicated SSL.getSniHostname(ssl) call in ExtendedOpenSslSession", "author": "doom369"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 16131, "title": "Wrap ECONNREFUSED in PortUnreachableException for UDP", "author": "violetagg"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 16022, "title": "Fix HTTP startline validation", "author": "chrisvest"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 15755, "title": "Add support for IP_MULTICAST_ALL to EpollDatagramChannel and IOUringDatagramChannel (netty 4.2)", "author": "mahoestar"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 15861, "title": "Fix Zstd compression for large data", "author": "skyguard1"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 15859, "title": "Fix ZstdEncoder not producing data when source is smaller than block size", "author": "skyguard1"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 15864, "title": "chore: Update javadoc of CompositeByteBuf#releaes method", "author": "He-Pin"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 15833, "title": "Fix reentrancy bug in ByteToMessageDecoder", "author": "chrisvest"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 15779, "title": "Remove the Send API and infrastructure", "author": "chrisvest"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 15764, "title": "Simplify reference counting", "author": "chrisvest"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 15771, "title": "Add :protocol pseudo-header support for Extended CONNECT (RFC 9220)", "author": "mondain"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 15787, "title": "Make the ubuntu devcontainer use SDK MAN", "author": "chrisvest"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 15738, "title": "Adaptive allocator tweaks for smaller heap sizes", "author": "chrisvest"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 15184, "title": "Provide a protected constructor for UnpooledUnsafeDirectByteBuf with slice flag", "author": "netudima"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 15624, "title": "Expose metrics from AutoScalingEventExecutorChooserFactory", "author": "georgebanasios"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 15626, "title": "Teach the BoringSSL implementation to use a java.security.Signature for keys that cannot be obtained directly", "author": "bryce-anderson"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 15581, "title": "Don't try to handle incomplete upgrade request", "author": "yawkat"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 15592, "title": "Drop unknown frame on missing stream", "author": "yawkat"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 15467, "title": "Add integration test showing how to use pkitesting to test TLS", "author": "yawkat"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 15524, "title": "Implement automatic scaling for EventLoopGroup threads", "author": "georgebanasios"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 15470, "title": "Add support for SOCKS5 private authentication methods (RFC#1928)", "author": "sunil-solace"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 15484, "title": "construction method of http2serverupgradecodec to be public", "author": "brucelwl"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 15417, "title": "Branchless and O(1) size class look-up", "author": "franz1981"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 15414, "title": "Introduce size-classes for the adaptive allocator (#15399)", "author": "chrisvest"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 15369, "title": "JFR event support", "author": "yawkat"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 15325, "title": "Disable CleanerJava25 at build time for GraalVM <25", "author": "yawkat"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 15298, "title": "New tests for channel pool: release with health check and processing order during to acquire", "author": "diegolovison"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 15187, "title": "Remove ConcurrentSet usage and replace Collections.newSetFromMap", "author": "doom369"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 15138, "title": "chore: Extract ReflectionUtil#resolveTypeParameter from TypeParameter Matcher.", "author": "He-Pin"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 15030, "title": "Add \"unpadded\" support to Base64 encoder/decoder", "author": "j-bahr"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 14898, "title": "Add suppressed exception to original cause when calling Future.sync* ", "author": "chrisvest"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 14932, "title": "Make `Recycler` virtual thread friendly", "author": "laosijikaichele"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 14976, "title": "Allow delayed set of owningThread in ManualIoEventLoop", "author": "yawkat"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 14855, "title": "Use initialized BouncyCastle providers when available", "author": "michalvavrik"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 14793, "title": "IoUring: Support for IORING_SETUP_CQSIZE", "author": "dreamlike-ocean"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 14722, "title": "HTTP/2: Make Http2FrameCodec's constructor protected.", "author": "He-Pin"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 14478, "title": "Allow PcapWriteHandler to output PCAP files larger than 2GB", "author": "BradleyJ-SAIC"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 14263, "title": "Add a module for generating X.509 certificates for testing", "author": "chrisvest"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 14466, "title": "Use `StandardCompressionOptions` in all constructors of `HttpContentCompressor`", "author": "hyperxpro"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 14487, "title": "IoUring: Add FileRegion support", "author": "normanmaurer"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 14492, "title": "Fix HTTP header validation bug", "author": "chrisvest"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 14414, "title": "AdaptiveByteBufAllocator: Make pooling of AdaptiveByteBuf magazine local", "author": "chrisvest"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 14486, "title": "`AdaptiveByteBufAllocator` will not use threadlocal magazine if `FastThreadLocalThread.willCleanupFastThreadLocals()` returns false", "author": "laosijikaichele"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 14405, "title": "Speed up base64 encoding of certs and keys", "author": "chrisvest"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 14386, "title": "Make netty-codec 4.2 Maven artifact behave like 4.1 regarding its dependencies", "author": "vietj"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 14347, "title": "AdapativeByteBufAllocator: Reduce memory fragmentation", "author": "CLFutureX"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 14291, "title": "Make arenas reuse their last chunk more aggressively", "author": "chrisvest"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 14273, "title": "Cleanup fields on AdaptiveByteBuf::deallocate", "author": "franz1981"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 14245, "title": "adjust continuation frame header length", "author": "CLFutureX"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 14226, "title": "Update the default value of  SO_MAXCONN on Linux from 128 to 4096", "author": "dao-jun"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 14198, "title": "Add keytool-based self-signed certificate generator", "author": "yawkat"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 14141, "title": "Add check for IPv6 brackets when address is unresolved", "author": "hyperxpro"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 13976, "title": "Backport #13075: Add the AdaptivePoolingAllocator", "author": "chrisvest"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 14017, "title": "AdaptivePoolingAllocator EventLoop Magazine's affinity", "author": "franz1981"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 14042, "title": "Always send ChannelInputShutdownReadComplete in epoll", "author": "chrisvest"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 13965, "title": "Add unix domain socket transport in netty 4.x via JDK16+", "author": "honglh"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 13986, "title": "ByteBuf Output Stream Reference Count Ownership", "author": "finefuture"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 13873, "title": "DnsNameResolver query server address stream feature", "author": "vietj"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 13885, "title": "Save Snappy's encode tmp table allocation #13826", "author": "lucamolteni"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 13933, "title": "Fix the byte condition in AsciiStringUtil.unrolledToLowerCase", "author": "simonatan"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 13897, "title": "LineBasedFrameDecoder: document the possiblity of command smuggling ", "author": "chibenwa"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 13884, "title": "Prefer `/etc/resolv.conf` on Linux and Mac", "author": "snazy"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 13850, "title": "DNS resolver final CNAME lookup disabled", "author": "tkountis"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 13791, "title": "Add constructor to parse IP-CIDR String directly into `IpSubnetFilterRule`", "author": "hyperxpro"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 13598, "title": "Add reset API to IdleStateHandler", "author": "yawkat"}
+{"role": "data_engineer", "repo": "apache/arrow", "license": "Apache-2.0", "pr": 41380, "title": "GH-41529: [C++][Compute] Remove redundant logic for ArrayData as ExecResults in ExecScalarCaseWhen", "author": "ZhangHuiGui"}
+{"role": "data_engineer", "repo": "apache/arrow", "license": "Apache-2.0", "pr": 40392, "title": "GH-40361:  [C++] Make flatbuffers serialization more deterministic", "author": "noamross"}
+{"role": "data_engineer", "repo": "apache/arrow", "license": "Apache-2.0", "pr": 41546, "title": "GH-41545: [C++][Parquet] Fix DeltaLengthByteArrayEncoder::EstimatedDataEncodedSize", "author": "mapleFU"}
+{"role": "data_engineer", "repo": "apache/arrow", "license": "Apache-2.0", "pr": 41070, "title": "GH-41016: [C++] Fix null count check in BooleanArray.true_count()", "author": "jorisvandenbossche"}
+{"role": "data_engineer", "repo": "apache/arrow", "license": "Apache-2.0", "pr": 40412, "title": "GH-37989: [Python] Plug reference leaks when creating Arrow array from Python list of dicts", "author": "chunyang"}
+{"role": "data_engineer", "repo": "apache/arrow", "license": "Apache-2.0", "pr": 40271, "title": "GH-40270: [C++] Use LargeStringArray for casting when writing tables to CSV", "author": "sighingnow"}
+{"role": "data_engineer", "repo": "apache/arrow", "license": "Apache-2.0", "pr": 40696, "title": "GH-40695 [C++] Expand Substrait type support", "author": "westonpace"}
+{"role": "data_engineer", "repo": "apache/arrow", "license": "Apache-2.0", "pr": 40484, "title": "GH-40431: [C++] Move key_hash/key_map/light_array related files to internal for prevent using by users", "author": "ZhangHuiGui"}
+{"role": "data_engineer", "repo": "apache/arrow", "license": "Apache-2.0", "pr": 39148, "title": "GH-39147: [R] Add Bootstrap.r", "author": "assignUser"}
+{"role": "data_engineer", "repo": "apache/arrow", "license": "Apache-2.0", "pr": 39067, "title": "GH-38309: [C++] build filesystems as separate modules", "author": "bkietz"}
+{"role": "data_engineer", "repo": "apache/arrow", "license": "Apache-2.0", "pr": 40325, "title": "GH-40028: [C++][FS][Azure] Add AzureFileSystem support to FileSystemFromUri()", "author": "kou"}
+{"role": "data_engineer", "repo": "apache/arrow", "license": "Apache-2.0", "pr": 39995, "title": "GH-39965: [C++] DatasetWriter avoid creating zero-sized batch when `max_rows_per_file` enabled", "author": "mapleFU"}
+{"role": "data_engineer", "repo": "apache/arrow", "license": "Apache-2.0", "pr": 39705, "title": "GH-39704: [C++][Parquet] Benchmark levels decoding ", "author": "mapleFU"}
+{"role": "data_engineer", "repo": "apache/arrow", "license": "Apache-2.0", "pr": 39627, "title": "GH-39626: [Docs][R] Update NEWS.md for 15.0.0", "author": "assignUser"}
+{"role": "data_engineer", "repo": "apache/beam", "license": "Apache-2.0", "pr": 34348, "title": "Preserve pane index through reshuffle.", "author": "claudevdm"}
+{"role": "data_engineer", "repo": "apache/beam", "license": "Apache-2.0", "pr": 33504, "title": "[Managed Iceberg] unbounded source", "author": "ahmedabu98"}
+{"role": "data_engineer", "repo": "apache/beam", "license": "Apache-2.0", "pr": 34292, "title": "[Dataflow Streaming] WindmillTimerInternals: Use a single map to store timer data + liveness", "author": "arunpandianp"}
+{"role": "data_engineer", "repo": "apache/beam", "license": "Apache-2.0", "pr": 34019, "title": "Fix Java GCP-IO Direct job", "author": "akashorabek"}
+{"role": "data_engineer", "repo": "apache/beam", "license": "Apache-2.0", "pr": 33940, "title": "Fixing #33934 git task/close workflow breakage", "author": "derrickaw"}
+{"role": "data_engineer", "repo": "apache/beam", "license": "Apache-2.0", "pr": 32402, "title": "Kafka metrics", "author": "Naireen"}
+{"role": "data_engineer", "repo": "apache/beam", "license": "Apache-2.0", "pr": 33223, "title": "Increase Go test coverage run timeout to 25 minutes", "author": "kennknowles"}
+{"role": "data_engineer", "repo": "apache/beam", "license": "Apache-2.0", "pr": 32889, "title": "[KafkaIO] Determine partition backlog using endOffsets instead of seek2End and position", "author": "sjvanrossum"}
+{"role": "data_engineer", "repo": "apache/beam", "license": "Apache-2.0", "pr": 32512, "title": "Support Map in BQ for StorageWrites API for Beam Rows", "author": "prodriguezdefino"}
+{"role": "data_engineer", "repo": "apache/beam", "license": "Apache-2.0", "pr": 32286, "title": "[yaml] Add enrichment transform to Beam YAML", "author": "reeba212"}
+{"role": "data_engineer", "repo": "apache/beam", "license": "Apache-2.0", "pr": 32018, "title": "Rag opensearch usecase with Beam's MLTransform", "author": "itsayushpandey"}
+{"role": "data_engineer", "repo": "apache/beam", "license": "Apache-2.0", "pr": 32367, "title": "Add RowStringInterpolator utility ", "author": "ahmedabu98"}
+{"role": "data_engineer", "repo": "apache/beam", "license": "Apache-2.0", "pr": 32404, "title": "Add keyrings.google-artifactregistry-auth", "author": "baeminbo"}
+{"role": "data_engineer", "repo": "apache/beam", "license": "Apache-2.0", "pr": 30317, "title": "Implement ordered list state for FnApi.", "author": "shunping"}
+{"role": "data_engineer", "repo": "apache/beam", "license": "Apache-2.0", "pr": 30425, "title": "add a way for channels to be closed manually", "author": "m-trieu"}
+{"role": "data_engineer", "repo": "apache/beam", "license": "Apache-2.0", "pr": 30332, "title": "Initial prototype of using Beam transforms directly in a Flink pipeline.", "author": "robertwb"}
+{"role": "data_engineer", "repo": "apache/beam", "license": "Apache-2.0", "pr": 30256, "title": "Remove unused parameter", "author": "m-trieu"}
+{"role": "data_engineer", "repo": "apache/beam", "license": "Apache-2.0", "pr": 30032, "title": "Fixes an upgrade compatibility breakage for the BQ write transform", "author": "chamikaramj"}
+{"role": "data_engineer", "repo": "apache/kafka", "license": "Apache-2.0", "pr": 16686, "title": "KAFKA-16985: Ensure consumer attempts to send leave request on close even if interrupted", "author": "kirktrue"}
+{"role": "data_engineer", "repo": "apache/kafka", "license": "Apache-2.0", "pr": 17539, "title": "KAFKA-17743: Add minBytes implementation to DelayedShareFetch", "author": "adixitconfluent"}
+{"role": "data_engineer", "repo": "apache/kafka", "license": "Apache-2.0", "pr": 17150, "title": "KAFKA-17480: New consumer commit all consumed should retrieve offsets in background thread", "author": "FrankYang0529"}
+{"role": "data_engineer", "repo": "apache/kafka", "license": "Apache-2.0", "pr": 17692, "title": "KAFKA-17933: Added round trip trogdor workload for share consumer.", "author": "ShivsundarR"}
+{"role": "data_engineer", "repo": "apache/kafka", "license": "Apache-2.0", "pr": 17645, "title": "KAFKA-17463: Fixing test share groups test", "author": "apoorvmittal10"}
+{"role": "data_engineer", "repo": "apache/kafka", "license": "Apache-2.0", "pr": 17035, "title": "KAFKA-17439: Make polling for new records an explicit action/event in the new consumer", "author": "kirktrue"}
+{"role": "data_engineer", "repo": "apache/kafka", "license": "Apache-2.0", "pr": 17583, "title": "KAFKA-17848: Fixing share purgatory request and locks handling", "author": "apoorvmittal10"}
+{"role": "data_engineer", "repo": "apache/kafka", "license": "Apache-2.0", "pr": 17414, "title": "KAFKA-17600: Add nextOffsets to the ConsumerRecords", "author": "aliehsaeedii"}
+{"role": "data_engineer", "repo": "apache/kafka", "license": "Apache-2.0", "pr": 17437, "title": "KAFKA-17742: Move DelayedShareFetchPurgatory declaration to ReplicaManager", "author": "adixitconfluent"}
+{"role": "data_engineer", "repo": "apache/kafka", "license": "Apache-2.0", "pr": 17411, "title": "KAFKA-17536: Ensure clear error message when new consumer used with incompatible cluster", "author": "FrankYang0529"}
+{"role": "data_engineer", "repo": "apache/kafka", "license": "Apache-2.0", "pr": 17380, "title": "KAFKA-17703: Moved DelayedActionsQueue outside DelayedShareFetch", "author": "adixitconfluent"}
+{"role": "data_engineer", "repo": "apache/kafka", "license": "Apache-2.0", "pr": 17009, "title": "KAFKA-17287: Added integration tests for ShareConsumer", "author": "ShivsundarR"}
+{"role": "data_engineer", "repo": "apache/kafka", "license": "Apache-2.0", "pr": 16982, "title": "KAFKA-16792: Enable consumer unit tests that fail to fetch offsets only for new consumer with poll(0)", "author": "FrankYang0529"}
+{"role": "data_engineer", "repo": "apache/kafka", "license": "Apache-2.0", "pr": 16885, "title": "KAFKA-17066: new consumer updateFetchPositions all in background thread", "author": "lianetm"}
+{"role": "data_engineer", "repo": "apache/kafka", "license": "Apache-2.0", "pr": 17075, "title": "KAFKA-17448: New consumer seek should update positions in background thread", "author": "FrankYang0529"}
+{"role": "data_engineer", "repo": "apache/kafka", "license": "Apache-2.0", "pr": 16969, "title": "KAFKA-17400: Added share fetch purgatory for delaying share fetch requests", "author": "adixitconfluent"}
+{"role": "data_engineer", "repo": "apache/kafka", "license": "Apache-2.0", "pr": 16127, "title": "KAFKA-17477:Topic command integration test migrate to new test infra", "author": "TaiJuWu"}
+{"role": "data_engineer", "repo": "apache/kafka", "license": "Apache-2.0", "pr": 16920, "title": "KAFKA-17291: Add integration test for share group list and describe", "author": "AndrewJSchofield"}
+{"role": "data_engineer", "repo": "apache/kafka", "license": "Apache-2.0", "pr": 16967, "title": "KAFKA-17406: Move ClientIdAndBroker to server-common module", "author": "wernerdv"}
+{"role": "data_engineer", "repo": "apache/kafka", "license": "Apache-2.0", "pr": 16373, "title": "KAFKA-16558: Implemented HeartbeatRequestState toStringBase() and added a test for it", "author": "brenden20"}
+{"role": "data_engineer", "repo": "apache/kafka", "license": "Apache-2.0", "pr": 16543, "title": "KAFKA-15773: Group protocol configuration should be validated", "author": "FrankYang0529"}
+{"role": "data_engineer", "repo": "apache/kafka", "license": "Apache-2.0", "pr": 16140, "title": "KAFKA-16001: Migrated ConsumerNetworkThreadTest away from ConsumerTestBuilder", "author": "brenden20"}
+{"role": "data_engineer", "repo": "apache/kafka", "license": "Apache-2.0", "pr": 15691, "title": "KAFKA-16507 Add raw record into RecordDeserialisationException", "author": "fred-ro"}
+{"role": "data_engineer", "repo": "apache/kafka", "license": "Apache-2.0", "pr": 15836, "title": "KAFKA-9401: Reduce contention for Fetch requests", "author": "gaurav-narula"}
+{"role": "data_engineer", "repo": "apache/kafka", "license": "Apache-2.0", "pr": 15251, "title": "KAFKA-16186: Broker metrics for client telemetry (KIP-714)", "author": "apoorvmittal10"}
+{"role": "data_engineer", "repo": "apache/kafka", "license": "Apache-2.0", "pr": 15000, "title": "KAFKA-15942: Implement ConsumerInterceptors in the async consumer", "author": "lucasbru"}
+{"role": "data_engineer", "repo": "apache/kafka", "license": "Apache-2.0", "pr": 15048, "title": "KAFKA-16016: Add docker wrapper in core and remove docker utility script", "author": "VedarthConfluent"}
+{"role": "data_engineer", "repo": "apache/flink", "license": "Apache-2.0", "pr": 23676, "title": "[FLINK-20672] Catch throwable when sending checkpoint aborted messages from JM to TM", "author": "Zakelly"}
+{"role": "data_engineer", "repo": "apache/flink", "license": "Apache-2.0", "pr": 24513, "title": "[FLINK-34668][checkpoint] Report state handle of file merging directory to JM", "author": "fredia"}
+{"role": "data_engineer", "repo": "pola-rs/polars", "license": "MIT", "pr": 24957, "title": "refactor: Dispatch to no-op rayon thread-pool from streaming", "author": "coastalwhite"}
+{"role": "data_engineer", "repo": "pola-rs/polars", "license": "MIT", "pr": 24783, "title": "docs(python): Indent the versionchanged", "author": "williambdean"}
+{"role": "data_engineer", "repo": "pola-rs/polars", "license": "MIT", "pr": 24332, "title": "docs(python): Create a module docstring for the public `polars` module", "author": "Kevin-Patyk"}
+{"role": "data_engineer", "repo": "pola-rs/polars", "license": "MIT", "pr": 24716, "title": "feat: Add `separator` to `{Data,Lazy}Frame.unnest`", "author": "coastalwhite"}
+{"role": "data_engineer", "repo": "pola-rs/polars", "license": "MIT", "pr": 24610, "title": "chore: Update release script for runtimes", "author": "coastalwhite"}
+{"role": "data_engineer", "repo": "pola-rs/polars", "license": "MIT", "pr": 24471, "title": "fix: Raise Exception instead of panic when unnest on non-struct column", "author": "deanm0000"}
+{"role": "data_engineer", "repo": "pola-rs/polars", "license": "MIT", "pr": 23980, "title": "feat: Add `LazyFrame.{sink,collect}_batches`", "author": "coastalwhite"}
+{"role": "data_engineer", "repo": "pola-rs/polars", "license": "MIT", "pr": 24013, "title": "fix: Accept another zlib \"magic header\" file signature", "author": "jarondl"}
+{"role": "data_engineer", "repo": "pola-rs/polars", "license": "MIT", "pr": 23915, "title": "fix: Mismatched types for `write` function for windows", "author": "rawhuul"}
+{"role": "data_engineer", "repo": "pola-rs/polars", "license": "MIT", "pr": 23894, "title": "feat: Lower `rle_id` to a native streaming node", "author": "coastalwhite"}
+{"role": "data_engineer", "repo": "pola-rs/polars", "license": "MIT", "pr": 23560, "title": "fix: Correctly handle null values when comparing structs", "author": "kdn36"}
+{"role": "data_engineer", "repo": "pola-rs/polars", "license": "MIT", "pr": 23273, "title": "feat: Add `is_close` method", "author": "borchero"}
+{"role": "data_engineer", "repo": "pola-rs/polars", "license": "MIT", "pr": 23112, "title": "feat: Support comma as decimal separator for CSV write", "author": "kdn36"}
+{"role": "data_engineer", "repo": "pola-rs/polars", "license": "MIT", "pr": 22954, "title": "fix: Support arrow Decimal32 and Decimal64 types", "author": "coastalwhite"}
+{"role": "data_engineer", "repo": "pola-rs/polars", "license": "MIT", "pr": 22589, "title": "fix(python): Fix the default value type in `Schema` init", "author": "WH-2099"}
+{"role": "data_engineer", "repo": "pola-rs/polars", "license": "MIT", "pr": 17111, "title": "feat: Add `float_scientific` option to `write_csv`/`sink_csv`", "author": "lukeshingles"}
+{"role": "data_engineer", "repo": "pola-rs/polars", "license": "MIT", "pr": 21927, "title": "feat: Replace thread unsafe `GilOnceCell` with `Mutex`", "author": "bschoenmaeckers"}
+{"role": "data_engineer", "repo": "pola-rs/polars", "license": "MIT", "pr": 21811, "title": "refactor(rust): Add MorselLinearizer convenience wrapper", "author": "nameexhaustion"}
+{"role": "data_engineer", "repo": "pola-rs/polars", "license": "MIT", "pr": 20717, "title": "feat(rust,python): Add a config option to specify the default engine to attempt to use during lazyframe calls", "author": "Matt711"}
+{"role": "data_engineer", "repo": "pola-rs/polars", "license": "MIT", "pr": 20960, "title": "feat: Implement a streaming merge sorted node", "author": "coastalwhite"}
+{"role": "data_engineer", "repo": "pola-rs/polars", "license": "MIT", "pr": 19454, "title": "feat: Add IPC source node for new streaming engine", "author": "coastalwhite"}
+{"role": "data_engineer", "repo": "pola-rs/polars", "license": "MIT", "pr": 19786, "title": "fix: Fix filter scalar nulls", "author": "ritchie46"}
+{"role": "data_engineer", "repo": "pola-rs/polars", "license": "MIT", "pr": 19190, "title": "perf: Branchless Parquet Prefiltering", "author": "coastalwhite"}
+{"role": "data_engineer", "repo": "pola-rs/polars", "license": "MIT", "pr": 18425, "title": "refactor(rust): Unify internal string type", "author": "nameexhaustion"}
+{"role": "data_engineer", "repo": "pola-rs/polars", "license": "MIT", "pr": 18223, "title": "perf: Use direct path for `time`/`timedelta` literals", "author": "mcrumiller"}
+{"role": "data_engineer", "repo": "pola-rs/polars", "license": "MIT", "pr": 17389, "title": "refactor: Add reduce `ComputeNode` in new streaming engine", "author": "ritchie46"}
+{"role": "data_engineer", "repo": "pola-rs/polars", "license": "MIT", "pr": 17059, "title": "depr(python): Remove re-export of exceptions at top-level", "author": "stinodego"}
+{"role": "data_engineer", "repo": "pola-rs/polars", "license": "MIT", "pr": 15468, "title": "feat(rust, python): Add `by` argument for `Expr.top_k` and `Expr.bottom_k`", "author": "CanglongCl"}
+{"role": "data_engineer", "repo": "pola-rs/polars", "license": "MIT", "pr": 15566, "title": "docs(python): Add example for `Config.set_tbl_width_chars`", "author": "mbuhidar"}
+{"role": "data_engineer", "repo": "pola-rs/polars", "license": "MIT", "pr": 15272, "title": "feat(python): Add `read_clipboard` and `DataFrame.write_clipboard`", "author": "CanglongCl"}
+{"role": "data_engineer", "repo": "pola-rs/polars", "license": "MIT", "pr": 14317, "title": "fix(rust): don't make column from filenames, don't ignore directories with (.)", "author": "deanm0000"}
+{"role": "data_engineer", "repo": "pola-rs/polars", "license": "MIT", "pr": 14275, "title": "feat(python): Support `Categorical/Enum` in `Series.to_numpy`", "author": "stinodego"}
+{"role": "data_engineer", "repo": "pola-rs/polars", "license": "MIT", "pr": 14113, "title": "fix(python,rust): fix read_csv date/datetime inference and parsing", "author": "Julian-J-S"}
+{"role": "data_engineer", "repo": "pola-rs/polars", "license": "MIT", "pr": 14048, "title": "fix: fix pivot when multiple columns are passed. Output is now aligned with what tidyverse / pandas.pivot_table would do", "author": "MarcoGorelli"}
+{"role": "data_engineer", "repo": "pola-rs/polars", "license": "MIT", "pr": 13487, "title": "docs(python): Add missing datetime examples to docs", "author": "jcrozum"}
+{"role": "devops", "repo": "kubernetes/minikube", "license": "Apache-2.0", "pr": 18859, "title": "feat: check connectivity outside minikube  once it  fails", "author": "ComradeProgrammer"}
+{"role": "devops", "repo": "kubernetes/minikube", "license": "Apache-2.0", "pr": 19036, "title": "feat: refactor minikube test bot message", "author": "ComradeProgrammer"}
+{"role": "devops", "repo": "kubernetes/minikube", "license": "Apache-2.0", "pr": 18728, "title": "site: Add instructions for Linux OS systemd-resolved to ingress-dns documentation", "author": "gpelouze"}
+{"role": "devops", "repo": "kubernetes/minikube", "license": "Apache-2.0", "pr": 18916, "title": "update translations/zh-CN.json", "author": "syxunion"}
+{"role": "devops", "repo": "kubernetes/minikube", "license": "Apache-2.0", "pr": 18514, "title": "Site: Disable Beta buttons in \"Get started!\" documentation if the release is older than the latest Stable release.", "author": "Sryther"}
+{"role": "devops", "repo": "kubernetes/minikube", "license": "Apache-2.0", "pr": 17877, "title": "feat: support exposing clusterIP services via minikube service", "author": "ComradeProgrammer"}
+{"role": "devops", "repo": "kubernetes/minikube", "license": "Apache-2.0", "pr": 17496, "title": "fix(image-repository): allow subdomains with numbers", "author": "justinmchase"}
+{"role": "devops", "repo": "kubernetes/minikube", "license": "Apache-2.0", "pr": 18333, "title": "feat: allow preload for overlayfs", "author": "ComradeProgrammer"}
+{"role": "devops", "repo": "kubernetes/minikube", "license": "Apache-2.0", "pr": 17909, "title": "Support multi-control plane - HA clusters", "author": "prezha"}

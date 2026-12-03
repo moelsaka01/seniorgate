@@ -1,0 +1,1 @@
+{"path": "handler-proxy/src/main/java/io/netty/handler/proxy/ProxyHandler.java", "line": 164, "pattern": "(order|before|after|first|wrong (reason|cause)|connectPromise|timeout future|race|cancel)"}

@@ -1,0 +1,1 @@
+- [major] cmd/kube-controller-manager/app/options/serviceservingsigner.go:45 — falls back to o.CACertPath when the signing CA is not set instead of requiring it, which encourages sharing one CA (bad practice)

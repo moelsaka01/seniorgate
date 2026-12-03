@@ -1,0 +1,1 @@
+- [major] hudi-client/hudi-spark-client/src/main/java/org/apache/hudi/table/action/commit/AverageRecordSizeUtils.java:52 — the try/catch wraps the whole loop, so one unreadable commit metadata aborts the estimate; catch per instant so the other commits are still used

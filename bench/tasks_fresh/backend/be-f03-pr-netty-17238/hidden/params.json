@@ -1,0 +1,1 @@
+{"path": "transport-classes-io_uring/src/main/java/io/netty/channel/uring/AbstractIoUringStreamChannel.java", "line": 323, "pattern": "(reference|refcount|ReferenceCounted|release|retain|race|use.after|fget|splice|early)"}

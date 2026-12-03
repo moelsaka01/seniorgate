@@ -1,0 +1,1 @@
+- [major] handler-proxy/src/main/java/io/netty/handler/proxy/ProxyHandler.java:164 — cancelConnectTimeoutFuture() runs before connectPromise.tryFailure(cause), so the cancellation can fail the promise with the wrong reason; fail the promise first, then cancel the timeout

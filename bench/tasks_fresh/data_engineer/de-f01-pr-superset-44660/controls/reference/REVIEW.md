@@ -1,0 +1,1 @@
+- [major] superset-frontend/plugins/plugin-chart-pivot-table/src/plugin/controlPanel.tsx:256 — the new default aggregateFunction 'Metric' reaches pivot_df, which has no entry for it in pivot_v2_aggfunc_map, so CSV/Excel export of an Actual Values pivot with dimensions fails with KeyError

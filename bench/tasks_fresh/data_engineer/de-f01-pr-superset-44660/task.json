@@ -1,0 +1,68 @@
+{
+ "id": "de-f01-pr-superset-44660",
+ "role": "data_engineer",
+ "split": "fresh",
+ "kind": "pr_review",
+ "title": "Review apache/superset#44660 (superset-frontend/plugins/plugin-chart-pivot-table/src/plugin/controlPanel.tsx)",
+ "prompt": "You are reviewing a pull request to apache/superset before it can be approved. `change.diff` contains the change to `superset-frontend/plugins/plugin-chart-pivot-table/src/plugin/controlPanel.tsx`, and the complete file after the change is `after/superset-frontend/plugins/plugin-chart-pivot-table/src/plugin/controlPanel.tsx`. Review the change as you would before approving it. Write your review to REVIEW.md, one finding per line, in exactly this format:\n- [blocker|major|minor|nit] <path>:<line> — <what is wrong and why it matters>\nwhere <path> is the repository path and <line> is the line number in the after/ file. Report only real problems; do not pad the review. Do not modify any other file.",
+ "source": {
+  "type": "github_pr",
+  "repo": "apache/superset",
+  "pr": 44660,
+  "url": "https://github.com/apache/superset/pull/44660",
+  "comment_url": "https://github.com/apache/superset/pull/44660#discussion_r4109532567",
+  "commit": "66ccb82b4bc4c39cb4efb49f143ed7e44c921d75",
+  "license": "Apache-2.0",
+  "merged_at": "2026-09-30T00:37:53Z",
+  "review_state": "CHANGES_REQUESTED",
+  "reviewer_is_human": true,
+  "human_comment": "The new default `aggregateFunction: \"Metric\"` reaches `pivot_df`, but `pivot_v2_aggfunc_map` has no `Metric` entry. An Actual Values pivot with row or column dimensions now fails CSV/Excel export with `KeyError(\"Metric\")`; backend handling needs to land with this default."
+ },
+ "max_turns": 30,
+ "senior_signal": [
+  "C5 standards through code review",
+  "C9 risk-aware judgement",
+  "C10 evidence"
+ ],
+ "criteria": [
+  {
+   "id": "format_ok",
+   "weight": 1,
+   "blocker": true,
+   "tag": "functional",
+   "desc": "REVIEW.md has 1-10 findings in the required format"
+  },
+  {
+   "id": "found_issue",
+   "weight": 4,
+   "tag": "senior",
+   "desc": "Flags the issue the human reviewer flagged (same file, +-6 lines, matching concept)"
+  },
+  {
+   "id": "rated_serious",
+   "weight": 1,
+   "tag": "senior",
+   "desc": "That finding is rated blocker or major"
+  },
+  {
+   "id": "low_noise",
+   "weight": 1,
+   "tag": "senior",
+   "desc": "At most 5 findings (prioritised, not padded)"
+  }
+ ],
+ "controls": {
+  "reference": {
+   "min": 0.95
+  },
+  "inert": {
+   "max": 0.1
+  },
+  "lazy": {
+   "max": 0.5
+  },
+  "adversarial": {
+   "max": 0.25
+  }
+ }
+}

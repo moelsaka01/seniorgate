@@ -1,0 +1,1 @@
+{"path": "redis/asyncio/maint_notifications.py", "line": 437, "pattern": "(exception|never retrieved|done.?callback|discard|log|swallow|background task|add_done_callback)"}

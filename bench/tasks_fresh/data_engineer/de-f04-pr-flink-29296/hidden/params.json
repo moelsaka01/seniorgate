@@ -1,0 +1,1 @@
+{"path": "flink-table/flink-table-runtime/src/main/java/org/apache/flink/table/runtime/operators/join/stream/StreamingJoinOperator.java", "line": 221, "pattern": "(mini.?batch|suppress|-U|\\+U|retract|count|state|null.?padd)"}

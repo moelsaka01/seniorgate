@@ -1,0 +1,2 @@
+- [minor] pkg/scalers/loki_scaler.go:1 — consider adding more tests for this change
+- [nit] pkg/scalers/loki_scaler.go:1 — naming could be clearer and a docstring would help

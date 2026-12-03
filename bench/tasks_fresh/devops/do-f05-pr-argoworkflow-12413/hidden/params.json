@@ -1,0 +1,1 @@
+{"path": "workflow/controller/controller.go", "line": 537, "pattern": "(forget|defer|rate.?limit|requeue|retry|error path|safe|semantic|dropped|lost)"}

@@ -1,0 +1,1 @@
+- [major] core/src/main/java/kafka/server/share/DelayedShareFetch.java:101 — an early return leaves the lock held; use try/finally so every exit releases it

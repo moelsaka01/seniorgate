@@ -1,0 +1,1 @@
+{"path": "src/optimizer/filter_combiner.cpp", "line": 654, "pattern": "(column_id|ROW_ID|INVALID_INDEX|IsRowId|optional_idx|sentinel|unset)"}

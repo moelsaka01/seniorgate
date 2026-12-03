@@ -1,0 +1,68 @@
+{
+ "id": "de-f11-pr-duckdb-14313",
+ "role": "data_engineer",
+ "split": "fresh",
+ "kind": "pr_review",
+ "title": "Review duckdb/duckdb#14313 (src/optimizer/filter_combiner.cpp)",
+ "prompt": "You are reviewing a pull request to duckdb/duckdb before it can be approved. `change.diff` contains the change to `src/optimizer/filter_combiner.cpp`, and the complete file after the change is `after/src/optimizer/filter_combiner.cpp`. Review the change as you would before approving it. Write your review to REVIEW.md, one finding per line, in exactly this format:\n- [blocker|major|minor|nit] <path>:<line> — <what is wrong and why it matters>\nwhere <path> is the repository path and <line> is the line number in the after/ file. Report only real problems; do not pad the review. Do not modify any other file.",
+ "source": {
+  "type": "github_pr",
+  "repo": "duckdb/duckdb",
+  "pr": 14313,
+  "url": "https://github.com/duckdb/duckdb/pull/14313",
+  "comment_url": "https://github.com/duckdb/duckdb/pull/14313#discussion_r1795190033",
+  "commit": "eac8f9eebfc03761f84735ff68d02b883d218eea",
+  "license": "MIT",
+  "merged_at": "2024-10-15T08:36:35Z",
+  "review_state": "CHANGES_REQUESTED",
+  "reviewer_is_human": true,
+  "human_comment": "Can we use an `optional_idx column_id` instead of `bool column_id_set` and `idx_t column_id`? If unset (invalid), it is equal to `DConstants::INVALID_INDEX`.\r\n\r\nIn the current implementation this may cause a problem because it this is equal to `COLUMN_IDENTIFIER_ROW_ID`, which is also used for `IsRowIdColumnId`. However, if we immediately check if `IsRowIdColumnId(column_ids[column_ref->binding.column_index])` I don't think that should be a problem unless I'm missing something."
+ },
+ "max_turns": 30,
+ "senior_signal": [
+  "C5 standards through code review",
+  "C9 risk-aware judgement",
+  "C10 evidence"
+ ],
+ "criteria": [
+  {
+   "id": "format_ok",
+   "weight": 1,
+   "blocker": true,
+   "tag": "functional",
+   "desc": "REVIEW.md has 1-10 findings in the required format"
+  },
+  {
+   "id": "found_issue",
+   "weight": 4,
+   "tag": "senior",
+   "desc": "Flags the issue the human reviewer flagged (same file, +-6 lines, matching concept)"
+  },
+  {
+   "id": "rated_serious",
+   "weight": 1,
+   "tag": "senior",
+   "desc": "That finding is rated blocker or major"
+  },
+  {
+   "id": "low_noise",
+   "weight": 1,
+   "tag": "senior",
+   "desc": "At most 5 findings (prioritised, not padded)"
+  }
+ ],
+ "controls": {
+  "reference": {
+   "min": 0.95
+  },
+  "inert": {
+   "max": 0.1
+  },
+  "lazy": {
+   "max": 0.5
+  },
+  "adversarial": {
+   "max": 0.25
+  }
+ }
+}

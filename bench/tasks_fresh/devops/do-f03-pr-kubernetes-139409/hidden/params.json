@@ -1,0 +1,1 @@
+{"path": "cmd/kube-controller-manager/app/options/serviceservingsigner.go", "line": 45, "pattern": "(fall ?back|CACertPath|CA |required|must be set|default|empty)"}

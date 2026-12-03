@@ -1,0 +1,1 @@
+- [major] pkg/getter/plugingetter.go:68 — passCredentialsAll is not passed through to the plugin getter, so the username and password may be sent to other domains (credential leak, CVE-2021-32690)

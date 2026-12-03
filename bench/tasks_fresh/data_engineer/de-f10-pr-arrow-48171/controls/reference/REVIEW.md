@@ -1,0 +1,1 @@
+- [major] cpp/src/arrow/compute/kernels/scalar_cast_string.cc:321 — when the output array offset is changed the offsets buffer and validity bitmap are not sliced accordingly, giving wrong results for sliced inputs

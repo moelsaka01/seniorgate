@@ -1,0 +1,217 @@
+apache/beam 38081 reject no inline comment in the change-requesting review
+apache/beam 37840 candidate 
+apache/beam 37846 candidate 
+apache/beam 37151 candidate 
+apache/beam 32081 reject no inline comment in the change-requesting review
+apache/beam 36200 candidate 
+apache/beam 36283 candidate 
+apache/beam 36112 candidate 
+apache/beam 36140 candidate 
+apache/beam 36165 candidate 
+apache/beam 36149 candidate 
+apache/beam 36003 candidate 
+apache/beam 35391 candidate 
+apache/beam 34398 candidate 
+apache/beam 35120 candidate 
+apache/beam 35373 candidate 
+apache/beam 34495 reject no inline comment in the change-requesting review
+apache/beam 34505 reject no inline comment in the change-requesting review
+apache/beam 34539 candidate 
+delta-io/delta 4361 candidate 
+delta-io/delta 5320 candidate 
+delta-io/delta 4425 candidate 
+delta-io/delta 4451 reject no inline comment in the change-requesting review
+delta-io/delta 4369 candidate 
+delta-io/delta 4319 candidate 
+delta-io/delta 3342 candidate 
+delta-io/delta 4208 reject no inline comment in the change-requesting review
+delta-io/delta 4159 candidate 
+delta-io/delta 3555 candidate 
+delta-io/delta 3435 candidate 
+delta-io/delta 3393 candidate 
+delta-io/delta 2662 candidate 
+delta-io/delta 2433 candidate 
+apache/hudi 18312 reject no inline comment in the change-requesting review
+apache/hudi 14246 reject no inline comment in the change-requesting review
+apache/hudi 13038 reject no inline comment in the change-requesting review
+apache/hudi 11861 candidate 
+apache/hudi 10763 candidate 
+apache/hudi 11543 candidate 
+apache/hudi 11472 candidate 
+apache/hudi 11411 candidate 
+apache/hudi 11162 reject no commits after the review
+trinodb/trino 27153 candidate 
+trinodb/trino 21088 candidate 
+trinodb/trino 21472 candidate 
+trinodb/trino 21753 candidate 
+trinodb/trino 21873 candidate 
+trinodb/trino 22350 reject no inline comment in the change-requesting review
+trinodb/trino 21697 candidate 
+trinodb/trino 21397 candidate 
+trinodb/trino 21130 candidate 
+trinodb/trino 17909 candidate 
+trinodb/trino 20844 candidate 
+trinodb/trino 20454 candidate 
+trinodb/trino 20602 candidate 
+trinodb/trino 20404 candidate 
+apache/kafka 23319 reject no inline comment in the change-requesting review
+apache/kafka 22307 reject no inline comment in the change-requesting review
+apache/kafka 21483 candidate 
+apache/kafka 20837 candidate 
+apache/kafka 20159 reject no inline comment in the change-requesting review
+apache/kafka 17564 candidate 
+apache/kafka 17858 candidate 
+apache/kafka 19914 reject no inline comment in the change-requesting review
+apache/kafka 20414 reject no inline comment in the change-requesting review
+apache/kafka 20280 candidate 
+apache/kafka 19679 candidate 
+apache/kafka 19581 candidate 
+apache/kafka 19634 candidate 
+apache/kafka 19431 reject no inline comment in the change-requesting review
+apache/kafka 18976 reject no inline comment in the change-requesting review
+apache/kafka 19369 reject no inline comment in the change-requesting review
+apache/kafka 19277 candidate 
+apache/kafka 18737 candidate 
+apache/kafka 18819 candidate 
+apache/kafka 18671 candidate 
+apache/kafka 18702 reject no inline comment in the change-requesting review
+apache/kafka 18346 candidate 
+apache/kafka 18554 candidate 
+apache/kafka 18573 reject no inline comment in the change-requesting review
+apache/kafka 18174 candidate 
+apache/kafka 18542 candidate 
+apache/kafka 18459 candidate 
+apache/kafka 18050 candidate 
+apache/kafka 18466 candidate 
+apache/kafka 16263 candidate 
+apache/kafka 16043 reject no commits after the review
+apache/kafka 15576 candidate 
+apache/kafka 18210 candidate 
+apache/kafka 18096 candidate 
+apache/kafka 17199 candidate 
+apache/kafka 17440 candidate 
+apache/kafka 16899 candidate 
+apache/kafka 18064 reject no inline comment in the change-requesting review
+apache/kafka 16842 candidate 
+apache/kafka 17739 candidate 
+apache/datafusion 13240 candidate 
+apache/datafusion 12864 reject no inline comment in the change-requesting review
+apache/datafusion 8988 candidate 
+lancedb/lancedb 3271 candidate 
+lancedb/lancedb 2910 reject no inline comment in the change-requesting review
+lancedb/lancedb 2831 reject no inline comment in the change-requesting review
+lancedb/lancedb 1688 reject no inline comment in the change-requesting review
+apache/flink 28790 reject no inline comment in the change-requesting review
+apache/flink 29628 reject no inline comment in the change-requesting review
+apache/flink 29481 candidate 
+apache/flink 28792 reject no inline comment in the change-requesting review
+apache/flink 29296 candidate 
+apache/flink 28791 reject no inline comment in the change-requesting review
+apache/flink 28948 reject no inline comment in the change-requesting review
+apache/flink 28978 reject no inline comment in the change-requesting review
+apache/flink 28305 reject no inline comment in the change-requesting review
+apache/flink 28329 candidate 
+apache/flink 28178 reject no inline comment in the change-requesting review
+apache/flink 28177 reject no inline comment in the change-requesting review
+apache/flink 28175 reject no inline comment in the change-requesting review
+apache/flink 28176 reject no inline comment in the change-requesting review
+apache/flink 28179 reject no inline comment in the change-requesting review
+apache/flink 27883 reject no inline comment in the change-requesting review
+apache/flink 27874 candidate 
+apache/flink 27805 candidate 
+apache/flink 27552 candidate 
+apache/flink 26301 reject no inline comment in the change-requesting review
+apache/flink 25834 reject no inline comment in the change-requesting review
+apache/flink 26082 reject no inline comment in the change-requesting review
+apache/flink 26316 reject no inline comment in the change-requesting review
+apache/flink 26299 reject no inline comment in the change-requesting review
+apache/flink 26253 reject no inline comment in the change-requesting review
+apache/flink 26202 reject no inline comment in the change-requesting review
+apache/flink 26204 reject no inline comment in the change-requesting review
+apache/flink 26167 reject no inline comment in the change-requesting review
+apache/flink 26119 reject no inline comment in the change-requesting review
+apache/flink 26113 candidate 
+apache/flink 26154 reject no inline comment in the change-requesting review
+apache/flink 26022 reject no inline comment in the change-requesting review
+apache/flink 26064 reject no inline comment in the change-requesting review
+apache/flink 26058 reject no inline comment in the change-requesting review
+apache/flink 25947 reject no inline comment in the change-requesting review
+apache/flink 25171 candidate 
+apache/flink 25290 reject no inline comment in the change-requesting review
+apache/flink 24939 reject no inline comment in the change-requesting review
+apache/flink 25003 reject no inline comment in the change-requesting review
+apache/flink 23514 candidate 
+helm/helm 13665 candidate 
+helm/helm 31383 reject no inline comment in the change-requesting review
+helm/helm 13480 reject no commits after the review
+helm/helm 11726 candidate 
+helm/helm 12649 candidate 
+helm/helm 11878 candidate 
+helm/helm 11387 reject no commits after the review
+argoproj/argo-cd 27579 candidate 
+argoproj/argo-cd 23609 reject no inline comment in the change-requesting review
+argoproj/argo-cd 25812 candidate 
+argoproj/argo-cd 24354 reject no commits after the review
+argoproj/argo-cd 23187 candidate 
+argoproj/argo-cd 23669 candidate 
+argoproj/argo-cd 23002 reject no inline comment in the change-requesting review
+argoproj/argo-cd 23375 reject no inline comment in the change-requesting review
+argoproj/argo-cd 23211 reject no inline comment in the change-requesting review
+argoproj/argo-cd 22043 reject no inline comment in the change-requesting review
+argoproj/argo-cd 21702 reject no inline comment in the change-requesting review
+argoproj/argo-cd 22416 reject no inline comment in the change-requesting review
+argoproj/argo-cd 22440 reject no inline comment in the change-requesting review
+argoproj/argo-cd 22705 reject no inline comment in the change-requesting review
+argoproj/argo-cd 21172 reject no inline comment in the change-requesting review
+argoproj/argo-cd 22634 reject no inline comment in the change-requesting review
+argoproj/argo-cd 21561 reject no inline comment in the change-requesting review
+argoproj/argo-cd 22350 reject no inline comment in the change-requesting review
+argoproj/argo-cd 20486 reject no inline comment in the change-requesting review
+argoproj/argo-cd 19938 reject no inline comment in the change-requesting review
+argoproj/argo-cd 21184 reject no inline comment in the change-requesting review
+argoproj/argo-cd 19917 reject no inline comment in the change-requesting review
+argoproj/argo-cd 19743 reject no inline comment in the change-requesting review
+argoproj/argo-cd 19579 reject no inline comment in the change-requesting review
+argoproj/argo-cd 19309 reject no inline comment in the change-requesting review
+argoproj/argo-cd 19002 candidate 
+argoproj/argo-cd 18972 candidate 
+argoproj/argo-cd 15950 reject no inline comment in the change-requesting review
+prometheus/prometheus 20185 reject no inline comment in the change-requesting review
+prometheus/prometheus 17205 candidate 
+prometheus/prometheus 18121 reject no inline comment in the change-requesting review
+prometheus/prometheus 17411 candidate 
+prometheus/prometheus 14160 reject no inline comment in the change-requesting review
+prometheus/prometheus 13932 reject no inline comment in the change-requesting review
+docker/compose 13275 candidate 
+terraform-aws-modules/terraform-aws-s3-bucket 261 candidate 
+kubernetes-sigs/kustomize 6133 candidate 
+kubernetes-sigs/kustomize 6056 candidate 
+kubernetes-sigs/kustomize 6167 candidate 
+kubernetes-sigs/kustomize 5974 reject no commits after the review
+kubernetes-sigs/kustomize 5985 candidate 
+kubernetes-sigs/kustomize 5971 candidate 
+kubernetes-sigs/kustomize 5745 candidate 
+kubernetes-sigs/kustomize 5044 reject no inline comment in the change-requesting review
+kubernetes-sigs/kustomize 5234 candidate 
+cert-manager/cert-manager 8370 candidate 
+cert-manager/cert-manager 7972 candidate 
+cert-manager/cert-manager 7273 candidate 
+cert-manager/cert-manager 6404 reject no inline comment in the change-requesting review
+prometheus-community/helm-charts 7565 reject no inline comment in the change-requesting review
+prometheus-community/helm-charts 7433 candidate 
+prometheus-community/helm-charts 5206 reject no inline comment in the change-requesting review
+prometheus-community/helm-charts 6707 reject no inline comment in the change-requesting review
+prometheus-community/helm-charts 6780 reject no inline comment in the change-requesting review
+prometheus-community/helm-charts 6066 reject no inline comment in the change-requesting review
+kedacore/keda 7905 candidate 
+kedacore/keda 7940 candidate 
+kedacore/keda 7648 candidate 
+kedacore/keda 7163 candidate 
+istio/istio 53470 reject no inline comment in the change-requesting review
+envoyproxy/envoy 40928 candidate 
+argoproj/argo-workflows 15523 candidate 
+argoproj/argo-workflows 12305 candidate 
+argoproj/argo-workflows 12413 candidate 
+kubernetes-sigs/cluster-api 13711 candidate 
+kubernetes-sigs/cluster-api 13341 candidate 
+kubernetes-sigs/cluster-api 13740 candidate 

@@ -1,0 +1,1 @@
+{"path": "pkg/getter/plugingetter.go", "line": 68, "pattern": "(passCredentialsAll|credential|leak|domain|CVE|password|username|security)"}

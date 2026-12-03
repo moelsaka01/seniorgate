@@ -1,0 +1,2 @@
+- [minor] cmd/kube-controller-manager/app/options/serviceservingsigner.go:1 — consider adding more tests for this change
+- [nit] cmd/kube-controller-manager/app/options/serviceservingsigner.go:1 — naming could be clearer and a docstring would help

@@ -1,0 +1,1 @@
+{"path": "hudi-client/hudi-spark-client/src/main/java/org/apache/hudi/table/action/commit/AverageRecordSizeUtils.java", "line": 52, "pattern": "(try|catch|instant|pars|single failure|other commits|per.?instant|granular|fall ?back|skip)"}

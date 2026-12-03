@@ -1,0 +1,2 @@
+- [minor] pkg/apis/certificates/v1/zz_generated.validations.go:1 — consider adding more tests for this change
+- [nit] pkg/apis/certificates/v1/zz_generated.validations.go:1 — naming could be clearer and a docstring would help

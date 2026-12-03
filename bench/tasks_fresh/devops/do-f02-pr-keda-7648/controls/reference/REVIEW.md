@@ -1,0 +1,1 @@
+- [major] pkg/scalers/loki_scaler.go:123 — the scaler now appends /loki/api/v1/query to the configured path instead of enforcing it, so existing users whose path already ends with it get a doubled path; check for the suffix

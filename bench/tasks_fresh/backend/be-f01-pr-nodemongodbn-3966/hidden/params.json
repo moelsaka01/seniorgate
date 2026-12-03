@@ -1,0 +1,1 @@
+{"path": "src/connection_string.ts", "line": 1095, "pattern": "(overflow|upper limit|2147483648|2\\^31|0x7fffffff|32.?bit|too large|exceed|maximum|upper bound|setTimeout|uint)"}

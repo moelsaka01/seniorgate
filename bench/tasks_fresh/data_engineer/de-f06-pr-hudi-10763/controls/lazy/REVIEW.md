@@ -1,0 +1,2 @@
+- [minor] hudi-client/hudi-spark-client/src/main/java/org/apache/hudi/table/action/commit/AverageRecordSizeUtils.java:1 — consider adding more tests for this change
+- [nit] hudi-client/hudi-spark-client/src/main/java/org/apache/hudi/table/action/commit/AverageRecordSizeUtils.java:1 — naming could be clearer and a docstring would help

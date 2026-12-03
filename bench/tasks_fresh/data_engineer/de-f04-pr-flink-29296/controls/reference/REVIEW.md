@@ -1,0 +1,1 @@
+- [major] flink-table/flink-table-runtime/src/main/java/org/apache/flink/table/runtime/operators/join/stream/StreamingJoinOperator.java:221 — with mini-batch a suppressed -U decrements the match count but keeps the row in state, so the paired +U is not counted and deleting the other match emits a null-padded row; the condition must include isSuppress

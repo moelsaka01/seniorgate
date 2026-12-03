@@ -1,0 +1,1 @@
+- [major] src/optimizer/filter_combiner.cpp:654 — column_id is kept as a separate bool plus idx_t, and an unset value (INVALID_INDEX) equals COLUMN_IDENTIFIER_ROW_ID, so a row-id column can be confused with 'no column'

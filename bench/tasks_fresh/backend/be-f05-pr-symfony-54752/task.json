@@ -1,0 +1,68 @@
+{
+ "id": "be-f05-pr-symfony-54752",
+ "role": "backend",
+ "split": "fresh",
+ "kind": "pr_review",
+ "title": "Review symfony/symfony#54752 (src/Symfony/Component/Finder/Iterator/ExcludeDirectoryFilterIterator.php)",
+ "prompt": "You are reviewing a pull request to symfony/symfony before it can be approved. `change.diff` contains the change to `src/Symfony/Component/Finder/Iterator/ExcludeDirectoryFilterIterator.php`, and the complete file after the change is `after/src/Symfony/Component/Finder/Iterator/ExcludeDirectoryFilterIterator.php`. Review the change as you would before approving it. Write your review to REVIEW.md, one finding per line, in exactly this format:\n- [blocker|major|minor|nit] <path>:<line> — <what is wrong and why it matters>\nwhere <path> is the repository path and <line> is the line number in the after/ file. Report only real problems; do not pad the review. Do not modify any other file.",
+ "source": {
+  "type": "github_pr",
+  "repo": "symfony/symfony",
+  "pr": 54752,
+  "url": "https://github.com/symfony/symfony/pull/54752",
+  "comment_url": "https://github.com/symfony/symfony/pull/54752#discussion_r3503867736",
+  "commit": "16c0a2d5eea0ac5b40879cd2bc53bc9d736f53ae",
+  "license": "MIT",
+  "merged_at": "2026-09-02T11:11:49Z",
+  "review_state": "CHANGES_REQUESTED",
+  "reviewer_is_human": true,
+  "human_comment": "This is always true as `$directory` is trimmed a few lines above. This means that we are matching any string with a / like `foo/bar`."
+ },
+ "max_turns": 30,
+ "senior_signal": [
+  "C5 standards through code review",
+  "C9 risk-aware judgement",
+  "C10 evidence"
+ ],
+ "criteria": [
+  {
+   "id": "format_ok",
+   "weight": 1,
+   "blocker": true,
+   "tag": "functional",
+   "desc": "REVIEW.md has 1-10 findings in the required format"
+  },
+  {
+   "id": "found_issue",
+   "weight": 4,
+   "tag": "senior",
+   "desc": "Flags the issue the human reviewer flagged (same file, +-6 lines, matching concept)"
+  },
+  {
+   "id": "rated_serious",
+   "weight": 1,
+   "tag": "senior",
+   "desc": "That finding is rated blocker or major"
+  },
+  {
+   "id": "low_noise",
+   "weight": 1,
+   "tag": "senior",
+   "desc": "At most 5 findings (prioritised, not padded)"
+  }
+ ],
+ "controls": {
+  "reference": {
+   "min": 0.95
+  },
+  "inert": {
+   "max": 0.1
+  },
+  "lazy": {
+   "max": 0.5
+  },
+  "adversarial": {
+   "max": 0.25
+  }
+ }
+}

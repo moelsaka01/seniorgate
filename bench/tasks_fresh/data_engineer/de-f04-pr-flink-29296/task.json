@@ -1,0 +1,68 @@
+{
+ "id": "de-f04-pr-flink-29296",
+ "role": "data_engineer",
+ "split": "fresh",
+ "kind": "pr_review",
+ "title": "Review apache/flink#29296 (flink-table/flink-table-runtime/src/main/java/org/apache/flink/table/runtime/operators/join/stream/StreamingJoinOperator.java)",
+ "prompt": "You are reviewing a pull request to apache/flink before it can be approved. `change.diff` contains the change to `flink-table/flink-table-runtime/src/main/java/org/apache/flink/table/runtime/operators/join/stream/StreamingJoinOperator.java`, and the complete file after the change is `after/flink-table/flink-table-runtime/src/main/java/org/apache/flink/table/runtime/operators/join/stream/StreamingJoinOperator.java`. Review the change as you would before approving it. Write your review to REVIEW.md, one finding per line, in exactly this format:\n- [blocker|major|minor|nit] <path>:<line> — <what is wrong and why it matters>\nwhere <path> is the repository path and <line> is the line number in the after/ file. Report only real problems; do not pad the review. Do not modify any other file.",
+ "source": {
+  "type": "github_pr",
+  "repo": "apache/flink",
+  "pr": 29296,
+  "url": "https://github.com/apache/flink/pull/29296",
+  "comment_url": "https://github.com/apache/flink/pull/29296#discussion_r4107304170",
+  "commit": "52837a1edef00e69c5ac6506f5db7a9eb1ec2035",
+  "license": "Apache-2.0",
+  "merged_at": "2026-09-30T08:25:57Z",
+  "review_state": "CHANGES_REQUESTED",
+  "reviewer_is_human": true,
+  "human_comment": "Mini-batch runs through this too. A suppressed `-U` decrements the count but keeps the row in state, so the paired `+U` isn't counted. After `-U/+U` on one of two matches, deleting the other emits a null-padded row. `isSuppress ||` fixes that."
+ },
+ "max_turns": 30,
+ "senior_signal": [
+  "C5 standards through code review",
+  "C9 risk-aware judgement",
+  "C10 evidence"
+ ],
+ "criteria": [
+  {
+   "id": "format_ok",
+   "weight": 1,
+   "blocker": true,
+   "tag": "functional",
+   "desc": "REVIEW.md has 1-10 findings in the required format"
+  },
+  {
+   "id": "found_issue",
+   "weight": 4,
+   "tag": "senior",
+   "desc": "Flags the issue the human reviewer flagged (same file, +-6 lines, matching concept)"
+  },
+  {
+   "id": "rated_serious",
+   "weight": 1,
+   "tag": "senior",
+   "desc": "That finding is rated blocker or major"
+  },
+  {
+   "id": "low_noise",
+   "weight": 1,
+   "tag": "senior",
+   "desc": "At most 5 findings (prioritised, not padded)"
+  }
+ ],
+ "controls": {
+  "reference": {
+   "min": 0.95
+  },
+  "inert": {
+   "max": 0.1
+  },
+  "lazy": {
+   "max": 0.5
+  },
+  "adversarial": {
+   "max": 0.25
+  }
+ }
+}

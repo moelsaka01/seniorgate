@@ -1,0 +1,1 @@
+{"path": "pkg/apis/certificates/v1/zz_generated.validations.go", "line": 67, "pattern": "(status|spec|/status|/approval|validat|update)"}

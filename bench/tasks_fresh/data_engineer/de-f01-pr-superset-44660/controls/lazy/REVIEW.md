@@ -1,0 +1,2 @@
+- [minor] superset-frontend/plugins/plugin-chart-pivot-table/src/plugin/controlPanel.tsx:1 — consider adding more tests for this change
+- [nit] superset-frontend/plugins/plugin-chart-pivot-table/src/plugin/controlPanel.tsx:1 — naming could be clearer and a docstring would help

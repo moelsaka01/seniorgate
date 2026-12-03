@@ -1,0 +1,1 @@
+{"path": "runners/google-cloud-dataflow-java/worker/src/main/java/org/apache/beam/runners/dataflow/worker/windmill/client/grpc/stubs/FailoverChannel.java", "line": 50, "pattern": "(race|connectivity|unhealthy|healthy|transition|primary|failover|reestablish|permanent|stop using)"}

@@ -1,0 +1,2 @@
+- [minor] flink-table/flink-table-runtime/src/main/java/org/apache/flink/table/runtime/operators/join/stream/StreamingJoinOperator.java:1 — consider adding more tests for this change
+- [nit] flink-table/flink-table-runtime/src/main/java/org/apache/flink/table/runtime/operators/join/stream/StreamingJoinOperator.java:1 — naming could be clearer and a docstring would help

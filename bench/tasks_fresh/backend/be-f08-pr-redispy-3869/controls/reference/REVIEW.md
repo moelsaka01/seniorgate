@@ -1,0 +1,1 @@
+- [major] redis/maint_notifications.py:1041 — iterates the pool's in-use and free connection collections without a lock while other threads modify them; guard the access

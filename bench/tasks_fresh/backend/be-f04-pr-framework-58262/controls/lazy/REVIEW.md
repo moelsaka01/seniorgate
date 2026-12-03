@@ -1,0 +1,2 @@
+- [minor] src/Illuminate/Foundation/Console/EnvironmentEncryptCommand.php:1 — consider adding more tests for this change
+- [nit] src/Illuminate/Foundation/Console/EnvironmentEncryptCommand.php:1 — naming could be clearer and a docstring would help

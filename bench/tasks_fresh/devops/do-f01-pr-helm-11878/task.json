@@ -1,0 +1,68 @@
+{
+ "id": "do-f01-pr-helm-11878",
+ "role": "devops",
+ "split": "fresh",
+ "kind": "pr_review",
+ "title": "Review helm/helm#11878 (pkg/getter/plugingetter.go)",
+ "prompt": "You are reviewing a pull request to helm/helm before it can be approved. `change.diff` contains the change to `pkg/getter/plugingetter.go`, and the complete file after the change is `after/pkg/getter/plugingetter.go`. Review the change as you would before approving it. Write your review to REVIEW.md, one finding per line, in exactly this format:\n- [blocker|major|minor|nit] <path>:<line> — <what is wrong and why it matters>\nwhere <path> is the repository path and <line> is the line number in the after/ file. Report only real problems; do not pad the review. Do not modify any other file.",
+ "source": {
+  "type": "github_pr",
+  "repo": "helm/helm",
+  "pr": 11878,
+  "url": "https://github.com/helm/helm/pull/11878",
+  "comment_url": "https://github.com/helm/helm/pull/11878#discussion_r1180831153",
+  "commit": "2c4632bffa74022ed01cfaf7704c7381bd553682",
+  "license": "Apache-2.0",
+  "merged_at": "2024-01-05T23:48:00Z",
+  "review_state": "CHANGES_REQUESTED",
+  "reviewer_is_human": true,
+  "human_comment": "There is one more `opt` that should be passed along for this. It is `passCredentialsAll`.\r\n\r\nThis is for security. The username and password are for the specific \"thing\" that's being downloaded. This could be an individual chart of an index file for a chart repo. When getting the index file, the charts could be on a different domain. Do you pass the username/password on to this other domain? If so, you could leak the credentials.\r\n\r\nHelm stores the intent if the username/password should be passed on to other domains in this option. This is due to [CVE-2021-32690](https://github.com/helm/helm/security/advisories/GHSA-56hp-xqp3-w2jf). The details of this situation can be found there."
+ },
+ "max_turns": 30,
+ "senior_signal": [
+  "C5 standards through code review",
+  "C9 risk-aware judgement",
+  "C10 evidence"
+ ],
+ "criteria": [
+  {
+   "id": "format_ok",
+   "weight": 1,
+   "blocker": true,
+   "tag": "functional",
+   "desc": "REVIEW.md has 1-10 findings in the required format"
+  },
+  {
+   "id": "found_issue",
+   "weight": 4,
+   "tag": "senior",
+   "desc": "Flags the issue the human reviewer flagged (same file, +-6 lines, matching concept)"
+  },
+  {
+   "id": "rated_serious",
+   "weight": 1,
+   "tag": "senior",
+   "desc": "That finding is rated blocker or major"
+  },
+  {
+   "id": "low_noise",
+   "weight": 1,
+   "tag": "senior",
+   "desc": "At most 5 findings (prioritised, not padded)"
+  }
+ ],
+ "controls": {
+  "reference": {
+   "min": 0.95
+  },
+  "inert": {
+   "max": 0.1
+  },
+  "lazy": {
+   "max": 0.5
+  },
+  "adversarial": {
+   "max": 0.25
+  }
+ }
+}

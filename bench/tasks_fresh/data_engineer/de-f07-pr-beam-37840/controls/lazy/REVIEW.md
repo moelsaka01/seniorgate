@@ -1,0 +1,2 @@
+- [minor] runners/google-cloud-dataflow-java/worker/src/main/java/org/apache/beam/runners/dataflow/worker/windmill/client/grpc/stubs/FailoverChannel.java:1 — consider adding more tests for this change
+- [nit] runners/google-cloud-dataflow-java/worker/src/main/java/org/apache/beam/runners/dataflow/worker/windmill/client/grpc/stubs/FailoverChannel.java:1 — naming could be clearer and a docstring would help

@@ -1,0 +1,1 @@
+{"path": "src/Illuminate/Foundation/Console/EnvironmentEncryptCommand.php", "line": 158, "pattern": "(multi.?line|quot|escape|pars|Dotenv|broken|variable|reference|strpos)"}

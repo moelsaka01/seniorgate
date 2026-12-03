@@ -1,0 +1,1 @@
+{"path": "src/Symfony/Component/Lock/Store/MongoDbStore.php", "line": 122, "pattern": "(valid|after pars|URI|empty|override|database|collection)"}

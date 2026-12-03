@@ -1,0 +1,1 @@
+{"path": "core/src/main/java/kafka/server/ShareSessionContext.java", "line": 200, "pattern": "(synchron|lock|race|epoch|unsynchron|thread|captur|atomic|volatile)"}

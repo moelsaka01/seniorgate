@@ -1,0 +1,1 @@
+{"path": "redis/maint_notifications.py", "line": 1041, "pattern": "(thread|lock|race|concurren|modif|iterat|in.use|free connections|synchron)"}

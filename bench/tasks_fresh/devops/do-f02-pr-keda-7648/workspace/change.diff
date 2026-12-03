@@ -1,0 +1,21 @@
+diff --git a/pkg/scalers/loki_scaler.go b/pkg/scalers/loki_scaler.go
+index c565eb9b11b..e88a587dc6b 100644
+--- a/pkg/scalers/loki_scaler.go
++++ b/pkg/scalers/loki_scaler.go
+@@ -7,6 +7,7 @@ import (
+ 	"io"
+ 	"net/http"
+ 	"net/url"
++	"path"
+ 	"strconv"
+ 
+ 	"github.com/go-logr/logr"
+@@ -119,7 +120,7 @@ func (s *lokiScaler) ExecuteLokiQuery(ctx context.Context) (float64, error) {
+ 	if err != nil {
+ 		return -1, err
+ 	}
+-	u.Path = "/loki/api/v1/query"
++	u.Path = path.Join(u.Path, "/loki/api/v1/query")
+ 	u.RawQuery = url.Values{"query": []string{s.metadata.Query}}.Encode()
+ 
+ 	req, err := http.NewRequestWithContext(ctx, "GET", u.String(), nil)

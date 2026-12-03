@@ -1,0 +1,2 @@
+- [minor] src/connection_string.ts:1 — consider adding more tests for this change
+- [nit] src/connection_string.ts:1 — naming could be clearer and a docstring would help

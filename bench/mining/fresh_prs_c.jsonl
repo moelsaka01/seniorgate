@@ -1,0 +1,193 @@
+{"role": "devops", "repo": "kubernetes/kubernetes", "license": "Apache-2.0", "pr": 139409, "title": "KEP-6283: add service-serving signer", "author": "stlaz"}
+{"role": "devops", "repo": "kubernetes/kubernetes", "license": "Apache-2.0", "pr": 113883, "title": "The second time the pod is deleted the grace period does not take effect", "author": "Seaiii"}
+{"role": "devops", "repo": "kubernetes/kubernetes", "license": "Apache-2.0", "pr": 143715, "title": "[FG:DynamicContainers] Add `pods/dynamic` subresource & admission coverage", "author": "tallclair"}
+{"role": "devops", "repo": "kubernetes/kubernetes", "license": "Apache-2.0", "pr": 142511, "title": "Add the OCI seccomp profile type behind SecurityProfileOCI", "author": "saschagrunert"}
+{"role": "devops", "repo": "kubernetes/kubernetes", "license": "Apache-2.0", "pr": 142789, "title": "KEP-6283: use kubernetes.io/kube-apiserver-serving CTB to mount kube-apiserver trust", "author": "stlaz"}
+{"role": "devops", "repo": "kubernetes/kubernetes", "license": "Apache-2.0", "pr": 141372, "title": "Add snapshot metadata stress test suite", "author": "Rakshith-R"}
+{"role": "devops", "repo": "kubernetes/kubernetes", "license": "Apache-2.0", "pr": 137633, "title": "Conditional Authz [3/n]: Make the webhook authorizer support conditions", "author": "luxas"}
+{"role": "devops", "repo": "kubernetes/kubernetes", "license": "Apache-2.0", "pr": 139632, "title": "KEP-4222: Support CBOR encoding for non-resource endpoints.", "author": "benluddy"}
+{"role": "devops", "repo": "kubernetes/kubernetes", "license": "Apache-2.0", "pr": 134627, "title": "[KEP-4188] New Kubelet gRPC API returning node-local Pod info", "author": "briansonnenberg"}
+{"role": "devops", "repo": "kubernetes/kubernetes", "license": "Apache-2.0", "pr": 136657, "title": "[KEP-5866] Sharded List and Watch", "author": "Jefftree"}
+{"role": "devops", "repo": "kubernetes/kubernetes", "license": "Apache-2.0", "pr": 130725, "title": "Migrate to declarative validation: ReplicationController spec.replicas and spec.minReadySeconds fields", "author": "jpbetz"}
+{"role": "devops", "repo": "kubernetes/kubernetes", "license": "Apache-2.0", "pr": 130724, "title": "Enable Declarative Validation for ReplicationController", "author": "jpbetz"}
+{"role": "devops", "repo": "kubernetes/kubernetes", "license": "Apache-2.0", "pr": 130705, "title": "[Declarative Validation] feat: add declarative validation metrics and associated runtime verification tests", "author": "aaron-prindle"}
+{"role": "devops", "repo": "kubernetes/kubernetes", "license": "Apache-2.0", "pr": 133013, "title": "feat: add CSR status.conditions approved+denied declarative validation tags to v1 and v1beta1 and add associated tests", "author": "aaron-prindle"}
+{"role": "devops", "repo": "kubernetes/kubernetes", "license": "Apache-2.0", "pr": 136796, "title": "Fix kube-proxy nftables crash with newer nftables versions", "author": "kairosci"}
+{"role": "devops", "repo": "kubernetes/kubernetes", "license": "Apache-2.0", "pr": 130347, "title": "Add a deprecated feature gate to stop serving apidiscovery.k8s.io/v2beta1", "author": "Jefftree"}
+{"role": "devops", "repo": "kubernetes/kubernetes", "license": "Apache-2.0", "pr": 136465, "title": "Bump images and versions to go 1.25.6 and distroless iptables", "author": "cpanato"}
+{"role": "devops", "repo": "kubernetes/kubernetes", "license": "Apache-2.0", "pr": 128010, "title": "Pod Certificates: Preliminary implementation of KEP-4317", "author": "ahmedtd"}
+{"role": "devops", "repo": "kubernetes/kubernetes", "license": "Apache-2.0", "pr": 132821, "title": "[KEP-3962]Promote MutatingAdmissionPolicy to Beta", "author": "cici37"}
+{"role": "devops", "repo": "kubernetes/kubernetes", "license": "Apache-2.0", "pr": 132295, "title": "DRA: automated upgrade/downgrade testing", "author": "pohly"}
+{"role": "devops", "repo": "kubernetes/kubernetes", "license": "Apache-2.0", "pr": 129874, "title": "Change the implementation design of matchLabelKeys in PodTopologySpread to be aligned with PodAffinity", "author": "mochizuki875"}
+{"role": "devops", "repo": "kubernetes/kubernetes", "license": "Apache-2.0", "pr": 131664, "title": "Migrate to declarative validation: ReplicationController/scale spec.replicas field", "author": "jpbetz"}
+{"role": "devops", "repo": "kubernetes/kubernetes", "license": "Apache-2.0", "pr": 122891, "title": "apimachinery: API Emulation Versioning", "author": "siyuanfoundation"}
+{"role": "devops", "repo": "kubernetes/kubernetes", "license": "Apache-2.0", "pr": 124360, "title": "Add quota support for PVC with VolumeAttributesClass", "author": "carlory"}
+{"role": "devops", "repo": "kubernetes/kubernetes", "license": "Apache-2.0", "pr": 130549, "title": "KEP-5073: Add declarative validation to scheme", "author": "jpbetz"}
+{"role": "devops", "repo": "kubernetes/kubernetes", "license": "Apache-2.0", "pr": 130349, "title": "KEP-5073: Declarative Validation: Add validation generator", "author": "jpbetz"}
+{"role": "devops", "repo": "kubernetes/kubernetes", "license": "Apache-2.0", "pr": 128407, "title": "[PodLevelResources] Pod Level Resources Feature Alpha", "author": "ndixita"}
+{"role": "devops", "repo": "kubernetes/kubernetes", "license": "Apache-2.0", "pr": 120611, "title": "DRA: resource quotas", "author": "pohly"}
+{"role": "devops", "repo": "kubernetes/kubernetes", "license": "Apache-2.0", "pr": 127513, "title": "KEP-3926: unsafe deletion of corrupt objects", "author": "tkashem"}
+{"role": "devops", "repo": "kubernetes/kubernetes", "license": "Apache-2.0", "pr": 128683, "title": "[FG:InPlacePodVerticalScaling] Disallow removing requests & limits for Burstable pods.", "author": "AnishShah"}
+{"role": "devops", "repo": "kubernetes/kubernetes", "license": "Apache-2.0", "pr": 127326, "title": "trustbundles: add a new kube-apiserver-serving signer", "author": "stlaz"}
+{"role": "devops", "repo": "kubernetes/kubernetes", "license": "Apache-2.0", "pr": 127134, "title": "KEP-3962: MutatingAdmissionPolicy Alpha", "author": "jpbetz"}
+{"role": "devops", "repo": "kubernetes/kubernetes", "license": "Apache-2.0", "pr": 126754, "title": "New implementation of watch cache using btree data structure.", "author": "serathius"}
+{"role": "devops", "repo": "kubernetes/kubernetes", "license": "Apache-2.0", "pr": 125660, "title": "[KEP-4639] Add `ImageVolumeSource` API", "author": "saschagrunert"}
+{"role": "devops", "repo": "kubernetes/kubernetes", "license": "Apache-2.0", "pr": 125067, "title": "build/pause: add -v flag to the Windows pause binary. Add 3.10 changelog entry.", "author": "neolit123"}
+{"role": "devops", "repo": "kubernetes/kubernetes", "license": "Apache-2.0", "pr": 125641, "title": "Sample cli plugin help", "author": "nirs"}
+{"role": "devops", "repo": "kubernetes/kubernetes", "license": "Apache-2.0", "pr": 123412, "title": "Job: Support for the SuccessPolicy", "author": "tenzen-y"}
+{"role": "devops", "repo": "kubernetes/minikube", "license": "Apache-2.0", "pr": 23935, "title": "addons: Warn about ingress deprecation and add tests for legacy addon pre-start messages", "author": "ayushkrsingh946"}
+{"role": "devops", "repo": "kubernetes/minikube", "license": "Apache-2.0", "pr": 23062, "title": "UI: Add support for Brazilian Portuguese language through LANGUAGE=pt-BR", "author": "solerf"}
+{"role": "devops", "repo": "kubernetes/minikube", "license": "Apache-2.0", "pr": 22389, "title": "doc: Fix tunnel desc link", "author": "Wilson-Duncan"}
+{"role": "devops", "repo": "kubernetes/minikube", "license": "Apache-2.0", "pr": 22557, "title": "fix: kubevirt addon by removing curl dependency", "author": "adilwiser"}
+{"role": "devops", "repo": "kubernetes/minikube", "license": "Apache-2.0", "pr": 22400, "title": "ui: fix correct formatting in tunnel service output", "author": "XiaWuSharve"}
+{"role": "devops", "repo": "kubernetes/minikube", "license": "Apache-2.0", "pr": 22392, "title": "translations: add \"make prune-translations\" to remove stale translations", "author": "developowl"}
+{"role": "devops", "repo": "kubernetes/minikube", "license": "Apache-2.0", "pr": 22401, "title": "Remove minikube support for 32-bit architectures", "author": "afbjorklund"}
+{"role": "devops", "repo": "kubernetes/minikube", "license": "Apache-2.0", "pr": 21647, "title": "Internalize github.com/docker/machine/libmachine", "author": "afbjorklund"}
+{"role": "devops", "repo": "kubernetes/minikube", "license": "Apache-2.0", "pr": 21845, "title": "kubeconfig: normalize generated cert paths to forward slashes", "author": "bobsira"}
+{"role": "devops", "repo": "kubernetes/minikube", "license": "Apache-2.0", "pr": 22140, "title": "vfkit: Add Rosetta support for deploying amd64 images on Apple silicon", "author": "nirs"}
+{"role": "devops", "repo": "kubernetes/minikube", "license": "Apache-2.0", "pr": 22179, "title": "drivers: Introduce WaitForSSHAccess and fix macos smoke tests", "author": "nirs"}
+{"role": "devops", "repo": "kubernetes/minikube", "license": "Apache-2.0", "pr": 21848, "title": "test: Fix TestGetKubeConfigPath unit test on windows", "author": "bobsira"}
+{"role": "devops", "repo": "kubernetes/minikube", "license": "Apache-2.0", "pr": 21974, "title": "ci: Added docker-containerd-linux-x86-64 tests to prow", "author": "divysinghvi"}
+{"role": "devops", "repo": "kubernetes/minikube", "license": "Apache-2.0", "pr": 21556, "title": "CI: add kvm-docker-linux-x86-64 integration test in prow", "author": "ComradeProgrammer"}
+{"role": "devops", "repo": "kubernetes/minikube", "license": "Apache-2.0", "pr": 21801, "title": "test: Fix guest_env_test.go", "author": "nirs"}
+{"role": "devops", "repo": "kubernetes/minikube", "license": "Apache-2.0", "pr": 20255, "title": "New flag to allow option for passing a config file for addon configure command.", "author": "panyam"}
+{"role": "devops", "repo": "kubernetes/minikube", "license": "Apache-2.0", "pr": 21623, "title": "-dont-merge-bootstraper: Fix kubeadm init PATH on Debian 12", "author": "nirs"}
+{"role": "devops", "repo": "kubernetes/minikube", "license": "Apache-2.0", "pr": 21645, "title": "docs: Improve testing docs", "author": "nirs"}
+{"role": "devops", "repo": "kubernetes/minikube", "license": "Apache-2.0", "pr": 21635, "title": "vmnet: Skip validation in download-only mode", "author": "nirs"}
+{"role": "devops", "repo": "kubernetes/minikube", "license": "Apache-2.0", "pr": 21490, "title": "Update oldest supported Kubernetes versions", "author": "nirs"}
+{"role": "devops", "repo": "kubernetes/minikube", "license": "Apache-2.0", "pr": 21449, "title": "addon: improve ingress-dns addon for windows and bump to v0.0.4 ", "author": "kartikjoshi21"}
+{"role": "devops", "repo": "kubernetes/minikube", "license": "Apache-2.0", "pr": 21136, "title": "Update Headlamp's workflow go version", "author": "joaquimrocha"}
+{"role": "devops", "repo": "kubernetes/minikube", "license": "Apache-2.0", "pr": 20862, "title": "Add Greak Translation", "author": "trlef19"}
+{"role": "devops", "repo": "kubernetes/minikube", "license": "Apache-2.0", "pr": 20863, "title": "don't call startKicServiceTunnel for non-kic drivers", "author": "prezha"}
+{"role": "devops", "repo": "kubernetes/minikube", "license": "Apache-2.0", "pr": 20852, "title": "Bump min required memory to 3GB and Fix KVM driver (tests) timeouts", "author": "prezha"}
+{"role": "devops", "repo": "kubernetes/minikube", "license": "Apache-2.0", "pr": 20679, "title": "Update service tests to use discoveryv1.EndpointSlice instead of deprecated core.Endpoints", "author": "Victorthedev"}
+{"role": "devops", "repo": "kubernetes/minikube", "license": "Apache-2.0", "pr": 20720, "title": "Kicbase/ISO: Update buildroot from 2023.02.9 to 2025.2", "author": "ComradeProgrammer"}
+{"role": "devops", "repo": "kubernetes/minikube", "license": "Apache-2.0", "pr": 20501, "title": "Shared network for vfkit driver using vmnet-helper", "author": "nirs"}
+{"role": "devops", "repo": "kubernetes/minikube", "license": "Apache-2.0", "pr": 20506, "title": "vfkit: More robust state management", "author": "nirs"}
+{"role": "devops", "repo": "kubernetes/minikube", "license": "Apache-2.0", "pr": 18564, "title": "test: allow running functional tests for different k8s versions", "author": "ComradeProgrammer"}
+{"role": "devops", "repo": "kubernetes/minikube", "license": "Apache-2.0", "pr": 20278, "title": "CI: enable go version update using the check_install_golang script", "author": "prezha"}
+{"role": "devops", "repo": "kubernetes/minikube", "license": "Apache-2.0", "pr": 19748, "title": "fix --wait's failure to work on coredns pods", "author": "ComradeProgrammer"}
+{"role": "devops", "repo": "kubernetes/minikube", "license": "Apache-2.0", "pr": 19464, "title": "feat: allow publish and download kicbase image in github release", "author": "ComradeProgrammer"}
+{"role": "devops", "repo": "kubernetes/minikube", "license": "Apache-2.0", "pr": 19888, "title": "cilium: remove appArmorProfile for k8s<v1.30.0", "author": "ComradeProgrammer"}
+{"role": "devops", "repo": "kubernetes/minikube", "license": "Apache-2.0", "pr": 19900, "title": "auto-pause: restart service after configuration", "author": "ComradeProgrammer"}
+{"role": "devops", "repo": "kubernetes/minikube", "license": "Apache-2.0", "pr": 19197, "title": "Add instructions to resolve docker context error", "author": "spowelljr"}
+{"role": "devops", "repo": "kubernetes/minikube", "license": "Apache-2.0", "pr": 18998, "title": "unified minikube cluster status query", "author": "ComradeProgrammer"}
+{"role": "devops", "repo": "kubernetes/minikube", "license": "Apache-2.0", "pr": 19345, "title": "Set `NVIDIA_DRIVER_CAPABILITIES` to `all` when GPU is enabled", "author": "chubei-urus"}
+{"role": "devops", "repo": "kubernetes/minikube", "license": "Apache-2.0", "pr": 19370, "title": "Allow privileged ports on WSL", "author": "daniel-iwaniec"}
+{"role": "devops", "repo": "kubernetes/minikube", "license": "Apache-2.0", "pr": 19364, "title": "Add \"-o json\" option for \"minikube addon images\"", "author": "thomasjm"}
+{"role": "devops", "repo": "kubernetes-sigs/kubebuilder", "license": "Apache-2.0", "pr": 5992, "title": ":sparkles: (go/v4): upgrade golangci-lint to v2.13.1", "author": "dongjiang1989"}
+{"role": "devops", "repo": "kubernetes-sigs/kubebuilder", "license": "Apache-2.0", "pr": 6013, "title": "\ud83c\udf31 test(pkg/cli): Add missing unit tests for api, alpha, create, edit, root", "author": "yashisrani"}
+{"role": "devops", "repo": "kubernetes-sigs/external-dns", "license": "Apache-2.0", "pr": 6820, "title": "fix(source)!: migrate UDPRoute source to Gateway API v1", "author": "castorw"}
+{"role": "devops", "repo": "kubernetes-sigs/external-dns", "license": "Apache-2.0", "pr": 6721, "title": "feat(rfc2136): support TLSA records", "author": "rissson"}
+{"role": "devops", "repo": "kubernetes-sigs/external-dns", "license": "Apache-2.0", "pr": 6371, "title": "refactor(exoscale): migrate provider to egoscale v3 and apex DNS record handling", "author": "natalie-o-perret"}
+{"role": "devops", "repo": "kubernetes-sigs/external-dns", "license": "Apache-2.0", "pr": 5459, "title": "fix(txt-registry): skip creation of already-existing TXT records (#4914)", "author": "u-kai"}
+{"role": "devops", "repo": "kubernetes-sigs/external-dns", "license": "Apache-2.0", "pr": 5361, "title": "fix(azure): enhance retry logic using azure SDK", "author": "Reddyshruti26"}
+{"role": "devops", "repo": "kubernetes-sigs/external-dns", "license": "Apache-2.0", "pr": 5117, "title": "chore(docs): generate docs/monitoring/metrics.md file", "author": "ivankatliarchuk"}
+{"role": "devops", "repo": "kubernetes-sigs/external-dns", "license": "Apache-2.0", "pr": 4893, "title": "docs(Microsoft DNS): improve instructions", "author": "TomyLobo"}
+{"role": "devops", "repo": "kubernetes-sigs/external-dns", "license": "Apache-2.0", "pr": 4646, "title": "feat(cloudflare): support cloudflare region", "author": "AndrewCharlesHay"}
+{"role": "devops", "repo": "kubernetes-sigs/external-dns", "license": "Apache-2.0", "pr": 4582, "title": "fix(issue-4448): aws route53 inconsistent domain name handling - octal escapes", "author": "ivankatliarchuk"}
+{"role": "devops", "repo": "kubernetes-sigs/external-dns", "license": "Apache-2.0", "pr": 4640, "title": "Migrate to aws-sdk-go-v2", "author": "mjlshen"}
+{"role": "devops", "repo": "kubernetes-sigs/external-dns", "license": "Apache-2.0", "pr": 4469, "title": "feat: support dual stack for gateway api", "author": "thameezb"}
+{"role": "devops", "repo": "kubernetes-sigs/karpenter", "license": "Apache-2.0", "pr": 3235, "title": "feat(vpa): thread prediction store through disruption path", "author": "jigisha620"}
+{"role": "devops", "repo": "kubernetes-sigs/karpenter", "license": "Apache-2.0", "pr": 2406, "title": "perf: concurrent reconciles CPU-based scaling", "author": "ryan-mist"}
+{"role": "devops", "repo": "kubernetes-sigs/cluster-api-provider-aws", "license": "Apache-2.0", "pr": 5857, "title": "\ud83c\udf31 Bump CAPI to v1.12.2, k8s to v1.34 and controller-runtime to v0.22.5", "author": "clebs"}
+{"role": "devops", "repo": "kubernetes-sigs/cluster-api-provider-aws", "license": "Apache-2.0", "pr": 5700, "title": ":sparkles:  Implement nodeadm bootstrapping type", "author": "faiq"}
+{"role": "devops", "repo": "kubernetes-sigs/cluster-api-provider-aws", "license": "Apache-2.0", "pr": 5686, "title": "\u2728 ROSA: Add ROSA-HCP AutoNode for karpenter auto scale", "author": "serngawy"}
+{"role": "devops", "repo": "kubernetes-sigs/cluster-api-provider-aws", "license": "Apache-2.0", "pr": 5464, "title": "\u2728 ROSANetwork: new CRD & reconciler to provision network infrastructure for ROSA-HCP", "author": "mzazrivec"}
+{"role": "devops", "repo": "kubernetes-sigs/cluster-api-provider-aws", "license": "Apache-2.0", "pr": 4748, "title": "\u2728 use goreleaser for releasing binary", "author": "kranurag7"}
+{"role": "devops", "repo": "kubernetes-sigs/gateway-api", "license": "Apache-2.0", "pr": 5290, "title": "conformance: add v1.5 report for Calico v3.32.2", "author": "electricjesus"}
+{"role": "devops", "repo": "kubernetes-sigs/gateway-api", "license": "Apache-2.0", "pr": 4516, "title": "Add Hostname concept and explanation document", "author": "youngnick"}
+{"role": "devops", "repo": "kubernetes-sigs/gateway-api", "license": "Apache-2.0", "pr": 4137, "title": "conformance: `TLSRoute` with Terminate mode", "author": "phuhung273"}
+{"role": "devops", "repo": "kubernetes-sigs/gateway-api", "license": "Apache-2.0", "pr": 4064, "title": "GEP-2643: TLSRoute", "author": "rikatz"}
+{"role": "devops", "repo": "kubernetes-sigs/gateway-api", "license": "Apache-2.0", "pr": 3891, "title": "Add API details GEP-3779 - E/W Authorization", "author": "LiorLieberman"}
+{"role": "devops", "repo": "kubernetes-sigs/gateway-api", "license": "Apache-2.0", "pr": 4217, "title": "docs: fix broken links", "author": "zirain"}
+{"role": "devops", "repo": "kubernetes-sigs/gateway-api", "license": "Apache-2.0", "pr": 3726, "title": "docs: add RELEASE_MANAGEMENT.md", "author": "shaneutt"}
+{"role": "devops", "repo": "kubernetes-sigs/gateway-api", "license": "Apache-2.0", "pr": 3616, "title": "feat: make `Gateway.Spec.Addresses.Value` optional", "author": "EyalPazz"}
+{"role": "devops", "repo": "kubernetes-sigs/gateway-api", "license": "Apache-2.0", "pr": 3271, "title": "GEP2257 Duration parsing", "author": "xtineskim"}
+{"role": "devops", "repo": "kubernetes-sigs/gateway-api", "license": "Apache-2.0", "pr": 3066, "title": "Update and standardise admonitions", "author": "craigbox"}
+{"role": "devops", "repo": "moby/moby", "license": "Apache-2.0", "pr": 53836, "title": "daemon: release the RootlessKit API connection after each /version call", "author": "ogulcanaydogan"}
+{"role": "devops", "repo": "containerd/containerd", "license": "Apache-2.0", "pr": 13312, "title": "cri: route sandbox stats through Controller.Metrics", "author": "mxpv"}
+{"role": "devops", "repo": "containerd/containerd", "license": "Apache-2.0", "pr": 11962, "title": "[release/2.1] Prepare release notes for v2.1.2", "author": "kiashok"}
+{"role": "devops", "repo": "cilium/cilium", "license": "Apache-2.0", "pr": 49022, "title": "[CI] Add resource-churn test workflow", "author": "fristonio"}
+{"role": "devops", "repo": "cilium/cilium", "license": "Apache-2.0", "pr": 46961, "title": "docs: update Gateway API version to 1.6.0", "author": "eminaktas"}
+{"role": "devops", "repo": "cilium/cilium", "license": "Apache-2.0", "pr": 41944, "title": "feat: mtls enrollment by namespace on cilium agent", "author": "nddq"}
+{"role": "devops", "repo": "cilium/cilium", "license": "Apache-2.0", "pr": 41949, "title": "feat(hubble): Add support for VRRP and IGMP protocols", "author": "kyounghoonJang"}
+{"role": "devops", "repo": "cilium/cilium", "license": "Apache-2.0", "pr": 40274, "title": " ipcache/metadata: flatten metadata once on read ", "author": "squeed"}
+{"role": "devops", "repo": "cilium/cilium", "license": "Apache-2.0", "pr": 38682, "title": "cilium: Fix ipip device mtu", "author": "borkmann"}
+{"role": "devops", "repo": "cilium/cilium", "license": "Apache-2.0", "pr": 32703, "title": "PolicyRepository: index and replace rules by resource.", "author": "squeed"}
+{"role": "devops", "repo": "cilium/cilium", "license": "Apache-2.0", "pr": 34199, "title": "feat: fast and standard queue in CES controller", "author": "Kaczyniec"}
+{"role": "devops", "repo": "cilium/cilium", "license": "Apache-2.0", "pr": 31886, "title": "Docs: mark Tetragon as Stable", "author": "sharlns"}
+{"role": "devops", "repo": "projectcalico/calico", "license": "Apache-2.0", "pr": 13164, "title": "Add Typha design docs and shared Syncer API design", "author": "fasaxc"}
+{"role": "devops", "repo": "projectcalico/calico", "license": "Apache-2.0", "pr": 14241, "title": "Run calico-ipam in-process so a killed CNI ADD can't take a pod's address later", "author": "caseydavenport"}
+{"role": "devops", "repo": "projectcalico/calico", "license": "Apache-2.0", "pr": 12808, "title": "fix: handle combined fsnotify create events", "author": "immanuwell"}
+{"role": "devops", "repo": "projectcalico/calico", "license": "Apache-2.0", "pr": 9965, "title": "[BPF] rework L2 overlay (vxlan) for performance", "author": "tomastigera"}
+{"role": "devops", "repo": "projectcalico/calico", "license": "Apache-2.0", "pr": 10264, "title": "Standardize buildinfo package for simplicity", "author": "caseydavenport"}
+{"role": "devops", "repo": "projectcalico/calico", "license": "Apache-2.0", "pr": 9615, "title": "Use policy name used during create", "author": "MichalFupso"}
+{"role": "devops", "repo": "projectcalico/calico", "license": "Apache-2.0", "pr": 9581, "title": "[BPF] Enhance conntrack map flexibility with CPU-based scaling", "author": "ioworker0"}
+{"role": "devops", "repo": "projectcalico/calico", "license": "Apache-2.0", "pr": 9506, "title": "Reduce  get/update node API calls in allocate-tunnel-addrs", "author": "liuxu623"}
+{"role": "devops", "repo": "projectcalico/calico", "license": "Apache-2.0", "pr": 8858, "title": "[BPF] fix forwarding and NATing of ICMP related messages", "author": "tomastigera"}
+{"role": "devops", "repo": "projectcalico/calico", "license": "Apache-2.0", "pr": 9232, "title": "Introduce default action in tiers", "author": "mazdakn"}
+{"role": "devops", "repo": "etcd-io/etcd", "license": "Apache-2.0", "pr": 19988, "title": "Add review policy", "author": "ahrtr"}
+{"role": "devops", "repo": "etcd-io/etcd", "license": "Apache-2.0", "pr": 19338, "title": "changelog: update GO entry to reflect 1.22.12 update", "author": "marcelfranca"}
+{"role": "devops", "repo": "gruntwork-io/terragrunt", "license": "MIT", "pr": 4630, "title": "Fix broken screenshot in logging page", "author": "josh-padnick"}
+{"role": "devops", "repo": "external-secrets/external-secrets", "license": "Apache-2.0", "pr": 6839, "title": "chore(deps): bump the codeql group across 1 directory with 3 updates", "author": "dependabot[bot]"}
+{"role": "devops", "repo": "grafana/grafana-operator", "license": "Apache-2.0", "pr": 1859, "title": "fix: folder title had to be unique", "author": "jacobcrawford"}
+{"role": "devops", "repo": "grafana/grafana-operator", "license": "Apache-2.0", "pr": 1817, "title": "feat(controller): add support for mute timing", "author": "chenlujjj"}
+{"role": "devops", "repo": "prometheus/alertmanager", "license": "Apache-2.0", "pr": 5534, "title": "sns: upgrade sigv4 to v0.5.0 and support SessionName and Tags", "author": "dongjiang1989"}
+{"role": "devops", "repo": "prometheus/alertmanager", "license": "Apache-2.0", "pr": 5544, "title": "notify: fix panic when truncating multi-byte messages", "author": "MaxFreedomPollard"}
+{"role": "devops", "repo": "prometheus/alertmanager", "license": "Apache-2.0", "pr": 5509, "title": "api: harden Connect lifecycle and listeners", "author": "siavashs"}
+{"role": "devops", "repo": "prometheus/alertmanager", "license": "Apache-2.0", "pr": 5402, "title": "victorops: use Splunk On-Call branding", "author": "gnanirahulnutakki"}
+{"role": "devops", "repo": "prometheus/alertmanager", "license": "Apache-2.0", "pr": 5449, "title": "inhibit: preserve source-only matches in equal-label index", "author": "sueun-dev"}
+{"role": "devops", "repo": "prometheus/alertmanager", "license": "Apache-2.0", "pr": 5152, "title": "feat(api): add receiver labels and receiver_matchers filter", "author": "cxdy"}
+{"role": "devops", "repo": "prometheus/alertmanager", "license": "Apache-2.0", "pr": 5093, "title": "feat(template): add dict, map and append functions", "author": "TheMeier"}
+{"role": "devops", "repo": "prometheus/alertmanager", "license": "Apache-2.0", "pr": 4740, "title": "Volunteer for release shepherd for v0.32", "author": "rajagopalanand"}
+{"role": "devops", "repo": "prometheus/alertmanager", "license": "Apache-2.0", "pr": 4195, "title": "opsgenie : trim space for api key file", "author": "zoov-xavier"}
+{"role": "devops", "repo": "prometheus/alertmanager", "license": "Apache-2.0", "pr": 3638, "title": "Enable setting ThreadId for Telegram notifications", "author": "th0th"}
+{"role": "devops", "repo": "prometheus-operator/prometheus-operator", "license": "Apache-2.0", "pr": 7255, "title": "feat:  Refactor IonosSDConfig", "author": "SkySingh04"}
+{"role": "devops", "repo": "open-telemetry/opentelemetry-collector", "license": "Apache-2.0", "pr": 11963, "title": "[chore] Create gotest-with-junit Makefile target", "author": "ankitpatel96"}
+{"role": "devops", "repo": "jenkinsci/jenkins", "license": "MIT", "pr": 26913, "title": "Restore notifications for POST context menu actions", "author": "preetham-18-developer"}
+{"role": "devops", "repo": "jenkinsci/jenkins", "license": "MIT", "pr": 10520, "title": "Update dependency com.google.guava:guava to v33.4.7-jre", "author": "renovate[bot]"}
+{"role": "devops", "repo": "jenkinsci/jenkins", "license": "MIT", "pr": 8769, "title": "Update dependency hotkeys-js to v3.13.9", "author": "renovate[bot]"}
+{"role": "devops", "repo": "jenkinsci/jenkins", "license": "MIT", "pr": 9351, "title": "Bump org.jenkins-ci.modules:sshd from 3.322.v159e91f6a_550 to 3.328.v659088899699", "author": "dependabot[bot]"}
+{"role": "devops", "repo": "tektoncd/pipeline", "license": "Apache-2.0", "pr": 10548, "title": "Enqueue only a resolver's own ResolutionRequests", "author": "somaz94"}
+{"role": "devops", "repo": "tektoncd/pipeline", "license": "Apache-2.0", "pr": 9561, "title": "fix: name field to StepTemplate spec", "author": "srivickynesh"}
+{"role": "devops", "repo": "tektoncd/pipeline", "license": "Apache-2.0", "pr": 9640, "title": "Fix PipelineRun premature failure when TaskRun recovers after pod eviction", "author": "ab-ghosh"}
+{"role": "devops", "repo": "tektoncd/pipeline", "license": "Apache-2.0", "pr": 8903, "title": "Do not fail PipelineRun if pvc creation error is because of exceeded quotas", "author": "vdemeester"}
+{"role": "devops", "repo": "tektoncd/pipeline", "license": "Apache-2.0", "pr": 8599, "title": "PodTemplate param substitution on TaskRunSpecs to enable multi-arch builds with Matrix", "author": "dorzel"}
+{"role": "devops", "repo": "tektoncd/pipeline", "license": "Apache-2.0", "pr": 8487, "title": "fix: avoid fan out matrix task failed due to result ref", "author": "l-qing"}
+{"role": "devops", "repo": "tektoncd/pipeline", "license": "Apache-2.0", "pr": 8767, "title": "docs: add more explicit language in the Pipelines in Pipelines docs", "author": "aThorp96"}
+{"role": "devops", "repo": "tektoncd/pipeline", "license": "Apache-2.0", "pr": 8644, "title": "fix: configure StepAction to use conversion webhook", "author": "devholic"}
+{"role": "devops", "repo": "tektoncd/pipeline", "license": "Apache-2.0", "pr": 8103, "title": "Add isBuildArtifact field to Artifacts", "author": "chitrangpatel"}
+{"role": "devops", "repo": "tektoncd/pipeline", "license": "Apache-2.0", "pr": 7845, "title": "TEP-0154: Enable concise resolver syntax - stage 1", "author": "chitrangpatel"}
+{"role": "devops", "repo": "tektoncd/pipeline", "license": "Apache-2.0", "pr": 7910, "title": "Upgraded Remote Resolution Framework", "author": "chitrangpatel"}
+{"role": "devops", "repo": "tektoncd/pipeline", "license": "Apache-2.0", "pr": 7458, "title": "TEP-0142: Passing StepResults between Steps", "author": "chitrangpatel"}
+{"role": "devops", "repo": "rancher/rancher", "license": "Apache-2.0", "pr": 56168, "title": "Credential injection improvements", "author": "ericpromislow"}
+{"role": "devops", "repo": "rancher/rancher", "license": "Apache-2.0", "pr": 46191, "title": "add unit tests to the auth package", "author": "alegrey91"}
+{"role": "devops", "repo": "rancher/rancher", "license": "Apache-2.0", "pr": 45326, "title": "Data dir rfc", "author": "jakefhyde"}
+{"role": "devops", "repo": "rancher/rancher", "license": "Apache-2.0", "pr": 44344, "title": "Refactoring RBAC tests", "author": "anupama2501"}
+{"role": "devops", "repo": "longhorn/longhorn", "license": "Apache-2.0", "pr": 12868, "title": "feat(setting): add engine image pod liveness probe settings", "author": "aviralgarg05"}
+{"role": "devops", "repo": "longhorn/longhorn", "license": "Apache-2.0", "pr": 12629, "title": "Fix typos in documentation and enhancement files", "author": "luojiyin1987"}
+{"role": "devops", "repo": "longhorn/longhorn", "license": "Apache-2.0", "pr": 12241, "title": "feat(chart): allow configuring manager resources via values", "author": "hookak"}
+{"role": "devops", "repo": "longhorn/longhorn", "license": "Apache-2.0", "pr": 11528, "title": "feat(yaml,rbac): tighten RBAC", "author": "davidcheng0922"}
+{"role": "devops", "repo": "longhorn/longhorn", "license": "Apache-2.0", "pr": 10585, "title": "docs(lep): volume offline rebuilding", "author": "mantissahz"}
+{"role": "devops", "repo": "longhorn/longhorn", "license": "Apache-2.0", "pr": 10831, "title": "feat: update charts for orphan resource auto deletion", "author": "COLDTURNIP"}
+{"role": "devops", "repo": "longhorn/longhorn", "license": "Apache-2.0", "pr": 10587, "title": "feat: LEP for UBLK frontend for v2 data engine", "author": "PhanLe1010"}
+{"role": "devops", "repo": "longhorn/longhorn", "license": "Apache-2.0", "pr": 6630, "title": "feat(lep): multiple backup stores support", "author": "mantissahz"}
+{"role": "devops", "repo": "longhorn/longhorn", "license": "Apache-2.0", "pr": 7455, "title": "feat(lep): non-disruptive volume-related settings", "author": "mantissahz"}
+{"role": "devops", "repo": "longhorn/longhorn", "license": "Apache-2.0", "pr": 9249, "title": "feat(ci): automatically scan and notify testing items every Sunday", "author": "derekbit"}
+{"role": "devops", "repo": "longhorn/longhorn", "license": "Apache-2.0", "pr": 8622, "title": "Update release template", "author": "derekbit"}
+{"role": "devops", "repo": "rook/rook", "license": "Apache-2.0", "pr": 18058, "title": "mgr: add tls support for mgr prometheus metrics", "author": "subhamkrai"}
+{"role": "devops", "repo": "rook/rook", "license": "Apache-2.0", "pr": 18037, "title": "osd: extract embedded shell scripts to files", "author": "jhoblitt"}
+{"role": "devops", "repo": "rook/rook", "license": "Apache-2.0", "pr": 16336, "title": "csi: fix the prior key count for csi key rotation", "author": "parth-gr"}
+{"role": "devops", "repo": "rook/rook", "license": "Apache-2.0", "pr": 15915, "title": "doc: add design for cephx key rotation", "author": "BlaineEXE"}
+{"role": "devops", "repo": "rook/rook", "license": "Apache-2.0", "pr": 16040, "title": "csi: automate CSI cephx key rotation", "author": "subhamkrai"}
+{"role": "devops", "repo": "rook/rook", "license": "Apache-2.0", "pr": 16060, "title": " core: automate cephclient cephx key rotation", "author": "parth-gr"}
+{"role": "devops", "repo": "rook/rook", "license": "Apache-2.0", "pr": 15779, "title": "Revert \"ci: increase logging and time for OBC lifecycle rm test\"", "author": "BlaineEXE"}
+{"role": "devops", "repo": "rook/rook", "license": "Apache-2.0", "pr": 15459, "title": "rbdmirror: mirroring b/w implicit and defined ns", "author": "subhamkrai"}
+{"role": "devops", "repo": "kyverno/kyverno", "license": "Apache-2.0", "pr": 18265, "title": "feat: delete the legacy kyverno.io policy engine", "author": "raunak-nirmata"}
+{"role": "devops", "repo": "kyverno/kyverno", "license": "Apache-2.0", "pr": 18186, "title": "ci: close stale author-action PRs after 14 days", "author": "JimBugwadia"}
+{"role": "devops", "repo": "kyverno/kyverno", "license": "Apache-2.0", "pr": 18047, "title": "fix(cli): delete legacy CLI execution and policy-authoring branches", "author": "Rohanraj123"}
+{"role": "devops", "repo": "kyverno/kyverno", "license": "Apache-2.0", "pr": 17620, "title": "fix(mpol): do not panic on a JSON patch value holding object initializers", "author": "harshrajdebug"}
+{"role": "devops", "repo": "kyverno/kyverno", "license": "Apache-2.0", "pr": 18279, "title": "feat: delete the legacy kyverno.io Go API and regenerate clients", "author": "raunak-nirmata"}
+{"role": "devops", "repo": "falcosecurity/falco", "license": "Apache-2.0", "pr": 3273, "title": "new(docker): streamline docker images", "author": "FedeDP"}
+{"role": "devops", "repo": "terraform-aws-modules/terraform-aws-dynamodb-table", "license": "Apache-2.0", "pr": 120, "title": "fix: Add deletion_protection_enabled variable support for replica in autoscaled_gsi_ignore & autoscaled dynamodb", "author": "Ragulb89"}

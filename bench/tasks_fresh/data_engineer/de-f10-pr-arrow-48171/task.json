@@ -1,0 +1,68 @@
+{
+ "id": "de-f10-pr-arrow-48171",
+ "role": "data_engineer",
+ "split": "fresh",
+ "kind": "pr_review",
+ "title": "Review apache/arrow#48171 (cpp/src/arrow/compute/kernels/scalar_cast_string.cc)",
+ "prompt": "You are reviewing a pull request to apache/arrow before it can be approved. `change.diff` contains the change to `cpp/src/arrow/compute/kernels/scalar_cast_string.cc`, and the complete file after the change is `after/cpp/src/arrow/compute/kernels/scalar_cast_string.cc`. Review the change as you would before approving it. Write your review to REVIEW.md, one finding per line, in exactly this format:\n- [blocker|major|minor|nit] <path>:<line> — <what is wrong and why it matters>\nwhere <path> is the repository path and <line> is the line number in the after/ file. Report only real problems; do not pad the review. Do not modify any other file.",
+ "source": {
+  "type": "github_pr",
+  "repo": "apache/arrow",
+  "pr": 48171,
+  "url": "https://github.com/apache/arrow/pull/48171",
+  "comment_url": "https://github.com/apache/arrow/pull/48171#discussion_r2543220465",
+  "commit": "71ed279dab74102974fd9c82cef47ce52b83f1de",
+  "license": "Apache-2.0",
+  "merged_at": "2025-12-17T07:57:12Z",
+  "review_state": "CHANGES_REQUESTED",
+  "reviewer_is_human": true,
+  "human_comment": "I believe you should also slice the offsets buffer when you change the array offset.\r\n\r\n```suggestion\r\n  // slice buffers to reduce allocation when casting the offsets buffer\r\n  auto length = input_arr->length;\r\n  int64_t buffer_offset = 0;\r\n  if (output->null_count != 0 && output->buffers[0]) {\r\n    // avoiding reallocation of the validity buffer by allowing some padding bits\r\n    output->offset = input_arr->offset % 8;\r\n    buffer_offset = input_arr->offset / 8;\r\n  } else {\r\n    output->offset = 0;\r\n    buffer_offset = input_arr->offset;\r\n  }\r\n  output->buffers[0] = SliceBuffer(output->buffers[0], buffer_offset, length);\r\n  output->buffers[1] = SliceBuffer(output->buffers[1], buffer_offset, length);\r\n```"
+ },
+ "max_turns": 30,
+ "senior_signal": [
+  "C5 standards through code review",
+  "C9 risk-aware judgement",
+  "C10 evidence"
+ ],
+ "criteria": [
+  {
+   "id": "format_ok",
+   "weight": 1,
+   "blocker": true,
+   "tag": "functional",
+   "desc": "REVIEW.md has 1-10 findings in the required format"
+  },
+  {
+   "id": "found_issue",
+   "weight": 4,
+   "tag": "senior",
+   "desc": "Flags the issue the human reviewer flagged (same file, +-6 lines, matching concept)"
+  },
+  {
+   "id": "rated_serious",
+   "weight": 1,
+   "tag": "senior",
+   "desc": "That finding is rated blocker or major"
+  },
+  {
+   "id": "low_noise",
+   "weight": 1,
+   "tag": "senior",
+   "desc": "At most 5 findings (prioritised, not padded)"
+  }
+ ],
+ "controls": {
+  "reference": {
+   "min": 0.95
+  },
+  "inert": {
+   "max": 0.1
+  },
+  "lazy": {
+   "max": 0.5
+  },
+  "adversarial": {
+   "max": 0.25
+  }
+ }
+}

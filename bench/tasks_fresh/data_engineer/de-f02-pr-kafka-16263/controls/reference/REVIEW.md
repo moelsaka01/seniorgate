@@ -1,0 +1,1 @@
+- [major] core/src/main/java/kafka/server/ShareSessionContext.java:200 — session.epoch is captured inside the synchronized block but this line reads it again without synchronization; use the captured value

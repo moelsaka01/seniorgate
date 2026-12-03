@@ -1,0 +1,1 @@
+- [major] src/Symfony/Component/Lock/Store/MongoDbStore.php:122 — the database and collection options are validated before the URI is parsed, so empty options are rejected even though the URI supplies them (behaviour change from the base)

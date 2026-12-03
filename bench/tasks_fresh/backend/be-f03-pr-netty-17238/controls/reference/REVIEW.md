@@ -1,0 +1,1 @@
+- [major] transport-classes-io_uring/src/main/java/io/netty/channel/uring/AbstractIoUringStreamChannel.java:323 — IoUringFileRegion is ReferenceCounted but is not recorded with the write operation like the other messages, so it can be released while the splice still uses it (race, use after release)

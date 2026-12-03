@@ -1,0 +1,1 @@
+- [major] pkg/apis/certificates/v1/zz_generated.validations.go:67 — status is validated when the spec is updated; it should only be validated when updating through /status and /approval

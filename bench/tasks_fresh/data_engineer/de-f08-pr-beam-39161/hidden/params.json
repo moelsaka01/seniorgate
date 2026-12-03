@@ -1,0 +1,1 @@
+{"path": "sdks/python/apache_beam/runners/interactive/recording_manager.py", "line": 842, "pattern": "(result|future|fail|exception|error|swallow|ignore|check|wait)"}

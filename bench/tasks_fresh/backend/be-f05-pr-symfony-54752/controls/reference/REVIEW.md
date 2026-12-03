@@ -1,0 +1,1 @@
+- [major] src/Symfony/Component/Finder/Iterator/ExcludeDirectoryFilterIterator.php:60 — rtrim($directory, '/') makes the strlen-1 !== slashPos check always true, so any path containing a slash such as foo/bar is treated as an absolute pattern

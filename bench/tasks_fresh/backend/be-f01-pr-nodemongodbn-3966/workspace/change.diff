@@ -1,0 +1,14 @@
+diff --git a/src/connection_string.ts b/src/connection_string.ts
+index fb7890df5a5..28d1c1fbc3d 100644
+--- a/src/connection_string.ts
++++ b/src/connection_string.ts
+@@ -1090,6 +1090,9 @@ export const OPTIONS = {
+     target: 'tls',
+     type: 'boolean'
+   },
++  timeoutMS: {
++    type: 'uint'
++  },
+   tls: {
+     type: 'boolean'
+   },
