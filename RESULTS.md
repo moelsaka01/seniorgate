@@ -4,6 +4,8 @@ The pre-registered test-split run of SeniorGate 0.3.1 ([PREREG.md](PREREG.md), D
 
 Every number here comes from `tools/analyze_test.py` (committed before any test run, extended only by Deviations 9 and 10, each committed before any comparison was computed). The source files are `bench/results/analysis_test_haiku*.json` and `bench/results/analysis_test_sonnet*.json`. Everything registered is reported, whatever it shows.
 
+Split lock: `bench/SPLITS.lock.json` (sha256 `925e4affe1641f5f49e1bb75354b5934d96b9c50c2348e993c35e2a3e3aef662`). OpenTimestamps proof: bench/SPLITS.lock.json.ots (made 2026-12-03; it proves the split existed by that date, not when it was frozen).
+
 ## Headline (Haiku 5.5, primary)
 
 - **C beats A by +3.1 pp on the senior rate, 95% CI [+0.2, +6.4].** **G1 is marginal, not robust to the Deviation 10 check.** The registered bootstrap CI lower bound is just above zero (+0.2 pp), but the Wilcoxon robustness check is p = 0.072 (not significant at 0.05) and d_z = 0.25 is small. In the Deviation 10 sensitivity analysis (the 17 runs the first audit flagged excluded) the CI lower bound is −0.2 pp, so the criterion fails there.
