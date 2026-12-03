@@ -1,0 +1,1 @@
+- [major] core/camel-management/src/main/java/org/apache/camel/management/mbean/LoadThroughput.java:51 — with the EWMA a negative instantRate (counter reset after a route restart) bleeds into thp and takes about a minute to decay; the old code guarded delta > 0, so clamp to zero

@@ -1,0 +1,64 @@
+quarkusio/quarkus 1 17
+keycloak/keycloak 1 16
+micronaut-projects/micronaut-core 1 40
+ktorio/ktor 1 5
+apache/dubbo 1 32
+apache/camel 1 40
+gofiber/fiber 1 24
+caddyserver/caddy 1 4
+ent/ent 1 0
+pallets/werkzeug 1 0
+scrapy/scrapy 1 0
+benoitc/gunicorn 1 2
+ERR encode/uvicorn 1 gh: Validation Failed (HTTP 422)
+
+ERR square/retrofit 1 gh: Validation Failed (HTTP 422)
+
+apache/httpcomponents-client 1 10
+vitessio/vitess 1 0
+pingcap/tidb 1 40
+tikv/tikv 1 8
+apache/pulsar 1 3
+apache/cassandra 1 6
+apache/iceberg 1 3
+apache/paimon 1 40
+apache/druid 1 15
+apache/pinot 1 1
+apache/doris 1 40
+apache/hive 1 7
+ClickHouse/ClickHouse 1 32
+questdb/questdb 1 7
+risingwavelabs/risingwave 1 0
+apache/nifi 1 27
+apache/seatunnel 1 5
+mlflow/mlflow 1 15
+ray-project/ray 1 3
+apache/spark 1 0
+apache/airflow-client-python 1 0
+StarRocks/starrocks 1 5
+apache/dolphinscheduler 1 2
+apache/calcite 1 26
+apache/avro 1 2
+apache/parquet-java 1 2
+open-telemetry/opentelemetry-collector-contrib 1 2
+open-telemetry/opentelemetry-java 1 0
+open-telemetry/opentelemetry-python 1 0
+open-telemetry/opentelemetry-go 1 1
+elastic/beats 1 2
+kubernetes-sigs/kustomize 1 9
+prometheus/client_golang 1 2
+prometheus/node_exporter 1 3
+kubernetes-sigs/cluster-api 1 3
+kubernetes-sigs/controller-runtime 1 0
+kubernetes/client-go 1 0
+kubernetes/autoscaler 1 40
+Traceback (most recent call last):
+  File "C:\SeniorGate\tools\mine_fresh.py", line 209, in <module>
+    search_pages(MORE3, "fresh_prs_e.jsonl", pages=(1,))
+  File "C:\SeniorGate\tools\mine_fresh.py", line 170, in search_pages
+    lic = (json.loads(gh(f"repos/{repo}")).get("license") or {}).get("spdx_id")
+                      ^^^^^^^^^^^^^^^^^^^
+  File "C:\SeniorGate\tools\mine_fresh.py", line 51, in gh
+    raise RuntimeError(cp.stderr[:200])
+RuntimeError: gh: Not Found (HTTP 404)
+

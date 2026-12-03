@@ -1,0 +1,1 @@
+{"path": "core/camel-management/src/main/java/org/apache/camel/management/mbean/LoadThroughput.java", "line": 51, "pattern": "(negative|clamp|Math\\.max|delta|restart|reset|decay)"}

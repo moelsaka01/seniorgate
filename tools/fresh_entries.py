@@ -53,4 +53,10 @@ ENTRIES = [
   "status is validated when the spec is updated; it should only be validated when updating through /status and /approval"),
  (1455463263, "devops", r"(forget|defer|rate.?limit|requeue|retry|error path|safe|semantic|dropped|lost)",
   "returning on this error path forgets the key through the deferred calls, so a rate-limited or failed workflow is never requeued (changed semantics)"),
+ (3504896287, "backend", r"(negative|clamp|Math\.max|delta|restart|reset|decay)",
+  "with the EWMA a negative instantRate (counter reset after a route restart) bleeds into thp and takes about a minute to decay; the old code guarded delta > 0, so clamp to zero"),
+ (4082680003, "backend", r"(null|body\(null\)|did not set|same value|sentinel|rebound|missing)",
+  "MutableHttpRequest.body accepts null but the condition uses null to mean the filter did not set the body, so body(null) lets the Netty binders rebind the original wire bytes instead of giving a missing-body error"),
+ (3665052417, "backend", r"(cancel|Canceled|Err\(\)|post-handler|after the handler|storage|dropped|silently)",
+  "ctx.Err() returns context.Canceled once a handler runs its own defer cancel(), so session and idempotency storage writes after the handler returns are silently dropped"),
 ]

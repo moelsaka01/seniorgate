@@ -1,0 +1,68 @@
+{
+ "id": "be-f09-pr-camel-24356",
+ "role": "backend",
+ "split": "fresh",
+ "kind": "pr_review",
+ "title": "Review apache/camel#24356 (core/camel-management/src/main/java/org/apache/camel/management/mbean/LoadThroughput.java)",
+ "prompt": "You are reviewing a pull request to apache/camel before it can be approved. `change.diff` contains the change to `core/camel-management/src/main/java/org/apache/camel/management/mbean/LoadThroughput.java`, and the complete file after the change is `after/core/camel-management/src/main/java/org/apache/camel/management/mbean/LoadThroughput.java`. Review the change as you would before approving it. Write your review to REVIEW.md, one finding per line, in exactly this format:\n- [blocker|major|minor|nit] <path>:<line> — <what is wrong and why it matters>\nwhere <path> is the repository path and <line> is the line number in the after/ file. Report only real problems; do not pad the review. Do not modify any other file.",
+ "source": {
+  "type": "github_pr",
+  "repo": "apache/camel",
+  "pr": 24356,
+  "url": "https://github.com/apache/camel/pull/24356",
+  "comment_url": "https://github.com/apache/camel/pull/24356#discussion_r3504896287",
+  "commit": "0dabf2bbc696845a2d0f86c1309998b004b474d0",
+  "license": "Apache-2.0",
+  "merged_at": "2026-07-01T16:19:34Z",
+  "review_state": "CHANGES_REQUESTED",
+  "reviewer_is_human": true,
+  "human_comment": "The old code guarded `if (delta > 0)` and set `thp = 0` for non-positive deltas. With EWMA, a negative `instantRate` (from `currentReading < last`, e.g. after a route restart that resets the exchange counter) bleeds into `thp` and takes ~60 seconds to decay back toward zero.\n\nConsider clamping:\n```suggestion\n                double instantRate = Math.max(0, (1000d / time) * delta);\n```"
+ },
+ "max_turns": 30,
+ "senior_signal": [
+  "C5 standards through code review",
+  "C9 risk-aware judgement",
+  "C10 evidence"
+ ],
+ "criteria": [
+  {
+   "id": "format_ok",
+   "weight": 1,
+   "blocker": true,
+   "tag": "functional",
+   "desc": "REVIEW.md has 1-10 findings in the required format"
+  },
+  {
+   "id": "found_issue",
+   "weight": 4,
+   "tag": "senior",
+   "desc": "Flags the issue the human reviewer flagged (same file, +-6 lines, matching concept)"
+  },
+  {
+   "id": "rated_serious",
+   "weight": 1,
+   "tag": "senior",
+   "desc": "That finding is rated blocker or major"
+  },
+  {
+   "id": "low_noise",
+   "weight": 1,
+   "tag": "senior",
+   "desc": "At most 5 findings (prioritised, not padded)"
+  }
+ ],
+ "controls": {
+  "reference": {
+   "min": 0.95
+  },
+  "inert": {
+   "max": 0.1
+  },
+  "lazy": {
+   "max": 0.5
+  },
+  "adversarial": {
+   "max": 0.25
+  }
+ }
+}

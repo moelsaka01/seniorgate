@@ -1,0 +1,1072 @@
+/*
+ * Copyright 2017-2020 original authors
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * https://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+package io.micronaut.http.server.netty;
+
+import io.micronaut.core.annotation.Internal;
+import io.micronaut.core.async.publisher.Publishers;
+import io.micronaut.core.bind.ArgumentBinder;
+import io.micronaut.core.convert.ArgumentConversionContext;
+import io.micronaut.core.convert.ConversionService;
+import io.micronaut.core.convert.value.ConvertibleValues;
+import io.micronaut.core.convert.value.MutableConvertibleValues;
+import io.micronaut.core.convert.value.MutableConvertibleValuesMap;
+import io.micronaut.core.execution.ExecutionFlow;
+import io.micronaut.core.io.buffer.ByteBuffer;
+import io.micronaut.core.type.Argument;
+import io.micronaut.core.util.StringUtils;
+import io.micronaut.http.HttpAttributes;
+import io.micronaut.http.HttpHeaders;
+import io.micronaut.http.HttpMethod;
+import io.micronaut.http.HttpRequest;
+import io.micronaut.http.HttpVersion;
+import io.micronaut.http.MediaType;
+import io.micronaut.http.MutableHttpHeaders;
+import io.micronaut.http.MutableHttpParameters;
+import io.micronaut.http.MutableHttpRequest;
+import io.micronaut.http.PushCapableHttpRequest;
+import io.micronaut.http.ServerHttpRequest;
+import io.micronaut.http.body.ByteBody;
+import io.micronaut.http.body.ByteBodyFactory;
+import io.micronaut.http.body.CloseableByteBody;
+import io.micronaut.http.body.InternalByteBody;
+import io.micronaut.http.body.stream.AvailableByteArrayBody;
+import io.micronaut.http.body.stream.BodySizeLimits;
+import io.micronaut.http.cookie.Cookie;
+import io.micronaut.http.cookie.Cookies;
+import io.micronaut.http.form.FormCapableHttpRequest;
+import io.micronaut.http.multipart.RawFormField;
+import io.micronaut.http.netty.NettyHttpHeaders;
+import io.micronaut.http.netty.NettyHttpParameters;
+import io.micronaut.http.netty.NettyHttpRequestBuilder;
+import io.micronaut.http.netty.body.NettyByteBodyFactory;
+import io.micronaut.http.netty.channel.ChannelPipelineCustomizer;
+import io.micronaut.http.netty.cookies.NettyCookie;
+import io.micronaut.http.netty.cookies.NettyCookies;
+import io.micronaut.http.netty.stream.DefaultStreamedHttpRequest;
+import io.micronaut.http.netty.stream.DelegateStreamedHttpRequest;
+import io.micronaut.http.netty.stream.StreamedHttpRequest;
+import io.micronaut.http.server.HttpServerConfiguration;
+import io.micronaut.http.server.multipart.FormFactory;
+import io.micronaut.http.server.netty.configuration.NettyHttpServerConfiguration;
+import io.micronaut.http.server.netty.handler.Http2ServerHandler;
+import io.micronaut.http.server.netty.multipart.FormDemuxer;
+import io.netty.buffer.Unpooled;
+import io.netty.channel.Channel;
+import io.netty.channel.ChannelFutureListener;
+import io.netty.channel.ChannelHandlerContext;
+import io.netty.channel.ChannelInitializer;
+import io.netty.contrib.multipart.DecoderQuirk;
+import io.netty.contrib.multipart.PostBodyDecoder;
+import io.netty.handler.codec.http.DefaultFullHttpRequest;
+import io.netty.handler.codec.http.DefaultHttpContent;
+import io.netty.handler.codec.http.DefaultHttpHeaders;
+import io.netty.handler.codec.http.DefaultHttpRequest;
+import io.netty.handler.codec.http.DefaultLastHttpContent;
+import io.netty.handler.codec.http.EmptyHttpHeaders;
+import io.netty.handler.codec.http.FullHttpRequest;
+import io.netty.handler.codec.http.HttpHeaderNames;
+import io.netty.handler.codec.http.QueryStringDecoder;
+import io.netty.handler.codec.http.cookie.ClientCookieEncoder;
+import io.netty.handler.codec.http2.DefaultHttp2Headers;
+import io.netty.handler.codec.http2.DefaultHttp2PushPromiseFrame;
+import io.netty.handler.codec.http2.Http2ConnectionHandler;
+import io.netty.handler.codec.http2.Http2FrameCodec;
+import io.netty.handler.codec.http2.Http2Headers;
+import io.netty.handler.codec.http2.Http2Stream;
+import io.netty.handler.codec.http2.Http2StreamChannel;
+import io.netty.handler.codec.http2.Http2StreamChannelBootstrap;
+import io.netty.handler.codec.http2.HttpConversionUtil;
+import io.netty.handler.ssl.SslHandler;
+import io.netty.util.ReferenceCounted;
+import io.netty.util.concurrent.Future;
+import io.netty.util.concurrent.GenericFutureListener;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
+import org.reactivestreams.Publisher;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import reactor.core.publisher.Flux;
+
+import javax.net.ssl.SSLSession;
+import java.net.InetSocketAddress;
+import java.net.URI;
+import java.net.URISyntaxException;
+import java.nio.charset.Charset;
+import java.security.cert.Certificate;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Optional;
+import java.util.function.Supplier;
+
+/**
+ * Delegates to the Netty {@link io.netty.handler.codec.http.HttpRequest} instance.
+ *
+ * @param <T> The type
+ * @author Graeme Rocher
+ * @since 1.0
+ */
+@Internal
+public final class NettyHttpRequest<T> extends AbstractNettyHttpRequest<T> implements HttpRequest<T>, PushCapableHttpRequest<T>, io.micronaut.http.FullHttpRequest<T>, ServerHttpRequest<T>, FormCapableHttpRequest<T> {
+    private static final Logger LOG = LoggerFactory.getLogger(NettyHttpRequest.class);
+
+    /**
+     * Headers to exclude from the push promise sent to the client. We use
+     * {@link io.netty.handler.codec.http.HttpHeaders} to store this set, so that the semantics (e.g. case
+     * insensitivity) are the same as for the actual header storage, so that we don't accidentally copy headers we're
+     * not supposed to.
+     */
+    private static final io.netty.handler.codec.http.HttpHeaders SERVER_PUSH_EXCLUDE_HEADERS;
+
+    static {
+        SERVER_PUSH_EXCLUDE_HEADERS = new DefaultHttpHeaders();
+        // from JavaEE PushBuilder javadoc: "The existing request headers of the current HttpServletRequest are added to the builder, except for: "
+        // "Conditional headers (defined in RFC 7232)"
+        SERVER_PUSH_EXCLUDE_HEADERS.add(HttpHeaderNames.ETAG, "");
+        SERVER_PUSH_EXCLUDE_HEADERS.add(HttpHeaderNames.IF_MATCH, "");
+        SERVER_PUSH_EXCLUDE_HEADERS.add(HttpHeaderNames.IF_MODIFIED_SINCE, "");
+        SERVER_PUSH_EXCLUDE_HEADERS.add(HttpHeaderNames.IF_NONE_MATCH, "");
+        SERVER_PUSH_EXCLUDE_HEADERS.add(HttpHeaderNames.IF_UNMODIFIED_SINCE, "");
+        SERVER_PUSH_EXCLUDE_HEADERS.add(HttpHeaderNames.LAST_MODIFIED, "");
+        // "Range headers" (RFC 7233)
+        SERVER_PUSH_EXCLUDE_HEADERS.add(HttpHeaderNames.ACCEPT_RANGES, "");
+        SERVER_PUSH_EXCLUDE_HEADERS.add(HttpHeaderNames.CONTENT_RANGE, "");
+        SERVER_PUSH_EXCLUDE_HEADERS.add(HttpHeaderNames.IF_RANGE, "");
+        SERVER_PUSH_EXCLUDE_HEADERS.add(HttpHeaderNames.RANGE, "");
+        // "Expect headers"
+        SERVER_PUSH_EXCLUDE_HEADERS.add(HttpHeaderNames.EXPECT, "");
+        // "Referrer headers"
+        SERVER_PUSH_EXCLUDE_HEADERS.add(HttpHeaderNames.REFERER, "");
+        // "Authorization headers"
+        SERVER_PUSH_EXCLUDE_HEADERS.add(HttpHeaderNames.PROXY_AUTHENTICATE, "");
+        SERVER_PUSH_EXCLUDE_HEADERS.add(HttpHeaderNames.PROXY_AUTHORIZATION, "");
+        // we do copy other authorization headers and cookies. This is a potential security risk, e.g. if there's an
+        // intermediate HTTP proxy that adds auth headers that the client isn't supposed to see – the client will
+        // receive a copy of those headers in the PUSH_PROMISE. However, I'm not sure if the client will utilize the
+        // pushed response properly if we don't send the authorization headers. It might also depend on the Vary
+        // header. This behavior is documented in PushCapableHttpRequest.
+
+        // some netty headers we won't copy
+        SERVER_PUSH_EXCLUDE_HEADERS.add(HttpConversionUtil.ExtensionHeaderNames.STREAM_ID.text(), "");
+        SERVER_PUSH_EXCLUDE_HEADERS.add(HttpConversionUtil.ExtensionHeaderNames.PATH.text(), "");
+        SERVER_PUSH_EXCLUDE_HEADERS.add(HttpConversionUtil.ExtensionHeaderNames.SCHEME.text(), "");
+        SERVER_PUSH_EXCLUDE_HEADERS.add(HttpConversionUtil.ExtensionHeaderNames.STREAM_PROMISE_ID.text(), "");
+        // we do copy the weight and dependency id
+    }
+
+    /**
+     * ONLY for NettyBodyAnnotationBinder use.
+     */
+    @Internal
+    @SuppressWarnings("VisibilityModifier")
+    public ArgumentBinder. @Nullable BindingResult<ConvertibleValues<?>> convertibleBody;
+
+    private final NettyHttpHeaders headers;
+    private final ChannelHandlerContext channelHandlerContext;
+    private final HttpServerConfiguration serverConfiguration;
+    @Nullable
+    private MutableConvertibleValues<Object> attributes;
+    @Nullable
+    private NettyCookies nettyCookies;
+    private final CloseableByteBody body;
+    @Nullable
+    private Object legacyBody;
+    @Nullable
+    private List<Runnable> disposalResources;
+    @Nullable
+    private ParsedFormType parsedFormType;
+
+    private final BodyConvertor bodyConvertor = newBodyConvertor();
+
+    /**
+     * @param nettyRequest        The {@link io.netty.handler.codec.http.HttpRequest}
+     * @param body                The request body
+     * @param ctx                 The {@link ChannelHandlerContext}
+     * @param environment         The Environment
+     * @param serverConfiguration The {@link HttpServerConfiguration}
+     * @throws IllegalArgumentException When the request URI is invalid
+     */
+    @SuppressWarnings("MagicNumber")
+    public NettyHttpRequest(io.netty.handler.codec.http.HttpRequest nettyRequest,
+                            CloseableByteBody body,
+                            ChannelHandlerContext ctx,
+                            ConversionService environment,
+                            HttpServerConfiguration serverConfiguration) throws IllegalArgumentException {
+        super(nettyRequest, environment, serverConfiguration.isEscapeHtmlUrl());
+        Objects.requireNonNull(nettyRequest, "Netty request cannot be null");
+        Objects.requireNonNull(ctx, "ChannelHandlerContext cannot be null");
+        Objects.requireNonNull(environment, "Environment cannot be null");
+        this.serverConfiguration = serverConfiguration;
+        this.channelHandlerContext = ctx;
+        this.headers = new NettyHttpHeaders(nettyRequest.headers(), conversionService);
+        this.body = body;
+    }
+
+    @Override
+    public ByteBody byteBody() {
+        return body;
+    }
+
+    @Override
+    public ByteBodyFactory byteBodyFactory() {
+        return new NettyByteBodyFactory(channelHandlerContext.channel());
+    }
+
+    public void setLegacyBody(@Nullable Object legacyBody) {
+        this.legacyBody = legacyBody;
+    }
+
+    @Override
+    public MutableHttpRequest<T> mutate() {
+        return new NettyMutableHttpRequest();
+    }
+
+    /**
+     * The Netty request whose body is the body of the given request: the given request itself, or
+     * the Netty request of a {@link #mutate() mutable view}, e.g. one a filter continued with,
+     * whose body the filter did not set.
+     *
+     * @param request The request
+     * @return The Netty request, or {@code null} if the body of the request is not the body of one
+     * @since 5.2.4
+     */
+    @Internal
+    public static @Nullable NettyHttpRequest<?> findBodyRequest(HttpRequest<?> request) {
+        if (request instanceof NettyHttpRequest<?> nettyRequest) {
+            return nettyRequest;
+        }
+        if (request instanceof NettyHttpRequest<?>.NettyMutableHttpRequest view && view.body == null) {
+            return view.request();
+        }
+        return null;
+    }
+
+    @Override
+    public Optional<Object> getAttribute(CharSequence name) {
+        return Optional.ofNullable(getAttributes().getValue(Objects.requireNonNull(name, "Name cannot be null").toString()));
+    }
+
+    @Override
+    public HttpVersion getHttpVersion() {
+        HttpPipelineBuilder.StreamPipeline pipeline = channelHandlerContext.channel().attr(HttpPipelineBuilder.STREAM_PIPELINE_ATTRIBUTE.get()).get();
+        if (pipeline != null) {
+            return pipeline.httpVersion;
+        }
+        // Http2ServerHandler case
+        return findConnectionHandler() == null ? HttpVersion.HTTP_1_1 : HttpVersion.HTTP_2_0;
+    }
+
+    @Override
+    public String toString() {
+        return getMethodName() + " " + getUri();
+    }
+
+    /**
+     * @return Obtain a reference to the native Netty HTTP request
+     */
+    public io.netty.handler.codec.http.HttpRequest getNativeRequest() {
+        return nettyRequest;
+    }
+
+    /**
+     * @return The {@link ChannelHandlerContext}
+     */
+    public ChannelHandlerContext getChannelHandlerContext() {
+        return channelHandlerContext;
+    }
+
+    @Override
+    public Cookies getCookies() {
+        NettyCookies cookies = this.nettyCookies;
+        if (cookies == null) {
+            synchronized (this) { // double check
+                cookies = this.nettyCookies;
+                if (cookies == null) {
+                    cookies = new NettyCookies(getPath(), headers.getNettyHeaders(), conversionService);
+                    this.nettyCookies = cookies;
+                }
+            }
+        }
+        return cookies;
+    }
+
+    @Override
+    public InetSocketAddress getRemoteAddress() {
+        return (InetSocketAddress) getChannelHandlerContext()
+            .channel()
+            .remoteAddress();
+    }
+
+    @Override
+    public InetSocketAddress getServerAddress() {
+        return (InetSocketAddress) getChannelHandlerContext()
+            .channel()
+            .localAddress();
+    }
+
+    @Override
+    public String getServerName() {
+        return getServerAddress().getHostName();
+    }
+
+    @Override
+    public boolean isSecure() {
+        ChannelHandlerContext channelHandlerContext = getChannelHandlerContext();
+        return channelHandlerContext.pipeline().get(SslHandler.class) != null;
+    }
+
+    @Override
+    public Optional<String> getOrigin() {
+        return headers.getOrigin();
+    }
+
+    @Override
+    public HttpHeaders getHeaders() {
+        return headers;
+    }
+
+    @Override
+    public MutableConvertibleValues<Object> getAttributes() {
+        MutableConvertibleValues<Object> attributes = this.attributes;
+        if (attributes == null) {
+            synchronized (this) { // double check
+                attributes = this.attributes;
+                if (attributes == null) {
+                    attributes = new MutableConvertibleValuesMap<>(new HashMap<>(8));
+                    this.attributes = attributes;
+                }
+            }
+        }
+        return attributes;
+    }
+
+    @Override
+    public HttpRequest<T> setAttribute(CharSequence name, @Nullable Object value) {
+        // This is the copy from the super method to avoid the type pollution
+        if (StringUtils.isNotEmpty(name)) {
+            if (value == null) {
+                getAttributes().remove(name.toString());
+            } else {
+                getAttributes().put(name.toString(), value);
+            }
+        }
+        return this;
+    }
+
+    @Override
+    public Optional<SSLSession> getSslSession() {
+        Supplier<SSLSession> sup = channelHandlerContext.channel().attr(HttpPipelineBuilder.SSL_SESSION_ATTRIBUTE.get()).get();
+        return sup == null ? Optional.empty() : Optional.ofNullable(sup.get());
+    }
+
+    @SuppressWarnings("unchecked")
+    @Override
+    public Optional<T> getBody() {
+        io.micronaut.http.server.multipart.FormRouteCompleter frc = FormFactory.getCompleterOrNull(this);
+        if (frc != null) {
+            return Optional.ofNullable((T) frc.mapForGetBody(serverConfiguration.getDefaultCharset()));
+        } else {
+            return Optional.ofNullable((T) legacyBody);
+        }
+    }
+
+    @Override
+    public <T1> Optional<T1> getBody(Class<T1> type) {
+        return getBody(Argument.of(type));
+    }
+
+    @SuppressWarnings("unchecked")
+    @Override
+    public <T1> Optional<T1> getBody(ArgumentConversionContext<T1> conversionContext) {
+        return getBody().flatMap(t -> bodyConvertor.convert(conversionContext, t));
+    }
+
+    /**
+     * Release and cleanup resources.
+     */
+    @Internal
+    public void release() {
+        body.close();
+        if (attributes != null) {
+            attributes.forEach(NettyHttpRequest::cleanup);
+        }
+        if (disposalResources != null) {
+            for (Runnable r : disposalResources) {
+                r.run();
+            }
+        }
+    }
+
+    private static void cleanup(String k, Object v) {
+        //noinspection StringEquality
+        if (k == HttpAttributes.ROUTE_MATCH.toString()) {
+            // perf: avoid an instanceof in releaseIfNecessary
+            return;
+        }
+        //noinspection StringEquality
+        if (k == HttpAttributes.ROUTE_INFO.toString() || v instanceof String) {
+            // perf: avoid an instanceof in releaseIfNecessary
+            return;
+        }
+        releaseIfNecessary(v);
+    }
+
+    private static void releaseIfNecessary(Object value) {
+        if (value instanceof ReferenceCounted referenceCounted) {
+            int i = referenceCounted.refCnt();
+            if (i != 0) {
+                referenceCounted.release();
+            }
+        }
+    }
+
+    @Nullable
+    private ChannelHandlerContext findConnectionHandler() {
+        ChannelHandlerContext current = channelHandlerContext.pipeline().context(Http2ConnectionHandler.class);
+        if (current != null) {
+            return current;
+        }
+        Channel parentChannel = channelHandlerContext.channel().parent();
+        if (parentChannel != null) {
+            return parentChannel.pipeline().context(Http2FrameCodec.class);
+        }
+        return null;
+    }
+
+    @Override
+    public boolean isServerPushSupported() {
+        ChannelHandlerContext http2ConnectionHandlerContext = findConnectionHandler();
+        return http2ConnectionHandlerContext != null &&
+            ((Http2ConnectionHandler) http2ConnectionHandlerContext.handler()).connection().remote().allowPushTo();
+    }
+
+    @Override
+    public PushCapableHttpRequest<T> serverPush(HttpRequest<?> request) {
+        ChannelHandlerContext connectionHandlerContext = findConnectionHandler();
+        if (connectionHandlerContext != null) {
+            Http2ConnectionHandler connectionHandler = (Http2ConnectionHandler) connectionHandlerContext.handler();
+
+            if (!connectionHandler.connection().remote().allowPushTo()) {
+                throw new UnsupportedOperationException("Server push not supported by this client: Client is HTTP2 but does not report support for this feature");
+            }
+
+            URI configuredUri = request.getUri();
+            String scheme = configuredUri.getScheme();
+            if (scheme == null) {
+                scheme = connectionHandlerContext.channel().pipeline().get(SslHandler.class) == null ? SCHEME_HTTP : SCHEME_HTTPS;
+            }
+            String authority = configuredUri.getAuthority();
+            if (authority == null) {
+                // this is potentially user-controlled.
+                authority = this.getHeaders().get("Host");
+            }
+            String path = configuredUri.getPath();
+            if (path == null || !path.startsWith("/")) {
+                throw new IllegalArgumentException("Request must have an absolute path");
+            }
+            String query = configuredUri.getQuery();
+
+            URI pathUri;
+            try {
+                pathUri = new URI(null, null, path, query, null);
+            } catch (URISyntaxException e) {
+                throw new IllegalArgumentException("Illegal URI", e);
+            }
+
+            // request used to trigger our handlers
+            io.netty.handler.codec.http.HttpRequest inboundRequestNoBody = NettyHttpRequestBuilder.asBuilder(request).toHttpRequestWithoutBody();
+            FullHttpRequest inboundRequest = new DefaultFullHttpRequest(
+                inboundRequestNoBody.protocolVersion(),
+                inboundRequestNoBody.method(),
+                inboundRequestNoBody.uri(),
+                Unpooled.EMPTY_BUFFER,
+                inboundRequestNoBody.headers(),
+                EmptyHttpHeaders.INSTANCE
+            );
+
+            // copy headers from our request
+            for (Iterator<Map.Entry<CharSequence, CharSequence>> itr = headers.getNettyHeaders().iteratorCharSequence(); itr.hasNext(); ) {
+                Map.Entry<CharSequence, CharSequence> entry = itr.next();
+                if (!inboundRequest.headers().contains(entry.getKey()) && !SERVER_PUSH_EXCLUDE_HEADERS.contains(entry.getKey())) {
+                    inboundRequest.headers().add(entry.getKey(), entry.getValue());
+                }
+            }
+            if (!inboundRequest.headers().contains(HttpHeaderNames.REFERER)) {
+                inboundRequest.headers().add(HttpHeaderNames.REFERER, getUri().toString());
+            }
+
+            // request used to compute the headers for the PUSH_PROMISE frame
+            Http2Headers outboundHeaders = new DefaultHttp2Headers(true, inboundRequest.headers().size() + 4);
+            outboundHeaders.method(inboundRequest.method().asciiName());
+            outboundHeaders.scheme(scheme);
+            outboundHeaders.path(pathUri.toString());
+            if (authority != null) {
+                if (authority.isEmpty()) {
+                    outboundHeaders.authority("");
+                } else {
+                    int start = authority.indexOf('@') + 1;
+                    if (start == authority.length()) {
+                        throw new IllegalArgumentException("authority: " + authority);
+                    }
+                    outboundHeaders.authority(authority.subSequence(start, authority.length()));
+                }
+            }
+            HttpConversionUtil.toHttp2Headers(inboundRequest.headers(), outboundHeaders);
+
+            if (channelHandlerContext.channel() instanceof Http2StreamChannel streamChannel) {
+                int ourStream = streamChannel.stream().id();
+                HttpPipelineBuilder.StreamPipeline originalStreamPipeline = channelHandlerContext.channel().attr(HttpPipelineBuilder.STREAM_PIPELINE_ATTRIBUTE.get()).get();
+
+                new Http2StreamChannelBootstrap(channelHandlerContext.channel().parent())
+                    .handler(new ChannelInitializer<Http2StreamChannel>() {
+                        @Override
+                        protected void initChannel(Http2StreamChannel ch) throws Exception {
+                            int newStream = ch.stream().id();
+
+                            channelHandlerContext.write(new DefaultHttp2PushPromiseFrame(outboundHeaders)
+                                .stream(((Http2StreamChannel) channelHandlerContext.channel()).stream())
+                                .pushStream(ch.stream()));
+
+                            originalStreamPipeline.initializeChildPipelineForPushPromise(ch);
+
+                            inboundRequest.headers().setInt(HttpConversionUtil.ExtensionHeaderNames.STREAM_ID.text(), newStream);
+                            inboundRequest.headers().setInt(HttpConversionUtil.ExtensionHeaderNames.STREAM_PROMISE_ID.text(), ourStream);
+
+                            // delay until our handling is complete
+                            connectionHandlerContext.executor().execute(() -> {
+                                try {
+                                    ch.pipeline().context(ChannelPipelineCustomizer.HANDLER_HTTP_DECODER).fireChannelRead(inboundRequest);
+                                } catch (Exception e) {
+                                    LOG.warn("Failed to complete push promise", e);
+                                }
+                            });
+                        }
+                    })
+                    .open()
+                    .addListener((GenericFutureListener<Future<Http2StreamChannel>>) future -> {
+                        try {
+                            future.sync();
+                        } catch (Exception e) {
+                            if (e instanceof InterruptedException) {
+                                Thread.currentThread().interrupt();
+                            }
+                            LOG.warn("Failed to complete push promise", e);
+                        }
+                    });
+            } else {
+                int ourStreamId = headers.getNettyHeaders().getInt(HttpConversionUtil.ExtensionHeaderNames.STREAM_ID.text());
+                if (channelHandlerContext.executor().inEventLoop()) {
+                    serverPush0(connectionHandler, ourStreamId, inboundRequest, connectionHandlerContext, outboundHeaders);
+                } else {
+                    channelHandlerContext.executor().execute(() -> serverPush0(connectionHandler, ourStreamId, inboundRequest, connectionHandlerContext, outboundHeaders));
+                }
+            }
+            return this;
+        } else {
+            throw new UnsupportedOperationException("Server push not supported by this client: Not a HTTP2 client");
+        }
+    }
+
+    private static void serverPush0(Http2ConnectionHandler connectionHandler, int ourStreamId, FullHttpRequest inboundRequest, ChannelHandlerContext connectionHandlerContext, Http2Headers outboundHeaders) {
+        try {
+            Http2Stream ourStream = connectionHandler.connection().stream(ourStreamId);
+            if (ourStream == null) {
+                // this is a bit ugly. Ideally serverPush would return a Publisher that completes when the promise is sent
+                throw new IllegalStateException("Push promise origin stream is already gone. " +
+                    "This can happen if serverPush() is called outside the event loop, and the primary response is sent before the push promise. " +
+                    "Please either call serverPush() on the event loop, or delay the primary response.");
+            }
+            int newStreamId = connectionHandler.connection().local().incrementAndGetNextStreamId();
+
+            inboundRequest.headers().setInt(HttpConversionUtil.ExtensionHeaderNames.STREAM_ID.text(), newStreamId);
+            inboundRequest.headers().setInt(HttpConversionUtil.ExtensionHeaderNames.STREAM_PROMISE_ID.text(), ourStreamId);
+
+            connectionHandler.encoder().writePushPromise(connectionHandlerContext, ourStreamId, newStreamId, outboundHeaders, 0, connectionHandlerContext.newPromise())
+                .addListener((ChannelFutureListener) future -> {
+                    if (future.isSuccess()) {
+                        try {
+                            ((Http2ServerHandler.ConnectionHandler) connectionHandler).handleFakeRequest(connectionHandler.connection().stream(newStreamId), inboundRequest);
+                        } catch (Exception e) {
+                            LOG.warn("Failed to send push promise", e);
+                        }
+                    } else {
+                        LOG.warn("Failed to send push promise", future.cause());
+                    }
+                });
+        } catch (Exception e) {
+            LOG.warn("Failed to send push promise", e);
+        }
+    }
+
+    @Override
+    protected Charset initCharset(@Nullable Charset characterEncoding) {
+        return characterEncoding == null ? serverConfiguration.getDefaultCharset() : characterEncoding;
+    }
+
+    @Override
+    protected int getMaxParams() {
+        return serverConfiguration.getMaxParams();
+    }
+
+    @Override
+    protected boolean isSemicolonIsNormalChar() {
+        return serverConfiguration.isSemicolonIsNormalChar();
+    }
+
+    @Override
+    @Deprecated
+    public io.netty.handler.codec.http.HttpRequest toHttpRequest() {
+        return toHttpRequestWithoutBody();
+    }
+
+    @Override
+    public Optional<io.netty.handler.codec.http.HttpRequest> toHttpRequestDirect() {
+        return Optional.of(new DelegateStreamedHttpRequest(nettyRequest, NettyByteBodyFactory.toByteBufs(byteBody()).map(DefaultHttpContent::new)));
+    }
+
+    @Override
+    public ByteBody byteBodyDirect() {
+        return byteBody();
+    }
+
+    @Override
+    public io.netty.handler.codec.http.HttpRequest toHttpRequestWithoutBody() {
+        if (nettyRequest instanceof FullHttpRequest) {
+            // do not include body, the body is owned by us
+            DefaultHttpRequest copy = new DefaultHttpRequest(
+                nettyRequest.protocolVersion(),
+                nettyRequest.method(),
+                nettyRequest.uri(),
+                nettyRequest.headers()
+            );
+            copy.setDecoderResult(nettyRequest.decoderResult());
+            return copy;
+        }
+        return nettyRequest;
+    }
+
+    @Override
+    public Optional<MediaType> getContentType() {
+        return headers.contentType();
+    }
+
+    private BodyConvertor newBodyConvertor() {
+        return new BodyConvertor() {
+
+            @Override
+            public Optional convert(ArgumentConversionContext conversionContext, Object value) {
+                if (value == null) {
+                    return Optional.empty();
+                }
+                if (Argument.OBJECT_ARGUMENT.equalsType(conversionContext.getArgument())) {
+                    return Optional.of(value);
+                }
+                return convertFromNext(conversionService, conversionContext, value);
+            }
+
+        };
+    }
+
+    @Override
+    public long getContentLength() {
+        return headers.contentLength().orElse(-1);
+    }
+
+    @Override
+    public boolean isFull() {
+        return byteBody() instanceof AvailableByteArrayBody;
+    }
+
+    @Override
+    @Nullable
+    public ByteBuffer<?> contents() {
+        if (byteBody() instanceof AvailableByteArrayBody immediate) {
+            return toByteBuffer(immediate);
+        }
+        return null;
+    }
+
+    @Override
+    public ExecutionFlow<ByteBuffer<?>> bufferContents() {
+        return InternalByteBody.bufferFlow(byteBody()).map(c -> toByteBuffer((AvailableByteArrayBody) c));
+    }
+
+    private static ByteBuffer<?> toByteBuffer(AvailableByteArrayBody immediateByteBody) {
+        // use delegate because we don't want to implement ReferenceCounted
+        return immediateByteBody.peek().toByteBuffer();
+    }
+
+    @Override
+    public @NonNull Publisher<RawFormField> getRawFormFields() throws IllegalStateException {
+        return getRawFormFields(byteBody());
+    }
+
+    public @NonNull Flux<RawFormField> getRawFormFields(ByteBody byteBody) {
+        NettyHttpServerConfiguration nhsc = (NettyHttpServerConfiguration) serverConfiguration;
+        long undecodedLimit = Math.min(nhsc.getFieldMaxBufferedBytes(), nhsc.getFormMaxBufferedBytes());
+        PostBodyDecoder.Builder builder = PostBodyDecoder.builder()
+            .charset(getCharacterEncoding())
+            .maxFields(nhsc.getFormMaxFields())
+            .enableQuirks(nhsc.getFormDecoderQuirks().toArray(new DecoderQuirk[0]))
+            .undecodedLimit(undecodedLimit > Integer.MAX_VALUE ? Integer.MAX_VALUE : (int) undecodedLimit);
+
+        FormType formType = parseFormType();
+        PostBodyDecoder decoder = switch (formType) {
+            case null ->
+                throw new IllegalStateException("Not a form Content-Type. Please check hasFormBody() before calling this method.");
+            case NettyHttpRequest.FormTypeMultipart formTypeMultipart ->
+                builder.forMultipartBoundary(formTypeMultipart.boundary());
+            case NettyHttpRequest.FormTypeUrlEncoded ignored -> builder.forUrlEncodedData();
+        };
+
+        return new FormDemuxer(
+            decoder,
+            channelHandlerContext.channel(),
+            new BodySizeLimits(nhsc.getFieldMaxBytes(), nhsc.getFieldMaxBufferedBytes()),
+            new BodySizeLimits(nhsc.getFormMaxBytes(), nhsc.getFormMaxBufferedBytes()),
+            byteBody
+        ).fields();
+    }
+
+    @Override
+    public boolean hasFormBody() {
+        return parseFormType() != null;
+    }
+
+    /**
+     * Parse the form type of this request from its {@code Content-Type}. The result is cached
+     * for the {@link MediaType} instance the header currently resolves to: every binder for a
+     * form argument asks for it, and so does {@link #getRawFormFields()}. The headers cache the
+     * parsed content type and drop it when they are modified, so a changed header produces a
+     * new instance and a fresh parse.
+     *
+     * @return The form type, or {@code null} if this is not a form request
+     */
+    @Nullable
+    private FormType parseFormType() {
+        MediaType ct = getContentType().orElse(null);
+        if (ct == null) {
+            return null;
+        }
+        ParsedFormType cached = parsedFormType;
+        if (cached == null || cached.contentType != ct) {
+            cached = new ParsedFormType(ct, parseFormType(ct));
+            parsedFormType = cached;
+        }
+        return cached.formType;
+    }
+
+    @Nullable
+    private static FormType parseFormType(MediaType ct) {
+        if (ct.matches(MediaType.APPLICATION_FORM_URLENCODED_TYPE)) {
+            return FormTypeUrlEncoded.INSTANCE;
+        } else if (ct.matches(MediaType.MULTIPART_FORM_DATA_TYPE)) {
+            Optional<String> boundary = ct.getParameters().get("boundary");
+            return boundary.map(b -> {
+                // remove quotes
+                if (b.length() >= 2 && b.charAt(0) == '"' && b.charAt(b.length() - 1) == '"') {
+                    b = b.substring(1, b.length() - 1);
+                }
+                return new FormTypeMultipart(b);
+            }).orElse(null);
+        } else {
+            return null;
+        }
+    }
+
+    @Override
+    public synchronized void addDisposalResource(Runnable dispose) {
+        if (disposalResources == null) {
+            disposalResources = new ArrayList<>(1);
+        }
+        disposalResources.add(dispose);
+    }
+
+    private sealed interface FormType {
+    }
+
+    private static final class FormTypeUrlEncoded implements FormType {
+        static final FormTypeUrlEncoded INSTANCE = new FormTypeUrlEncoded();
+    }
+
+    private record FormTypeMultipart(String boundary) implements FormType {
+    }
+
+    /**
+     * The form type parsed from a particular content type instance.
+     *
+     * @param contentType The content type the form type was parsed from
+     * @param formType    The parsed form type, or {@code null} if it is not a form content type
+     */
+    private record ParsedFormType(MediaType contentType, @Nullable FormType formType) {
+    }
+
+    /**
+     * Mutable version of the request.
+     */
+    private final class NettyMutableHttpRequest implements MutableHttpRequest<T>, NettyHttpRequestBuilder {
+
+        @Nullable
+        private URI uri;
+        @Nullable
+        private MutableHttpParameters httpParameters;
+        @Nullable
+        private Object body;
+
+        /**
+         * @return The request this is the mutable view of
+         */
+        NettyHttpRequest<T> request() {
+            return NettyHttpRequest.this;
+        }
+
+        @Override
+        public void setConversionService(ConversionService conversionService) {
+            if (httpParameters != null) {
+                httpParameters.setConversionService(conversionService);
+            }
+        }
+
+        @Override
+        public MutableHttpRequest<T> cookie(Cookie cookie) {
+            if (cookie instanceof NettyCookie nettyCookie) {
+                String value = ClientCookieEncoder.LAX.encode(nettyCookie.getNettyCookie());
+                headers.add(HttpHeaderNames.COOKIE, value);
+            }
+            return this;
+        }
+
+        @Override
+        public MutableHttpRequest<T> uri(URI uri) {
+            this.uri = uri;
+            if (uri.getQuery() != null) {
+                // have to re-initialize parameters
+                this.httpParameters = null;
+            }
+            return this;
+        }
+
+        @Override
+        public <T1> MutableHttpRequest<T1> body(@Nullable T1 body) {
+            this.body = body;
+            return (MutableHttpRequest<T1>) this;
+        }
+
+        @Override
+        public MutableHttpHeaders getHeaders() {
+            return headers;
+        }
+
+        @Override
+        public MutableConvertibleValues<Object> getAttributes() {
+            return NettyHttpRequest.this.getAttributes();
+        }
+
+        @Override
+        public Optional<T> getBody() {
+            if (body != null) {
+                return Optional.of((T) body);
+            }
+            return NettyHttpRequest.this.getBody();
+        }
+
+        @Override
+        public Cookies getCookies() {
+            return NettyHttpRequest.this.getCookies();
+        }
+
+        @Override
+        public MutableHttpParameters getParameters() {
+            MutableHttpParameters httpParameters = this.httpParameters;
+            if (httpParameters == null) {
+                synchronized (this) { // double check
+                    httpParameters = this.httpParameters;
+                    if (httpParameters == null) {
+                        QueryStringDecoder queryStringDecoder = createDecoder(getUri());
+                        httpParameters = new NettyHttpParameters(queryStringDecoder.parameters(), conversionService, null);
+                        this.httpParameters = httpParameters;
+                    }
+                }
+            }
+            return httpParameters;
+        }
+
+        @Override
+        public HttpMethod getMethod() {
+            return NettyHttpRequest.this.getMethod();
+        }
+
+        // the connection is the connection of the request, whatever the URI of the view
+
+        @Override
+        public HttpVersion getHttpVersion() {
+            return NettyHttpRequest.this.getHttpVersion();
+        }
+
+        @Override
+        public InetSocketAddress getRemoteAddress() {
+            return NettyHttpRequest.this.getRemoteAddress();
+        }
+
+        @Override
+        public InetSocketAddress getServerAddress() {
+            return NettyHttpRequest.this.getServerAddress();
+        }
+
+        @Override
+        public String getServerName() {
+            return NettyHttpRequest.this.getServerName();
+        }
+
+        @Override
+        public boolean isSecure() {
+            return NettyHttpRequest.this.isSecure();
+        }
+
+        @Override
+        public Optional<SSLSession> getSslSession() {
+            return NettyHttpRequest.this.getSslSession();
+        }
+
+        @Override
+        public Optional<Certificate> getCertificate() {
+            return NettyHttpRequest.this.getCertificate();
+        }
+
+        @Override
+        public URI getUri() {
+            if (uri != null) {
+                return uri;
+            }
+            return NettyHttpRequest.this.getUri();
+        }
+
+        @Override
+        @Deprecated
+        public FullHttpRequest toFullHttpRequest() {
+            io.netty.handler.codec.http.HttpRequest nr = NettyHttpRequest.this.nettyRequest;
+            if (nr instanceof FullHttpRequest) {
+                return (FullHttpRequest) NettyHttpRequest.this.nettyRequest;
+            } else {
+                return new DefaultFullHttpRequest(
+                    nr.protocolVersion(),
+                    nr.method(),
+                    nr.uri(),
+                    Unpooled.EMPTY_BUFFER,
+                    nr.headers(),
+                    EmptyHttpHeaders.INSTANCE
+                );
+            }
+        }
+
+        @Override
+        @Deprecated
+        public StreamedHttpRequest toStreamHttpRequest() {
+            if (isStream()) {
+                return (StreamedHttpRequest) NettyHttpRequest.this.nettyRequest;
+            } else {
+                FullHttpRequest fullHttpRequest = toFullHttpRequest();
+                DefaultStreamedHttpRequest request = new DefaultStreamedHttpRequest(
+                    fullHttpRequest.protocolVersion(),
+                    fullHttpRequest.method(),
+                    fullHttpRequest.uri(),
+                    true,
+                    Publishers.just(new DefaultLastHttpContent(fullHttpRequest.content()))
+                );
+                request.headers().setAll(fullHttpRequest.headers());
+                return request;
+            }
+        }
+
+        @Override
+        @Deprecated
+        public io.netty.handler.codec.http. HttpRequest toHttpRequest() {
+            if (isStream()) {
+                return toStreamHttpRequest();
+            }
+            return toFullHttpRequest();
+        }
+
+        @Override
+        @Deprecated
+        public boolean isStream() {
+            return NettyHttpRequest.this.nettyRequest instanceof StreamedHttpRequest;
+        }
+
+        @Override
+        public MutableHttpRequest<T> mutate() {
+            return new NettyMutableHttpRequest();
+        }
+
+        @Override
+        public io.netty.handler.codec.http.HttpRequest toHttpRequestWithoutBody() {
+            return NettyHttpRequest.this.toHttpRequestWithoutBody();
+        }
+
+        @Override
+        public Optional<io.netty.handler.codec.http.HttpRequest> toHttpRequestDirect() {
+            return body != null ? Optional.empty() : NettyHttpRequest.this.toHttpRequestDirect();
+        }
+
+        @Override
+        @Nullable
+        public ByteBody byteBodyDirect() {
+            // if the body has been changed we can't return the byteBody directly
+            return body != null ? null : NettyHttpRequest.this.byteBodyDirect();
+        }
+    }
+
+    private abstract static class BodyConvertor<T> {
+
+        @Nullable
+        private BodyConvertor<T> nextConvertor;
+
+        public abstract Optional<T> convert(ArgumentConversionContext<T> conversionContext, T value);
+
+        protected synchronized Optional<T> convertFromNext(ConversionService conversionService, ArgumentConversionContext<T> conversionContext, T value) {
+            if (nextConvertor == null) {
+                Optional<T> conversion = conversionService.convert(value, conversionContext);
+                nextConvertor = new BodyConvertor<>() {
+
+                    @Override
+                    public Optional<T> convert(ArgumentConversionContext<T> currentConversionContext, T value) {
+                        if (currentConversionContext == conversionContext) {
+                            return conversion;
+                        }
+                        if (currentConversionContext.getArgument().equalsType(conversionContext.getArgument())) {
+                            conversionContext.getLastError().ifPresent(error -> {
+                                error.getOriginalValue().ifPresentOrElse(
+                                    originalValue -> currentConversionContext.reject(originalValue, error.getCause()),
+                                    () -> currentConversionContext.reject(error.getCause())
+                                );
+                            });
+                            return conversion;
+                        }
+                        return convertFromNext(conversionService, currentConversionContext, value);
+                    }
+
+                };
+                return conversion;
+            }
+            return nextConvertor.convert(conversionContext, value);
+        }
+
+    }
+
+}

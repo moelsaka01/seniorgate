@@ -1,0 +1,1 @@
+- [major] ctx.go:196 — ctx.Err() returns context.Canceled once a handler runs its own defer cancel(), so session and idempotency storage writes after the handler returns are silently dropped

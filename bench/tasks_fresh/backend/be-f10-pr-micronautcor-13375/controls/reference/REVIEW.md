@@ -1,0 +1,1 @@
+- [major] http-server-netty/src/main/java/io/micronaut/http/server/netty/NettyHttpRequest.java:254 — MutableHttpRequest.body accepts null but the condition uses null to mean the filter did not set the body, so body(null) lets the Netty binders rebind the original wire bytes instead of giving a missing-body error
