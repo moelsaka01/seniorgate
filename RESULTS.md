@@ -6,9 +6,9 @@ Every number here comes from `tools/analyze_test.py` (committed before any test 
 
 ## Headline (Haiku 5.5, primary)
 
-- **C beats A by +3.1 pp on the senior rate, 95% CI [+0.2, +6.4].** G1 is formally **met**, but only just. The CI lower bound is +0.2 pp, the Wilcoxon robustness check is p = 0.072 (not significant at 0.05), and d_z = 0.25 is small. In the Deviation 10 sensitivity analysis (the 17 runs the first audit flagged excluded) the CI lower bound is −0.2 pp, so **G1 is not met** there. G1 should be read as **marginal, not robust**.
+- **C beats A by +3.1 pp on the senior rate, 95% CI [+0.2, +6.4].** **G1 is marginal, not robust to the Deviation 10 check.** The registered bootstrap CI lower bound is just above zero (+0.2 pp), but the Wilcoxon robustness check is p = 0.072 (not significant at 0.05) and d_z = 0.25 is small. In the Deviation 10 sensitivity analysis (the 17 runs the first audit flagged excluded) the CI lower bound is −0.2 pp, so the criterion fails there.
 - **G2 met:** C − B = +3.3 pp [+0.7, +6.3], Wilcoxon p = 0.014. It holds in every sensitivity analysis.
-- **G3 met on its registered criterion (point estimate > 0), but the effect is not distinguishable from zero.** C − D = +1.4 pp, CI [−1.0, +4.5], p = 0.48. C won 10 tasks and lost 10. SeniorGate's procedures beat a one-sentence senior persona only on the 12 real-PR reviews (+7.4 pp). On the 48 fixtures the difference is +0.0 pp.
+- **G3 is not significant (p = 0.48).** The point estimate is above zero, which is all the registered criterion asked for, but the effect is not distinguishable from zero. C − D = +1.4 pp, CI [−1.0, +4.5]. C won 10 tasks and lost 10. SeniorGate's procedures beat a one-sentence senior persona only on the 12 real-PR reviews (+7.4 pp). On the 48 fixtures the difference is +0.0 pp.
 - **E (exploratory):** C − E = +2.3 pp [−0.2, +5.3]. Almost all of it is on PR reviews (+11.1 pp). On fixtures, where the gates actually fire, the gates add +0.3 pp.
 - **No functional gain.** On the functional rate (secondary), C is 0.960 against A's 0.962 (−0.1 pp). That figure includes C's three Deviation 9 zero rows on de-m04. With de-m04 excluded it is +0.9 pp [−0.1, +2.4], still not significant.
 - **C costs 1.67× A per run on the mean, and 1.78× on the median.** It takes 1.9× the turns and 1.95× the median tokens. That is above the 1.5× threshold in PLAN §3 item 8, which calls for a written justification in the release notes.
@@ -22,14 +22,14 @@ Every number here comes from `tools/analyze_test.py` (committed before any test 
 
 ## Goals (PREREG Deviation 7, Haiku, pooled over 63 tasks)
 
-| Goal | Registered criterion | Result | Met? |
+| Goal | Registered criterion | Result | Verdict |
 |---|---|---|---|
-| G1 | C − A > 0 with 95% CI lower bound > 0 | +3.1 pp [+0.2, +6.4] | **Met (marginal)**. Not met in the Deviation 10 sensitivity analysis ([−0.2, +5.8]). Wilcoxon p = 0.072 in the main analysis |
-| G2 | C − B point estimate ≥ 0 | +3.3 pp [+0.7, +6.3] | **Met** |
-| G3 | C − D point estimate > 0 | +1.4 pp [−1.0, +4.5] | **Met on the point estimate.** The CI includes 0 and wins/losses are 10/10 |
+| G1 | C − A > 0 with 95% CI lower bound > 0 | +3.1 pp [+0.2, +6.4] | **Marginal, not robust to the Deviation 10 check.** CI lower bound clears zero only on the main analysis; in the Deviation 10 sensitivity analysis the CI is [−0.2, +5.8]. Wilcoxon p = 0.072 in the main analysis |
+| G2 | C − B point estimate ≥ 0 | +3.3 pp [+0.7, +6.3] | **Met**, and significant (CI above 0, p = 0.014) |
+| G3 | C − D point estimate > 0 | +1.4 pp [−1.0, +4.5] | **Not significant (p = 0.48).** The point estimate is above 0, but the CI includes 0 and tasks won/lost are 10/10 |
 | E | exploratory | +2.3 pp [−0.2, +5.3] | n/a |
 
-The power note in PREREG Deviation 7 expected the senior rate to sit near its ceiling, and it does: A scores 0.849, and 40 of 63 tasks have C = A exactly. A G1 that just clears zero on one analysis and fails on a disclosed sensitivity analysis is reported as exactly that.
+The power note in PREREG Deviation 7 expected the senior rate to sit near its ceiling, and it does: A scores 0.849, and 40 of 63 tasks have C = A exactly. A G1 that only just clears zero on one analysis and fails on a disclosed sensitivity analysis is reported as marginal.
 
 ## Primary: senior rate (task mean over 3 runs; paired over tasks)
 
@@ -50,7 +50,7 @@ The power note in PREREG Deviation 7 expected the senior rate to sit near its ce
 | C − B | +3.3 [+0.7, +6.3], p = 0.014 | +3.4 [+0.7, +6.5], p = 0.014 | +2.9 [+0.3, +5.8], p = 0.025 |
 | C − D | +1.4 [−1.0, +4.5], p = 0.478 | +1.4 [−1.0, +4.6], p = 0.478 | +1.4 [−1.0, +4.6], p = 0.520 |
 | C − E | +2.3 [−0.2, +5.3], p = 0.161 | +2.4 [−0.2, +5.4], p = 0.161 | +2.3 [−0.3, +5.3], p = 0.230 |
-| Goals G1 / G2 / G3 | met / met / met | met / met / met | **not met** / met / met |
+| G1 / G2 / G3 | marginal / met / not significant | marginal / met / not significant | **fails** / met / not significant |
 
 - **The Deviation 9 sensitivity analysis changes nothing material.** Every condition scores 0.00 on de-m04, so dropping it only rescales the means.
 - **The Deviation 10 sensitivity analysis drops be-t05.** All 15 of its runs were among the 17 flagged, so it has no run in any condition. be-t05 is a task where C, D and E score 1.00 and A and B score 0.67. Without it, G1's CI crosses zero.
