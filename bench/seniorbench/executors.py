@@ -370,6 +370,8 @@ def claude_code(task_dir: pathlib.Path, spec: dict, sandbox: pathlib.Path, condi
     scratch = sandbox / "scratch"  # (c) the one folder outside the workspace the agent may use
     scratch.mkdir()
     slot = bash_slot()
+    unlock_dir(slot.dir)  # a run killed hard leaves its deny entries behind; this slot is ours, so clear them first
+    unlock_dir(slot.dir / "runs")
     slot.point_tmp(tmp)  # Deviation 8b: the agent's /tmp is this run's sandbox tmp (asserted inside)
     timeout = spec.get("timeout_s", timeout)
     prompt = spec["prompt"] + SCRATCH_NOTE.format(scratch=_posix(scratch))

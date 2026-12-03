@@ -2,7 +2,7 @@
 name: seniorgate-devops
 description: DevOps checks for Dockerfiles, Kubernetes manifests, Terraform, CI/CD workflows, deploy scripts, secrets handling, health checks and Prometheus alerting. Load it together with seniorgate-core whenever the task touches infrastructure, deployment or monitoring files. It covers hardened images, zero-downtime rollouts, least privilege, supply-chain safety, actionable alerts and rollback.
 metadata:
-  version: 0.3.1
+  version: 0.4.0
   senior_signal: [C7, C8, C9, C10]
   sources: [DORA, Google SRE book, CIS/Kubernetes Pod Security baseline, dev split do-d01..do-d10]
 ---

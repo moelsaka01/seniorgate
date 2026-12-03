@@ -20,12 +20,25 @@ import shutil
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-SRC = ROOT / "seniorgate"
+SRC_WT = ROOT / "seniorgate"
+SRC = SRC_WT  # (rebound while building) the working tree: source of condition F (SeniorGate 0.4)
+OLD_TAG = "seniorgate-v0.3.1"  # source of C, D and E: they are built from this tag, never from the working tree
 COND = ROOT / "conditions"
 ROLES = {"backend": "backend", "data-engineer": "data engineer", "devops": "DevOps"}  # dir -> persona wording
-VERSION = "0.3.1"
+VERSION = "0.3.1"  # (rebound while building F to 0.4.0)
 GATE_OPEN, GATE_CLOSE = "<!-- gate -->", "<!-- /gate -->"
 PERSONA = "You are a senior {role} engineer. Apply senior-level judgement, care and rigour to this task."
+
+
+def old_source(dst: pathlib.Path) -> pathlib.Path:
+    """Extract seniorgate/ at OLD_TAG into dst (git archive) and return it."""
+    import subprocess
+    import tarfile
+    import io
+    data = subprocess.run(["git", "archive", OLD_TAG, "seniorgate"], cwd=ROOT, capture_output=True, check=True).stdout
+    with tarfile.open(fileobj=io.BytesIO(data)) as t:
+        t.extractall(dst)
+    return dst / "seniorgate"
 
 
 def strip_markers(text: str, keep_gates: bool) -> str:
@@ -125,15 +138,30 @@ def assert_e_is_c_minus_gates(role_dir):
 
 
 def build(out_root: pathlib.Path):
-    for role_dir, words in ROLES.items():
-        skills = ["seniorgate-core", f"seniorgate-{role_dir}"]
-        for cond in "CDE":
-            d = out_root / cond / role_dir
-            if d.exists():
-                shutil.rmtree(d)
-        build_seniorgate(out_root / "C" / role_dir, skills, gates=True)
-        build_seniorgate(out_root / "E" / role_dir, skills, gates=False)
-        build_persona(out_root / "D" / role_dir, skills, words)
+    """C, D, E from the 0.3.1 tag; F from the working tree."""
+    global SRC, VERSION
+    import tempfile
+    with tempfile.TemporaryDirectory() as td:
+        SRC, VERSION = old_source(pathlib.Path(td)), "0.3.1"
+        for role_dir, words in ROLES.items():
+            skills = ["seniorgate-core", f"seniorgate-{role_dir}"]
+            for cond in "CDE":
+                d = out_root / cond / role_dir
+                if d.exists():
+                    shutil.rmtree(d)
+            build_seniorgate(out_root / "C" / role_dir, skills, gates=True)
+            build_seniorgate(out_root / "E" / role_dir, skills, gates=False)
+            build_persona(out_root / "D" / role_dir, skills, words)
+        if out_root == COND:
+            for role_dir in ROLES:
+                assert_e_is_c_minus_gates(role_dir)
+    SRC, VERSION = SRC_WT, "0.4.0"
+    for role_dir in ROLES:
+        d = out_root / "F" / role_dir
+        if d.exists():
+            shutil.rmtree(d)
+        build_seniorgate(d, ["seniorgate-core", f"seniorgate-{role_dir}"], gates=True)  # hooks ship but are inert unless opted in
+    SRC, VERSION = SRC_WT, "0.3.1"
 
 
 def main(argv):
@@ -141,14 +169,13 @@ def main(argv):
         import tempfile
         with tempfile.TemporaryDirectory() as td:
             build(pathlib.Path(td))
-            stale = [f"{c}/{r}" for c in "CDE" for r in ROLES
+            stale = [f"{c}/{r}" for c in "CDEF" for r in ROLES
                      if tree(pathlib.Path(td) / c / r) != tree(COND / c / r)]
         print("conditions current" if not stale else f"STALE: {stale}")
         return 1 if stale else 0
     build(COND)
     for role_dir in ROLES:
         build_b(role_dir)
-        assert_e_is_c_minus_gates(role_dir)
     try:
         import build_adapters  # noqa: E402  (same source -> release plugin + other agents)
     except ImportError:

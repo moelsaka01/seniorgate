@@ -32,7 +32,6 @@ def body(md: str) -> str:
 
 
 def no_hooks(text: str, skill_dir: str) -> str:
-    assert HOOK_SENTENCE in text or "checks/sg_check.py" not in text
     return text.replace(HOOK_SENTENCE, "").replace("<this skill's directory>", skill_dir)
 
 

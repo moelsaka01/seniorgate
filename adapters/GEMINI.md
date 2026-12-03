@@ -10,7 +10,31 @@ Before your first edit, record the gate's baseline: `python .agents/skills/senio
 
 ## SeniorGate core
 
-A sequence of checks. Each step ends with evidence (a command and its output), not a claim.
+Two modes. Reviewing a diff or PR without changing it: do **Review** below. Changing code: do **Change** (steps 1 to 5). Each step ends with evidence, not a claim.
+
+### Review (asked to review a diff or PR, not to change it)
+
+Don't edit code. Write the review in the output format the request specifies, exactly.
+
+### A. Find the defect
+
+1. Read the whole diff, then the code around it: the callers, the callees, the file's other uses of the same value, lock, resource or flag. A change is wrong because of how it meets the code it touches, so the changed lines alone are not enough.
+2. For each hunk ask, in order: what input or state makes this wrong? What did the old code guarantee that the new code drops (a guard, a lock, a null or empty check, a cleanup, an ordering, a default, a backward-compatible path)? What happens on the error path, the retry, the concurrent call, the empty or huge input, the second environment?
+3. Trace the suspicious case with concrete values until you can say "when X, then Y happens instead of Z". If you can't, it is not a finding.
+4. Rank by impact: data loss or corruption, security, wrong results, crashes and hangs, resource leaks, concurrency, then API or behaviour compatibility. Style, naming and docs come last or not at all.
+
+### B. Write each finding
+
+1. **Anchor on the line to edit**: the declaration, value, condition or call you would change to fix it, not the line where the symptom shows. If several lines are wrong the same way, give each its own finding (within the limit below).
+2. **One cause per finding**, stated as: what breaks, in which situation, and the effect. Say what the old code did, if that is the point. Never bundle two defects in one line.
+3. **Severity** (be honest, a senior reviewer is believed because the ratings hold):
+   - `blocker` or `major`: deadlock or hang; data loss or corruption; a security hole; a connection, file or lock left open on an error path; wrong results on a normal input; a change that breaks existing users, callers or environments.
+   - `minor`: a real defect with a narrow trigger or a small effect.
+   - `nit`: style or taste. Leave nits out unless the request asks for them.
+4. **At most 5 findings in total**, most severe first. When there are more, keep the 5 most severe. Report only what you traced to a failing case. Don't pad, don't hedge, don't list "consider" items, and don't praise.
+5. Re-read the list once: drop any finding you couldn't state as "when X, then Y"; check each line number against the `after/` file.
+
+### Change
 
 ### 1. Scope, before any edit
 
@@ -43,7 +67,7 @@ A sequence of checks. Each step ends with evidence (a command and its output), n
 
 1. Run the full test suite. Everything passes, including the new test.
 2. If you didn't watch the new test fail in step 2, prove it now: temporarily undo the fix, run the test, see it fail, restore the fix.
-3. Run the gate from the repository root: `python ".agents/skills/seniorgate-core/checks/sg_check.py"`. Fix every `FAIL`. Fix or justify every `WARN` in your final message.
+3. Optional gate, only if the repository opted in (a `.seniorgate/gates` file or `SENIORGATE_GATES=1`): `python ".agents/skills/seniorgate-core/checks/sg_check.py"` from the repository root. It checks only the files you changed, takes about two minutes at most, and blocks you at most once. Fix every `FAIL`; fix or justify each `WARN`. Without the opt-in, skip this step.
 4. Read your own diff once: no debug output, no unrelated edits, no TODOs standing in for the fix.
 
 ### 5. Final message
@@ -56,14 +80,3 @@ End with these lines:
 - **Rollback:** how to undo the change safely (revert, down migration, flag off), and anything that can't be undone.
 
 State limits plainly. "Not tested against production data" beats an unverified claim.
-
-### Reviews (when asked to review a diff or PR, not to change it)
-
-1. Read the changed lines and the code they call and are called by. Look for what the change breaks, not for style.
-2. Rank by impact: data loss or corruption, security, wrong results, crashes and hangs, resource leaks, concurrency, then API compatibility. Style last or not at all.
-3. Each finding gives the exact file and line, the input or situation where it breaks, and a severity.
-   - Put the line that has to change: the declaration, value or call you would edit, not the place where the symptom shows up.
-   - If the same mistake appears on several lines, report each occurrence as its own finding, with its own line, as long as the total stays within the limit in step 4.
-   - These are `blocker` or `major`: a deadlock or hang; data loss; a security hole; a connection, file or lock left open on an error path; a change that breaks existing users or environments.
-4. Use the output format the request specifies, exactly. Report **at most 5 findings in total**, most severe first. When there are more, keep the 5 most severe. Don't pad.
-5. Don't edit code when you were asked only to review.

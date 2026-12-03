@@ -11,7 +11,13 @@ Exit code: 0 = no FAIL, 1 = at least one FAIL.
 Claude Code hooks (JSON on stdin), wired in hooks/hooks.json:
   sg_check.py hook session-start   snapshot the workspace (baseline for "what changed" and "old code")
   sg_check.py hook pre-edit        back up a file's original bytes before its first edit
-  sg_check.py hook stop            run the gates; block the stop (at most MAX_BLOCKS times) while any FAIL remains
+  sg_check.py hook stop            run the gates; block the stop (once, MAX_BLOCKS) while any FAIL remains
+
+v0.4: the hooks are OPT-IN. They do nothing unless SENIORGATE_GATES=1 is set in the environment or the repository
+has a `.seniorgate/gates` file. Manual runs (`python sg_check.py`) always work. The gates are built to be fast:
+old code is restored for the changed files only (git HEAD or per-file backups, in place, journaled and always put
+back), only added or edited test functions run against the old code, results are cached by file hash, and the whole
+gate has a time budget (GATE_BUDGET_S, about 2 minutes) after which unfinished checks become a WARN, not a block.
 
 Rules (id: what it enforces):
   regression-test   code changed -> a test changed/added; that test fails on the old code and passes on the new code
@@ -44,10 +50,12 @@ SKIP_DIRS = {".git", "node_modules", ".venv", "venv", "env", "__pycache__", ".py
 CODE_EXT = {".py", ".js", ".ts", ".tsx", ".jsx", ".go", ".java", ".rb", ".cs", ".rs", ".php", ".kt", ".scala", ".sql"}
 TEXT_EXT = CODE_EXT | {".yml", ".yaml", ".json", ".tf", ".tfvars", ".toml", ".ini", ".cfg", ".env", ".sh", ".md",
                        ".txt", ".conf", ".properties", ".hcl", ""}
-FULL_COPY_LIMIT = (30 * 1024 * 1024, 4000)  # bytes, files: small repos get a full baseline copy
+FULL_COPY_LIMIT = (5 * 1024 * 1024, 500)  # bytes, files: only small repos get a full baseline copy
 FULL_SUITE_FILES = 600  # run the whole suite only for repos up to this many files
-TEST_TIMEOUT = 180
-MAX_BLOCKS = 2
+TEST_TIMEOUT = 120
+GATE_BUDGET_S = 120  # v0.4: whole-gate cap; over it a check is downgraded to a WARN
+MAX_BLOCKS = 1  # v0.4: never block the stop more than once
+import time  # noqa: E402
 
 
 # ---------------------------------------------------------------- workspace state
@@ -64,7 +72,22 @@ def walk(root: pathlib.Path):
             yield p.relative_to(root).as_posix(), p
 
 
+def enabled(cwd: pathlib.Path) -> bool:
+    return os.environ.get("SENIORGATE_GATES", "").lower() in ("1", "true", "on", "yes") or \
+        (cwd / ".seniorgate" / "gates").exists()
+
+
+def is_git_top(cwd: pathlib.Path) -> bool:
+    try:
+        cp = subprocess.run(["git", "rev-parse", "--show-toplevel"], cwd=cwd, capture_output=True, text=True, timeout=30)
+        return cp.returncode == 0 and pathlib.Path(cp.stdout.strip()).resolve() == cwd.resolve()
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+
+
 def snapshot(cwd: pathlib.Path):
+    """Baseline = a stat map. No workspace copy: old code comes from git HEAD or per-file backups (small repos get a
+    full copy, cheap by construction)."""
     sd = state_dir(cwd)
     if sd.exists():
         shutil.rmtree(sd, ignore_errors=True)
@@ -74,13 +97,23 @@ def snapshot(cwd: pathlib.Path):
         st = p.stat()
         files[rel] = [st.st_size, st.st_mtime_ns]
         total += st.st_size
-    full = total <= FULL_COPY_LIMIT[0] and len(files) <= FULL_COPY_LIMIT[1]
+    git = is_git_top(cwd)
+    full = (not git) and total <= FULL_COPY_LIMIT[0] and len(files) <= FULL_COPY_LIMIT[1]
     if full:
         for rel in files:
             dst = sd / "orig" / rel
             dst.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(cwd / rel, dst)
-    (sd / "baseline.json").write_text(json.dumps({"files": files, "full_copy": full, "blocks": 0}))
+    if git:  # files already dirty at session start have no clean HEAD version to rebuild: back those up
+        cp = subprocess.run(["git", "status", "--porcelain", "-z"], cwd=cwd, capture_output=True, text=True, timeout=60)
+        for ent in cp.stdout.split("\0"):
+            rel = ent[3:] if len(ent) > 3 else ""
+            if rel in files:
+                dst = sd / "orig" / rel
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(cwd / rel, dst)
+    (sd / "baseline.json").write_text(json.dumps({"files": files, "full_copy": full, "blocks": 0,
+                                                  "git": git}))
 
 
 def load_state(cwd):
@@ -108,9 +141,32 @@ def backup(cwd: pathlib.Path, path: str):
         shutil.copy2(p, dst)
 
 
-def original_bytes(cwd, rel):
+def original_bytes(cwd, rel, st=None):
+    """The old version of a file: the per-file backup, else (git repos) the HEAD version, else None."""
     p = state_dir(cwd) / "orig" / rel
-    return p.read_bytes() if p.exists() else None
+    if p.exists():
+        return p.read_bytes()
+    if st is not None and st.get("git"):
+        cp = subprocess.run(["git", "show", f"HEAD:{rel}"], cwd=cwd, capture_output=True, timeout=60)
+        if cp.returncode == 0:
+            return cp.stdout
+    return None
+
+
+def recover(cwd: pathlib.Path):
+    """Put back files a previous (killed) gate run had swapped to their old version."""
+    jd = state_dir(cwd) / "journal"
+    jf = jd / "journal.json"
+    if not jf.exists():
+        return
+    for rel, existed in json.loads(jf.read_text()).items():
+        src, dst = jd / "new" / rel, cwd / rel
+        if existed and src.exists():
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(src, dst)
+        elif not existed and dst.exists():
+            dst.unlink()
+    shutil.rmtree(jd, ignore_errors=True)
 
 
 def changes(cwd: pathlib.Path, st):
@@ -129,7 +185,7 @@ def changes(cwd: pathlib.Path, st):
         if rel in base:
             s = p.stat()
             if [s.st_size, s.st_mtime_ns] != base[rel] or st.get("full_copy"):  # small repo: compare bytes always
-                orig, cur = original_bytes(cwd, rel), p.read_bytes()
+                orig, cur = original_bytes(cwd, rel, st), p.read_bytes()
                 if orig is None or orig.replace(b"\r\n", b"\n") != cur.replace(b"\r\n", b"\n"):  # autocrlf checkouts
                     modified.append(rel)
     return added, sorted(modified), deleted
@@ -176,49 +232,143 @@ def uses_pytest(root: pathlib.Path) -> bool:
     return any(True for rel, _ in walk(root) if rel.endswith("conftest.py"))
 
 
-def run_tests(root: pathlib.Path, test_files=None):
-    """Run test_files (or the whole suite). Returns (ok, ran_any, tail_of_output)."""
+class Budget:
+    def __init__(self, seconds=None):
+        self.end = time.monotonic() + (GATE_BUDGET_S if seconds is None else seconds)
+
+    def left(self):
+        return self.end - time.monotonic()
+
+
+def test_selectors(cwd, st, tests_changed):
+    """Added or edited test functions as ids: ('py', file, 'Class::func' or None) per changed test file.
+    A file that is new, unparsable or changed outside any function runs whole (func None)."""
+    import ast
+    out = []
+    for rel in tests_changed:
+        if not rel.endswith(".py"):
+            out.append((rel, None))
+            continue
+        new_src = read(cwd, rel)
+        old = original_bytes(cwd, rel, st)
+        if old is None:
+            out.append((rel, None))
+            continue
+        try:
+            def funcs(src):
+                d = {}
+                for node in ast.walk(ast.parse(src)):
+                    if isinstance(node, ast.ClassDef):
+                        for f in node.body:
+                            if isinstance(f, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                                d[f"{node.name}::{f.name}"] = ast.dump(f)
+                for f in ast.parse(src).body:
+                    if isinstance(f, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                        d[f.name] = ast.dump(f)
+                return d
+            o, n = funcs(old.decode("utf-8", "replace")), funcs(new_src)
+        except SyntaxError:
+            out.append((rel, None))
+            continue
+        changed = [k for k, v in n.items() if o.get(k) != v and k.rsplit("::", 1)[-1].startswith("test")]
+        outside = ast.dump(ast.parse(new_src)) != ast.dump(ast.parse(old.decode("utf-8", "replace"))) and not changed
+        out.extend([(rel, None)] if (not changed or outside) else [(rel, k) for k in changed])
+    return out
+
+
+def _cache_key(root, mode, files, sel):
+    h = hashlib.sha256(mode.encode())
+    for rel in sorted(files):
+        p = root / rel
+        h.update(rel.encode() + b"\0" + (p.read_bytes() if p.exists() else b"<absent>") + b"\0")
+    h.update(json.dumps(sel).encode())
+    return h.hexdigest()
+
+
+def run_tests(root: pathlib.Path, test_files=None, selectors=None, budget=None, cache=None, ckey=None):
+    """Run the selected tests (or the whole suite). Returns (ok, ran_any, tail_of_output); ok None = not verified
+    (timeout or budget spent). Results are cached by file hash when `cache` (a dict) and `ckey` are given."""
+    if cache is not None and ckey in cache:
+        return tuple(cache[ckey])
     py = [f for f in (test_files or []) if f.endswith(".py")]
+    t = TEST_TIMEOUT if budget is None else min(TEST_TIMEOUT, budget.left())
+    if t < 5:
+        return None, False, "gate time budget spent"
+    ids = [f"{r}::{k}" if k else r for r, k in (selectors or [])] or py
+    env = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1"}
     try:
         if uses_pytest(root):
-            cmd = [sys.executable, "-m", "pytest", "-q", "-x", "-p", "no:cacheprovider"] + py
-            cp = subprocess.run(cmd, cwd=root, capture_output=True, text=True, timeout=TEST_TIMEOUT)
+            cmd = [sys.executable, "-B", "-m", "pytest", "-q", "-x", "-p", "no:cacheprovider"] + ids
+            cp = subprocess.run(cmd, cwd=root, capture_output=True, text=True, timeout=t, env=env)
             out = cp.stdout + cp.stderr
-            return cp.returncode == 0, "no tests ran" not in out, out[-1500:]
-        # unittest: discover the whole tree (a new test that fails on the old code fails the run)
-        cmd = [sys.executable, "-m", "unittest", "discover", "-q", "-t", ".", "-s", "."]
-        cp = subprocess.run(cmd, cwd=root, capture_output=True, text=True, timeout=TEST_TIMEOUT)
-        out = cp.stdout + cp.stderr
-        ran = "Ran 0 tests" not in out and "Ran " in out
-        return cp.returncode == 0 and ran, ran, out[-1500:]
+            res = (cp.returncode == 0, "no tests ran" not in out, out[-1500:])
+        else:
+            if ids:
+                mods = [(r[:-3].replace("/", ".") + ("." + k.replace("::", ".") if k else "")) for r, k in
+                        (selectors or [(f, None) for f in py])]
+                cmd = [sys.executable, "-B", "-m", "unittest", "-q"] + mods
+            else:
+                cmd = [sys.executable, "-B", "-m", "unittest", "discover", "-q", "-t", ".", "-s", "."]
+            cp = subprocess.run(cmd, cwd=root, capture_output=True, text=True, timeout=t, env=env)
+            out = cp.stdout + cp.stderr
+            ran = "Ran 0 tests" not in out and "Ran " in out
+            res = (cp.returncode == 0 and ran, ran, out[-1500:])
     except subprocess.TimeoutExpired:
         return None, False, "timeout"
+    if cache is not None and ckey is not None:
+        cache[ckey] = list(res)
+    return res
 
 
-def regression_proof(cwd: pathlib.Path, st, tests_changed, code_changed):
-    """The changed tests must fail on the old code. Old code = baseline copy, or per-file backups."""
-    with tempfile.TemporaryDirectory(prefix="sg_old_") as td:
-        old = pathlib.Path(td) / "ws"
-        if st.get("full_copy"):
-            shutil.copytree(state_dir(cwd) / "orig", old)
-        else:
-            missing = [r for r in code_changed if original_bytes(cwd, r) is None and r in st["files"]]
-            if missing:
-                return None, f"no backup of the old version of {missing[:3]}; show by hand that the test fails on it"
-            shutil.copytree(cwd, old, ignore=shutil.ignore_patterns(*SKIP_DIRS))
-            for r in code_changed:
-                ob = original_bytes(cwd, r)
-                if ob is not None:
-                    (old / r).write_bytes(ob)
-                elif (old / r).exists():
-                    (old / r).unlink()  # a source file the change added does not exist in the old code
-        for r in tests_changed:
-            dst = old / r
-            dst.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(cwd / r, dst)
-        ok_old, _, out = run_tests(old, tests_changed)
+def _clear_pyc(cwd, rel):
+    pc = (cwd / rel).parent / "__pycache__"
+    if pc.is_dir():
+        for f in pc.glob(pathlib.Path(rel).stem + ".*.pyc"):
+            try:
+                f.unlink()
+            except OSError:
+                pass
+
+
+def regression_proof(cwd: pathlib.Path, st, tests_changed, code_changed, budget=None, cache=None):
+    """The changed tests must fail on the old code. Only the changed code files are swapped to their old version,
+    in place; the new versions are journaled first and always put back (also after a crash: see recover())."""
+    swaps = {}
+    for r in code_changed:
+        old = original_bytes(cwd, r, st)
+        if old is None and r in st["files"]:
+            return None, f"no way to rebuild the old version of {r}; show by hand that the test fails on it"
+        swaps[r] = old
+    jd = state_dir(cwd) / "journal"
+    shutil.rmtree(jd, ignore_errors=True)
+    (jd / "new").mkdir(parents=True)
+    meta = {}
+    for r in swaps:
+        p = cwd / r
+        meta[r] = p.exists()
+        if p.exists():
+            (jd / "new" / r).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(p, jd / "new" / r)
+    (jd / "journal.json").write_text(json.dumps(meta))
+    sel = test_selectors(cwd, st, tests_changed)
+    ckey = _cache_key(cwd, "old", list(swaps) + list(tests_changed), [sel, {r: hashlib.sha1(o or b"").hexdigest() for r, o in swaps.items()}])
+    try:
+        if ckey not in (cache or {}):
+            for r, old in swaps.items():
+                p = cwd / r
+                if old is None:
+                    p.unlink(missing_ok=True)
+                else:
+                    p.parent.mkdir(parents=True, exist_ok=True)
+                    p.write_bytes(old)
+                _clear_pyc(cwd, r)
+        ok_old, _, out = run_tests(cwd, tests_changed, sel, budget, cache, ckey)
+    finally:
+        recover(cwd)
+        for r in swaps:
+            _clear_pyc(cwd, r)
     if ok_old is None:
-        return None, "the tests timed out on the old code"
+        return None, "the changed tests could not be run on the old code within the gate's time budget"
     return (not ok_old), out
 
 
@@ -353,36 +503,27 @@ def check_file(cwd, rel, status, out):
 
 
 def git_state(cwd: pathlib.Path):
-    """No session baseline (agents without hooks): use git, old code = HEAD. Returns a state dict or None."""
-    def git(*a):
-        return subprocess.run(["git", *a], cwd=cwd, capture_output=True, text=True, timeout=60)
-    try:
-        if git("rev-parse", "--is-inside-work-tree").stdout.strip() != "true":
-            return None
-        top = pathlib.Path(git("rev-parse", "--show-toplevel").stdout.strip())
-        if top.resolve() != cwd.resolve():
-            return None
-        tracked = [l for l in git("ls-files", "-z").stdout.split("\0") if l]
-    except (OSError, subprocess.TimeoutExpired):
+    """No session baseline (agents without hooks): use git, old code = HEAD (read lazily, per changed file)."""
+    if not is_git_top(cwd):
         return None
     sd = state_dir(cwd)
     shutil.rmtree(sd, ignore_errors=True)
     (sd / "orig").mkdir(parents=True)
+    cp = subprocess.run(["git", "ls-files", "-z"], cwd=cwd, capture_output=True, text=True, timeout=60)
     files = {}
-    for rel in tracked:
-        blob = subprocess.run(["git", "show", f"HEAD:{rel}"], cwd=cwd, capture_output=True, timeout=60)
-        if blob.returncode != 0:
+    for rel in (l for l in cp.stdout.split("\0") if l):
+        try:
+            files[rel] = [(cwd / rel).stat().st_size, -1]  # mtime unknown: compared by bytes against HEAD
+        except OSError:
             continue
-        dst = sd / "orig" / rel
-        dst.parent.mkdir(parents=True, exist_ok=True)
-        dst.write_bytes(blob.stdout)
-        files[rel] = [len(blob.stdout), -1]  # mtime unknown: compared by bytes against orig/
-    st = {"files": files, "full_copy": False, "blocks": 0, "source": "git"}
+    st = {"files": files, "full_copy": False, "blocks": 0, "source": "git", "git": True}
     save_state(cwd, st)
     return st
 
 
 def run_checks(cwd: pathlib.Path, all_files=False, stop_mode=False, final_message=""):
+    recover(cwd)  # a killed earlier gate run may have left files swapped to their old version
+    budget = Budget()
     st = load_state(cwd)
     if (st is None or st.get("source") == "git") and not all_files:
         st = git_state(cwd) or st
@@ -408,13 +549,19 @@ def run_checks(cwd: pathlib.Path, all_files=False, stop_mode=False, final_messag
         if is_test(rel):
             findings.append({"level": "FAIL", "rule": "tests-kept", "file": rel,
                              "msg": "an existing test file was deleted; keep it (update it if behaviour changed on purpose)"})
+    cache_file = state_dir(cwd) / "cache.json"
+    try:
+        cache = json.loads(cache_file.read_text()) if cache_file.exists() else {}
+    except (OSError, json.JSONDecodeError):
+        cache = {}
     if code_changed and repo_has_tests:
         if not tests_changed:
             findings.append({"level": "FAIL", "rule": "regression-test", "file": code_changed[0],
                              "msg": "code changed but no test was added or changed. Add a regression test that fails "
                                     "on the old code and passes on the new code"})
         else:
-            proved, out = regression_proof(cwd, st, tests_changed, [r for r in code_changed if r not in deleted])
+            proved, out = regression_proof(cwd, st, tests_changed, [r for r in code_changed if r not in deleted],
+                                           budget, cache)
             if proved is False:
                 findings.append({"level": "FAIL", "rule": "regression-test", "file": tests_changed[0],
                                  "msg": "the new/changed tests also PASS on the old code, so they do not catch the "
@@ -423,12 +570,19 @@ def run_checks(cwd: pathlib.Path, all_files=False, stop_mode=False, final_messag
                 findings.append({"level": "WARN", "rule": "regression-test", "file": tests_changed[0], "msg": out})
     if (code_changed or tests_changed) and repo_has_tests:
         small = len(st["files"]) <= FULL_SUITE_FILES
-        ok, ran, out = run_tests(cwd, None if small else tests_changed)
+        sel = None if small else test_selectors(cwd, st, tests_changed)
+        ckey = _cache_key(cwd, "new", changed, [sel, small])
+        ok, ran, out = run_tests(cwd, None if small else tests_changed, sel, budget, cache, ckey)
         if ok is False:
             findings.append({"level": "FAIL", "rule": "tests-pass", "file": "",
-                             "msg": "tests fail after the change:\n" + out[-800:]})
+                             "msg": "tests fail after the change: " + out[-800:]})
         elif ok is None:
-            findings.append({"level": "WARN", "rule": "tests-pass", "file": "", "msg": "test run timed out in the gate"})
+            findings.append({"level": "WARN", "rule": "tests-pass", "file": "",
+                             "msg": f"tests not verified by the gate ({out}); run them yourself and say so"})
+    try:
+        cache_file.write_text(json.dumps(cache))
+    except OSError:
+        pass
     if stop_mode and (changed or deleted):
         only_review = all(r.lower().endswith(("review.md", "review.txt")) for r in changed) and not deleted
         fm = final_message.lower()
@@ -455,6 +609,9 @@ def hook(event: str):
     except json.JSONDecodeError:
         data = {}
     cwd = pathlib.Path(data.get("cwd") or os.getcwd())
+    if not enabled(cwd):  # v0.4: the gates are opt-in (SENIORGATE_GATES=1 or .seniorgate/gates)
+        return 0
+    recover(cwd)
     if event == "session-start":
         if data.get("source", "startup") == "startup" or load_state(cwd) is None:
             snapshot(cwd)
@@ -472,7 +629,7 @@ def hook(event: str):
         findings, _ = run_checks(cwd, stop_mode=True, final_message=data.get("last_assistant_message") or "")
         fails = [f for f in findings if f["level"] == "FAIL"]
         warns = [f for f in findings if f["level"] == "WARN"]
-        block = bool(fails or (warns and st.get("blocks", 0) == 0))
+        block = bool(fails)  # v0.4: only a FAIL blocks, and only once (MAX_BLOCKS)
         st.setdefault("events", []).append({"block": block, "rules": sorted({f"{f['level']}:{f['rule']}" for f in findings})})
         if block:
             st["blocks"] = st.get("blocks", 0) + 1
