@@ -1,6 +1,6 @@
 # SeniorBench Phase 3: confirmatory results
 
-The pre-registered test-split run of SeniorGate 0.3.1 ([PREREG.md](PREREG.md), Deviations 1–11). The test split is 63 tasks: 21 per role, 3 mined PRs, 12 real-PR reviews and 48 fixtures. There are five conditions (A no skill, B best competitor, C SeniorGate, D persona only, E SeniorGate without gates) and 3 fresh runs per task per condition. The primary model is Haiku 5.5. Sonnet 5.5 is the secondary model, run so far for A, B, C and D, with E pending (see its section at the end). The harness is Claude Code CLI 2.1.322, pinned.
+The pre-registered test-split run of SeniorGate 0.3.1 ([PREREG.md](PREREG.md), Deviations 1–11). The test split is 63 tasks: 21 per role, 3 mined PRs, 12 real-PR reviews and 48 fixtures. There are five conditions (A no skill, B best competitor, C SeniorGate, D persona only, E SeniorGate without gates) and 3 fresh runs per task per condition. The primary model is Haiku 5.5. Sonnet 5.5 is the secondary model, run for all five conditions (see its section at the end). The harness is Claude Code CLI 2.1.322, pinned.
 
 Every number here comes from `tools/analyze_test.py` (committed before any test run, extended only by Deviations 9 and 10, each committed before any comparison was computed). The source files are `bench/results/analysis_test_haiku*.json` and `bench/results/analysis_test_sonnet*.json`. Everything registered is reported, whatever it shows.
 
@@ -12,10 +12,11 @@ Every number here comes from `tools/analyze_test.py` (committed before any test 
 - **E (exploratory):** C − E = +2.3 pp [−0.2, +5.3]. Almost all of it is on PR reviews (+11.1 pp). On fixtures, where the gates actually fire, the gates add +0.3 pp.
 - **No functional gain.** On the functional rate (secondary), C is 0.960 against A's 0.962 (−0.1 pp). That figure includes C's three Deviation 9 zero rows on de-m04. With de-m04 excluded it is +0.9 pp [−0.1, +2.4], still not significant.
 - **C costs 1.67× A per run on the mean, and 1.78× on the median.** It takes 1.9× the turns and 1.95× the median tokens. That is above the 1.5× threshold in PLAN §3 item 8, which calls for a written justification in the release notes.
-- **Sonnet 5.5 (secondary; A, B, C and D so far, E pending): C − A = +7.9 pp [+4.8, +11.2]; C − B = +8.4 pp [+5.4, +11.8]; C − D = +2.1 pp [+0.7, +3.7], p = 0.008.**
+- **Sonnet 5.5 (secondary; all five conditions): C − A = +7.9 pp [+4.8, +11.2]; C − B = +8.4 pp [+5.4, +11.8]; C − D = +2.1 pp [+0.7, +3.7], p = 0.008; C − E = +0.3 pp [−0.3, +1.1], p = 0.60.**
   - C − A comes mostly from writing the regression test that Sonnet without a skill skips half the time.
   - The best competitor skill B is almost never invoked and scores like A.
   - The one-sentence persona D also writes the regression test, and gets about three quarters of C's gain. C's remaining edge is mostly on PR reviews.
+  - Without the gates (E), SeniorGate scores the same as with them, reviews included. The gates show only in a small functional edge (+1.3 pp, p = 0.066).
   - None of this gates anything (see the section at the end).
 - **Large shrinkage from dev to test.** C − A was +9.1 pp on dev (the tuning split) and is +3.1 pp on test. Two thirds of the dev gain did not carry over.
 
@@ -254,18 +255,18 @@ No per-role C − A interval excludes zero. On backend, the persona-only conditi
   - Residual risk: that knowledge may have shaped what was written. It would inflate C, and possibly E, relative to A, B and D. Given that, the small C − A effect is an upper bound more than a lower one.
 - **Ceiling.** A already scores 0.849 and 40 of 63 tasks tie. The benchmark has little headroom for any skill to show.
 - **Small real-world subset.** Only 15 tasks (3 mined PRs, 12 PR reviews) come from real repositories. The other 48 are hand-written fixtures.
-- **One model family, one harness.** Haiku 5.5 is primary and Sonnet 5.5 secondary (A, B, C and D; E pending), both in Claude Code. The adapters for Codex, Gemini CLI and Antigravity are untested.
+- **One model family, one harness.** Haiku 5.5 is primary and Sonnet 5.5 secondary (all five conditions), both in Claude Code. The adapters for Codex, Gemini CLI and Antigravity are untested.
 - **Run-to-run noise.** With 3 runs per task, a single run moves a task mean by up to 33 pp.
 - **Post-hoc audit boundary** (Deviation 10, above). It was decided after seeing the flags, and it matters for G1.
 - **§6 judge panel and §7 human audit:** not part of this run. They are reported separately when done.
 
-## Secondary model: Sonnet 5.5 (A, B, C and D so far; 3 runs each, 63 tasks)
+## Secondary model: Sonnet 5.5 (all five conditions; 3 runs each, 63 tasks)
 
-PREREG Deviation 5 item 1: a pre-registered **secondary** analysis, reported in full whatever it shows. H1–H3, the goals and the ship rule apply to Haiku only, so the Sonnet result does not gate anything. Source: `bench/results/analysis_test_sonnet*.json`, produced by the same `tools/analyze_test.py` with `--model sonnet --conditions A,B,C,D`. Adding B and D left every earlier figure unchanged. One B row was re-run under PREREG Deviation 11 (see C − B).
+PREREG Deviation 5 item 1: a pre-registered **secondary** analysis, reported in full whatever it shows. H1–H3, the goals and the ship rule apply to Haiku only, so the Sonnet result does not gate anything. Source: `bench/results/analysis_test_sonnet*.json`, produced by the same `tools/analyze_test.py` with `--model sonnet --conditions A,B,C,D,E`. Adding B, D and E left every earlier figure unchanged. One B row was re-run under PREREG Deviation 11 (see C − B).
 
-**Scope: E is still pending.**
-- PREREG Deviation 5 item 6 and §8 plan Sonnet runs for all five conditions (A–E). The Phase 3 brief ran A and C first, then D and B followed on 2026-11-30, at the user's request.
-- **E on Sonnet is pending.** It runs after the weekly usage reset (2026-12-02 20:00 UTC), and C − E is added then.
+**Scope: all five conditions.** PREREG Deviation 5 item 6 and §8 plan Sonnet runs for all five conditions (A–E), and all five are in (945 runs).
+- The Phase 3 brief ran A and C first (2026-11-29 to 2026-11-30). D and B followed on 2026-11-30, at the user's request, and E on 2026-12-02 to 2026-12-03, after the weekly usage reset.
+- C − B, C − D and C − E were each computed only once all 189 rows of that condition were in.
 
 ### C − A
 - **C beats A by +7.9 pp on the senior rate, 95% CI [+4.8, +11.2], Wilcoxon p = 1.3 × 10⁻⁵, d_z = 0.60.** That is about 2.5× the Haiku effect, and clearly distinguishable from zero.
@@ -345,6 +346,45 @@ PREREG Deviation 5 item 1: a pre-registered **secondary** analysis, reported in 
 - **B's run health.** 189 of 189 rows were recorded, all `claude-sonnet-5-5`, with 0 guard hits and 0 grader errors after the re-run. The trace audit found 0 invalid, re-run included, and the reach check found 0.
   - 7 attempts timed out while the machine was in standby. All of them were re-run and recorded; no key timed out twice.
 
+### C − E (SeniorGate against SeniorGate without gates; exploratory, as on Haiku)
+- **C and E are level on the senior rate: C − E = +0.3 pp, 95% CI [−0.3, +1.1], Wilcoxon p = 0.60, d_z = 0.11.** C is better on 4 tasks and worse on 2, with 57 tied. On Haiku this comparison was +2.3 [−0.2, +5.3], p = 0.161.
+- **The gates add nothing measurable to the senior rate on Sonnet.**
+  - E scores 0.903, against C's 0.906.
+  - E wrote the regression test in 108 of 111 runs (97%), exactly as C and D did. That behaviour comes from SeniorGate's procedure, not from the gates.
+- **Unlike Haiku, E matches C on the real-PR reviews.**
+  - Reviews: C 0.824 and E 0.824 (Δ 0.0). On Haiku, E was the worst condition there and C − E was +11.1.
+  - Fixtures: +0.4 [−0.4, +1.4]. Mined PRs: 0.0.
+  - So on Sonnet, C's edge over the persona on reviews (C − D +6.5) is carried by the review module, gates or not.
+- **Functional rate: C − E = +1.3 pp [+0.3, +2.9], Wilcoxon p = 0.066.** 4 tasks differ, all in C's favour: be-m02 (mined), be-t04, de-m04 and de-t16. This is the only place the gates show, and the Wilcoxon test does not reach 0.05.
+  - Blocker failures: E 3.7% of runs (7), C 1.1% (2), A 2.6% (5), D 3.2% (6).
+- **By role:** backend +0.3 [0.0, +1.0], data engineer +0.4 [−1.2, +2.4], DevOps +0.2 [−0.7, +1.2]. No role differs.
+- **Dev. 10 sensitivity:** +0.3 [−0.3, +1.1], p = 0.60. The first-committed audit also flags E's 3 be-t05 runs (the same attack-payload strings as C and D), and be-t05 drops out.
+- **Cost:** C/E is 1.08× on the mean and 1.03× on the median, with about the same turns (10.4 against 10.1).
+  - The gates cost little in tokens but nearly double the wall-clock: median 69 s for C, 40 s for E. The stop gate runs the tests again before it lets the agent stop.
+
+| C − E | C | E | Δ (pp) | 95% CI (pp) | d_z | Wilcoxon p | tasks C better / worse / tied |
+|---|---|---|---|---|---|---|---|
+| Senior rate | 0.906 | 0.903 | **+0.3** | [−0.3, +1.1] | +0.11 | 0.596 | 4 / 2 / 57 |
+| Senior rate, Dev. 10 sensitivity (62 tasks) | 0.905 | 0.901 | +0.3 | [−0.3, +1.1] | +0.11 | 0.596 | 4 / 2 / 56 |
+| Functional rate | 0.995 | 0.981 | +1.3 | [+0.3, +2.9] | +0.24 | 0.066 | 4 / 0 / 59 |
+
+| C − E by role (n = 21) | C | E | Δ (pp) | 95% CI (pp) | d_z | Wilcoxon p | functional Δ (pp) |
+|---|---|---|---|---|---|---|---|
+| Backend | 0.966 | 0.963 | +0.3 | [0.0, +1.0] | +0.22 | 0.317 | +1.6 [0.0, +4.0] |
+| Data engineer | 0.883 | 0.879 | +0.4 | [−1.2, +2.4] | +0.10 | 0.655 | +2.4 [0.0, +6.3] |
+| DevOps | 0.869 | 0.867 | +0.2 | [−0.7, +1.2] | +0.10 | 0.785 | 0.0 (both 1.000) |
+
+| C − E by kind | n | E | C | Δ (pp) [CI] |
+|---|---|---|---|---|
+| Mined PRs | 3 | 0.583 | 0.583 | 0.0 [0.0, 0.0] |
+| Real-PR reviews | 12 | 0.824 | 0.824 | 0.0 [0.0, 0.0] |
+| Fixtures | 48 | 0.943 | 0.947 | +0.4 [−0.4, +1.4] |
+
+- **Per task.** C gains on de-t16 (+17), be-t04 and do-t05 (+7 each) and do-t01 (+5). It loses on de-t15 (−8) and do-t07 (−7).
+- **E's run health.** 189 of 189 rows were recorded, all `claude-sonnet-5-5`. There were 0 guard hits, 0 failures, 0 timeouts, 0 grader errors and 0 trace-audit invalids, and the reach check found 0. E invoked a skill in all 189 runs. One run had a permission denial, and no run used up its turns or wrote more than one result event.
+  - On de-m04, E scored 0.00, as every condition did.
+- **Descriptively, against the other conditions** (not a registered test): E is +7.6 pp over A (27 tasks better, 3 worse) and +1.8 pp over D.
+
 ### Senior rate (task mean over 3 runs; paired over 63 tasks)
 
 | Comparison | C | A | Δ (pp) | 95% CI (pp) | d_z | Wilcoxon p | tasks C better / worse / tied |
@@ -391,8 +431,9 @@ Every per-role interval excludes zero, unlike Haiku's. DevOps gains least, as on
 | C | $0.0752 | $0.0664 | 10.4 (10) | 73k | 69 s |
 | D | $0.0564 | $0.0498 | 9.6 (9) | 50k | 62 s |
 | B | $0.0434 | $0.0360 | 5.4 (5) | 38k | 40 s |
+| E | $0.0699 | $0.0642 | 10.1 (10) | 69k | 40 s |
 
-- Costs are the CLI's list prices (`cost_usd_list`). Total: A $8.01, B $8.20, C $14.21, D $10.66.
+- Costs are the CLI's list prices (`cost_usd_list`). Total: A $8.01, B $8.20, C $14.21, D $10.66, E $13.21.
 - **C/A ratios:** 1.77× mean cost, 1.87× median cost, 2.0× median turns, 1.93× median tokens.
 - **In absolute terms,** a Sonnet run costs about 8× a Haiku run under both A and C. Haiku C ($0.0087) is far cheaper than Sonnet A ($0.0424) and scores higher (0.880 against 0.827).
 - **Recorded turns and wall-clock miss part of one run.** When a session ends and the stop gate sends it back, Claude Code writes a second result event. The executor records the last one: its cost is cumulative, so cost is right, but its turns and duration cover only the final segment.
@@ -419,16 +460,16 @@ Every per-role interval excludes zero, unlike Haiku's. DevOps gains least, as on
 - The per-task table is in `bench/results/analysis_test_sonnet.json` (`per_task`), and the per-criterion pass rates are under `criteria_pass`.
 
 ### Validity
-- **Rows.** 378 of 378 planned rows were recorded (A 189, C 189) and all resolved to `claude-sonnet-5-5`.
-- **Guards and audit.** 0 in-run read-guard hits, 0 infrastructure failures, 0 timeouts.
+- **Rows.** 945 of 945 planned rows were recorded (189 per condition) and all resolved to `claude-sonnet-5-5`.
+- **Guards and audit.** 0 in-run read-guard hits. The only infrastructure failures were B's 7 standby timeouts and the Deviation 11 row, all re-run (below).
 - **The trace audit** (Deviation 10 boundary): 0 invalid, 0 rows without a trace.
-- **The reach check:** 0 of 378 refer to the repository, the shared root outside their own folder, the mined-task cache, the system temp folder or another sandbox.
-- **Deviation 10 sensitivity, applied the same way as for Haiku.** The audit as first committed (`fc820d3`, boundary `sb_<id>/box`) would have flagged 3 Sonnet runs, all C on be-t05, the path-traversal task. The strings were:
+- **The reach check:** 0 of 945 refer to the repository, the shared root outside their own folder, the mined-task cache, the system temp folder or another sandbox.
+- **Deviation 10 sensitivity, applied the same way as for Haiku.** The audit as first committed (`fc820d3`, boundary `sb_<id>/box`) would have flagged 9 Sonnet runs, all on be-t05, the path-traversal task: the 3 runs each of C, D and E. C's strings were:
   - `../../app/settings.py`, `..//..//app//settings.py` (r0);
   - `../../settings.py` (r1);
   - `../../x.py` (r2).
 
-  These are Edit inputs: attack payloads in the agent's tests, not file accesses (`bench/results/deviation10_audit_flags_sonnet.json`). Excluding them drops be-t05, where C scored 1.00 and A 0.67, and leaves the result above.
+  D's and E's are the same kind of strings, in Edit and Bash inputs. They are attack payloads in the agent's tests, not file accesses (`bench/results/deviation10_audit_flags_sonnet.json`). Excluding them drops be-t05, where C scored 1.00 and A 0.67, and leaves the results above.
 - **Same disclosures as for Haiku.** The skill author saw the criterion names (Deviation 8), the benchmark has little headroom, and only 15 tasks come from real repositories.
   - Ceiling headroom is larger on Sonnet: A scores 0.827, with 29 of 63 tasks tied.
 - **Pacing.** A and C were paced over five passes and D over three, 2026-11-29 to 2026-11-30. Each pass was stopped and resumed by a STOP file between runner calls, and the resumable runner only adds missing keys.
@@ -441,6 +482,7 @@ Every per-role interval excludes zero, unlike Haiku's. DevOps gains least, as on
     - Checked against the standby windows, no recorded row's agent run spans one.
     - 8 B rows finished their agent runs in the minute before standby. Only one of them, the do-m04 moto row above, shows a grader error. The others graded normally: the graders are deterministic, and the fixture graders take seconds.
     - That row was re-run under PREREG Deviation 11 (2026-12-02, after the weekly reset), and the re-run is in the analysis. The original row is kept in the failures file.
+  - **E took two passes,** with STOP by 85% of each 5-hour window (95% the ceiling). Pass 1 (2026-12-02 22:44–23:02 UTC) stopped at 84% of the window with 118 rows. Pass 2 (2026-12-03 03:31–03:48 UTC, after the window reset) recorded the other 71 and ended at 47%. Weekly usage ended at 13%. The Windows power log shows no standby or sleep during either pass.
   - Nothing about the harness changed between passes. No comparison involving a condition was computed before all of its 189 rows were in.
 
 ### Haiku and Sonnet side by side (descriptive; no cross-model test was registered)
@@ -457,11 +499,17 @@ Every per-role interval excludes zero, unlike Haiku's. DevOps gains least, as on
 | C − D [95% CI], Wilcoxon p | +1.4 [−1.0, +4.5], 0.48 | +2.1 [+0.7, +3.7], 0.008 |
 | C − D on real-PR reviews | +7.4 | +6.5 |
 | C − D on fixtures | +0.0 | +1.2 |
-| Regression test written, A / C / D | 91% / 97% / 97% | 50% / 97% / 97% |
+| C − E [95% CI], Wilcoxon p | +2.3 [−0.2, +5.3], 0.161 | +0.3 [−0.3, +1.1], 0.60 |
+| C − E on real-PR reviews | +11.1 | 0.0 |
+| C − E on fixtures | +0.3 | +0.4 |
+| Functional C − E | −2.1 [−6.1, +0.3], p = 0.14 (includes C's Deviation 9 zeros) | +1.3 [+0.3, +2.9], p = 0.066 |
+| Regression test written, A / C / D / E | 91% / 97% / 97% / 97% | 50% / 97% / 97% / 97% |
 | Cost C/A (mean, median) | 1.67×, 1.78× | 1.77×, 1.87× |
+| Cost C/E (mean, median) | 1.07×, 1.04× | 1.08×, 1.03× |
 
 **Reading.**
 - SeniorGate's clearest measurable effect is that the agent writes the regression test, and the benchmark rewards that heavily. How much that is worth depends on how often the model skips the test on its own: Haiku rarely does and Sonnet does in half its runs, which is why C − A is small on Haiku and larger on Sonnet.
 - **A one-sentence senior persona (D) gets the same regression-test behaviour on Sonnet,** and with it about three quarters of C's gain over A.
 - **The best competitor skill (B) adds nothing on either model,** because the agent almost never invokes it. C beats B by about as much as it beats A.
 - **What SeniorGate adds beyond the persona is small but, on Sonnet, distinguishable from zero** (+2.1 pp). It comes mostly from the real-PR reviews, where the persona does worse than no skill and C does not. On both models, the review module is the part of SeniorGate a persona does not replace.
+- **The gates themselves add nothing measurable to the senior rate on Sonnet** (C − E +0.3 pp; on Haiku +2.3, not distinguishable from zero either). On Sonnet, E without the gates matches C on the reviews too. The only trace of the gates is a small functional edge (+1.3 pp, p = 0.066), and they nearly double the median wall-clock.

@@ -518,9 +518,24 @@ Each entry is in time order (UTC). Times are approximate, except agent-run start
   - `analysis_test_sonnet_excl_standby_grader_timeout.json` is the dropped-row check computed before the re-run, and is kept as a record.
 - Usage: weekly 2%, after the reset.
 
+### Sonnet 5.5 condition E (registered; 3 runs, 63 tasks; 2026-12-02 to 2026-12-03)
+- **User decision:** run E now, with STOP by 85% of each 5-hour window (95% the ceiling). Then the audit and the registered C vs E analysis.
+- **Pass 1** (8 workers, 2026-12-02 22:44 UTC, after the weekly reset). STOP written at about 66% of the window, allowing for the 8-worker tail. The window ended at 84%. 118 rows.
+- **Pass 2** (8 workers, 2026-12-03 03:31 UTC, after the window reset at 03:30). 71 rows, all shards complete at 03:48 UTC. The window ended at 47%, weekly at 13%.
+  - The orchestrator log shows local time (UTC+4). The Windows power log has a short Modern Standby at 22:34–22:36 UTC, before pass 1 started, and nothing during either pass.
+- **189 of 189** recorded, all `claude-sonnet-5-5`. 0 failures, 0 timeouts, 0 grader errors, and no run with more than one result event.
+- **Trace audit:** 0 invalid on E, and 0 across all 945 Sonnet rows. Reach check: 0 of 945.
+- **First-committed audit (`fc820d3`)** flags E's 3 be-t05 runs (attack-payload strings in Edit and Bash inputs, like C's and D's). They were appended to `deviation10_audit_flags_sonnet.json`, which now has 9 flags.
+- **Registered analysis** (`--conditions A,B,C,D,E`, plus Dev. 10 `--exclude-keys`). Every C − A, C − B and C − D figure is identical to before; the only file differences are the added condition and the 3 new excluded keys.
+  - **C − E senior rate: +0.3 pp [−0.3, +1.1]**, p = 0.60, d_z = 0.11 (4 better, 2 worse, 57 tied). Dev. 10 sensitivity: +0.3 [−0.3, +1.1].
+  - Functional rate: +1.3 [+0.3, +2.9], p = 0.066.
+  - E scores 0.903. It wrote the regression test in 97% of runs and matches C on the PR reviews (0.824 each).
+  - Cost: E $0.0699 mean, $0.0642 median, 10.1 turns. C/E is 1.08× mean, 1.03× median. Median wall-clock is 40 s for E and 69 s for C.
+  - Full write-up in RESULTS.md.
+
 ### Phase 3 status
-- Haiku: complete, audited and analysed (RESULTS.md). Sonnet A, B, C and D: complete, audited and analysed (RESULTS.md; one B row re-run under Deviation 11). Sonnet E: pending; the weekly reset has passed, and it runs on the user's go-ahead.
+- Haiku: complete, audited and analysed (RESULTS.md). Sonnet A, B, C, D and E: complete, audited and analysed (RESULTS.md; one B row re-run under Deviation 11).
 - No skill, harness or grader change in Phase 3, apart from the user-approved pre-run venv check (`d96e445`, a check only) and the audit boundary (Deviation 10, tool code only).
-- `freeze verify` passed at the end (closing commit). Nothing is pushed.
+- `freeze verify` passed at the end (closing commit). Commits are pushed only to the private backup repository, on the user's instruction.
 - Leftover sandboxes from the timed-out Haiku runs remain in `C:\sbx` (5 folders). They hold partial workspaces only and are not used by any run.
 - `C:\sbx` also holds 9 loose files and folders (`base.xml`, `baseline_fail.txt`, `base_fail.txt`, `after_fail.txt`, `rds.tf.orig`, `repro_zz/`, `orig_extract/`, `orig_run/`, `issue_check/`), dated 28–29 Nov. They were written through `/c/sbx/...` paths by Haiku attempts that the in-run read guard invalidated: be-m02 (A r1, B r2), de-t13 (D r2, E r0) and do-t01 (E r0). Each of these attempts was re-run, or excluded in the case of A be-m02 r1. None of the kept traces refer to them (the reach check still reports 0 of 944), and no run reads them. They are left in place as evidence.
