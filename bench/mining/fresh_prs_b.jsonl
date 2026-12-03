@@ -1,0 +1,226 @@
+{"role": "backend", "repo": "django/django", "license": "BSD-3-Clause", "pr": 18652, "title": "Fixed #35795 -- Updated \"Delete\" button semantics and accessibility", "author": "j-the-ripper"}
+{"role": "backend", "repo": "django/django", "license": "BSD-3-Clause", "pr": 18303, "title": "Fixed #35530 -- Deprecated request.user fallback in auth.login.", "author": "jaap3"}
+{"role": "backend", "repo": "aio-libs/yarl", "license": "Apache-2.0", "pr": 1028, "title": "Fix setuptools typing errors", "author": "Dreamsorcerer"}
+{"role": "backend", "repo": "axios/axios", "license": "MIT", "pr": 10946, "title": "fix(cancel)!: preserve arbitrary AbortSignal reasons safely", "author": "MaksZhukov"}
+{"role": "backend", "repo": "axios/axios", "license": "MIT", "pr": 10644, "title": "docs: clarify HTTP/2 support and unsupported httpVersion option", "author": "ashstrc"}
+{"role": "backend", "repo": "typeorm/typeorm", "license": "MIT", "pr": 11153, "title": "chore: Replace Slack links with Discord", "author": "michaelbromley"}
+{"role": "backend", "repo": "mongodb/node-mongodb-native", "license": "Apache-2.0", "pr": 4873, "title": "docs(NODE-7396): document experimental features", "author": "RaschidJFR"}
+{"role": "backend", "repo": "mongodb/node-mongodb-native", "license": "Apache-2.0", "pr": 4930, "title": "chore(NODE-7562): use npm trusted publisher for nightly release", "author": "tadjik1"}
+{"role": "backend", "repo": "mongodb/node-mongodb-native", "license": "Apache-2.0", "pr": 4920, "title": "feat(NODE-7491): finalize client backpressure implementation for phase 1 rollout", "author": "tadjik1"}
+{"role": "backend", "repo": "mongodb/node-mongodb-native", "license": "Apache-2.0", "pr": 4909, "title": "test(NODE-7498): remove 3 linux-specific tests from Windows Nodeless variant", "author": "PavelSafronov"}
+{"role": "backend", "repo": "mongodb/node-mongodb-native", "license": "Apache-2.0", "pr": 4517, "title": "feat(NODE-6515): deprecate driver support for server 4.0", "author": "baileympearson"}
+{"role": "backend", "repo": "mongodb/node-mongodb-native", "license": "Apache-2.0", "pr": 4309, "title": "chore(NODE-6493): CSOT clean ups and sync runCursorCommand test", "author": "nbbeeken"}
+{"role": "backend", "repo": "mongodb/node-mongodb-native", "license": "Apache-2.0", "pr": 4280, "title": "docs(NODE-6223): timeoutMS does not govern auto-connect", "author": "nbbeeken"}
+{"role": "backend", "repo": "mongodb/node-mongodb-native", "license": "Apache-2.0", "pr": 3966, "title": "test(NODE-5823): CSOT unified runner changes", "author": "durran"}
+{"role": "backend", "repo": "spring-projects/spring-boot", "license": "Apache-2.0", "pr": 52255, "title": "ZipEndOfCentralDirectoryRecord finds the record signature inside the zip comment", "author": "zhoubiao188"}
+{"role": "backend", "repo": "spring-projects/spring-boot", "license": "Apache-2.0", "pr": 52434, "title": "Root logger configuration cannot be retrieved and has no configured level with Log4j2", "author": "lim950808"}
+{"role": "backend", "repo": "spring-projects/spring-boot", "license": "Apache-2.0", "pr": 51855, "title": "Allow properties migrator to fail application startup", "author": "noojung"}
+{"role": "backend", "repo": "spring-projects/spring-boot", "license": "Apache-2.0", "pr": 51549, "title": "Custom Spring Security firewall is lost when using spring-boot-cloudfoundry and Actuator in a reactive web application", "author": "aashikantkumar"}
+{"role": "backend", "repo": "spring-projects/spring-boot", "license": "Apache-2.0", "pr": 51661, "title": "Resolve property placeholders in constructor binding default values", "author": "Wanbinyu"}
+{"role": "backend", "repo": "spring-projects/spring-boot", "license": "Apache-2.0", "pr": 51635, "title": "Avoid Gradle deprecation warnings for Project.getProperties", "author": "noojung"}
+{"role": "backend", "repo": "spring-projects/spring-boot", "license": "Apache-2.0", "pr": 51173, "title": "Align the default for server.tomcat.use-relative-redirects with Tomcat's default", "author": "basteez"}
+{"role": "backend", "repo": "spring-projects/spring-boot", "license": "Apache-2.0", "pr": 51484, "title": "Make it easier to map MessageSourceProperties onto a user-provided AbstractResourceBasedMessageSource", "author": "henriquejsza"}
+{"role": "backend", "repo": "spring-projects/spring-boot", "license": "Apache-2.0", "pr": 50461, "title": "Add common OTLP configuration for endpoint, compression and headers", "author": "somiljain2006"}
+{"role": "backend", "repo": "spring-projects/spring-boot", "license": "Apache-2.0", "pr": 50779, "title": "Application-managed JUL bridge handler should only be removed if installed", "author": "dhruv-15-03"}
+{"role": "backend", "repo": "spring-projects/spring-boot", "license": "Apache-2.0", "pr": 50273, "title": "ConfigurationPropertiesReportEndpoint exposes AOP proxy internals", "author": "zxuhan"}
+{"role": "backend", "repo": "spring-projects/spring-boot", "license": "Apache-2.0", "pr": 50010, "title": "Incorrect default value for management.httpexchanges.recording.include in configuration metadata", "author": "MohammedGhallab"}
+{"role": "backend", "repo": "spring-projects/spring-boot", "license": "Apache-2.0", "pr": 49839, "title": "Document the need for Liquibase and Flyway starters", "author": "ppapaj"}
+{"role": "backend", "repo": "spring-projects/spring-security", "license": "Apache-2.0", "pr": 18345, "title": "Clarify Session Management Persistence Documentation", "author": "sankranty"}
+{"role": "backend", "repo": "spring-projects/spring-security", "license": "Apache-2.0", "pr": 18822, "title": "Prefer dispatcher context for authorize tag beans", "author": "wonderfulrosemari"}
+{"role": "backend", "repo": "spring-projects/spring-security", "license": "Apache-2.0", "pr": 18276, "title": "ServerHttpSecurityConfiguration should not set userDetailsPasswordService to a null value", "author": "sephiroth-j"}
+{"role": "backend", "repo": "spring-projects/spring-security", "license": "Apache-2.0", "pr": 18813, "title": "Add MessageExpressionAuthorizationManager", "author": "wonderfulrosemari"}
+{"role": "backend", "repo": "spring-projects/spring-security", "license": "Apache-2.0", "pr": 18596, "title": "Fix compile warnings for spring-security-config", "author": "023-dev"}
+{"role": "backend", "repo": "spring-projects/spring-security", "license": "Apache-2.0", "pr": 17191, "title": "Support custom `OAuth2AuthenticatedPrincipal` in Jwt-based authentication flow", "author": "therepanic"}
+{"role": "backend", "repo": "spring-projects/spring-security", "license": "Apache-2.0", "pr": 17801, "title": "Cleanup", "author": "ngocnhan-tran1996"}
+{"role": "backend", "repo": "spring-projects/spring-security", "license": "Apache-2.0", "pr": 18580, "title": "Remove compiler warnings in spring-security-data", "author": "pocj8ur4in"}
+{"role": "backend", "repo": "spring-projects/spring-security", "license": "Apache-2.0", "pr": 17832, "title": "Add Jackson 3 support and deprecate Jackson 2 one", "author": "sdeleuze"}
+{"role": "backend", "repo": "spring-projects/spring-security", "license": "Apache-2.0", "pr": 18482, "title": "Fix spring-security-oauth2-core compiler warnings", "author": "paulvas"}
+{"role": "backend", "repo": "spring-projects/spring-security", "license": "Apache-2.0", "pr": 18473, "title": "Fix Javadoc warnings in spring-security-web", "author": "Rigu1"}
+{"role": "backend", "repo": "spring-projects/spring-security", "license": "Apache-2.0", "pr": 17790, "title": "Propagate Authorities From Previous Factors", "author": "jzheaux"}
+{"role": "backend", "repo": "spring-projects/spring-security", "license": "Apache-2.0", "pr": 16984, "title": "Add Support Extracting DN From X500Principal", "author": "franticticktick"}
+{"role": "backend", "repo": "spring-projects/spring-security", "license": "Apache-2.0", "pr": 16996, "title": "Make AuthorizationProxyFactory.proxy generic ", "author": "big-cir"}
+{"role": "backend", "repo": "spring-projects/spring-security", "license": "Apache-2.0", "pr": 16834, "title": "Sorting in AuthorizationAdvisorProxyFactory should be thread-safe", "author": "ngocnhan-tran1996"}
+{"role": "backend", "repo": "spring-projects/spring-security", "license": "Apache-2.0", "pr": 15853, "title": "JwtDecoders should support issuer hostnames containing underscores", "author": "bodograumann"}
+{"role": "backend", "repo": "spring-projects/spring-security", "license": "Apache-2.0", "pr": 16564, "title": "Update reference Spring Framwork links", "author": "ngocnhan-tran1996"}
+{"role": "backend", "repo": "spring-projects/spring-security", "license": "Apache-2.0", "pr": 16232, "title": "Fixed grammatical mistakes/errors in the docs.", "author": "MuhammadNFadhil"}
+{"role": "backend", "repo": "spring-projects/spring-security", "license": "Apache-2.0", "pr": 16348, "title": "Remove unused code from WebSecurityConfiguration", "author": "kse-music"}
+{"role": "backend", "repo": "spring-projects/spring-security", "license": "Apache-2.0", "pr": 15842, "title": "Add support JdbcOneTimeTokenService", "author": "franticticktick"}
+{"role": "backend", "repo": "spring-projects/spring-security", "license": "Apache-2.0", "pr": 15492, "title": "Add support for One-Time Token Authentication", "author": "marcusdacoregio"}
+{"role": "backend", "repo": "spring-projects/spring-security", "license": "Apache-2.0", "pr": 15407, "title": "Fix NPE when nameAttributeValue is null (#15338)", "author": "HyoJongPark"}
+{"role": "backend", "repo": "spring-projects/spring-security", "license": "Apache-2.0", "pr": 14890, "title": "Add timeout defaults to JwtDecoders", "author": "MrJovanovic13"}
+{"role": "backend", "repo": "spring-projects/spring-security", "license": "Apache-2.0", "pr": 14712, "title": "Add Authorization Denied Handlers for Method Security", "author": "marcusdacoregio"}
+{"role": "backend", "repo": "apache/tomcat", "license": "Apache-2.0", "pr": 1153, "title": "Document Tribes membership services", "author": "sainadh777"}
+{"role": "backend", "repo": "apache/tomcat", "license": "Apache-2.0", "pr": 1154, "title": "Do not break HTTP/2 streams with invalid response header fields", "author": "arturobernalg"}
+{"role": "backend", "repo": "apache/tomcat", "license": "Apache-2.0", "pr": 1109, "title": "Parse the Digest Authorization header as specified by RFC 9110", "author": "arturobernalg"}
+{"role": "backend", "repo": "apache/tomcat", "license": "Apache-2.0", "pr": 1107, "title": "Accept an unknown complete length in the Content-Range header", "author": "arturobernalg"}
+{"role": "backend", "repo": "apache/tomcat", "license": "Apache-2.0", "pr": 1098, "title": "Follow up on EKU of certificates", "author": "dsoumis"}
+{"role": "backend", "repo": "apache/tomcat", "license": "Apache-2.0", "pr": 1101, "title": "Fix BZ 69236 - reset JDBC interceptors in declaration order", "author": "arturobernalg"}
+{"role": "backend", "repo": "apache/tomcat", "license": "Apache-2.0", "pr": 1044, "title": "Wrap RewriteRule syntax reference", "author": "sainadh777"}
+{"role": "backend", "repo": "apache/tomcat", "license": "Apache-2.0", "pr": 1008, "title": "[INFRA] Set up default rulesets for default and release branches", "author": "asf-gitbox-commits"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 18325, "title": "Add `isSelectedCredential` for post-handshake credential selection", "author": "gavinbunney"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 18228, "title": "Avoid extra buffer allocation when growing a full CompositeByteBuf", "author": "LI123456mo"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 18289, "title": "Fix ZstdDecoder and ZstdDecompressor with a non-positive defaultMaxForwardBytes", "author": "mkurz"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 17348, "title": "Make the Linux codec-native-quic artifacts loadable on musl (Alpine)", "author": "fredericgermain"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 18071, "title": "Add a change review skill", "author": "chrisvest"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 17764, "title": "Choose server key types from client's signature algorithms for TLS 1.3", "author": "eager-signal"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 17340, "title": "Channel: Add unit tests for AbstractChannel edge-case failures and buffer releases", "author": "rajan-github"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 17238, "title": "io_uring: do not release write memory that the kernel still owns", "author": "HwangRock"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 17364, "title": "Fix JdkZlibDecoder silently truncating highly compressible streams", "author": "renechoi"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 17663, "title": "Don't leak queued writes in ChunkedWriteHandler on removal or cancel", "author": "allthingssecurity"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 17832, "title": "HAProxyMessageDecoder: fix v2 header framing with a non-zero reader index", "author": "yawkat"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 17691, "title": "Fail pending writes of ProxyHandler when it is removed", "author": "allthingssecurity"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 17475, "title": "Release the DNS response when a query future loses a cancel race", "author": "watson-ryan"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 17728, "title": "Don't spin in SslHandler.wrapMultiple(...) when the engine consumes nothing", "author": "allthingssecurity"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 17623, "title": "Do not let a negatively cached search domain shadow a positive one", "author": "akilegaspi"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 17177, "title": "Add option to ignore MaxDirectMemorySize JVM argument", "author": "franz1981"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 17400, "title": "perf: Use LinkedHashSet to deduplicate search domains", "author": "JunggiKim"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 17297, "title": "Add a script that can download GHSA vulnerability reports", "author": "chrisvest"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 17055, "title": "Validate chunked-must-be-last regardless of HTTP version", "author": "husseinvr97"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 16949, "title": "FlowControlHandler: respect auto-read when toggled while dequeueing", "author": "schiemon"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 16837, "title": "FlowControlHandler: Suppress duplicate channelReadComplete after draining queue (#15053)", "author": "schiemon"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 16762, "title": "Reject non-token characters in HTTP/2 header names", "author": "daguimu"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 16207, "title": "Improve multi-byte access performance when UNALIGNED availability is unknown", "author": "Songdoeon"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 16548, "title": "Fix component search fast path", "author": "yawkat"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 16826, "title": "IoUring: Stop generic FileRegion drain loop when transferred() reaches count()", "author": "LuciferYang"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 15842, "title": "Use real, instead of synthetic, HTTP/2 stream id", "author": "chrisvest"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 15941, "title": "Discard the following HttpContent for preflight request", "author": "skyguard1"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 16056, "title": "Improve exception message generated by `EnhancingX509ExtendedTrustManager`", "author": "idelpivnitskiy"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 16971, "title": "Reject control characters at the boundary of the HTTP version token", "author": "HwangRock"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 16979, "title": "Fix leak in ReferenceCountedOpenSslEngine.addCredential", "author": "jmcrawford45"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 16959, "title": "Correctly release and fail queued traffic-shaping writes on close", "author": "skyguard1"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 16939, "title": "Strictly validate MQTT UTF-8 Encoded String", "author": "skyguard1"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 16951, "title": "Fix GZIP FEXTRA extra-field handling in JdkZlibDecoder", "author": "daguimu"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 16950, "title": "Return early in DnsQueryContext.writeQuery when the query ID space is exhausted", "author": "HwangRock"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 16723, "title": "Reject control characters at the boundary of HTTP method names", "author": "daguimu"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 16905, "title": "IoUring: fix io_uring datagram writes with non-zero readerIndex", "author": "dreamlike-ocean"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 16808, "title": "Use Splittable/ThreadLocalRandom to generate bulk data in tests", "author": "chrisvest"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 16523, "title": "Enable OpenSslCachingKeyMaterialProvider to evict stale entries after cert rotation", "author": "zhangweikop"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 16764, "title": "Fill MsgHdrMemoryArray#hdrs with null entry on release", "author": "tsegismont"}
+{"role": "backend", "repo": "netty/netty", "license": "Apache-2.0", "pr": 16711, "title": "Add UBI9 devcontainer", "author": "chrisvest"}
+{"role": "backend", "repo": "jackc/pgx", "license": "MIT", "pr": 2724, "title": "Preserve unquoted dollar identifiers in simple protocol queries", "author": "Twiink"}
+{"role": "backend", "repo": "jackc/pgx", "license": "MIT", "pr": 1992, "title": "remove keepalive and rely on GOLANG default (since go 1.13 default is 15s)", "author": "h0nIg"}
+{"role": "backend", "repo": "rails/rails", "license": "MIT", "pr": 59464, "title": "Compute action_methods without stringifying every public instance method", "author": "igorwwwwwwwwwwwwwwwwwwww"}
+{"role": "backend", "repo": "rails/rails", "license": "MIT", "pr": 58807, "title": "Treat `false` as disabled for `idle_timeout`, `reaping_frequency` and `max_age`", "author": "carlosdanielpohlod"}
+{"role": "backend", "repo": "rails/rails", "license": "MIT", "pr": 58751, "title": "Speed up TimeWithZone#xmlschema, #to_s and TimeZone.seconds_to_utc_offset", "author": "yaroslav"}
+{"role": "backend", "repo": "rails/rails", "license": "MIT", "pr": 53403, "title": "Include default headers in ActionController::Live responses.", "author": "afn"}
+{"role": "backend", "repo": "rails/rails", "license": "MIT", "pr": 58109, "title": "Re-document application template advanced usage [ci skip]", "author": "jeromedalbert"}
+{"role": "backend", "repo": "rails/rails", "license": "MIT", "pr": 58217, "title": "Remove unused Active Record internals", "author": "55728"}
+{"role": "backend", "repo": "rails/rails", "license": "MIT", "pr": 58326, "title": "Define Tags#field_type when the class is loaded", "author": "etiennebarrie"}
+{"role": "backend", "repo": "rails/rails", "license": "MIT", "pr": 57888, "title": "Make autosave association callbacks Ractor-safe", "author": "gmcgibbon"}
+{"role": "backend", "repo": "rails/rails", "license": "MIT", "pr": 52278, "title": "[ci skip] Improve readability of select form options helper gotcha documentation", "author": "markzalar"}
+{"role": "backend", "repo": "rails/rails", "license": "MIT", "pr": 52871, "title": "Allow to pass array values to `.in_order_of`", "author": "doits"}
+{"role": "backend", "repo": "rails/rails", "license": "MIT", "pr": 57345, "title": "Introduce `ActiveSupport::TimeFormats` and `ActiveSupport::DateFormats` for registering custom date formats", "author": "paracycle"}
+{"role": "backend", "repo": "rails/rails", "license": "MIT", "pr": 57129, "title": "Use Hash#each_key instead of Hash#keys.each", "author": "ashwin47"}
+{"role": "backend", "repo": "rails/rails", "license": "MIT", "pr": 57288, "title": "Define `as_json` on `ActiveStorage::Attached::One` and `Attached::Many`", "author": "onyxblade"}
+{"role": "backend", "repo": "rails/rails", "license": "MIT", "pr": 55865, "title": "Make the warning about active storage redirect and proxy mode stronger", "author": "pwim"}
+{"role": "backend", "repo": "rails/rails", "license": "MIT", "pr": 56837, "title": "Don't filter StructuredEventSubscriber payloads", "author": "djmb"}
+{"role": "backend", "repo": "rails/rails", "license": "MIT", "pr": 56739, "title": "Fix Logger documentation link in Active Record README", "author": "toilaloc"}
+{"role": "backend", "repo": "rails/rails", "license": "MIT", "pr": 56558, "title": "Wrap setting `ActionController::Live` config in load hook", "author": "adrianna-chang-shopify"}
+{"role": "backend", "repo": "rails/rails", "license": "MIT", "pr": 56012, "title": "Memoize IAM client and set authorization to ADC for GCS Active Storage service", "author": "jmalcic"}
+{"role": "backend", "repo": "rails/rails", "license": "MIT", "pr": 56252, "title": "[ci skip] Improve docs about system test generation", "author": "callmesangio"}
+{"role": "backend", "repo": "rails/rails", "license": "MIT", "pr": 56236, "title": "[ci skip] Update getting_started.md to point to application.html.erb for navbar menu entry", "author": "Tretent"}
+{"role": "backend", "repo": "rails/rails", "license": "MIT", "pr": 50557, "title": "Suggest `bin/rails action_text:install` from error page", "author": "seanpdoyle"}
+{"role": "backend", "repo": "rails/rails", "license": "MIT", "pr": 52297, "title": "Add setting for logging redirect source locations", "author": "dennispaagman"}
+{"role": "backend", "repo": "rails/rails", "license": "MIT", "pr": 50273, "title": "Add `request.variant` API and guides documentation", "author": "seanpdoyle"}
+{"role": "backend", "repo": "rails/rails", "license": "MIT", "pr": 52746, "title": "Deprecate `Benchmark.ms` and add `benchmark` to the gemspec", "author": "Earlopain"}
+{"role": "backend", "repo": "rails/rails", "license": "MIT", "pr": 55497, "title": "Add #assert_events_reported test helper", "author": "george-ma"}
+{"role": "backend", "repo": "rails/rails", "license": "MIT", "pr": 49369, "title": "Action View: Reduce public API of `tag` helper", "author": "seanpdoyle"}
+{"role": "backend", "repo": "rails/rails", "license": "MIT", "pr": 51382, "title": "Add :variants option to partial rendering documentation [ci skip]", "author": "dylhack"}
+{"role": "backend", "repo": "rails/rails", "license": "MIT", "pr": 54461, "title": "Note added for rails command in rails guide doc [ci skip]", "author": "ritaamritkar1212"}
+{"role": "backend", "repo": "rails/rails", "license": "MIT", "pr": 54126, "title": "Update `NotificationAssertions`'s  `assert_notifcation` to match against payload subsets and return matched notification", "author": "larouxn"}
+{"role": "backend", "repo": "rails/rails", "license": "MIT", "pr": 54143, "title": "Stop clearing thread locals in test environment when controller includes ActionController::Live", "author": "spiderbites"}
+{"role": "backend", "repo": "rails/rails", "license": "MIT", "pr": 53139, "title": "Add support for disabling transactions per database in `ActiveRecord`", "author": "mjcheetham"}
+{"role": "backend", "repo": "rails/rails", "license": "MIT", "pr": 53743, "title": "[8.0] Fix prepared statements on mysql2 adapter", "author": "byroot"}
+{"role": "backend", "repo": "rails/rails", "license": "MIT", "pr": 51464, "title": "[Fix #51463] Raise an error when invalid `:only` or `:except` options are given to `#resource` or `#resources`", "author": "joshuay03"}
+{"role": "backend", "repo": "rails/rails", "license": "MIT", "pr": 53218, "title": "Update error_reporting.md", "author": "lcmen"}
+{"role": "backend", "repo": "rails/rails", "license": "MIT", "pr": 52047, "title": "Improve Active Record Association Callbacks docs [ci skip]", "author": "seanpdoyle"}
+{"role": "backend", "repo": "rails/rails", "license": "MIT", "pr": 52770, "title": "[ci skip] Update active_record_basics.md doc", "author": "audiosupp"}
+{"role": "backend", "repo": "rails/rails", "license": "MIT", "pr": 50361, "title": "Fix inconsistent results of params.deep_transform_keys", "author": "iagopiimenta"}
+{"role": "backend", "repo": "rails/rails", "license": "MIT", "pr": 52194, "title": "Fix return values for authenticate in docs and add present? to return false when nil", "author": "kaushikhande"}
+{"role": "backend", "repo": "rails/rails", "license": "MIT", "pr": 52354, "title": "Add support for SQLite3 full-text-search and other virtual tables", "author": "zachasme"}
+{"role": "backend", "repo": "rails/rails", "license": "MIT", "pr": 52656, "title": "Allow use of alternative database interfaces", "author": "tsvallender"}
+{"role": "backend", "repo": "laravel/framework", "license": "MIT", "pr": 61077, "title": "[14.x] Bump minimum versions", "author": "lucasmichot"}
+{"role": "backend", "repo": "laravel/framework", "license": "MIT", "pr": 58107, "title": "Change the remember cookie to store a MAC of the users password hash instead of their real password hash", "author": "Synchro"}
+{"role": "backend", "repo": "laravel/framework", "license": "MIT", "pr": 60894, "title": "[13.x] Bump `monolog/monolog` constraint", "author": "jackbayliss"}
+{"role": "backend", "repo": "laravel/framework", "license": "MIT", "pr": 60617, "title": "[13.x] Fix Number::forHumans() and Number::abbreviate() crashing on INF/NAN", "author": "humamj1"}
+{"role": "backend", "repo": "laravel/framework", "license": "MIT", "pr": 60412, "title": "Add `artisan dev` command", "author": "joetannenbaum"}
+{"role": "backend", "repo": "laravel/framework", "license": "MIT", "pr": 59865, "title": "[13.x] Add support for `SortDirection` enum to query builder classes", "author": "jnoordsij"}
+{"role": "backend", "repo": "laravel/framework", "license": "MIT", "pr": 58766, "title": "Update `Command::withProgressBar` phpdoc to account for arrow functions and non-void return types", "author": "billypoke"}
+{"role": "backend", "repo": "laravel/framework", "license": "MIT", "pr": 55954, "title": "[13.x] `Cache::touch()` & `Store::touch()` for TTL Extension", "author": "yitzwillroth"}
+{"role": "backend", "repo": "laravel/framework", "license": "MIT", "pr": 59051, "title": "[12.x] Load custom markdown extensions for mail", "author": "dasundev"}
+{"role": "backend", "repo": "laravel/framework", "license": "MIT", "pr": 59131, "title": "[12.x] Update composer.json to enforce commonmark version without DisallowedRawHtmlRenderer exploit", "author": "Smoggert"}
+{"role": "backend", "repo": "laravel/framework", "license": "MIT", "pr": 58526, "title": "[12.x] Update phpunit version constraints to address CVE", "author": "PerryvanderMeer"}
+{"role": "backend", "repo": "laravel/framework", "license": "MIT", "pr": 58262, "title": "[12.x] Add --readable flag to env:encrypt for visible key names", "author": "mathiasgrimm"}
+{"role": "backend", "repo": "laravel/framework", "license": "MIT", "pr": 57713, "title": "Allow Resend ^1.0", "author": "ziming"}
+{"role": "backend", "repo": "laravel/framework", "license": "MIT", "pr": 56713, "title": "[12.x] Do not dispatch `MessageLogged` twice", "author": "cosmastech"}
+{"role": "backend", "repo": "laravel/framework", "license": "MIT", "pr": 56430, "title": "[12.x] Clean up redundant PHPDoc", "author": "AhmedAlaa4611"}
+{"role": "backend", "repo": "laravel/framework", "license": "MIT", "pr": 56306, "title": "Add eventStream signature to ResponseFactory contract", "author": "csfh"}
+{"role": "backend", "repo": "laravel/framework", "license": "MIT", "pr": 56029, "title": "[13.x] Supports Symfony 7.4 & 8.0", "author": "crynobone"}
+{"role": "backend", "repo": "laravel/framework", "license": "MIT", "pr": 55659, "title": "[12.x] Bump minimum league/commonmark", "author": "szepeviktor"}
+{"role": "backend", "repo": "laravel/framework", "license": "MIT", "pr": 55660, "title": "[11.x] Bump minimum league/commonmark", "author": "andrextor"}
+{"role": "backend", "repo": "laravel/framework", "license": "MIT", "pr": 55641, "title": "[12.x] Support predis/predis 3.x", "author": "gabrielrbarbosa"}
+{"role": "backend", "repo": "laravel/framework", "license": "MIT", "pr": 55649, "title": "fix trim null arg deprecation", "author": "apreiml"}
+{"role": "backend", "repo": "laravel/framework", "license": "MIT", "pr": 55015, "title": "[12.x] reapply Pint style changes", "author": "browner12"}
+{"role": "backend", "repo": "laravel/framework", "license": "MIT", "pr": 54924, "title": "[12.x] Types: Collection chunk without preserving keys ", "author": "liamduckett"}
+{"role": "backend", "repo": "laravel/framework", "license": "MIT", "pr": 54644, "title": "Fixes Factory Using Wrong Model Name", "author": "SameOldNick"}
+{"role": "backend", "repo": "laravel/framework", "license": "MIT", "pr": 54132, "title": "No explicit `USE database` statement", "author": "TheLevti"}
+{"role": "backend", "repo": "laravel/framework", "license": "MIT", "pr": 53749, "title": "set schema to smtps if MAIL_ENCRYPTION === tls", "author": "danielrona"}
+{"role": "backend", "repo": "laravel/framework", "license": "MIT", "pr": 54074, "title": "[10.x] Backport 11.x PHP 8.4 fix for str_getcsv deprecation", "author": "aka-tpayne"}
+{"role": "backend", "repo": "laravel/framework", "license": "MIT", "pr": 53596, "title": "refactor: Some minor performance & readability enhancements", "author": "dshafik"}
+{"role": "backend", "repo": "laravel/framework", "license": "MIT", "pr": 53025, "title": "Fix: Correct typehint on repository retrieval methods", "author": "liamduckett"}
+{"role": "backend", "repo": "laravel/framework", "license": "MIT", "pr": 51347, "title": "[11.x] feat: use phpredis 6 in ci", "author": "calebdw"}
+{"role": "backend", "repo": "laravel/framework", "license": "MIT", "pr": 50888, "title": "[10.x] Laravel 10x optional withSize for hasTable", "author": "apspan"}
+{"role": "backend", "repo": "laravel/framework", "license": "MIT", "pr": 50826, "title": "[11.x] Fix: update @return in some doc blocks", "author": "saMahmoudzadeh"}
+{"role": "backend", "repo": "laravel/framework", "license": "MIT", "pr": 48864, "title": "[11.x] Remove Doctrine DBAL", "author": "hafezdivandari"}
+{"role": "backend", "repo": "laravel/framework", "license": "MIT", "pr": 49527, "title": "[10.x] Ability to establish connection without using Config Repository", "author": "deleugpn"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 59290, "title": "[JsonEncoder] Replace normalizers by value transformers", "author": "mtarld"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 63804, "title": "[Serializer] Handle any +json/+xml media type in #[MapRequestPayload]", "author": "Amoifr"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 67973, "title": "[Yaml] Encode schema paths in file URIs", "author": "Tong-bit-art"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 48013, "title": "[Form][TwigBridge] Render an id on the form element so form_attr references resolve", "author": "ker0x"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 67400, "title": "[Cache][Messenger] Harmonize MongoDB DSN configuration", "author": "GromNaN"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 67394, "title": "[DomCrawler] Skip disabled options when choosing the default value of a select", "author": "randomsymbols"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 67395, "title": "[DomCrawler] Do not submit fields inside a disabled fieldset", "author": "randomsymbols"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 63918, "title": "[TypeInfo] Fix collectUses() to support grouped use imports", "author": "Amoifr"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 64946, "title": "[Translation] Add a Plural-Forms header to the PoFileDumper output", "author": "Amoifr"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 63705, "title": "[ObjectMapper] Test mapping a nested object whose class declares no mapping", "author": "Amoifr"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 66182, "title": "[BrowserKit] Fix parsing and path matching of cookies", "author": "X-Coder264"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 65144, "title": "[FrameworkBundle][Messenger][Scheduler] Add framework.scheduler.use_messenger_routing", "author": "lyrixx"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 66690, "title": "[Translation][TwigBridge][TwigBundle] Add `HtmlTranslator` and the `trans_html` filter", "author": "Kocal"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 66842, "title": "[Config] Declare the elements of a node as accepted in the parent node", "author": "GromNaN"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 63781, "title": "[HttpClient] Add RecorderHttpClient to record and replay HTTP exchanges", "author": "imenezzine"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 64052, "title": "[KeyManagement] Add a new component for Key Management Systems", "author": "Spomky"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 66136, "title": "[Security] Run a user checker when the user is refreshed from the session", "author": "kbond"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 65928, "title": "[Form] Add BoundsType to render a lower and an upper bound", "author": "seb-jean"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 65826, "title": "[Mailer] Add PufferPost bridge", "author": "JeroenMoonen"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 65794, "title": "[Form] Use the POST_VALIDATE event in PasswordHasherExtension", "author": "Seb33300"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 65393, "title": "[Serializer] Support extensible discriminator map via child attribute", "author": "mttsch"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 65600, "title": "[HttpKernel][RateLimiter] Add option to expose `X-RateLimit-*` headers for the `#[RateLimit]` attribute", "author": "ayyoub-afwallah"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 54752, "title": "[Finder] Add root-relative directory excludes via `/` prefix in `exclude()`", "author": "joshtrichards"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 63650, "title": "[Messenger] Add a `--concurrency` option to the `messenger:consume` command to process messages in parallel", "author": "nicolas-grekas"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 64874, "title": "[HttpClient] Add support for the QUERY HTTP method to CachingHttpClient", "author": "ayyoub-afwallah"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 64876, "title": "[Config][FrameworkBundle] Add a way to append multiple nodes via a callback", "author": "HypeMC"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 65155, "title": "[AhaSend] Add support for the v2 API", "author": "rmotaln"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 65074, "title": "[AssetMapper] Add a minimum release age for importmap updates", "author": "ousamabenyounes"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 64071, "title": "[FrameworkBundle][HttpKernel][TwigBridge] Deprecate the hinclude fragment renderer", "author": "javiereguiluz"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 58604, "title": "[Serializer] Add a `force_collection` option to `XmlEncoder`", "author": "AlexandreGerault"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 59985, "title": "[Mailer] Add support for rate limited mailer transports", "author": "fritzmg"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 59246, "title": "[PropertyInfo] Gather data from property hooks in ReflectionExtractor", "author": "xavierleune"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 61786, "title": "[SecurityBundle] add role hierarchy graph to profiler security panel", "author": "damienfern"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 62371, "title": "[Mailer][Mailchimp] Add support for the Mandrill `return_path_domain` parameter", "author": "andrehoong-pixieset"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 65263, "title": "[Console] Keep falsy answers when collecting an array with #[Ask]", "author": "sadiqk2"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 65038, "title": "[RemoteEvent] Add SMS engagement events", "author": "ousamabenyounes"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 54439, "title": "[Console] Add hidden and deprecated option modes", "author": "flkasper"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 64881, "title": "[Tui] Add `multiselect` option to `SelectListWidget`", "author": "HypeMC"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 64887, "title": "[Cache] Initialize PhpArrayAdapter before classifying keys in deleteItems()", "author": "sadiqk2"}
+{"role": "backend", "repo": "symfony/symfony", "license": "MIT", "pr": 65154, "title": "[ObjectMapper] Fix target property mappings dropped when the source carries metadata", "author": "ousamabenyounes"}
+{"role": "backend", "repo": "dotnet/aspnetcore", "license": "MIT", "pr": 59613, "title": "Migrate off of Fedora 38", "author": "v-firzha"}
+{"role": "backend", "repo": "elastic/elasticsearch-py", "license": "Apache-2.0", "pr": 2602, "title": "feat: extend default settings in AsyncVectorStore", "author": "minglu7"}
+{"role": "backend", "repo": "nats-io/nats-server", "license": "Apache-2.0", "pr": 8791, "title": "[FIXED] Resumed consumer does not deliver until woken", "author": "bruth"}
+{"role": "backend", "repo": "nats-io/nats-server", "license": "Apache-2.0", "pr": 8623, "title": "Fix race between filestore compaction and message lookups", "author": "as-clearview"}
+{"role": "backend", "repo": "nats-io/nats-server", "license": "Apache-2.0", "pr": 8071, "title": "(2.14) MQTT: Retained messages and permissions no longer use old sublist", "author": "neilalexander"}
+{"role": "backend", "repo": "nats-io/nats-server", "license": "Apache-2.0", "pr": 5115, "title": "Add CA Search functionality for the windows cert store", "author": "ColinSullivan1"}
+{"role": "backend", "repo": "valkey-io/valkey", "license": "BSD-3-Clause", "pr": 3138, "title": "test: add valgrind:skip tag to automatically skip tests under valgrind", "author": "immangat"}
+{"role": "backend", "repo": "valkey-io/valkey", "license": "BSD-3-Clause", "pr": 3301, "title": "Fix compatibility issue for death test with Valgrind", "author": "harrylin98"}
+{"role": "backend", "repo": "valkey-io/valkey", "license": "BSD-3-Clause", "pr": 3187, "title": "Convert Valkey C unit tests to GTEST", "author": "asagege"}
+{"role": "backend", "repo": "valkey-io/valkey", "license": "BSD-3-Clause", "pr": 2472, "title": "Adding support for sharing memory between the module and the engine", "author": "yairgott"}
+{"role": "backend", "repo": "valkey-io/valkey", "license": "BSD-3-Clause", "pr": 524, "title": "Deprecate MacOS 11 build target", "author": "aveminus"}

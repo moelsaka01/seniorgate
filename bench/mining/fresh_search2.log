@@ -1,0 +1,53 @@
+django/django BSD-3-Clause 2
+ERR repo pallets/flask-login gh: Not Found (HTTP 404)
+
+pallets/jinja BSD-3-Clause 0
+encode/httpcore BSD-3-Clause 0
+aio-libs/yarl Apache-2.0 1
+skip used hynek/structlog
+MagicStack/asyncpg Apache-2.0 0
+licence psycopg/psycopg LGPL-3.0
+ERR repo sqlalchemy/sqlalchemy-utils gh: Not Found (HTTP 404)
+
+licence jazzband/django-redis NOASSERTION
+django-extensions/django-extensions MIT 0
+ERR search jazzband/django-debug-toolbar gh: Validation Failed (HTTP 422)
+
+skip used jazzband/djangorestframework-simplejwt
+axios/axios MIT 2
+typeorm/typeorm MIT 1
+ERR search prisma/prisma gh: Validation Failed (HTTP 422)
+
+knex/knex MIT 0
+sequelize/sequelize MIT 0
+mongodb/node-mongodb-native Apache-2.0 8
+ERR search square/okhttp gh: Validation Failed (HTTP 422)
+
+spring-projects/spring-boot Apache-2.0 13
+spring-projects/spring-security Apache-2.0 24
+apache/tomcat Apache-2.0 8
+netty/netty Apache-2.0 40
+gorilla/mux BSD-3-Clause 0
+jackc/pgx MIT 2
+go-gorm/gorm MIT 0
+grpc/grpc-java Apache-2.0 0
+tokio-rs/axum MIT 0
+hyperium/hyper MIT 0
+actix/actix-web Apache-2.0 0
+rails/rails MIT 40
+sinatra/sinatra MIT 0
+laravel/framework MIT 34
+symfony/symfony MIT 40
+dotnet/aspnetcore MIT 1
+elastic/elasticsearch-py Apache-2.0 1
+nats-io/nats-server Apache-2.0 4
+licence rabbitmq/rabbitmq-server NOASSERTION
+minio/minio-py Apache-2.0 0
+boto/boto3 Apache-2.0 0
+aws/aws-sdk-pandas Apache-2.0 0
+licence RedisLabs/redisraft NOASSERTION
+valkey-io/valkey BSD-3-Clause 5
+ERR repo apache/kafka-clients gh: Not Found (HTTP 404)
+
+ThreeMammals/Ocelot MIT 0
+kataras/iris BSD-3-Clause 0

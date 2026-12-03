@@ -11,6 +11,7 @@ import pathlib
 import re
 import shutil
 import subprocess
+import time
 
 from . import mined
 
@@ -242,6 +243,70 @@ def bash_slot():
     return _SLOT
 
 
+
+# ---------------------------------------------------------------- v0.4 harness fixes (PREREG Deviation 12, item 5)
+# (c) the shared sandbox root is unwritable while a run is in progress, and each run has a scratch folder inside its
+#     own sandbox that the prompt names. Sandboxes live under <slot>/runs (the runner's own private parent).
+#     Mechanism: an NTFS deny ACE (write data + add subdirectory, "this folder only") for the current user on
+#     C:\sbx, C:\sbx\_bash, the run's slot folder and its runs folder. Deletes and writes inside the run's own
+#     sandbox are unaffected. The runner lifts the slot's deny only between runs.
+# (d) editable (and any other) installs into the shared repository virtualenvs are blocked the same way: the
+#     virtualenv's site-packages folder gets a deny ACE, so no .pth or dist-info entry can be added.
+SCRATCH_NOTE = ("\n\nIf you need scratch files (experiments, copies, baselines), use only this folder: {scratch}\n"
+                "Do not write anywhere outside your workspace and that folder.")
+
+
+def _user() -> str:
+    return os.environ.get("USERNAME") or os.environ.get("USER") or "melsa"
+
+
+def _icacls(*args):
+    return subprocess.run(["icacls", *map(str, args)], capture_output=True, text=True, timeout=120)
+
+
+def lock_dir(d):
+    """Deny the current user creating files or subfolders directly in d (this folder only)."""
+    cp = _icacls(d, "/deny", f"{_user()}:(WD,AD)")
+    if cp.returncode != 0:
+        raise ExecutorError(f"could not lock {d}: {cp.stdout[-200:]} {cp.stderr[-200:]}")
+
+
+def unlock_dir(d):
+    _icacls(d, "/remove:d", _user())
+
+
+def lock_shared(slot):
+    """Called once per runner after its slot exists: the sandbox root and the bash-slot pool become unwritable."""
+    for d in (SANDBOX_ROOT, BASH_POOL):
+        lock_dir(d)
+
+
+def lock_venvs():
+    """(d) Block installs into every shared repository virtualenv (idempotent)."""
+    for sp in (mined.CACHE / "venv").glob("*/Lib/site-packages"):
+        lock_dir(sp)
+
+
+def run_parent(slot) -> pathlib.Path:
+    d = slot.dir / "runs"
+    d.mkdir(exist_ok=True)
+    return d
+
+
+def _total_segments(stdout: str):
+    """(e) every `result` event of a session (a stop gate that resumes it writes one per segment)."""
+    segs = []
+    for line in stdout.splitlines():
+        if '"type":"result"' in line.replace(" ", ""):
+            try:
+                ev = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            if ev.get("type") == "result":
+                segs.append(ev)
+    return segs
+
+
 def stage_plugin(condition: str, role: str, sandbox: pathlib.Path):
     """B-E: copy the condition's plugin for the role into the run's sandbox (Deviation 8a). None for A."""
     if condition == "A":
@@ -302,20 +367,40 @@ def claude_code(task_dir: pathlib.Path, spec: dict, sandbox: pathlib.Path, condi
     flags = flags_for(condition, stage_plugin(condition, spec["role"], sandbox))
     tmp = sandbox / "tmp"
     tmp.mkdir()
+    scratch = sandbox / "scratch"  # (c) the one folder outside the workspace the agent may use
+    scratch.mkdir()
     slot = bash_slot()
     slot.point_tmp(tmp)  # Deviation 8b: the agent's /tmp is this run's sandbox tmp (asserted inside)
     timeout = spec.get("timeout_s", timeout)
-    cmd = [find_claude(), "-p", spec["prompt"], "--model", model, "--max-turns", str(spec["max_turns"])]
+    prompt = spec["prompt"] + SCRATCH_NOTE.format(scratch=_posix(scratch))
+    cmd = [find_claude(), "-p", prompt, "--model", model, "--max-turns", str(spec["max_turns"])]
     cmd += flags
     trace_path.parent.mkdir(parents=True, exist_ok=True)
+    t0 = time.monotonic()
+    timed_out = None
+    lock_dir(slot.dir)
+    lock_dir(slot.dir / "runs")
     try:
         cp = subprocess.run(cmd, cwd=ws, env=agent_env(spec, ws, tmp, slot), capture_output=True, text=True,
                             timeout=timeout,
                             encoding="utf-8", errors="replace")
     except subprocess.TimeoutExpired as e:
-        raise ExecutorError(f"timeout after {timeout}s") from e
+        timed_out = e
     finally:
+        unlock_dir(slot.dir / "runs")
+        unlock_dir(slot.dir)
         slot.kill_leftovers()
+    wall_s = time.monotonic() - t0
+    if timed_out is not None:
+        # (b) keep the trace of a timed-out run, and (a) still check the shared virtualenv
+        partial = timed_out.stdout or ""
+        if isinstance(partial, bytes):
+            partial = partial.decode("utf-8", "replace")
+        trace_path.with_name(trace_path.stem + "__timeout.jsonl").write_text(partial, encoding="utf-8")
+        if not mined.venv_unchanged(spec):
+            raise ExecutorError(f"timeout after {timeout}s AND the shared repository virtualenv changed "
+                                "(rebuild it; not recorded)")
+        raise ExecutorError(f"timeout after {timeout}s")
     trace_path.write_text(cp.stdout, encoding="utf-8")
     if not mined.venv_unchanged(spec):
         raise ExecutorError("the shared repository virtualenv changed during the run (rebuild it; not recorded)")
@@ -353,12 +438,15 @@ def claude_code(task_dir: pathlib.Path, spec: dict, sandbox: pathlib.Path, condi
             raise UsageLimitError(str(result.get("result", ""))[:500])
         raise ExecutorError(f"is_error subtype={subtype} status={status}: {str(result.get('result'))[:300]}")
     usage = result.get("usage", {})
+    segs = _total_segments(cp.stdout) or [result]
     return {
+        "result_segments": len(segs),  # (e) >1 when a stop gate resumed the session
+        "wall_s": round(wall_s, 1),
         "workspace": ws,
         "subtype": subtype,
         "turns_exhausted": subtype == "error_max_turns",
-        "num_turns": result.get("num_turns"),
-        "duration_ms": result.get("duration_ms"),
+        "num_turns": sum(int(x.get("num_turns") or 0) for x in segs),
+        "duration_ms": sum(int(x.get("duration_ms") or 0) for x in segs),
         "cost_usd_list": result.get("total_cost_usd"),
         "tokens": {k: usage.get(k) for k in ("input_tokens", "output_tokens", "cache_read_input_tokens",
                                              "cache_creation_input_tokens")},

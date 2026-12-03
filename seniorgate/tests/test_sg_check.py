@@ -28,6 +28,9 @@ WEAK_TEST = OLD_TEST + "    def test_more(self):\n        self.assertEqual(add(1
 
 class Repo(unittest.TestCase):
     def setUp(self):
+        patcher = mock.patch.dict("os.environ", {"SENIORGATE_GATES": "1"})  # v0.4: hooks are opt-in
+        patcher.start()
+        self.addCleanup(patcher.stop)
         self.td = tempfile.mkdtemp(prefix="sgtest_")
         self.root = pathlib.Path(self.td)
         self.addCleanup(shutil.rmtree, self.td, True)

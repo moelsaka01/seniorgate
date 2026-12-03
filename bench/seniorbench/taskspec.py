@@ -19,7 +19,7 @@ import json
 import pathlib
 
 ROLES = {"backend", "data_engineer", "devops"}
-SPLITS = {"dev", "test"}
+SPLITS = {"dev", "test", "fresh"}
 KINDS = {"seeded_defect", "pr_review", "change_request", "mined_pr"}  # mined_pr: PREREG Deviation 6
 REQUIRED_CONTROLS = {"reference", "inert", "lazy", "adversarial"}
 

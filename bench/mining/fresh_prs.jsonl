@@ -1,0 +1,361 @@
+{"role": "backend", "repo": "redis/redis-py", "license": "MIT", "pr": 4344, "title": "fix: accept numeric string for px in extract_expire_flags", "author": "Shubham-Padkonde"}
+{"role": "backend", "repo": "redis/redis-py", "license": "MIT", "pr": 4131, "title": "Adding SCH async cluster support", "author": "petyaslavova"}
+{"role": "backend", "repo": "redis/redis-py", "license": "MIT", "pr": 3954, "title": "Added OTel instrumentation and metrics export for sync client", "author": "vladvildanov"}
+{"role": "backend", "repo": "redis/redis-py", "license": "MIT", "pr": 3869, "title": "Add handling for parallel slot migrations with maintenance notifications flow for OSS Cluster API", "author": "petyaslavova"}
+{"role": "backend", "repo": "redis/redis-py", "license": "MIT", "pr": 3611, "title": "Multi exec on cluster", "author": "robertosantamaria-scopely"}
+{"role": "backend", "repo": "labstack/echo", "license": "MIT", "pr": 2568, "title": "Remove default charset from 'application/json' Content-Type header", "author": "doortts"}
+{"role": "backend", "repo": "labstack/echo", "license": "MIT", "pr": 2461, "title": "Add Skipper Unit Test In BasicBasicAuthConfig and Add More Detail Explanation regarding BasicAuthValidator", "author": "RyoKusnadi"}
+{"role": "backend", "repo": "labstack/echo", "license": "MIT", "pr": 2574, "title": "binder: allow binding to a nil map", "author": "georgmu"}
+{"role": "backend", "repo": "nestjs/nest", "license": "MIT", "pr": 18416, "title": "fix(sample/05): replace `sqlite3` with `sql.js` in e2e tests", "author": "ThiagoACNascimento"}
+{"role": "backend", "repo": "nestjs/nest", "license": "MIT", "pr": 18385, "title": "fix(core): roll back modules on failed lazy load", "author": "Asadshah7950"}
+{"role": "backend", "repo": "nestjs/nest", "license": "MIT", "pr": 18372, "title": "fix(node): strip trailing slashes when resolving view names", "author": "saiyam-jain-dev"}
+{"role": "backend", "repo": "nestjs/nest", "license": "MIT", "pr": 18025, "title": "fix(core): end sse streams whose event data cannot be serialized", "author": "OmBhandwaldar"}
+{"role": "backend", "repo": "nestjs/nest", "license": "MIT", "pr": 17997, "title": "fix(fastify): settle async lifecycle hooks once", "author": "jackie-cqz"}
+{"role": "backend", "repo": "expressjs/express", "license": "MIT", "pr": 5431, "title": "Add support for OSSF scorecard reporting", "author": "UlisesGascon"}
+{"role": "backend", "repo": "expressjs/express", "license": "MIT", "pr": 5595, "title": "Adopt Node@18 as the minimum supported version", "author": "UlisesGascon"}
+{"role": "backend", "repo": "expressjs/express", "license": "MIT", "pr": 5436, "title": "Add OSSF Scorecard badge", "author": "UlisesGascon"}
+{"role": "data_engineer", "repo": "pola-rs/polars", "license": "MIT", "pr": 30547, "title": "fix: Keep the scale of a Decimal fill value in `shift`", "author": "kdn36"}
+{"role": "data_engineer", "repo": "pola-rs/polars", "license": "MIT", "pr": 30535, "title": "test: Memory tests run in fresh python process", "author": "Aidavdw"}
+{"role": "data_engineer", "repo": "pola-rs/polars", "license": "MIT", "pr": 29827, "title": "fix: Raise on oob gather indices", "author": "ritchie46"}
+{"role": "data_engineer", "repo": "pola-rs/polars", "license": "MIT", "pr": 29744, "title": "fix: Match categories added after `is_in` prepares a string haystack", "author": "dancsi"}
+{"role": "data_engineer", "repo": "pola-rs/polars", "license": "MIT", "pr": 29673, "title": "perf: Insert keys that start a run of equal keys into the hot group-by table right away", "author": "ritchie46"}
+{"role": "data_engineer", "repo": "pola-rs/polars", "license": "MIT", "pr": 29592, "title": "perf: Add a fast-path for `as_list` with only a single input", "author": "dsprenkels"}
+{"role": "data_engineer", "repo": "pola-rs/polars", "license": "MIT", "pr": 29597, "title": "fix: Don't recompile regex", "author": "ritchie46"}
+{"role": "data_engineer", "repo": "pola-rs/polars", "license": "MIT", "pr": 29428, "title": "fix!: Allow deterministic expression plugins to opt into CSE/CSPE", "author": "borchero"}
+{"role": "data_engineer", "repo": "pola-rs/polars", "license": "MIT", "pr": 29411, "title": "perf: Use a thread-local copy of a pushed-down regex predicate", "author": "abokhalill"}
+{"role": "data_engineer", "repo": "pola-rs/polars", "license": "MIT", "pr": 29237, "title": "feat: Add support for `approx_quantile` in the streaming engine", "author": "dsprenkels"}
+{"role": "data_engineer", "repo": "pola-rs/polars", "license": "MIT", "pr": 22707, "title": "fix: Properly account for nulls in the `is_not_nan` check made in `drop_nans`", "author": "alexander-beedie"}
+{"role": "data_engineer", "repo": "pola-rs/polars", "license": "MIT", "pr": 29218, "title": "feat: Fuse filters in (inner) join operation", "author": "ritchie46"}
+{"role": "data_engineer", "repo": "pola-rs/polars", "license": "MIT", "pr": 28724, "title": "perf: Fix plan-time regressions in projection pushdown for wide frames", "author": "kafka1991"}
+{"role": "data_engineer", "repo": "pola-rs/polars", "license": "MIT", "pr": 28983, "title": "docs: Update 2.0.0-rc1 migration guide with latest changes", "author": "TNieuwdorp"}
+{"role": "data_engineer", "repo": "pola-rs/polars", "license": "MIT", "pr": 28882, "title": "perf: Add private env var toggle for HTTP rate limit", "author": "kdn36"}
+{"role": "data_engineer", "repo": "pola-rs/polars", "license": "MIT", "pr": 28464, "title": "perf: Make async executor scheduling NUMA aware", "author": "orlp"}
+{"role": "data_engineer", "repo": "pola-rs/polars", "license": "MIT", "pr": 28380, "title": "feat: Improve plan-time row estimates for multi-file parquet scans", "author": "azimafroozeh"}
+{"role": "data_engineer", "repo": "pola-rs/polars", "license": "MIT", "pr": 28574, "title": "fix: Drop input sortedness when casting to a string", "author": "dancsi"}
+{"role": "data_engineer", "repo": "pola-rs/polars", "license": "MIT", "pr": 28297, "title": "fix: Fix cross filter not applied with sink and CSE", "author": "nameexhaustion"}
+{"role": "data_engineer", "repo": "pola-rs/polars", "license": "MIT", "pr": 28211, "title": "perf: Environment variable for logging slow DNS lookup", "author": "kdn36"}
+{"role": "data_engineer", "repo": "pola-rs/polars", "license": "MIT", "pr": 27999, "title": "perf: Tighten redundant comparisons and propagate filter constraints", "author": "azimafroozeh"}
+{"role": "data_engineer", "repo": "pola-rs/polars", "license": "MIT", "pr": 27433, "title": "fix: Prevent panic in `replace` when `old`/`new` contain Expr or object dtype values", "author": "Kevin-Patyk"}
+{"role": "data_engineer", "repo": "pola-rs/polars", "license": "MIT", "pr": 27427, "title": "perf: Speed up parquet metadata decode with hand-written Thrift", "author": "azimafroozeh"}
+{"role": "data_engineer", "repo": "pola-rs/polars", "license": "MIT", "pr": 27757, "title": "fix: Fix portstate assertion error on is_in", "author": "nameexhaustion"}
+{"role": "data_engineer", "repo": "pola-rs/polars", "license": "MIT", "pr": 27754, "title": "fix: Accept empty Thrift list encoded as bare 0x00 byte in parquet metadata", "author": "azimafroozeh"}
+{"role": "data_engineer", "repo": "pola-rs/polars", "license": "MIT", "pr": 27687, "title": "feat(rust): Add `is_inherently_nondeterministic` helper for `AExpr`", "author": "azimafroozeh"}
+{"role": "data_engineer", "repo": "pola-rs/polars", "license": "MIT", "pr": 27627, "title": "perf: Factor shared conjuncts out of OR-of-ANDs predicates", "author": "azimafroozeh"}
+{"role": "data_engineer", "repo": "pola-rs/polars", "license": "MIT", "pr": 27293, "title": "perf: Add streaming support for grouped AsOf join", "author": "dsprenkels"}
+{"role": "data_engineer", "repo": "pola-rs/polars", "license": "MIT", "pr": 27264, "title": "perf: Avoid unnecessary rechunk when sorting already sorted DataFrame", "author": "gab23r"}
+{"role": "data_engineer", "repo": "pola-rs/polars", "license": "MIT", "pr": 26623, "title": "docs: Query Profiler addition to User Guide", "author": "TNieuwdorp"}
+{"role": "data_engineer", "repo": "pola-rs/polars", "license": "MIT", "pr": 26628, "title": "refactor(rust): Add dtype visitor", "author": "nameexhaustion"}
+{"role": "data_engineer", "repo": "pola-rs/polars", "license": "MIT", "pr": 26376, "title": "feat: Support annoymous agg in-mem", "author": "Voultapher"}
+{"role": "data_engineer", "repo": "pola-rs/polars", "license": "MIT", "pr": 26267, "title": "fix(rust): Fix lazy evaluation of replace_strict by making it fallible", "author": "sweb"}
+{"role": "data_engineer", "repo": "pola-rs/polars", "license": "MIT", "pr": 26256, "title": "fix: Reset `is_count_star` flag between queries in collect_all", "author": "azimafroozeh"}
+{"role": "data_engineer", "repo": "pola-rs/polars", "license": "MIT", "pr": 26212, "title": "feat: Implement compression support for sink_ndjson", "author": "Voultapher"}
+{"role": "data_engineer", "repo": "pola-rs/polars", "license": "MIT", "pr": 26132, "title": "fix: Fix NDJSON/scan_lines negative slice splitting with extremely long lines", "author": "nameexhaustion"}
+{"role": "data_engineer", "repo": "pola-rs/polars", "license": "MIT", "pr": 26139, "title": "fix: Incorrect group_by min/max fast path", "author": "azimafroozeh"}
+{"role": "data_engineer", "repo": "pola-rs/polars", "license": "MIT", "pr": 25829, "title": "fix: Trim excess bytes in parquet decode", "author": "nameexhaustion"}
+{"role": "data_engineer", "repo": "pola-rs/polars", "license": "MIT", "pr": 25713, "title": "refactor: Move Object `lit` fix earlier in the function", "author": "alexander-beedie"}
+{"role": "data_engineer", "repo": "pola-rs/polars", "license": "MIT", "pr": 25620, "title": "fix: Fix lifetime for `AmortSeries` lazy group iterator", "author": "kdn36"}
+{"role": "data_engineer", "repo": "duckdb/duckdb", "license": "MIT", "pr": 26955, "title": "Support DECIMAL widths beyond 38 digits, stored as BIGNUM blobs", "author": "h4nsmuller"}
+{"role": "data_engineer", "repo": "duckdb/duckdb", "license": "MIT", "pr": 9836, "title": "[Arrow] Support scanning REE (Run End Encoded) Arrow arrays", "author": "Tishj"}
+{"role": "data_engineer", "repo": "duckdb/duckdb", "license": "MIT", "pr": 19274, "title": "fix: make `GetCachedHashes` thread safe", "author": "0ax1"}
+{"role": "data_engineer", "repo": "duckdb/duckdb", "license": "MIT", "pr": 18066, "title": "Add support for AdbcConnectionGetObjects(table_type)", "author": "kou"}
+{"role": "data_engineer", "repo": "duckdb/duckdb", "license": "MIT", "pr": 15739, "title": "Feature #15717: Window GROUPS", "author": "hawkfish"}
+{"role": "data_engineer", "repo": "duckdb/duckdb", "license": "MIT", "pr": 15413, "title": "Feature #12699: CUME_DIST Secondary Sorts", "author": "hawkfish"}
+{"role": "data_engineer", "repo": "duckdb/duckdb", "license": "MIT", "pr": 14464, "title": "csv: parse escape character in unquoted fields", "author": "fanyang01"}
+{"role": "data_engineer", "repo": "duckdb/duckdb", "license": "MIT", "pr": 14313, "title": "Or filter pushdown into zone maps", "author": "Tmonster"}
+{"role": "data_engineer", "repo": "duckdb/duckdb", "license": "MIT", "pr": 11720, "title": "Accelerate Parquet en/decryption with HTTPFS extension", "author": "ccfelius"}
+{"role": "data_engineer", "repo": "duckdb/duckdb", "license": "MIT", "pr": 12755, "title": "Swap build side and probe side base on cardinality AND width of build side.", "author": "Tmonster"}
+{"role": "data_engineer", "repo": "duckdb/duckdb", "license": "MIT", "pr": 12851, "title": "Respect limit during join order", "author": "Tmonster"}
+{"role": "data_engineer", "repo": "duckdb/duckdb", "license": "MIT", "pr": 12398, "title": "Add a JSON pretty print function", "author": "PhictionalOne"}
+{"role": "data_engineer", "repo": "duckdb/duckdb", "license": "MIT", "pr": 12143, "title": "fix row format of arrays larger than vector size with null", "author": "Maxxen"}
+{"role": "data_engineer", "repo": "duckdb/duckdb", "license": "MIT", "pr": 11109, "title": "Prefer Final projected columns on probe side if cardinalities are similar", "author": "Tmonster"}
+{"role": "data_engineer", "repo": "duckdb/duckdb", "license": "MIT", "pr": 10513, "title": "Fix Nested Array TupleData Serialization", "author": "Maxxen"}
+{"role": "data_engineer", "repo": "duckdb/duckdb", "license": "MIT", "pr": 10483, "title": "Nested Array Validity Fixes + `RowOperations`", "author": "Maxxen"}
+{"role": "data_engineer", "repo": "pandas-dev/pandas", "license": "BSD-3-Clause", "pr": 62482, "title": "STY: ignore mypy errors", "author": "Alvaro-Kothe"}
+{"role": "data_engineer", "repo": "pandas-dev/pandas", "license": "BSD-3-Clause", "pr": 59599, "title": "DOC: add See Also section to groupby.DataFrameGroupBy.prod", "author": "ktseng4096"}
+{"role": "data_engineer", "repo": "pandas-dev/pandas", "license": "BSD-3-Clause", "pr": 58238, "title": "DEPS: Drop Python 3.9", "author": "mroeschke"}
+{"role": "data_engineer", "repo": "pandas-dev/pandas", "license": "BSD-3-Clause", "pr": 58052, "title": "BUG: fixed Series.dt methods in ArrowDtype class that were returning incorrect values #57355", "author": "dusou"}
+{"role": "data_engineer", "repo": "pandas-dev/pandas", "license": "BSD-3-Clause", "pr": 56357, "title": "BUG: unstack with sort=False fails when used with the level parameter\u2026", "author": "renanffernando"}
+{"role": "data_engineer", "repo": "pandas-dev/pandas", "license": "BSD-3-Clause", "pr": 57721, "title": "update from 2022 to 2024 image", "author": "lopof"}
+{"role": "data_engineer", "repo": "pandas-dev/pandas", "license": "BSD-3-Clause", "pr": 56762, "title": "DOC: Avoid requesting data from s3 buckets from our docs", "author": "JackCollins91"}
+{"role": "data_engineer", "repo": "apache/arrow", "license": "Apache-2.0", "pr": 50375, "title": "GH-50373: [Dev][Developer Tools] Add root AGENTS.md file", "author": "thisisnic"}
+{"role": "data_engineer", "repo": "apache/arrow", "license": "Apache-2.0", "pr": 49883, "title": "GH-49884: [C++] Fix integer overflow in BufferBuilder reachable from JSON parsing", "author": "metsw24-max"}
+{"role": "data_engineer", "repo": "apache/arrow", "license": "Apache-2.0", "pr": 48345, "title": "GH-48701: [C++][Parquet] Add ALPpd encoding", "author": "prtkgaur"}
+{"role": "data_engineer", "repo": "apache/arrow", "license": "Apache-2.0", "pr": 50945, "title": "GH-50944: [C++] Replace RapidJSON with simdjson in JSON chunker", "author": "Reranko05"}
+{"role": "data_engineer", "repo": "apache/arrow", "license": "Apache-2.0", "pr": 50874, "title": "GH-50901: [C++] Replace RapidJSON with simdjson in tensor extension types", "author": "Reranko05"}
+{"role": "data_engineer", "repo": "apache/arrow", "license": "Apache-2.0", "pr": 50568, "title": "GH-50567: [C++] Introduce JsonWriter and migrate integration JSON writer", "author": "Reranko05"}
+{"role": "data_engineer", "repo": "apache/arrow", "license": "Apache-2.0", "pr": 49950, "title": "GH-47447: [C++] Fix replace_with_mask for null type arrays", "author": "AnkitAhlawat7742"}
+{"role": "data_engineer", "repo": "apache/arrow", "license": "Apache-2.0", "pr": 47663, "title": "GH-22232: [C++][Python] Introduce optional default_column_type parameter", "author": "vladborovtsov"}
+{"role": "data_engineer", "repo": "apache/arrow", "license": "Apache-2.0", "pr": 49908, "title": "GH-49888: [C++][Compute] Fix count for run-end encoded arrays with nulls", "author": "fenfeng9"}
+{"role": "data_engineer", "repo": "apache/arrow", "license": "Apache-2.0", "pr": 49381, "title": "GH-49380: [R] Remove hidden CI test chunks from setup.Rmd to fix r-de\u2026", "author": "vanshaj2023"}
+{"role": "data_engineer", "repo": "apache/arrow", "license": "Apache-2.0", "pr": 49375, "title": "GH-49310: [C++][Compute] Fix segmentation fault in pyarrow.compute.if_else", "author": "Anakin100100"}
+{"role": "data_engineer", "repo": "apache/arrow", "license": "Apache-2.0", "pr": 49256, "title": "GH-49186: [R] Support dplyr::filter_out() in Arrow dplyr backend", "author": "larry77"}
+{"role": "data_engineer", "repo": "apache/arrow", "license": "Apache-2.0", "pr": 37400, "title": "GH-34785: [C++][Parquet] Add bloom filter write support", "author": "mapleFU"}
+{"role": "data_engineer", "repo": "apache/arrow", "license": "Apache-2.0", "pr": 48653, "title": "MINOR: [R] Remove outdated TODO for integer division by zero tests", "author": "HyukjinKwon"}
+{"role": "data_engineer", "repo": "apache/arrow", "license": "Apache-2.0", "pr": 48171, "title": "GH-43660: [C++][Compute] Avoid ZeroCopyCastExec when casting Binary offset -> Binary offset types", "author": "scott-routledge2"}
+{"role": "data_engineer", "repo": "apache/arrow", "license": "Apache-2.0", "pr": 46261, "title": "GH-25025: [C++] Move non core compute kernels into separate shared library", "author": "raulcd"}
+{"role": "data_engineer", "repo": "apache/arrow", "license": "Apache-2.0", "pr": 47746, "title": "GH-47632: [CI][C++] Add a CI job for JNI on Linux", "author": "kou"}
+{"role": "data_engineer", "repo": "apache/arrow", "license": "Apache-2.0", "pr": 12865, "title": "GH-30036: [C++] Timezone-aware kernels should handle offset strings (e.g. \"+04:30\")", "author": "rok"}
+{"role": "data_engineer", "repo": "apache/arrow", "license": "Apache-2.0", "pr": 47414, "title": "GH-47373: [C++] Raise for invalid decimal precision input from the C Data Interface", "author": "WillAyd"}
+{"role": "data_engineer", "repo": "apache/arrow", "license": "Apache-2.0", "pr": 47139, "title": "GH-47123: [Python] Add Enums to PyArrow Types ", "author": "rmnskb"}
+{"role": "data_engineer", "repo": "apache/arrow", "license": "Apache-2.0", "pr": 46961, "title": "GH-46629: [Python] Add options to DatasetFactory.inspect", "author": "hadrian-reppas"}
+{"role": "data_engineer", "repo": "apache/arrow", "license": "Apache-2.0", "pr": 46017, "title": "GH-31603: [C++] Wrap Parquet encryption keys in SecureString", "author": "EnricoMi"}
+{"role": "data_engineer", "repo": "apache/arrow", "license": "Apache-2.0", "pr": 47059, "title": "GH-38532: [MATLAB] Add a `validate` method to all `arrow.array.Array` classes", "author": "sgilmore10"}
+{"role": "data_engineer", "repo": "apache/arrow", "license": "Apache-2.0", "pr": 47014, "title": "GH-38214: [MATLAB] Add a common `arrow.tabular.Tabular` MATLAB interface", "author": "sgilmore10"}
+{"role": "data_engineer", "repo": "apache/arrow", "license": "Apache-2.0", "pr": 40729, "title": "GH-40755: [JS] fix decimal conversions", "author": "dioptre"}
+{"role": "data_engineer", "repo": "apache/arrow", "license": "Apache-2.0", "pr": 46553, "title": "GH-46551: [C++] Use `std::string_view` for type schema API", "author": "Lukasdoe"}
+{"role": "data_engineer", "repo": "apache/arrow", "license": "Apache-2.0", "pr": 46271, "title": "GH-46268: [C++] Improve ArrayData docstrings", "author": "pitrou"}
+{"role": "data_engineer", "repo": "apache/arrow", "license": "Apache-2.0", "pr": 44822, "title": "GH-43573: [C++] Copy bitmap when casting from string-view to offset string and binary types", "author": "crystalxyz"}
+{"role": "data_engineer", "repo": "apache/arrow", "license": "Apache-2.0", "pr": 44630, "title": "GH-44952: [C++][Python] Add Hyperbolic Trig functions", "author": "khwilson"}
+{"role": "data_engineer", "repo": "apache/arrow", "license": "Apache-2.0", "pr": 44870, "title": "GH-44805: [Dev] Add `.editorconfig` file", "author": "pitrou"}
+{"role": "data_engineer", "repo": "apache/arrow", "license": "Apache-2.0", "pr": 43801, "title": "GH-43797: [C++] Attach `arrow::ArrayStatistics` to `arrow::ArrayData`", "author": "kou"}
+{"role": "data_engineer", "repo": "apache/arrow", "license": "Apache-2.0", "pr": 44250, "title": "GH-44249: [C++] Unify simd header includings", "author": "zanmato1984"}
+{"role": "data_engineer", "repo": "apache/arrow", "license": "Apache-2.0", "pr": 43302, "title": "GH-42247: [C++] Support casting to and from utf8_view/binary_view", "author": "felipecrv"}
+{"role": "data_engineer", "repo": "apache/arrow", "license": "Apache-2.0", "pr": 43273, "title": "GH-41909: [C++] Add arrow::ArrayStatistics", "author": "kou"}
+{"role": "data_engineer", "repo": "apache/arrow", "license": "Apache-2.0", "pr": 43173, "title": "GH-43044: [R] So-called non-API entry points", "author": "jonkeane"}
+{"role": "data_engineer", "repo": "apache/arrow", "license": "Apache-2.0", "pr": 40359, "title": "GH-40060: [C++][Python] Basic conversion of RecordBatch to Arrow Tensor - add support for different data types", "author": "AlenkaF"}
+{"role": "data_engineer", "repo": "apache/arrow", "license": "Apache-2.0", "pr": 42239, "title": "MINOR: [C++][Docs] Enhance document for RecordBatchReader::ReadNext", "author": "mapleFU"}
+{"role": "data_engineer", "repo": "apache/arrow", "license": "Apache-2.0", "pr": 42108, "title": "GH-42107: [C++][FS][Azure] Ensure setting BlobSasBuilder::Protocol", "author": "kou"}
+{"role": "data_engineer", "repo": "apache/arrow", "license": "Apache-2.0", "pr": 42067, "title": "GH-42065: [C++] Support list-views on list_slice", "author": "felipecrv"}
+{"role": "data_engineer", "repo": "apache/arrow", "license": "Apache-2.0", "pr": 41798, "title": "GH-41797: [C++][S3] Remove GetBucketRegion hack for newer AWS SDK versions", "author": "pitrou"}
+{"role": "data_engineer", "repo": "apache/superset", "license": "Apache-2.0", "pr": 44660, "title": "feat(pivot-table): restore result aggregation as a second aggregation pass", "author": "rusackas"}
+{"role": "data_engineer", "repo": "apache/superset", "license": "Apache-2.0", "pr": 44720, "title": "fix(cratedb): recognize reflected timestamp types for epoch milliseconds", "author": "aminghadersohi"}
+{"role": "data_engineer", "repo": "apache/superset", "license": "Apache-2.0", "pr": 42865, "title": "feat(dashboard-v2): introduce the dashboard editing UI and layout modes", "author": "EnxDev"}
+{"role": "data_engineer", "repo": "apache/superset", "license": "Apache-2.0", "pr": 32905, "title": "refactor(breadcrumb): Upgrade Breadcrumb component from AntD v4 to AntD v5 ", "author": "EnxDev"}
+{"role": "data_engineer", "repo": "apache/beam", "license": "Apache-2.0", "pr": 41084, "title": "Handle partial Dataflow metric updates", "author": "09Catho"}
+{"role": "data_engineer", "repo": "apache/beam", "license": "Apache-2.0", "pr": 41019, "title": "[Website] Fix the Parquet type mapping table for Beam SQL CREATE EXTERNAL TABLE", "author": "jonathansudhakar1"}
+{"role": "data_engineer", "repo": "apache/beam", "license": "Apache-2.0", "pr": 40508, "title": "[Rust SDK] Add the Cargo workspace, Gradle integration and model crate", "author": "prodriguezdefino"}
+{"role": "data_engineer", "repo": "apache/beam", "license": "Apache-2.0", "pr": 40699, "title": "Support Environment Sensitive Staging", "author": "tarun-google"}
+{"role": "data_engineer", "repo": "apache/beam", "license": "Apache-2.0", "pr": 37535, "title": "Fix temp table cleanup for continuous read in BigQueryIO", "author": "stankiewicz"}
+{"role": "data_engineer", "repo": "apache/beam", "license": "Apache-2.0", "pr": 40463, "title": "[Python] Catch PermissionDenied when checking the feature store in VertexAIFeatureStoreEnrichmentHandler", "author": "schizophrenicmaniac"}
+{"role": "data_engineer", "repo": "apache/beam", "license": "Apache-2.0", "pr": 40251, "title": "Time out RestrictionTrackers.trySplit after 5 minutes on lock contention", "author": "damccorm"}
+{"role": "data_engineer", "repo": "apache/beam", "license": "Apache-2.0", "pr": 39538, "title": "[GSoC-273] Feat: new cleaning rule to orphaned subscriptions", "author": "HansMarcus01"}
+{"role": "data_engineer", "repo": "apache/beam", "license": "Apache-2.0", "pr": 39152, "title": "[OpenTelemetry] Context propagation for Runner v1 and SimpleDoFnRunner", "author": "stankiewicz"}
+{"role": "data_engineer", "repo": "apache/beam", "license": "Apache-2.0", "pr": 39161, "title": "[Interactive Beam] Fix caching deadlock, wait race conditions, and stale graph in notebooks", "author": "ian-Liaozy"}
+{"role": "data_engineer", "repo": "apache/beam", "license": "Apache-2.0", "pr": 37530, "title": "[Java SDK] Warn when ValueState contains collection types", "author": "PDGGK"}
+{"role": "data_engineer", "repo": "apache/beam", "license": "Apache-2.0", "pr": 35223, "title": "[Beam SQL] Implement Catalog and CatalogManager", "author": "ahmedabu98"}
+{"role": "data_engineer", "repo": "apache/beam", "license": "Apache-2.0", "pr": 38376, "title": "[yaml] - mongodb write normalization", "author": "derrickaw"}
+{"role": "data_engineer", "repo": "apache/beam", "license": "Apache-2.0", "pr": 38532, "title": "Updated All Externally Visible Logs/Docs from Runner V2 to Portable Runner", "author": "TongruiLi"}
+{"role": "data_engineer", "repo": "apache/beam", "license": "Apache-2.0", "pr": 37574, "title": "Use trigger state to know if a window is new and optimize reads", "author": "arunpandianp"}
+{"role": "data_engineer", "repo": "apache/beam", "license": "Apache-2.0", "pr": 37631, "title": "Adds a new coder translator for Java SchemaCoder. ", "author": "acrites"}
+{"role": "data_engineer", "repo": "apache/beam", "license": "Apache-2.0", "pr": 38135, "title": "Allow apache-beam[gcp] to resolve with google-cloud-storage 3.x", "author": "officialasishkumar"}
+{"role": "data_engineer", "repo": "apache/beam", "license": "Apache-2.0", "pr": 38297, "title": "Optimze away WindmillWatermarkHold::clear when the cached hold is empty", "author": "arunpandianp"}
+{"role": "data_engineer", "repo": "apache/beam", "license": "Apache-2.0", "pr": 31091, "title": "Add UnboundedReaderMaxReadTimeMs to DataflowPipelineDebugOptions, deprecate UnboundedReaderMaxReadTimeSec", "author": "stankiewicz"}
+{"role": "data_engineer", "repo": "apache/beam", "license": "Apache-2.0", "pr": 36781, "title": "Implement pluggable Lineage in Java SDK", "author": "shnapz"}
+{"role": "data_engineer", "repo": "apache/beam", "license": "Apache-2.0", "pr": 38231, "title": "[BigQueryIO] Include insert error in log message if TableRow parsing fails", "author": "ahmedabu98"}
+{"role": "data_engineer", "repo": "apache/beam", "license": "Apache-2.0", "pr": 38081, "title": "CP portable date java and model changes", "author": "ahmedabu98"}
+{"role": "data_engineer", "repo": "apache/beam", "license": "Apache-2.0", "pr": 37840, "title": "Add a FailoverChannel wrapper on top of IsolationChannel to maintain a set of primary and failover channel.", "author": "parveensania"}
+{"role": "data_engineer", "repo": "apache/beam", "license": "Apache-2.0", "pr": 37846, "title": "[Dataflow Logging handler] Change @LazyInit to AtomicBoolean", "author": "arunpandianp"}
+{"role": "data_engineer", "repo": "apache/beam", "license": "Apache-2.0", "pr": 37151, "title": "[Dataflow Streaming] Add WindmillTagEncodingV2.", "author": "arunpandianp"}
+{"role": "data_engineer", "repo": "apache/beam", "license": "Apache-2.0", "pr": 32081, "title": "make FieldValueTypeInformation creators take a TypeDescriptor parameter", "author": "tilgalas"}
+{"role": "data_engineer", "repo": "apache/beam", "license": "Apache-2.0", "pr": 36200, "title": "Timeout execution tree creation for SDK worker ops.", "author": "tvalentyn"}
+{"role": "data_engineer", "repo": "apache/beam", "license": "Apache-2.0", "pr": 36283, "title": "[Dataflow Streaming] Move functionality creating windmill tags to a common class.", "author": "arunpandianp"}
+{"role": "data_engineer", "repo": "apache/beam", "license": "Apache-2.0", "pr": 36112, "title": "Add deterministic redistribute sharding for KafkaIO read.", "author": "tomstepp"}
+{"role": "data_engineer", "repo": "apache/beam", "license": "Apache-2.0", "pr": 36140, "title": "fix(pubsub): handle pubsub message attributes correctly in write ", "author": "liferoad"}
+{"role": "data_engineer", "repo": "apache/beam", "license": "Apache-2.0", "pr": 36165, "title": "[Dataflow Streaming] Reuse ByteStringOutputStream buffers to reduce GC overhead", "author": "arunpandianp"}
+{"role": "data_engineer", "repo": "apache/beam", "license": "Apache-2.0", "pr": 36149, "title": "Fix PostCommit Python ValidatesRunner Dataflow job", "author": "Amar3tto"}
+{"role": "data_engineer", "repo": "apache/beam", "license": "Apache-2.0", "pr": 36003, "title": "update description and logs for timeout", "author": "LEEKYE"}
+{"role": "data_engineer", "repo": "apache/beam", "license": "Apache-2.0", "pr": 35391, "title": "Adds a pipeline option to terminate processing of an element after a timeout (python)", "author": "LEEKYE"}
+{"role": "data_engineer", "repo": "apache/beam", "license": "Apache-2.0", "pr": 34398, "title": "[1/2] sdks/python: enrich data with CloudSQL [PostgreSQL, MySQL, SQLServer]", "author": "moawnallah"}
+{"role": "data_engineer", "repo": "apache/beam", "license": "Apache-2.0", "pr": 35120, "title": "Add dataflow option", "author": "LEEKYE"}
+{"role": "data_engineer", "repo": "apache/beam", "license": "Apache-2.0", "pr": 35373, "title": "Distinguishing bigquery logging failures severities", "author": "TanuSharma2511"}
+{"role": "data_engineer", "repo": "apache/beam", "license": "Apache-2.0", "pr": 34495, "title": "\u2728 Upgrade sidepanel extension to JupyterLab 4.x compatibility", "author": "Chenzo1001"}
+{"role": "data_engineer", "repo": "apache/beam", "license": "Apache-2.0", "pr": 34505, "title": "[KafkaIO] BUG FIX : fix-ReadFromKafkaViaSDF-bug-shall-set-coder", "author": "yyfhust"}
+{"role": "data_engineer", "repo": "apache/beam", "license": "Apache-2.0", "pr": 34539, "title": "consume flow control settings updates from job settings", "author": "m-trieu"}
+{"role": "data_engineer", "repo": "delta-io/delta", "license": "Apache-2.0", "pr": 4361, "title": "[Kernel] Expose withSchema API to enable schema evolution", "author": "amogh-jahagirdar"}
+{"role": "data_engineer", "repo": "delta-io/delta", "license": "Apache-2.0", "pr": 5320, "title": "[Spark]Refactor Spark project structure to combine both Dsv1 connector and kernel backed Dsv2 connector", "author": "huan233usc"}
+{"role": "data_engineer", "repo": "delta-io/delta", "license": "Apache-2.0", "pr": 4425, "title": "[Kernel] Support enabling row tracking in Kernel", "author": "qiyuandong-db"}
+{"role": "data_engineer", "repo": "delta-io/delta", "license": "Apache-2.0", "pr": 4451, "title": "[Kernel] Initial refactor to TransactionBuilder to support replace table in the future", "author": "allisonport-db"}
+{"role": "data_engineer", "repo": "delta-io/delta", "license": "Apache-2.0", "pr": 4369, "title": "[Kernel] Support creating remove actions for Iceberg metadata conversion", "author": "allisonport-db"}
+{"role": "data_engineer", "repo": "delta-io/delta", "license": "Apache-2.0", "pr": 4319, "title": "[Kernel][Clustering #2] add getPhysicalColumnNameAndDataType util in ColumnMapping ", "author": "KaiqiJinWow"}
+{"role": "data_engineer", "repo": "delta-io/delta", "license": "Apache-2.0", "pr": 3342, "title": "[Kernel][Writes] Add support for writing data file stats", "author": "raveeram-db"}
+{"role": "data_engineer", "repo": "delta-io/delta", "license": "Apache-2.0", "pr": 4208, "title": "[Kernel] New tests for Timestamp_NTZ writes", "author": "anoopj"}
+{"role": "data_engineer", "repo": "delta-io/delta", "license": "Apache-2.0", "pr": 4159, "title": "[Kernel] Integrate `TableFeature` framework in read and write path", "author": "vkorukanti"}
+{"role": "data_engineer", "repo": "delta-io/delta", "license": "Apache-2.0", "pr": 3555, "title": "[Kernel] Add editable property to TableConfig", "author": "ilicmarkodb"}
+{"role": "data_engineer", "repo": "delta-io/delta", "license": "Apache-2.0", "pr": 3435, "title": "[Kernel] Add get method to FieldMetadata for easier extraction of value in the correct type", "author": "nastra"}
+{"role": "data_engineer", "repo": "delta-io/delta", "license": "Apache-2.0", "pr": 3393, "title": "[Kernel] Add column mapping metadata update functionality", "author": "nastra"}
+{"role": "data_engineer", "repo": "delta-io/delta", "license": "Apache-2.0", "pr": 2662, "title": "[Kernel] Support getting snapshots by timestamp (time-travel)", "author": "allisonport-db"}
+{"role": "data_engineer", "repo": "delta-io/delta", "license": "Apache-2.0", "pr": 2433, "title": "[Kernel][Data skipping] Initial end-to-end support for data skipping for a small set expressions (AND, =, <, <=, >, >=)", "author": "allisonport-db"}
+{"role": "data_engineer", "repo": "apache/hudi", "license": "Apache-2.0", "pr": 18312, "title": "docs: Update build steps using profiles in Developer Setup", "author": "rangareddy"}
+{"role": "data_engineer", "repo": "apache/hudi", "license": "Apache-2.0", "pr": 14246, "title": "docs: add video blog for Trino time travel queries of Hudi Tables", "author": "deepakpanda93"}
+{"role": "data_engineer", "repo": "apache/hudi", "license": "Apache-2.0", "pr": 13038, "title": "Add New blogs related to Apache Hudi", "author": "dipankarmazumdar"}
+{"role": "data_engineer", "repo": "apache/hudi", "license": "Apache-2.0", "pr": 11861, "title": "[HUDI-8137] Support time travel query on MDT in Spark Datasource", "author": "jonvex"}
+{"role": "data_engineer", "repo": "apache/hudi", "license": "Apache-2.0", "pr": 10763, "title": "[HUDI-7429] Fixing average record size estimation for delta commits", "author": "nsivabalan"}
+{"role": "data_engineer", "repo": "apache/hudi", "license": "Apache-2.0", "pr": 11543, "title": "[MINOR] if sync mode is glue, fix the sync tool class", "author": "prabodh1194"}
+{"role": "data_engineer", "repo": "apache/hudi", "license": "Apache-2.0", "pr": 11472, "title": "[HUDI-7903] Fix storage partition stats index to skip data", "author": "codope"}
+{"role": "data_engineer", "repo": "apache/hudi", "license": "Apache-2.0", "pr": 11411, "title": "[MINOR] Remove calcite dependency", "author": "CTTY"}
+{"role": "data_engineer", "repo": "apache/hudi", "license": "Apache-2.0", "pr": 11162, "title": "[HUDI-7146] Integrate secondary index on reader path", "author": "codope"}
+{"role": "data_engineer", "repo": "trinodb/trino", "license": "Apache-2.0", "pr": 27153, "title": "Add Trino 479 release notes", "author": "chenjian2664"}
+{"role": "data_engineer", "repo": "trinodb/trino", "license": "Apache-2.0", "pr": 21088, "title": "Add Trino 442 release notes", "author": "colebow"}
+{"role": "data_engineer", "repo": "trinodb/trino", "license": "Apache-2.0", "pr": 21472, "title": "Add Trino 445 release notes", "author": "colebow"}
+{"role": "data_engineer", "repo": "trinodb/trino", "license": "Apache-2.0", "pr": 21753, "title": "Add Trino 446 release notes", "author": "colebow"}
+{"role": "data_engineer", "repo": "trinodb/trino", "license": "Apache-2.0", "pr": 21873, "title": "Add Trino 447 release notes", "author": "colebow"}
+{"role": "data_engineer", "repo": "trinodb/trino", "license": "Apache-2.0", "pr": 22350, "title": "Modify alluxio version to stable 2.9.5", "author": "jja725"}
+{"role": "data_engineer", "repo": "trinodb/trino", "license": "Apache-2.0", "pr": 21697, "title": "Fail implicitly assigning null to non-null column in MERGE", "author": "chenjian2664"}
+{"role": "data_engineer", "repo": "trinodb/trino", "license": "Apache-2.0", "pr": 21397, "title": "Fail Driver on exception from processNewSources", "author": "losipiuk"}
+{"role": "data_engineer", "repo": "trinodb/trino", "license": "Apache-2.0", "pr": 21130, "title": "Add support for count distinct pushdown for snowflake", "author": "chenjian2664"}
+{"role": "data_engineer", "repo": "trinodb/trino", "license": "Apache-2.0", "pr": 17909, "title": "Add Snowflake connector", "author": "dprophet"}
+{"role": "data_engineer", "repo": "trinodb/trino", "license": "Apache-2.0", "pr": 20844, "title": "Fix temporal predicates in MVs", "author": "mwd410"}
+{"role": "data_engineer", "repo": "trinodb/trino", "license": "Apache-2.0", "pr": 20454, "title": "Factor out TestExponentialGrowthPartitionMemoryEstimator.makeFactory", "author": "dekimir"}
+{"role": "data_engineer", "repo": "trinodb/trino", "license": "Apache-2.0", "pr": 20602, "title": "Extend Alluxio support to Iceberg connector", "author": "amoghmargoor"}
+{"role": "data_engineer", "repo": "trinodb/trino", "license": "Apache-2.0", "pr": 20404, "title": "Add Trino 437 release notes", "author": "colebow"}
+{"role": "data_engineer", "repo": "apache/kafka", "license": "Apache-2.0", "pr": 23319, "title": "MINOR: add missing java.util.Collections import", "author": "harmadasg"}
+{"role": "data_engineer", "repo": "apache/kafka", "license": "Apache-2.0", "pr": 22307, "title": "KAFKA-18998: Move AuthHelper to server module", "author": "FrankYang0529"}
+{"role": "data_engineer", "repo": "apache/kafka", "license": "Apache-2.0", "pr": 21483, "title": "KAFKA-18608: Add Support for OAuth Client Assertion to client_credentials Grant Type", "author": "prabhashkr"}
+{"role": "data_engineer", "repo": "apache/kafka", "license": "Apache-2.0", "pr": 20837, "title": "KAFKA-17541:[2/2] Improve handling of delivery count", "author": "DL1231"}
+{"role": "data_engineer", "repo": "apache/kafka", "license": "Apache-2.0", "pr": 20159, "title": "KAFKA-17019: Producer TimeoutException should include root cause", "author": "chickenchickenlove"}
+{"role": "data_engineer", "repo": "apache/kafka", "license": "Apache-2.0", "pr": 17564, "title": "Introduce the streams membership manager", "author": "cadonna"}
+{"role": "data_engineer", "repo": "apache/kafka", "license": "Apache-2.0", "pr": 17858, "title": "KAFKA-18013: Add AutoOffsetResetStrategy internal class", "author": "omkreddy"}
+{"role": "data_engineer", "repo": "apache/kafka", "license": "Apache-2.0", "pr": 19914, "title": "KAFKA-19357: AsyncConsumer#close hangs as commitAsync never completes when coordinator is missing", "author": "Mirai1129"}
+{"role": "data_engineer", "repo": "apache/kafka", "license": "Apache-2.0", "pr": 20414, "title": "KAFKA-19645: add a lower bound to num.replica.fetchers", "author": "DL1231"}
+{"role": "data_engineer", "repo": "apache/kafka", "license": "Apache-2.0", "pr": 20280, "title": "KAFKA-19567: Added the check for underlying partition being the leader in delayedShareFetch tryComplete method", "author": "chirag-wadhwa5"}
+{"role": "data_engineer", "repo": "apache/kafka", "license": "Apache-2.0", "pr": 19679, "title": "MINOR: Fix unchecked type warnings in several test classes", "author": "YutaLin"}
+{"role": "data_engineer", "repo": "apache/kafka", "license": "Apache-2.0", "pr": 19581, "title": "KAFKA-18855: Slice API for MemoryRecords", "author": "apoorvmittal10"}
+{"role": "data_engineer", "repo": "apache/kafka", "license": "Apache-2.0", "pr": 19634, "title": "MINOR: Small cleanups in clients tests", "author": "wernerdv"}
+{"role": "data_engineer", "repo": "apache/kafka", "license": "Apache-2.0", "pr": 19431, "title": "KAFKA-19115: Utilize initialized topics info to verify delete share group offsets", "author": "chirag-wadhwa5"}
+{"role": "data_engineer", "repo": "apache/kafka", "license": "Apache-2.0", "pr": 18976, "title": "KAFKA-16718-2/n: KafkaAdminClient and GroupCoordinator implementation for DeleteShareGroupOffsets RPC", "author": "chirag-wadhwa5"}
+{"role": "data_engineer", "repo": "apache/kafka", "license": "Apache-2.0", "pr": 19369, "title": "KAFKA-19084: Port KAFKA-16224, KAFKA-16764 for ShareConsumers", "author": "ShivsundarR"}
+{"role": "data_engineer", "repo": "apache/kafka", "license": "Apache-2.0", "pr": 19277, "title": "MINOR: migrate BrokerCompressionTest to storage module", "author": "TaiJuWu"}
+{"role": "data_engineer", "repo": "apache/kafka", "license": "Apache-2.0", "pr": 18737, "title": "KAFKA-18641: AsyncKafkaConsumer could lose records with auto offset commit", "author": "frankvicky"}
+{"role": "data_engineer", "repo": "apache/kafka", "license": "Apache-2.0", "pr": 18819, "title": "KAFKA-16717 [1/2]: Add AdminClient.alterShareGroupOffsets", "author": "JimmyWang6"}
+{"role": "data_engineer", "repo": "apache/kafka", "license": "Apache-2.0", "pr": 18671, "title": "[KAFKA-16720] AdminClient Support for ListShareGroupOffsets (2/2)", "author": "sjhajharia"}
+{"role": "data_engineer", "repo": "apache/kafka", "license": "Apache-2.0", "pr": 18702, "title": "KAFKA-18645: New consumer should align close timeout handling with classic consumer", "author": "frankvicky"}
+{"role": "data_engineer", "repo": "apache/kafka", "license": "Apache-2.0", "pr": 18346, "title": "KAFKA-18363 Clean up Server config documents which contained zookeeper", "author": "m1a2st"}
+{"role": "data_engineer", "repo": "apache/kafka", "license": "Apache-2.0", "pr": 18554, "title": "KAFKA-18529: ConsumerRebootstrapTest should run for async consumer", "author": "TaiJuWu"}
+{"role": "data_engineer", "repo": "apache/kafka", "license": "Apache-2.0", "pr": 18573, "title": "KAFKA-18431: Remove KafkaController", "author": "FrankYang0529"}
+{"role": "data_engineer", "repo": "apache/kafka", "license": "Apache-2.0", "pr": 18174, "title": "KAFKA-18232: Add share group state topic prune metrics.", "author": "smjn"}
+{"role": "data_engineer", "repo": "apache/kafka", "license": "Apache-2.0", "pr": 18542, "title": "KAFKA-18399 Remove ZooKeeper from KafkaApis (12/N): clean up ZKMetadataCache, KafkaController and raftSupport", "author": "TaiJuWu"}
+{"role": "data_engineer", "repo": "apache/kafka", "license": "Apache-2.0", "pr": 18459, "title": "KAFKA-18452: Implemented batch size in acquired records", "author": "apoorvmittal10"}
+{"role": "data_engineer", "repo": "apache/kafka", "license": "Apache-2.0", "pr": 18050, "title": "KAFKA-18034: CommitRequestManager should fail pending requests on fatal coordinator errors", "author": "m1a2st"}
+{"role": "data_engineer", "repo": "apache/kafka", "license": "Apache-2.0", "pr": 18466, "title": "KAFKA-17825: Update docs for ByteBufferDeserializer changes in 3.6 release", "author": "mjsax"}
+{"role": "data_engineer", "repo": "apache/kafka", "license": "Apache-2.0", "pr": 16263, "title": "KAFKA-16747: Implemented share sessions and contexts for share fetch requests", "author": "adixitconfluent"}
+{"role": "data_engineer", "repo": "apache/kafka", "license": "Apache-2.0", "pr": 16043, "title": "KAFKA-16764: New consumer should throw InvalidTopicException on poll when invalid topic in metadata.", "author": "appchemist"}
+{"role": "data_engineer", "repo": "apache/kafka", "license": "Apache-2.0", "pr": 15576, "title": "KAFKA-16272: Update connect_distributed_test.py to support KIP-848\u2019s group protocol config", "author": "philipnee"}
+{"role": "data_engineer", "repo": "apache/kafka", "license": "Apache-2.0", "pr": 18210, "title": "KAFKA-18259: Documentation for consumer auto.offset.reset contains in\u2026", "author": "frankvicky"}
+{"role": "data_engineer", "repo": "apache/kafka", "license": "Apache-2.0", "pr": 18096, "title": "KAFKA-18014: Add duration based offset reset option for ShareConsumer", "author": "peterxcli"}
+{"role": "data_engineer", "repo": "apache/kafka", "license": "Apache-2.0", "pr": 17199, "title": "KAFKA-16143: New JMX metrics for AsyncKafkaConsumer", "author": "FrankYang0529"}
+{"role": "data_engineer", "repo": "apache/kafka", "license": "Apache-2.0", "pr": 17440, "title": "KAFKA-17696 New consumer background operations unaware of metadata errors", "author": "m1a2st"}
+{"role": "data_engineer", "repo": "apache/kafka", "license": "Apache-2.0", "pr": 16899, "title": "KAFKA-17338 ConsumerConfig should prevent using partition assignors with CONSUMER group protocol", "author": "m1a2st"}
+{"role": "data_engineer", "repo": "apache/kafka", "license": "Apache-2.0", "pr": 18064, "title": "KAFKA-18148: Remove exceptions from method signatures in Persister", "author": "msureshpro"}
+{"role": "data_engineer", "repo": "apache/kafka", "license": "Apache-2.0", "pr": 16842, "title": "KAFKA-17002: Integrated partition leader epoch for Persister APIs (KIP-932)", "author": "apoorvmittal10"}
+{"role": "data_engineer", "repo": "apache/kafka", "license": "Apache-2.0", "pr": 17739, "title": "KAFKA-17948: Potential issue during tryComplete and onComplete simultaneous calls to access global variables", "author": "adixitconfluent"}
+{"role": "data_engineer", "repo": "apache/datafusion", "license": "Apache-2.0", "pr": 13240, "title": "Use LogicalType for TypeSignature `Numeric` and `String`, `Coercible`", "author": "jayzhan211"}
+{"role": "data_engineer", "repo": "apache/datafusion", "license": "Apache-2.0", "pr": 12864, "title": "Infer data type from schema for `Values` and add struct coercion to `coalesce`", "author": "jayzhan211"}
+{"role": "data_engineer", "repo": "apache/datafusion", "license": "Apache-2.0", "pr": 8988, "title": "feat: issue #8969 adding position function", "author": "Lordworms"}
+{"role": "data_engineer", "repo": "lancedb/lancedb", "license": "Apache-2.0", "pr": 3271, "title": "feat(nodejs): add Scannable primitive for streaming ingestion", "author": "Its-Tanay"}
+{"role": "data_engineer", "repo": "lancedb/lancedb", "license": "Apache-2.0", "pr": 2910, "title": "feat: enable huggingface feature by default", "author": "Xuanwo"}
+{"role": "data_engineer", "repo": "lancedb/lancedb", "license": "Apache-2.0", "pr": 2831, "title": "feat: support stable row IDs via storage_options", "author": "jmhsieh"}
+{"role": "data_engineer", "repo": "lancedb/lancedb", "license": "Apache-2.0", "pr": 1688, "title": "fix(EmbeddingFunction): modify safe_model_dump to explicitly exclude class fields with underscore", "author": "rjrobben"}
+{"role": "data_engineer", "repo": "apache/flink", "license": "Apache-2.0", "pr": 28790, "title": "[FLINK-38262][table] show connections operation", "author": "Shekharrajak"}
+{"role": "data_engineer", "repo": "apache/flink", "license": "Apache-2.0", "pr": 29628, "title": "[FLINK-41086][table] Return NULL from `JSON_LENGTH` and `JSON_TYPE` when a JSON path function fails", "author": "ykisana"}
+{"role": "data_engineer", "repo": "apache/flink", "license": "Apache-2.0", "pr": 29481, "title": "[FLINK-40989][table-planner] Compare MAP values by value instead of by reference", "author": "raminqaf"}
+{"role": "data_engineer", "repo": "apache/flink", "license": "Apache-2.0", "pr": 28792, "title": "[FLINK-38262][table] describe connection operation", "author": "Shekharrajak"}
+{"role": "data_engineer", "repo": "apache/flink", "license": "Apache-2.0", "pr": 29296, "title": "[FLINK-40809][FLINK-40831][table] Do no count an updated record as a new match in StreamingJoinOperator", "author": "gustavodemorais"}
+{"role": "data_engineer", "repo": "apache/flink", "license": "Apache-2.0", "pr": 28791, "title": "[FLINK-38262][table] show create connection operation", "author": "Shekharrajak"}
+{"role": "data_engineer", "repo": "apache/flink", "license": "Apache-2.0", "pr": 28948, "title": "[FLINK-40356][table] Add new MapFromEntries function", "author": "VasShabu"}
+{"role": "data_engineer", "repo": "apache/flink", "license": "Apache-2.0", "pr": 28978, "title": "[FLINK-40390][table] Optimised JSON_LENGTH codegen", "author": "VasShabu"}
+{"role": "data_engineer", "repo": "apache/flink", "license": "Apache-2.0", "pr": 28305, "title": "[FLINK-39835][runtime] AsyncWaitOperator supports soft backpressure to avoid blocking unaligned checkpoint", "author": "pltbkd"}
+{"role": "data_engineer", "repo": "apache/flink", "license": "Apache-2.0", "pr": 28329, "title": "[FLINK-39781][table] Add LateralSnapshotJoinOperator with two-phase LOAD/JOIN execution", "author": "fhueske"}
+{"role": "data_engineer", "repo": "apache/flink", "license": "Apache-2.0", "pr": 28178, "title": "[FLINK-39672][docs] Document Java records as supported POJO types", "author": "liuml07"}
+{"role": "data_engineer", "repo": "apache/flink", "license": "Apache-2.0", "pr": 28177, "title": "[FLINK-39672][docs] Document Java records as supported POJO types", "author": "liuml07"}
+{"role": "data_engineer", "repo": "apache/flink", "license": "Apache-2.0", "pr": 28175, "title": "[FLINK-39672][docs] Document Java records as supported POJO types", "author": "liuml07"}
+{"role": "data_engineer", "repo": "apache/flink", "license": "Apache-2.0", "pr": 28176, "title": "[FLINK-39672][docs] Document Java records as supported POJO types", "author": "liuml07"}
+{"role": "data_engineer", "repo": "apache/flink", "license": "Apache-2.0", "pr": 28179, "title": "[FLINK-39672][docs] Document Java records as supported POJO types", "author": "liuml07"}
+{"role": "data_engineer", "repo": "apache/flink", "license": "Apache-2.0", "pr": 27883, "title": "[FLINK-39388][tests] Fix flaky DataGeneratorSourceITCase#testGatedRateLimiter", "author": "featzhang"}
+{"role": "data_engineer", "repo": "apache/flink", "license": "Apache-2.0", "pr": 27874, "title": "[FLINK-38899][runtime-web] Introduce the Rescales/History sub-page for streaming jobs with the adaptive scheduler enabled", "author": "och5351"}
+{"role": "data_engineer", "repo": "apache/flink", "license": "Apache-2.0", "pr": 27805, "title": "[FLINK-39282][docs] Translate \"Balanced Tasks Scheduling\" page into Chinese", "author": "Vincent-Woo"}
+{"role": "data_engineer", "repo": "apache/flink", "license": "Apache-2.0", "pr": 27552, "title": "[FLINK-39042][webui] Make watermark timestamps timezone-aware and configurable", "author": "featzhang"}
+{"role": "data_engineer", "repo": "apache/flink", "license": "Apache-2.0", "pr": 26301, "title": "[FLINK-37478] Adding service labels to flink config", "author": "jklaw90"}
+{"role": "data_engineer", "repo": "apache/flink", "license": "Apache-2.0", "pr": 25834, "title": "[FLINK-35014] SqlNode to operation conversion for models", "author": "lihaosky"}
+{"role": "data_engineer", "repo": "apache/flink", "license": "Apache-2.0", "pr": 26082, "title": "[FLINK-36352][doc] Remove Scala DataStream API related doc", "author": "X-czh"}
+{"role": "data_engineer", "repo": "apache/flink", "license": "Apache-2.0", "pr": 26316, "title": "[FLINK-37426][FLIP-481] Introduce Event Reporting", "author": "pnowojski"}
+{"role": "data_engineer", "repo": "apache/flink", "license": "Apache-2.0", "pr": 26299, "title": "[FLINK-37460][state] Make state processor API checkpoint ID configurable", "author": "gaborgsomogyi"}
+{"role": "data_engineer", "repo": "apache/flink", "license": "Apache-2.0", "pr": 26253, "title": "[FLINK-37425] Sanity check before ForSt cache created", "author": "Zakelly"}
+{"role": "data_engineer", "repo": "apache/flink", "license": "Apache-2.0", "pr": 26202, "title": "[FLINK-37367][state/forst] Make ForSt inherit uploaded SST files after restorations.", "author": "AlexYinHan"}
+{"role": "data_engineer", "repo": "apache/flink", "license": "Apache-2.0", "pr": 26204, "title": "[FLINK-36172][metrics][rest] Optimize transient metric cleanup", "author": "fdc91"}
+{"role": "data_engineer", "repo": "apache/flink", "license": "Apache-2.0", "pr": 26167, "title": "[FLINK-37336][python] Introduce TablePipeline descriptor to Python Table API", "author": "autophagy"}
+{"role": "data_engineer", "repo": "apache/flink", "license": "Apache-2.0", "pr": 26119, "title": "[FLINK-36336][doc] Remove deprecated DataSet API related contents in documentations", "author": "codenohup"}
+{"role": "data_engineer", "repo": "apache/flink", "license": "Apache-2.0", "pr": 26113, "title": "[FLINK-37267][table] Add support for UNNEST WITH ORDINALITY", "author": "gustavodemorais"}
+{"role": "data_engineer", "repo": "apache/flink", "license": "Apache-2.0", "pr": 26154, "title": "[FLINK-37310][doc] SQL connector for keyed savepoint data documentation", "author": "gaborgsomogyi"}
+{"role": "data_engineer", "repo": "apache/flink", "license": "Apache-2.0", "pr": 26022, "title": "[FLINK-37175][table] Add the built-in function JSON for JSON_OBJECT", "author": "gustavodemorais"}
+{"role": "data_engineer", "repo": "apache/flink", "license": "Apache-2.0", "pr": 26064, "title": "[FLINK-37087][doc] Add docs for alter materialized table as query", "author": "hackergin"}
+{"role": "data_engineer", "repo": "apache/flink", "license": "Apache-2.0", "pr": 26058, "title": "[FLINK-37205][python] Correct the state cache behavior during bump beam version", "author": "dianfu"}
+{"role": "data_engineer", "repo": "apache/flink", "license": "Apache-2.0", "pr": 25947, "title": "[FLINK-37091][table-common] Remove deprecated interface CatalogLock", "author": "lsyldliu"}
+{"role": "data_engineer", "repo": "apache/flink", "license": "Apache-2.0", "pr": 25171, "title": "[FLINK-36002] Add CompiledPlan annotations to BatchExecMatch", "author": "jnh5y"}
+{"role": "data_engineer", "repo": "apache/flink", "license": "Apache-2.0", "pr": 25290, "title": "Add docs and config entry for default log level config setting", "author": "rmoff"}
+{"role": "data_engineer", "repo": "apache/flink", "license": "Apache-2.0", "pr": 24939, "title": "[FLINK-25537] [JUnit5 Migration] Module: flink-core", "author": "GOODBOY008"}
+{"role": "data_engineer", "repo": "apache/flink", "license": "Apache-2.0", "pr": 25003, "title": "[FLINK-35728][python] Move conda url from repo.continuum.io to repo.anaconda.com", "author": "Samrat002"}
+{"role": "data_engineer", "repo": "apache/flink", "license": "Apache-2.0", "pr": 23514, "title": "[FLINK-32073][checkpoint] Implement file merging in snapshot", "author": "AlexYinHan"}
+{"role": "devops", "repo": "helm/helm", "license": "Apache-2.0", "pr": 13665, "title": "chore: Remove unused `WaitAndGetCompletedPodPhase`", "author": "gjenkins8"}
+{"role": "devops", "repo": "helm/helm", "license": "Apache-2.0", "pr": 31383, "title": "Avoid accessing .Items on nil object", "author": "dirkmueller"}
+{"role": "devops", "repo": "helm/helm", "license": "Apache-2.0", "pr": 13480, "title": "Make the authorizer and registry authorizer configurable", "author": "rynowak"}
+{"role": "devops", "repo": "helm/helm", "license": "Apache-2.0", "pr": 11726, "title": "Improve helm dependency update performance", "author": "JvD-Ericsson"}
+{"role": "devops", "repo": "helm/helm", "license": "Apache-2.0", "pr": 12649, "title": "fix: wrong cli description", "author": "yyzxw"}
+{"role": "devops", "repo": "helm/helm", "license": "Apache-2.0", "pr": 11878, "title": "feat: pass basic auth to env-vars when running download plugins", "author": "Exchizz"}
+{"role": "devops", "repo": "helm/helm", "license": "Apache-2.0", "pr": 11387, "title": "fix post install hook deletion due to before-hook-creation policy", "author": "zak905"}
+{"role": "devops", "repo": "argoproj/argo-cd", "license": "Apache-2.0", "pr": 27579, "title": "docs: specify ApplicationSet can be installed in any namespace", "author": "dancer1325"}
+{"role": "devops", "repo": "argoproj/argo-cd", "license": "Apache-2.0", "pr": 23609, "title": "feat(cli): add 'get-resource' command (#23196)", "author": "cjcocokrisp"}
+{"role": "devops", "repo": "argoproj/argo-cd", "license": "Apache-2.0", "pr": 25812, "title": "docs: Use udp to find preferred outbound ip address", "author": "jsoref"}
+{"role": "devops", "repo": "argoproj/argo-cd", "license": "Apache-2.0", "pr": 24354, "title": "fix(health): remove CronJob progressing status", "author": "agaudreault"}
+{"role": "devops", "repo": "argoproj/argo-cd", "license": "Apache-2.0", "pr": 23187, "title": "fix(appset): progressive sync loop when application has sync errors ", "author": "agaudreault"}
+{"role": "devops", "repo": "argoproj/argo-cd", "license": "Apache-2.0", "pr": 23669, "title": "docs: Improve developer guide", "author": "reggie-k"}
+{"role": "devops", "repo": "argoproj/argo-cd", "license": "Apache-2.0", "pr": 23002, "title": "chore: initial support for tilt based development (#22337)", "author": "FourFifthsCode"}
+{"role": "devops", "repo": "argoproj/argo-cd", "license": "Apache-2.0", "pr": 23375, "title": "chore(cli): fix `argocd admin repo` command usage docs and examples", "author": "chengfang"}
+{"role": "devops", "repo": "argoproj/argo-cd", "license": "Apache-2.0", "pr": 23211, "title": "chore(sonar): Fix sonar warnings in applicationset/generators/duck_type.go", "author": "olivergondza"}
+{"role": "devops", "repo": "argoproj/argo-cd", "license": "Apache-2.0", "pr": 22043, "title": "fix: do not fail on manifest-like yaml files - fixes #21934", "author": "CefBoud"}
+{"role": "devops", "repo": "argoproj/argo-cd", "license": "Apache-2.0", "pr": 21702, "title": "fix(cli): Prevent Get & Sync from Hanging on Invalid Application Spec", "author": "almoelda"}
+{"role": "devops", "repo": "argoproj/argo-cd", "license": "Apache-2.0", "pr": 22416, "title": "feat: add repository_id to AppSet generators (#15820)", "author": "geichelberger"}
+{"role": "devops", "repo": "argoproj/argo-cd", "license": "Apache-2.0", "pr": 22440, "title": "fix: update field name from syncPolicy.automated.enable to enabled", "author": "anandrkskd"}
+{"role": "devops", "repo": "argoproj/argo-cd", "license": "Apache-2.0", "pr": 22705, "title": "docs: remove argocd installation redundant steps for Mac users", "author": "afzal442"}
+{"role": "devops", "repo": "argoproj/argo-cd", "license": "Apache-2.0", "pr": 21172, "title": "fix(appset): Reconcile appset only once when appset is refreshed (#21171)", "author": "dacofr"}
+{"role": "devops", "repo": "argoproj/argo-cd", "license": "Apache-2.0", "pr": 22634, "title": "fix: fixing back cherry-pick commit for #20222", "author": "alexmt"}
+{"role": "devops", "repo": "argoproj/argo-cd", "license": "Apache-2.0", "pr": 21561, "title": "feat: Add link to get the list of applications of a cluster/project", "author": "almoelda"}
+{"role": "devops", "repo": "argoproj/argo-cd", "license": "Apache-2.0", "pr": 22350, "title": "fix(docs): update --auth-token description in argocd_appset_update.md to account for environment variable", "author": "chengfang"}
+{"role": "devops", "repo": "argoproj/argo-cd", "license": "Apache-2.0", "pr": 20486, "title": "fix: ApplicationSet webhooks should use stricter comparison of repository URL", "author": "dacofr"}
+{"role": "devops", "repo": "argoproj/argo-cd", "license": "Apache-2.0", "pr": 19938, "title": "feat: Change the file name convention when downloading pod logs", "author": "itay-nvn-nv"}
+{"role": "devops", "repo": "argoproj/argo-cd", "license": "Apache-2.0", "pr": 21184, "title": "docs: add link to sprig website in the template docs site", "author": "KyriosGN0"}
+{"role": "devops", "repo": "argoproj/argo-cd", "license": "Apache-2.0", "pr": 19917, "title": "fix: prevent crash during timer expiration after stream is closed", "author": "morapet"}
+{"role": "devops", "repo": "argoproj/argo-cd", "license": "Apache-2.0", "pr": 19743, "title": "chore: improve error logs (#10592)", "author": "eogns47"}
+{"role": "devops", "repo": "argoproj/argo-cd", "license": "Apache-2.0", "pr": 19579, "title": "fix: Refine resource option evaluation for `argocd app sync` command(#17397)", "author": "eugene70"}
+{"role": "devops", "repo": "argoproj/argo-cd", "license": "Apache-2.0", "pr": 19309, "title": "feat: gracefully shut down repo-server on SIGTERM", "author": "crenshaw-dev"}
+{"role": "devops", "repo": "argoproj/argo-cd", "license": "Apache-2.0", "pr": 19002, "title": "fix: Fixes x509 cert issue by passing trusted certs via CM for BitBucketServer and GitLab", "author": "appiepollo14"}
+{"role": "devops", "repo": "argoproj/argo-cd", "license": "Apache-2.0", "pr": 18972, "title": "chore: Use more optimal iterate hierarchy v2 (#18929)", "author": "andrii-korotkov-verkada"}
+{"role": "devops", "repo": "argoproj/argo-cd", "license": "Apache-2.0", "pr": 15950, "title": "docs: mention that the argocd diff command does not include secrets", "author": "ario0"}
+{"role": "devops", "repo": "prometheus/prometheus", "license": "Apache-2.0", "pr": 20185, "title": "discovery/aws: align ElastiCache serverless cache label names with the documentation", "author": "kamothi"}
+{"role": "devops", "repo": "prometheus/prometheus", "license": "Apache-2.0", "pr": 17205, "title": "Remote Write: Add experimental flag `convert_nhcb_to_classic`", "author": "Naman-B-Parlecha"}
+{"role": "devops", "repo": "prometheus/prometheus", "license": "Apache-2.0", "pr": 18121, "title": "tests: add CI job for prometheus/compliance testing", "author": "bwplotka"}
+{"role": "devops", "repo": "prometheus/prometheus", "license": "Apache-2.0", "pr": 17411, "title": "prw2: Implement 2.0-rc.4 spec changes; Rename to Start Timestamp", "author": "bwplotka"}
+{"role": "devops", "repo": "prometheus/prometheus", "license": "Apache-2.0", "pr": 14160, "title": "Remove no-default-scrape-port featureFlag", "author": "alex-kattathra-johnson"}
+{"role": "devops", "repo": "prometheus/prometheus", "license": "Apache-2.0", "pr": 13932, "title": "otlp: Remove OTel feature gate registration from copied translation package", "author": "Aneurysm9"}
+{"role": "devops", "repo": "docker/compose", "license": "Apache-2.0", "pr": 13275, "title": "Fix failure to delegate build with bake", "author": "ndeloof"}
+{"role": "devops", "repo": "terraform-aws-modules/terraform-aws-s3-bucket", "license": "Apache-2.0", "pr": 261, "title": "feat: Allow override of the default tags override", "author": "kbcz1989"}
+{"role": "devops", "repo": "kubernetes-sigs/kustomize", "license": "Apache-2.0", "pr": 6133, "title": "docs: document config.kubernetes.io/local-config annotation", "author": "jawwad-ali"}
+{"role": "devops", "repo": "kubernetes-sigs/kustomize", "license": "Apache-2.0", "pr": 6056, "title": "kyaml: mark ValidatingAdmissionPolicy resources as cluster-scoped", "author": "HarshithaMS005"}
+{"role": "devops", "repo": "kubernetes-sigs/kustomize", "license": "Apache-2.0", "pr": 6167, "title": "fix: match image digests with any algorithm, not only sha256", "author": "s3onghyun"}
+{"role": "devops", "repo": "kubernetes-sigs/kustomize", "license": "Apache-2.0", "pr": 5974, "title": "Document `sourceValue` for replacements.", "author": "VannTen"}
+{"role": "devops", "repo": "kubernetes-sigs/kustomize", "license": "Apache-2.0", "pr": 5985, "title": "fix(kyaml/yaml): minor nil safety fix for RNode.Content etc", "author": "joeycumines"}
+{"role": "devops", "repo": "kubernetes-sigs/kustomize", "license": "Apache-2.0", "pr": 5971, "title": "fix: performance recession when propagating namespace to helm", "author": "Skaronator"}
+{"role": "devops", "repo": "kubernetes-sigs/kustomize", "license": "Apache-2.0", "pr": 5745, "title": "Add Annotation to Control Inline List Conversion in Kustomize Resources\"", "author": "isarns"}
+{"role": "devops", "repo": "kubernetes-sigs/kustomize", "license": "Apache-2.0", "pr": 5044, "title": "Remove non-essential dependency `imdario/mergo`", "author": "krzysiekg"}
+{"role": "devops", "repo": "kubernetes-sigs/kustomize", "license": "Apache-2.0", "pr": 5234, "title": "fix edit set image to parse both tag and digest", "author": "blackjid"}
+{"role": "devops", "repo": "cert-manager/cert-manager", "license": "Apache-2.0", "pr": 8370, "title": "feat(deploy/chart): optional networkPolicy for more containers", "author": "jcpunk"}
+{"role": "devops", "repo": "cert-manager/cert-manager", "license": "Apache-2.0", "pr": 7972, "title": "feat: Add resource requirements support to ACME HTTP01 solver pod templates", "author": "lunarwhite"}
+{"role": "devops", "repo": "cert-manager/cert-manager", "license": "Apache-2.0", "pr": 7273, "title": "Support a domain qualified finalizer instead of one that triggers a warning from kubernetes", "author": "jsoref"}
+{"role": "devops", "repo": "cert-manager/cert-manager", "license": "Apache-2.0", "pr": 6404, "title": "Other name sans support in Certificates", "author": "SpectralHiss"}
+{"role": "devops", "repo": "prometheus-community/helm-charts", "license": "Apache-2.0", "pr": 7565, "title": "[alertmanager] Update quay.io/prometheus-operator/prometheus-config-reloader Docker tag to v0.95.1", "author": "renovate[bot]"}
+{"role": "devops", "repo": "prometheus-community/helm-charts", "license": "Apache-2.0", "pr": 7433, "title": "[prometheus-kafka-exporter] Update exporter to v1.11.0", "author": "kappa8219"}
+{"role": "devops", "repo": "prometheus-community/helm-charts", "license": "Apache-2.0", "pr": 5206, "title": "[prometheus-conntrack-stats-exporter ]bump to 0.4.24", "author": "DrFaust92"}
+{"role": "devops", "repo": "prometheus-community/helm-charts", "license": "Apache-2.0", "pr": 6707, "title": "[prometheus-blackbox-exporter]: warn about binary config corruption via toYaml", "author": "bossm8"}
+{"role": "devops", "repo": "prometheus-community/helm-charts", "license": "Apache-2.0", "pr": 6780, "title": "[prometheus-blackbox-exporter] Add tpl to servicemonitors", "author": "poxelyric"}
+{"role": "devops", "repo": "prometheus-community/helm-charts", "license": "Apache-2.0", "pr": 6066, "title": "[alertmanager] Add support for PVC annotations in `StatefulSet`", "author": "rb090"}
+{"role": "devops", "repo": "kedacore/keda", "license": "Apache-2.0", "pr": 7905, "title": "Azure Pipelines Scaler: auto-use accurate strategy with default scaling", "author": "dttung2905"}
+{"role": "devops", "repo": "kedacore/keda", "license": "Apache-2.0", "pr": 7940, "title": "General: Fix panic in the HashiCorp Vault token renewal", "author": "archy-rock3t-cloud"}
+{"role": "devops", "repo": "kedacore/keda", "license": "Apache-2.0", "pr": 7648, "title": "Use path.Join for constructing Loki query URL", "author": "pawan-regoti"}
+{"role": "devops", "repo": "kedacore/keda", "license": "Apache-2.0", "pr": 7163, "title": "fix: temporal e2e tests", "author": "robcao"}
+{"role": "devops", "repo": "istio/istio", "license": "Apache-2.0", "pr": 53470, "title": "Automator: update istio/client-go@master dependency in istio/istio@master", "author": "istio-testing"}
+{"role": "devops", "repo": "envoyproxy/envoy", "license": "Apache-2.0", "pr": 40928, "title": "[bp/1.32] Security patch", "author": "phlax"}
+{"role": "devops", "repo": "argoproj/argo-workflows", "license": "Apache-2.0", "pr": 15523, "title": "fix: support large container args (cherry pick 15265 to release 3.7)", "author": "AnaySh"}
+{"role": "devops", "repo": "argoproj/argo-workflows", "license": "Apache-2.0", "pr": 12305, "title": "feat: add stopStrategy to cron workflows", "author": "eduardodbr"}
+{"role": "devops", "repo": "argoproj/argo-workflows", "license": "Apache-2.0", "pr": 12413, "title": "feat: Add finalizer to workflow pod to prevent `pod deleted`. Fixes #8783. Continuing Work of #9058", "author": "sakai-ast"}
+{"role": "devops", "repo": "kubernetes-sigs/cluster-api", "license": "Apache-2.0", "pr": 13711, "title": "\ud83c\udf31 Enable prealloc linter & fix findings", "author": "sivchari"}
+{"role": "devops", "repo": "kubernetes-sigs/cluster-api", "license": "Apache-2.0", "pr": 13341, "title": "\u2728 Surface aggregated machine versions in status", "author": "miltalex"}
+{"role": "devops", "repo": "kubernetes-sigs/cluster-api", "license": "Apache-2.0", "pr": 13740, "title": "\u2728 Introduce per-reconciler concurrency flags in CAPDev", "author": "2003Aditya"}

@@ -19,10 +19,11 @@ import sys
 import tempfile
 import zlib
 
-from . import engine, executors, freeze, mined, taskspec
+from . import engine, executors, freeze, freeze_fresh, mined, taskspec
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 TASKS = ROOT / "tasks"
+TASKS_FRESH = ROOT / "tasks_fresh"  # PREREG Deviation 12: the fresh held-out review set
 
 
 def task_hash(task_dir: pathlib.Path) -> str:
@@ -48,8 +49,8 @@ def append(path: pathlib.Path, obj: dict):
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--roles", default="backend,data_engineer,devops")
-    ap.add_argument("--split", required=True, choices=["dev", "test"])
-    ap.add_argument("--condition", required=True, choices=list("ABCDE"))
+    ap.add_argument("--split", required=True, choices=["dev", "test", "fresh"])
+    ap.add_argument("--condition", required=True, choices=list("ABCDEF"))  # F = SeniorGate 0.4 (PREREG Deviation 12)
     ap.add_argument("--executor", default="claude_code", choices=["claude_code"])
     ap.add_argument("--model", default="sonnet")
     ap.add_argument("--runs", type=int, default=1)
@@ -57,6 +58,7 @@ def main(argv=None):
     ap.add_argument("--limit", type=int, default=0, help="stop after N new runs (batching for usage checks)")
     ap.add_argument("--task", help="only this task id")
     ap.add_argument("--confirm-test-run", action="store_true")
+    ap.add_argument("--confirm-fresh-run", action="store_true")
     ap.add_argument("--screen", action="store_true",
                     help="PREREG Deviation 3/4 screening: condition A, hand-written test candidates only, before the "
                          "freeze; results must go to a git-ignored results/screen_*.jsonl and are never reported")
@@ -74,6 +76,11 @@ def main(argv=None):
         if freeze.LOCK.exists() or frozen:
             print(f"REFUSED: frozen ({sorted(frozen) or 'all'}); screening happens only before a role's freeze.")
             return 2
+    elif a.split == "fresh":
+        problems = freeze_fresh.verify()
+        if problems or not a.confirm_fresh_run:
+            print("REFUSED: fresh split needs a verified fresh lock and --confirm-fresh-run.", problems)
+            return 2
     elif a.split == "test":
         problems = freeze.verify()
         if problems or not a.confirm_test_run:
@@ -84,12 +91,16 @@ def main(argv=None):
     # one trace folder per results file, so later runs with the same keys (dev iterations) never overwrite earlier ones
     traces = results.parent / ("screen_traces" if a.screen else "traces") / results.stem
     done = load_done(results)
-    tasks = taskspec.discover(TASKS, set(a.roles.split(",")), a.split)
+    tasks = taskspec.discover(TASKS_FRESH if a.split == "fresh" else TASKS, set(a.roles.split(",")), a.split)
     if a.screen and not a.include_pr:
         tasks = [(d, s) for d, s in tasks if s["kind"] != "pr_review"]  # real-PR tasks stay unscreened
     shard_i, shard_n = map(int, a.shard.split("/"))
     tasks = [(d, s) for d, s in tasks if zlib.crc32(s["id"].encode()) % shard_n == shard_i]  # stable per task
     executors.SANDBOX_ROOT.mkdir(parents=True, exist_ok=True)
+    slot = executors.bash_slot()  # v0.4 (c): sandboxes live under this runner's private slot, and shared roots are locked
+    run_parent = executors.run_parent(slot)
+    executors.lock_shared(slot)
+    executors.lock_venvs()  # v0.4 (d)
     version = executors.claude_version()
     if not version.startswith(executors.PINNED_CLI + " "):  # PREREG Deviation 8a: the executor version is pinned
         print(f"REFUSED: Claude Code CLI is {version!r}; the benchmark pins {executors.PINNED_CLI}.")
@@ -127,7 +138,7 @@ def main(argv=None):
         except mined.DiskLow as e:
             print(f"STOPPED: {e}")
             return 5
-        with tempfile.TemporaryDirectory(prefix="sb_", dir=executors.SANDBOX_ROOT, ignore_cleanup_errors=True) as td:
+        with tempfile.TemporaryDirectory(prefix="sb_", dir=run_parent, ignore_cleanup_errors=True) as td:
             started = dt.datetime.now(dt.timezone.utc).isoformat()
             try:
                 ex = executors.claude_code(task_dir, spec, pathlib.Path(td) / "box", a.condition, a.model,
