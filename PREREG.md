@@ -502,3 +502,47 @@ All three were made on 2026-11-24, **before any test-split run and before any Se
   - The key is re-run **once** with the unchanged harness. If the re-run also ends in a grader error or any other failure, the run stops for a decision; it is not retried again.
   - This covers only that one row. No other row is re-run or changed.
 - **Reporting.** The main Sonnet analysis uses the re-run row. RESULTS.md also gives the figures as first computed: C − B +8.9 pp [+5.7, +12.4] with the 0 row, and +8.4 [+5.4, +11.8] with the row dropped. The re-run's trace is audited like every other recorded run.
+
+## v0.4 addendum
+
+**Deviation 12: SeniorGate v0.4 and a fresh held-out review set.** (2026-12-03, branch `v0.4`, committed **before any v0.4 skill change, before any mining of the fresh set and before any v0.4 run**. It follows the Phase 3 results, which are final and untouched.)
+
+**Status of what came before.** The 0.3.1 results (Deviations 1–11, RESULTS.md up to "Secondary model: Sonnet 5.5") stay the primary pre-registered result. v0.4 is an update, reported in its own section. Every old task (dev 30, test 63) has been seen, so together they are the **tuning set** for v0.4. The old test split no longer supports any confirmatory claim about v0.4.
+
+**1. The fresh held-out set.**
+- **Size and shape:** about 40 real-PR review tasks, about 13 per role (backend, data engineer, DevOps), in the existing review-task format (`kind: pr_review`): the agent gets `change.diff` and the post-change file, writes `REVIEW.md` in the fixed one-line format, and is graded by the existing `gradelib.review_*` functions (`format_ok` blocker; senior criteria `found_issue` 4, `rated_serious` 1, `low_noise` 1). Controls are the usual four (reference, inert, lazy, adversarial). The grading code (`engine.py`, `gradelib.py`, `mined.py`, `minedgrade.py`) is unchanged and stays pinned by `bench/SPLITS.lock.json`.
+- **Source rules (applied mechanically by `tools/mine_fresh.py`):**
+  - repository licensed MIT, BSD-2-Clause, BSD-3-Clause, Apache-2.0 or ISC (GitHub's SPDX id);
+  - **a repository the benchmark has never used**: not in any task of `bench/tasks`, `bench/tasks_retired`, `bench/tasks_fresh`, not in `tools/mine_prs.py`'s repository list, not in `tools/build_pr_tasks.py` (list recorded as `bench/mining/used_repos_before_v04.json`);
+  - merged **on or after 2024-01-01** (after 2024 began; the date is recorded per task);
+  - the PR has a review with state **CHANGES_REQUESTED** by a human who is not the PR author (bots filtered), with at least one inline comment on a line of added code, and new commits after that review;
+  - the commented file's change is between 5 and 400 diff lines, and the post-change file is at most 1,500 lines;
+  - at most 2 tasks per repository.
+  Any language is allowed (the review task never executes code), but every repository must be a backend, data-engineering or DevOps project, assigned a role by the person curating the repository list before looking at any PR.
+- **Which comment is the task:** the first inline comment of that change-requesting review that names a concrete defect in the added code (wrong result, crash, hang, leak, security, compatibility, data loss). Comments that are style, naming, docs, questions or requests for tests are skipped, and the PR is dropped if no comment qualifies. Each reject is logged with its reason in `bench/mining/fresh_candidates.jsonl`.
+- **Pattern and reference:** the grader's finding pattern and the reference sentence are written from the human comment's own words and the diff, before any model sees the task, in `tools/fresh_entries.py`.
+- **No model-based selection.** No candidate is run under any condition, screened or probed before the freeze. The only filters are the rules above and the four controls. A candidate whose controls fail is dropped before the freeze and never repaired afterwards.
+- **Storage and freeze.** Tasks live in `bench/tasks_fresh/` (not `bench/tasks/`). `python -m seniorbench.freeze_fresh write` writes `bench/SPLITS.fresh.lock.json` once, after all tasks pass their controls. Its sha256 is appended to the Lock record below **before any tuning**. The runner refuses `--split fresh` unless that lock verifies and `--confirm-fresh-run` is given, and tuning runs never read `bench/tasks_fresh/`. The set is not opened, read or run while tuning.
+- **Known limits:** public PRs may be in model training data, so the PR dates are reported. Fresh means "new to this benchmark", not "new to the models". There are only 3 senior criteria per task, so per-task rates are coarse.
+
+**2. Conditions on the fresh set.** A (no skill), D (persona), C (SeniorGate 0.3.1, unchanged, gates on) and **F** (SeniorGate 0.4, defined below; "C-0.4" in the brief). Same harness, same tool list, same flags. Models: **Sonnet 5.5 primary, Haiku 5.5 secondary** (this replaces Deviation 5's primary for v0.4 only). 3 fresh runs per task per condition.
+
+**3. Analysis and goals (registered before any fresh run; `tools/analyze_fresh.py` is committed before them).** Same paired analysis as Deviation 7: per-task mean of the senior rate, paired bootstrap over tasks (10,000 resamples, seed 20261124, 95% percentile CI), Wilcoxon signed-rank, Cohen's d_z. Comparisons: F−A, F−D, F−C, C−A, C−D. Goals, on Sonnet, pooled over the fresh set:
+- **H-v1:** F − D > 0 (point estimate; CI reported).
+- **H-v2:** F − C ≥ 0 on the senior rate (point estimate; CI reported).
+- **H-v3:** F's median wall-clock per run is below C's. Wall-clock is summed over all result segments of a run from its trace.
+Haiku is reported in full, by the same rules, and does not gate. All results are reported whatever they show, including per role, per repository and per criterion. Failing a goal is reported as failing.
+
+**4. Product changes (v0.4).** All of these go into `seniorgate/` on `v0.4`; 0.3.1 stays at tag `seniorgate-v0.3.1` and as condition C.
+- The review module becomes the core of the skill, with a sharper procedure for findings, severity and anchoring.
+- The regression-test procedure is kept.
+- Gates become **opt-in and fast**: off unless the user enables them; restore only the changed files from git instead of copying the workspace; cache test results by file hash; run only added or edited test functions; cap about 2 minutes and downgrade to a warning when over; never block the stop more than once.
+- Condition F is v0.4 as shipped by default, so its gates are **off**. The speed of the opt-in gates is measured separately (below), not through F.
+
+**5. Harness fixes (every condition; `executors.py` and `runner.py` only, the pinned grading files are untouched).** (a) The shared virtualenv is checked before and after each run, including a timed-out run. (b) The trace is saved even on timeout. (c) Each run gets a scratch folder inside its sandbox, named in the task prompt, and the shared sandbox root is made unwritable. (d) Editable installs into shared virtualenvs are blocked. (e) When a stop gate resumes a session, all result segments are recorded (turns and duration summed; cost is already cumulative). Conditions A and C (0.3.1) are re-run on the dev split under the new harness (Haiku 5.5, 3 runs) to confirm nothing shifted from the 8a2 figures (A 0.867, C 0.958 senior rate). Because the scratch-folder sentence is part of the prompt, it is added to **every** task of the tuning and fresh runs equally.
+
+**6. Tuning (F only, tuning set only).** At most **5 iterations**, each logged in BUILD_LOG with what changed, why and the tuning-set result. Tuning model: Sonnet 5.5. Tuning measure: the senior rate on the old-split review tasks (6 dev + 12 test) together with a fixed regression-test check set (the 24 dev change tasks and fixtures); an iteration may not lower the regression-test pass rate by more than 3 pp. Stop when an iteration improves the review-task senior rate by less than 1.0 pp over the previous one, or after 5 iterations. Every change to the skill text traces to a tuning-set task, a standard in RESEARCH §2 or this brief.
+
+**7. Limits.** STOP is written by 85% of the 5-hour window (hard maximum 95%) and at 85% weekly. Commits after each step. The public repository receives `v0.4` branch pushes until the results are written; `master` is updated only after RESULTS.md and the README carry the v0.4 section.
+
+**8. Disclosures.** The v0.4 author (Claude Sonnet 5.5) has read all Phase 3 results and per-task gains before changing any skill text. The fresh set is not read. The fresh set measures the review module only; the regression-test behaviour that drove the 0.3.1 gain is kept unchanged and checked on the tuning set only (descriptively, since that set is tuning data).
