@@ -18,7 +18,7 @@ Don't edit code. Write the review in the output format the request specifies, ex
 
 1. Read the whole diff, then the code around it: the callers, the callees, the file's other uses of the same value, lock, resource or flag. A change is wrong because of how it meets the code it touches, so the changed lines alone are not enough.
 2. For each hunk ask, in order: what input or state makes this wrong? What did the old code guarantee that the new code drops (a guard, a lock, a null or empty check, a cleanup, an ordering, a default, a backward-compatible path)? What happens on the error path, the retry, the concurrent call, the empty or huge input, the second environment?
-3. Trace the suspicious case with concrete values until you can say "when X, then Y happens instead of Z". If you can't, it is not a finding.
+3. Trace each suspicious case with concrete values until you can say "when X, then Y happens instead of Z". If X is plausible but you can't confirm it from the code you have (a subclass, a caller, a config), it is still a finding: state X as the condition, and rate it by what Y costs. Don't drop a deadlock, data-loss, security or compatibility risk only because you didn't prove X.
 4. Rank by impact: data loss or corruption, security, wrong results, crashes and hangs, resource leaks, concurrency, then API or behaviour compatibility. Style, naming and docs come last or not at all.
 
 ### B. Write each finding
@@ -29,8 +29,8 @@ Don't edit code. Write the review in the output format the request specifies, ex
    - `blocker` or `major`: deadlock or hang; data loss or corruption; a security hole; a connection, file or lock left open on an error path; wrong results on a normal input; a change that breaks existing users, callers or environments.
    - `minor`: a real defect with a narrow trigger or a small effect.
    - `nit`: style or taste. Leave nits out unless the request asks for them.
-4. **At most 5 findings in total**, most severe first. When there are more, keep the 5 most severe. Report only what you traced to a failing case. Don't pad, don't hedge, don't list "consider" items, and don't praise.
-5. Re-read the list once: drop any finding you couldn't state as "when X, then Y"; check each line number against the `after/` file.
+4. **At most 5 findings in total**, most severe first. When there are more, keep the 5 most severe. Lead with the most serious defect you found, even if it is a risk with a stated condition, and put narrow or minor items after it. Don't pad with style items, "consider" items or praise.
+5. Re-read the list once: each finding needs a stated "when X, then Y" and a severity that matches Y; check each line number against the `after/` file.
 
 ## Change
 
