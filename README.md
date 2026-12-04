@@ -1,6 +1,6 @@
 # SeniorGate + SeniorBench
 
-**SeniorGate** is an open-source skill pack that asks a coding agent to work like a senior engineer: scope every call site, write a regression test and watch it fail on the old code, fix the root cause, and end with Risks and Rollback. **SeniorBench** is the pre-registered benchmark that tested it ([PREREG.md](PREREG.md)). Version 0.3.1. Everything below is from the held-out test split (63 tasks, 3 runs each, 5 conditions); the full report is [RESULTS.md](RESULTS.md).
+**SeniorGate** is an open-source skill pack that asks a coding agent to work like a senior engineer: scope every call site, write a regression test and watch it fail on the old code, fix the root cause, and end with Risks and Rollback. **SeniorBench** is the pre-registered benchmark that tested it ([PREREG.md](PREREG.md)). Version 0.3.1 is the primary pre-registered result (a 0.4 update follows the headline). Everything below is from the held-out test split (63 tasks, 3 runs each, 5 conditions); the full report is [RESULTS.md](RESULTS.md).
 
 ## Headline
 
@@ -11,6 +11,16 @@
 5. **On Haiku 5.5 (the pre-registered primary model) the gain is small.** C − A = +3.1 pp [+0.2, +6.4]: **marginal, not robust to the Deviation 10 check** (that analysis gives [−0.2, +5.8]; Wilcoxon p = 0.072). Against the persona, **not significant (p = 0.48)**. No functional gain.
 
 **Costs and caveats.** A SeniorGate run costs about 1.7–1.9× a no-skill run (mean) and takes about twice the turns. The skill author had seen the test criterion names, so treat the gains as an upper bound. Condition A already scores 0.85 (Haiku) and 0.83 (Sonnet), so there is little headroom. See [Limitations](#limitations).
+
+## Update: SeniorGate 0.4 (a smaller, later test; 0.3.1 above stays the primary result)
+
+0.4 makes code review the core of the skill and turns the gates opt-in. It was tested only on **27 fresh real-PR review tasks** (frozen and timestamped before tuning, repos the benchmark had never used), so it is a small test and its numbers are less certain than the 63-task results above. Full report: [RESULTS.md](RESULTS.md#seniorgate-04-on-a-fresh-held-out-review-set-v04-update-prereg-deviation-12).
+
+- **Sonnet 5.5 (5 runs per task):** 0.4 scores **+12.8 pp over the one-line persona** [+7.7, +18.0] and **+4.2 pp over 0.3.1** [+0.7, +7.7] on the senior rate; +9.1 pp over no skill [+2.7, +15.8]. Goals "0.4 above the persona" and "0.4 at least 0.3.1" were met.
+- **The wall-clock goal was not met:** median 34.9 s for 0.4 against 33.9 s for 0.3.1.
+- **How it gains:** it does not find the human reviewer's defect more often than no skill does (0.67 against 0.69). The gain is a cleaner review with far fewer extra findings (`low_noise` 1.00 against 0.70).
+- **Haiku 5.5 (3 runs):** no comparison is shown at the usual level (0.4 minus 0.3.1 is −2.1 pp [−5.8, +1.6]). That is "not shown", not "no effect".
+- With 27 tasks, claims are overall only; per-role numbers are descriptive.
 
 ## What's in the pack
 

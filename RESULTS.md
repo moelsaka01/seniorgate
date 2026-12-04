@@ -515,3 +515,68 @@ Every per-role interval excludes zero, unlike Haiku's. DevOps gains least, as on
 - **The best competitor skill (B) adds nothing on either model,** because the agent almost never invokes it. C beats B by about as much as it beats A.
 - **What SeniorGate adds beyond the persona is small but, on Sonnet, distinguishable from zero** (+2.1 pp). It comes mostly from the real-PR reviews, where the persona does worse than no skill and C does not. On both models, the review module is the part of SeniorGate a persona does not replace.
 - **The gates themselves add nothing measurable to the senior rate on Sonnet** (C − E +0.3 pp; on Haiku +2.3, not distinguishable from zero either). On Sonnet, E without the gates matches C on the reviews too. The only trace of the gates is a small functional edge (+1.3 pp, p = 0.066), and they nearly double the median wall-clock.
+
+---
+
+# SeniorGate 0.4 on a fresh held-out review set (v0.4 update; PREREG Deviation 12)
+
+The 0.3.1 results above remain the primary pre-registered result and are unchanged. This section reports a separate, later, smaller test of **SeniorGate 0.4** (condition F), built after those results were seen. Everything here is on review tasks only.
+
+## What was tested
+
+- **Set:** 27 real-PR review tasks (11 backend, 11 data engineer, 5 devops) from permissively licensed repositories the benchmark had never used, merged in 2024 or later, each with a human change-request review comment that names a concrete defect. The plan was about 40; only 27 qualified, because most review comments are style or design requests. The set was frozen before any tuning (`bench/SPLITS.fresh.lock.json`, sha256 `98995a7b7720b530a979775c41b12db593f4c35a7267b90e1594f48af1cdf0cf`, OpenTimestamps proof `bench/SPLITS.fresh.lock.json.ots`) and was not opened or run during tuning.
+- **Conditions:** A no skill; D one-sentence persona; C SeniorGate 0.3.1 unchanged (built from tag `seniorgate-v0.3.1`); F SeniorGate 0.4.0 (review module as the core of the skill, sharper procedure for findings, severity and anchoring; regression-test procedure kept; gates opt-in and off by default).
+- **Runs:** Sonnet 5.5 (primary): 5 runs per task per condition, 540 runs. Haiku 5.5 (secondary): 3 runs, 324 runs. Same paired analysis as before (paired bootstrap over tasks, 10,000 resamples, seed 20261124; Wilcoxon; d_z). Trace audit: 0 of 864 runs invalid, 0 without a trace.
+- **Tuning (old splits only):** F was tuned on the 18 old review tasks (6 dev, 12 test). Two measurements, then stop (BUILD_LOG): the first draft scored 5.6 pp below C-0.3.1 on those tasks because a rule to "report only what you traced to a failing case" made it drop plausible deadlock and compatibility risks; after rewording, F scored +0.6 pp over C. The regression-test criterion on 24 dev change tasks was 16/16 for both.
+- **Power.** With 27 tasks the F-versus-D comparison could detect a gain the size of 0.3.1's Sonnet C minus D (d_z 0.35) with only about 0.42 power (PREREG note 10). Overall numbers only are claims; per-role numbers are descriptive. A non-significant result is "not shown", never "no effect".
+
+## Sonnet 5.5 (primary), 27 tasks, 5 runs
+
+| Condition | Senior rate | Functional | Mean cost/run | Median wall-clock |
+|---|---|---|---|---|
+| A no skill | 0.620 | 0.978 | $0.0567 | 26.6 s |
+| D persona | 0.583 | 0.970 | $0.0623 | 32.8 s |
+| C 0.3.1 | 0.669 | 0.985 | $0.0638 | 33.9 s |
+| F 0.4 | 0.711 | 1.000 | $0.0687 | 34.9 s |
+
+| Comparison | Difference | 95% CI | d_z | Wilcoxon p | tasks up / down |
+|---|---|---|---|---|---|
+| F − D | +12.8 pp | [+7.7, +18.0] | 0.90 | 0.0006 | 17 / 3 |
+| F − C | +4.2 pp | [+0.7, +7.7] | 0.45 | 0.018 | 13 / 4 |
+| F − A | +9.1 pp | [+2.7, +15.8] | 0.52 | 0.016 | 13 / 5 |
+| C − A | +4.9 pp | [0.0, +9.9] | 0.37 | 0.067 | 14 / 5 |
+| C − D | +8.6 pp | [+4.7, +12.6] | 0.80 | 0.0025 | 18 / 3 |
+
+**Goals (Sonnet).** H-v1 (F above D): met. H-v2 (F at least C): met. **H-v3 (median wall-clock of F below C): not met**: 34.9 s against 33.9 s, so F is not faster at the median (mean wall-clock F 35.7 s, C 40.1 s, a difference that comes from C's occasional long gate runs). The persona scored below no skill on this set (D − A = −3.7 pp); that comparison is not a registered goal and is not claimed.
+
+**What moved the senior rate.** Share of runs passing each review criterion (Sonnet): `found_issue` A 0.69, D 0.70, C 0.60, F 0.67; `rated_serious` A 0.47, D 0.48, C 0.45, F 0.46; `low_noise` A 0.70, D 0.57, C 0.96, F 1.00. **Neither skill found the human reviewer's defect more often than no skill did.** The gain comes almost entirely from `low_noise`: the skills stop the review from carrying extra findings that are not the defect. F recovered the `found_issue` rate that C lost (0.60 to 0.67) but not beyond no skill. Read the +4.2 pp F − C and +9.1 pp F − A gains as a cleaner, shorter review, not as more defects found.
+
+Per role (descriptive only, n = 11 / 11 / 5), F − D: backend +5.5 pp, data engineer +17.6, devops +18.7; F − C: +1.2, +4.8, +9.3.
+
+## Haiku 5.5 (secondary), 27 tasks, 3 runs
+
+| Condition | Senior rate | Functional | Median wall-clock |
+|---|---|---|---|
+| A | 0.621 | 1.000 | 44.8 s |
+| D | 0.621 | 0.975 | 46.2 s |
+| C | 0.658 | 1.000 | 48.6 s |
+| F | 0.638 | 1.000 | 49.7 s |
+
+F − D +1.6 pp [−4.1, +7.0] (p = 0.41); F − C −2.1 pp [−5.8, +1.6] (p = 0.30); F − A +1.6 pp [−4.9, +8.2] (p = 0.85); C − A +3.7 pp [−1.6, +9.5] (p = 0.33). **No Haiku comparison is shown at the usual level.** The H-v1 point estimate is positive but its interval spans zero, so H-v1 is "not shown" on Haiku. H-v2 is not met on Haiku (point estimate −2.1 pp) and H-v3 is not met (49.7 s against 48.6 s). `found_issue` on Haiku: A 0.63, D 0.63, C 0.59, F 0.54.
+
+## Conclusions
+
+1. **On Sonnet, 0.4 beats the persona and 0.3.1 on the review senior rate** (+12.8 pp and +4.2 pp, both with intervals above zero), and keeps the functional rate at 1.000. It does so by cutting noise, not by finding more of the reviewers' defects.
+2. **It is not faster on review tasks.** The wall-clock goal was not met. The 0.3.1 gate blocked a stop in 0 of 135 Sonnet C runs and 0 of 81 Haiku C runs on this set, so there was no gate time for 0.4 to save here. The speed difference that opt-in gates were meant to give shows up, if at all, on code-change tasks: 35 s for F against 40 s for C (median) on the 24 dev change tasks, one run each, tuning data and not a result.
+3. **On Haiku nothing is shown.** Do not read this as "no effect": the set is small and the intervals are wide.
+4. **Not measured:** the opt-in gate speed on a large repository (de-m04 in the 0.3.1 run) was not re-measured; the claim that 0.4's gates are fast rests on the unit tests and the change-task timings only.
+
+## Disclosures and limitations
+
+- The set is 27 tasks, not about 40. All claims are overall; roles are descriptive.
+- F was tuned by its author after reading Phase 3 per-task results, on the old splits (disclosed in PREREG item 8). The fresh set was not read while tuning.
+- The reference review comment is the grader's anchor (a regex on the cited line and finding). Reviews that find a different real defect score as misses.
+- The condition-C build is the 0.3.1 tag, unchanged, but ran under the v0.4 harness (scratch folders, locked shared roots, venv checks). A dev re-run of A and C under that harness reproduced the 8a2 figures (A 0.866 and C 0.960, against 0.867 and 0.958; BUILD_LOG).
+- Operational events: one Haiku C run was rejected by the read guard (shared temp) and re-run; runs in flight when a usage limit was crossed were not recorded and were re-run; the weekly-usage threshold for the 5-run Sonnet set was changed from 50% to 90% by the user on 2026-12-04, before any fresh result was viewed (PREREG note 11). The analysis and audit tools were edited after the runs only to accept 5 runs per Sonnet task and the fresh task folder; the statistics were not changed.
+- Files: `bench/results/{A,C,D,F}_fresh_{sonnet,haiku}_s*.jsonl`, `analysis_fresh_{sonnet,haiku}.json`; commands: `python tools/trace_audit.py "bench/results/[FCDA]_fresh_<model>_s*.jsonl"`, `python tools/analyze_fresh.py --model <model>`.
+
