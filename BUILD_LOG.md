@@ -563,3 +563,9 @@ Each entry is in time order (UTC). Times are approximate, except agent-run start
 - **Regression-test check (24 dev change tasks, 1 run, Sonnet; `{F_regF,C_regC}_sonnet_s*`).** regression_test criterion 16/16 for both C and F (no drop; limit was 3 pp); senior rate C 0.990, F 0.979 (one task, do-d07-staging-environment, 1.00 to 0.75); functional 1.000 for both; median wall-clock C 40 s, F 35 s; turns per run C 9.9, F 10.2.
 - **Tuning stopped after iteration 1** (2 of the 5 allowed measured: iteration 0 baseline and iteration 1). The goal on the tuning set (F at least C) is met, and the remaining per-task misses depend on which defect a given PR hides, not on the procedure; more text changes would fit these 18 tasks. Skill text for F is final at commit of this entry.
 
+### v0.4 final state (2026-12-05)
+- Fresh evaluation done: Sonnet 540 rows (5 runs), Haiku 324 rows (3 runs), audits 0 invalid, registered analysis run (`analysis_fresh_{sonnet,haiku}.json`); RESULTS.md has the v0.4 section, README the update. Sonnet: F−D +12.8 pp, F−C +4.2 pp (goals H-v1, H-v2 met; H-v3 wall-clock not met). Haiku: nothing shown.
+- Driver and limits: `tools/fresh_driver.py` capped each window at an estimated 7.5 USD of list cost (8.5 pp of window per list dollar); one window crossed the user's 95% line by in-flight runs (96%), recorded above. Weekly usage peaked at 61%.
+- Not done: the opt-in gate speed was not re-measured on a large repository (e.g. de-m04).
+- Freeze verified before and after the runs: `freeze_fresh verify` and `freeze verify` both OK; conditions C, D, E current (built from tag `seniorgate-v0.3.1`).
+
