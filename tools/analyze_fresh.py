@@ -65,7 +65,7 @@ def main(argv=None):
         if len(keys) != len(set(keys)):
             problems.append(f"{c}: duplicate keys")
         tasks = {r["task"] for r in rows} | {k.split("|")[0] for k in excluded}
-        expected = ntasks * RUNS - len(excluded)
+        expected = ntasks * (5 if a.model == "sonnet" else RUNS) - len(excluded)  # PREREG note 10: Sonnet 5 runs, Haiku 3
         if len(tasks) != ntasks or len(rows) != expected:
             problems.append(f"{c}: {len(rows)} runs over {len(tasks)} tasks; planned {expected} over {ntasks}")
         data[c] = rows

@@ -1,0 +1,1 @@
+{"key": "be-f10-pr-micronautcor-13375|C|claude_code|haiku|r2", "error": "read guard: tool calls outside the sandbox: ['Bash: shared temp or sandbox root']", "at": "2026-12-04T19:10:15.663511+00:00", "kind": "read_guard"}

@@ -170,6 +170,8 @@ def main(argv=None):
     paths = sorted(p for p in glob.glob(a.pattern) if not p.endswith(".failures.jsonl"))
     specs = {s["id"]: (d, s) for d, s in taskspec.discover(REPO / "bench" / "tasks",
                                                            {"backend", "data_engineer", "devops"}, None)}
+    specs.update({s["id"]: (d, s) for d, s in taskspec.discover(REPO / "bench" / "tasks_fresh",
+                                                                {"backend", "data_engineer", "devops"}, None)})  # v0.4 fresh set
     base_tokens, own_cache = repo_tokens(), {}
     total = {"rows": 0, "invalid": 0, "no_trace": 0}
     by_cond = {}
